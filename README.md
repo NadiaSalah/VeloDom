@@ -11,6 +11,11 @@ DOM, or a required global store.
 
 Repository: [github.com/NadiaSalah/VeloDom](https://github.com/NadiaSalah/VeloDom)
 
+The documentation showcase recovers stale lazy-chunk navigation with a bounded
+reload and an accessible fallback. Static deployments should revalidate HTML
+and retain prior hashed assets during rollouts; see the
+[showcase deployment notes](examples/velodom-blog/README.md).
+
 ## Documentation
 
 Documentation has one responsibility per location:

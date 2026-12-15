@@ -39,6 +39,12 @@ size practical. The long static feature catalog may still produce an advisory
 template-size warning; it is not a compiler or runtime error. These lessons
 are teaching material, not additional Core APIs.
 
+The showcase handles navigation chunk-load failures with an accessible reload
+fallback. When online it reloads once per URL per minute to acquire the current
+build; offline or repeated failures leave a manual reload button. Static hosts
+should retain prior hashed assets during rollout and revalidate HTML rather than
+cache it indefinitely. This is application deployment policy, not Core behavior.
+
 The cache lesson distinguishes request-cache clearing from explicit page-data
 invalidation/refetch after a confirmed write. Its snippet updates mounted
 `state.data`; the store consumer is the executable admin/catalog/account

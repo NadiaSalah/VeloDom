@@ -16,6 +16,10 @@ Aligned the framework, scaffolder, workspace consumers, plugin version, starter
 examples and package guides to `1.0.1` after the earlier `1.0.0` unpublish.
 Publication and tagging remain separate owner-authorized actions.
 
+The documentation showcase now offers a bounded reload and accessible fallback
+for failed lazy module loads after deployment or network interruption. This
+application-only recovery does not change the public router contract.
+
 Release readiness: the `d98aaac` strict Linux run and local packed-consumer
 checks passed. The public npm registry still records an unpublished
 `velodom@1.0.0`; that name/version combination cannot be reused. A new V1
