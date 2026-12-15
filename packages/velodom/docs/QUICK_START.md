@@ -25,7 +25,7 @@ npm run package:build
 npm pack ./packages/velodom --ignore-scripts --pack-destination .
 node packages/velodom/bin/create-velodom.js my-app --template minimal --javascript --css --yes --no-install
 cd my-app
-npm install ../velodom-1.0.0.tgz
+npm install ../velodom-1.0.1.tgz
 npm run dev
 ```
 

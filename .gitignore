@@ -18,6 +18,9 @@ Thumbs.db
 npm_recovery_codes.txt
 .npm-cache/
 
+# Separate Sites deployment checkout and generated archives.
+.sites-velodom-learning/
+
 # Local build, browser-test and package artifacts (not source).
 *.tgz
 *.tsbuildinfo

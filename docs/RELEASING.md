@@ -18,16 +18,15 @@ VeloDom follows Semantic Versioning for the public package entry points:
 
 ## Version Rules
 
-Current repository package identity: `1.0.0`. The manifest declares
+Current repository package identity: `1.0.1`. The manifest declares
 `publishConfig.access = public`, but repository state does not prove registry
 availability. Verify the [npm package page](https://www.npmjs.com/package/velodom)
 and dist-tags immediately before and after any approved publication.
 The public registry currently records `velodom` as unpublished. Because npm
 never permits reuse of an unpublished name/version pair, `velodom@1.0.0`
-cannot be the next publishable artifact. Keep the V1 product identity, but
-select a new version with the owner before changing either package manifest.
-On 2026-10-01 the owner chose to retain both local `1.0.0` manifests and defer
-publication. Do not infer permission to bump, publish, or tag from passing CI.
+cannot be the next publishable artifact. The owner selected the local `1.0.1`
+candidate for both manifests. Do not infer permission to publish or tag from
+version alignment or passing CI.
 
 Before the first official public V1 release:
 
@@ -197,8 +196,8 @@ VeloDom does not ship browser polyfills by default.
 ## Current Release Decision
 
 VeloDom source is prepared for the first official public V1 release. The
-current local package manifests still say `1.0.0`, which cannot be republished
-for `velodom`. The package manifest, public exports, CLI binaries, tarball
+local package manifests now say `1.0.1`; the earlier `1.0.0` cannot be
+republished for `velodom`. The package manifest, public exports, CLI binaries, tarball
 allowlist, consumer fixture, generated starter, production build, and GitHub
 Actions browser matrix are release gates. Passing them prepares a release; it
 does not prove or perform registry publication.

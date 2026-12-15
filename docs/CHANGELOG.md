@@ -8,16 +8,20 @@ authoritative local package version is defined in
 
 ## Unreleased
 
-The current repository is the V1 source baseline. Its package manifests use
-`1.0.0`, but this changelog does not yet represent an official public release
+The current repository is the V1 source baseline. Its package manifests now use
+`1.0.1`, but this changelog does not yet represent an official public release
 or claim that a matching package is available from a registry.
+
+Aligned the framework, scaffolder, workspace consumers, plugin version, starter
+examples and package guides to `1.0.1` after the earlier `1.0.0` unpublish.
+Publication and tagging remain separate owner-authorized actions.
 
 Release readiness: the `d98aaac` strict Linux run and local packed-consumer
 checks passed. The public npm registry still records an unpublished
 `velodom@1.0.0`; that name/version combination cannot be reused. A new V1
 version and fresh exact-commit gates require owner approval before this section
-can move into a dated release. The owner chose to keep local `1.0.0` and defer
-publication; no version, tag, or registry state changed.
+can move into a dated release. The owner previously chose to keep local `1.0.0`
+and defer publication; the local candidate is now `1.0.1`.
 The subsequent `9a8805f` strict Linux run and its documentation-only
 follow-up both passed all five browser targets after the JSON-client/cache
 correction. The preceding failure was intermittent, so these runs do not

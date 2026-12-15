@@ -1745,6 +1745,9 @@ both TODO items open until those follow-up checks pass.
 
 ## Handoff Guidance
 
+The local candidate was aligned to `1.0.1` after `velodom@1.0.0` was
+unpublished and cannot be reused. No registry publication or tag is implied.
+
 1. Read `README.md`, then `TODO.md`, before changing framework APIs.
 2. Add framework behavior to `packages/velodom/src` only when it is generic across sites.
 3. Keep domain-specific examples in the blog application folders.

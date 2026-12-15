@@ -1,6 +1,6 @@
 {
   "name": "create-velodom",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interactive project scaffolder for VeloDom applications.",
   "keywords": [
     "velodom",
@@ -35,6 +35,6 @@
     "access": "public"
   },
   "dependencies": {
-    "velodom": "^1.0.0"
+    "velodom": "^1.0.1"
   }
 }

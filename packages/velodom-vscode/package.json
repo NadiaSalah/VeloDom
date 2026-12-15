@@ -2,7 +2,7 @@
   "name": "velodom-language",
   "displayName": "VeloDom Language Tools",
   "description": "Optional VeloDom compiler diagnostics, directive completion, and convention navigation for VS Code.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "engines": {
     "vscode": "^1.85.0"
@@ -11,7 +11,7 @@
   "extensionKind": ["workspace"],
   "activationEvents": ["onLanguage:velodom", "onLanguage:html"],
   "dependencies": {
-    "velodom": "^1.0.0"
+    "velodom": "^1.0.1"
   },
   "contributes": {
     "languages": [

@@ -32,7 +32,7 @@ Do not infer registry availability from this repository. In a source checkout,
 build the package and run
 `node packages/velodom/bin/create-velodom.js my-app --no-install`. Project
 installation before release requires a local `npm pack` tarball and
-`npm install ../velodom-1.0.0.tgz` inside the generated project; a bare
+`npm install ../velodom-1.0.1.tgz` inside the generated project; a bare
 `npm install` would resolve the generated registry dependency. Use the actual
 tarball filename if the local version changes. Project creation offers
 Minimal, Blog, and Empty with optional JS/TS, Tailwind, quality

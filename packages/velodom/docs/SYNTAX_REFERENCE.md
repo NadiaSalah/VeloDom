@@ -1,6 +1,6 @@
 # VeloDom Syntax Reference
 
-This is the canonical package-local syntax reference for VeloDom 1.0.0. It
+This is the canonical package-local syntax reference for VeloDom 1.0.1. It
 documents implemented public authoring syntax, not roadmap ideas. New code
 should use preferred `vd-*` attributes; `data-vd-*` remains a compatibility
 input compiled/runtime output.

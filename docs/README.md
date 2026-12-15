@@ -10,12 +10,12 @@ JavaScript or TypeScript independently for every page and component.
 
 Source repository: [github.com/NadiaSalah/VeloDom](https://github.com/NadiaSalah/VeloDom).
 
-> Project status: the VeloDom package source is version `1.0.0` and lives at
+> Project status: the VeloDom package source is version `1.0.1` and lives at
 > `packages/velodom`; public API names are protected by package-boundary tests.
 > Registry publication is a separate owner-authorized action. The earlier
 > unpublished `velodom@1.0.0` cannot be republished under npm's immutable
-> name/version policy. The owner chose to retain local `1.0.0` and postpone
-> publication; a future release needs a separate version decision. Verify the
+> name/version policy. The local `1.0.1` candidate is not a published release.
+> Publication requires separate approval. Verify the
 > current [npm package page](https://www.npmjs.com/package/velodom) immediately
 > before giving registry-dependent release instructions.
 
@@ -549,7 +549,7 @@ Inside this repository, run `npm run package:build` first, then use
 For a generated app before publication, first run
 `npm pack ./packages/velodom --ignore-scripts --pack-destination .` from the
 repository root, then install the printed tarball from the new app (currently
-`npm install ../velodom-1.0.0.tgz`). A plain `npm install` would try the
+`npm install ../velodom-1.0.1.tgz`). A plain `npm install` would try the
 unavailable registry dependency. The [package Quick Start](../packages/velodom/docs/QUICK_START.md)
 has the complete sequence.
 Every creation entry point calls one Node-only scaffolder. The dedicated
@@ -5211,7 +5211,7 @@ const searchPlugin = definePlugin({
   manifest: {
     name: "@example/velodom-search",
     version: "1.2.0",
-    velodom: "^1.0.0",
+    velodom: "^1.0.1",
     capabilities: ["browser", "build"],
     conflicts: ["legacy-search"]
   },
@@ -5635,9 +5635,8 @@ Current V1 source baseline:
   one-call bootstrap used by the documentation.
 - Reduced showcase CSS from about 1.16 MB to about 70 KB by using the daisyUI
   Tailwind plugin instead of its complete prebuilt stylesheet.
-- Reconciled the consolidated guide, roadmap, decisions, changelog, and release
-  policy around one local `1.0.0` source baseline without claiming registry
-  availability or an official release.
+- Aligned the package, scaffolder, examples and current guides to the local
+  `1.0.1` candidate without claiming registry availability or publication.
 - Added provider-neutral deployment recipes to the deployment section.
 - Added optional `velodom/content` build-time helpers for Markdown
   collections, SEO entries, sitemap records, RSS XML, search-index records,
@@ -5775,9 +5774,9 @@ happy-dom.
 
 ## Release Decision
 
-The repository is aligned as the local V1 source baseline, but its current
-`1.0.0` manifest cannot be republished after the earlier npm unpublish. No
-official release or registry availability is inferred from the source tree.
+The repository is aligned to the local `1.0.1` V1 candidate. The earlier
+`1.0.0` cannot be republished after the npm unpublish. No official release or
+registry availability is inferred from the source tree.
 [Current Release Decision](#current-release-decision) records the verification
 and explicit owner-approval requirements before publishing or tagging.
 

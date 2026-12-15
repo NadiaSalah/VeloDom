@@ -17,9 +17,9 @@ surviving user-visible outcomes are summarized in `CHANGELOG.md`.
 | Production features | V1 — Implemented | Routing, requests, forms, SEO, content, localization, package subpaths |
 | Developer intelligence | V1 — Implemented | `vd` inspection commands, compiler language helpers, testing utilities |
 | VeloDom Lab | V1 — Experimental / Implemented slice | Optional Vite UI, safe protocol, runtime/compiler inspectors, production-leak test |
-| Public package source | V1 — Implemented | Local `1.0.0` manifests, exports, package docs, starters, and consumer checks |
+| Public package source | V1 — Implemented | Local `1.0.1` manifests, exports, package docs, starters, and consumer checks |
 | Browser release gate | V1 — Current | `bad25d9` passed build, tests, package audit, and strict five-browser CI with desktop WebKit repeated three times. The prior intermittent stale form payload remains under observation; the eventual publishable commit needs its own gate |
-| npm registry state | External verification | `velodom@1.0.0` was previously unpublished and cannot be reused; select a new version before publication |
+| npm registry state | External verification | `velodom@1.0.0` cannot be reused; verify the local `1.0.1` candidate before publication |
 | Approved authoring and rendering maturity | Implemented locally | Looped components, keyed updates, `.vd` lazy parity, and compiler cache; release verification remains separate |
 | Approved developer intelligence | Implemented locally | Shared project index, diagnostics, safe fixes, generated types, and CLI composition |
 | Approved optional extensions | Implemented locally | Seven bounded tooling/integration milestones complete; research remains excluded |
@@ -653,13 +653,13 @@ velodom/package.json
 
 Current release work is governance rather than a new framework feature:
 
-- [x] Prepare local `1.0.0` manifests, public exports, package-local docs,
+- [x] Prepare local `1.0.1` manifests, public exports, package-local docs,
   composable starters, installed-consumer checks, and dry-run tarball audits.
 - [x] Keep the npm 10 clean-install compatibility entries required by the CI
   lockfile while preserving successful npm 11 local development.
 - [x] Provide a strict Chromium, Firefox, WebKit, and Mobile WebKit workflow;
   local graphics limitations do not weaken the required release CI run.
-- [ ] Choose a **publishable** exact initial-release commit and run every
+- [ ] Verify the `1.0.1` candidate on an exact initial-release commit and run every
   package, build, performance, and strict browser gate on it. Technical
   verification passed on `d98aaac`: [strict Linux CI](https://github.com/NadiaSalah/VeloDom/actions/runs/36876173251)
   completed build (including benchmark/performance budgets), regression tests,
@@ -669,10 +669,8 @@ Current release work is governance rather than a new framework feature:
   tarball size/content checks. The preceding documentation-only `7934bba`
   browser run failed without an accessible detailed log; this passing rerun
   did not establish its cause. Current `velodom@1.0.0` cannot be republished
-  after its earlier unpublish, so select and approve a new V1 version, then
-  rerun these gates on that versioned commit before closing this checkbox.
-  Owner decision on 2026-10-01: keep both local manifests at `1.0.0` and
-  postpone publication; do not bump the version merely to close this gate.
+  after its earlier unpublish. The owner selected `1.0.1` locally; rerun these
+  gates on the versioned commit before closing this checkbox.
   A later documentation-only `28a501d` CI run failed intermittently in the
   WebKit Store administration detail journey. The public annotation identified
   the route but not whether the fresh private read or DOM render was stale;
@@ -720,8 +718,7 @@ Current release work is governance rather than a new framework feature:
   recheck with the owner's npm account immediately before release.
 - [ ] Obtain explicit owner approval, publish `velodom` first, then publish the
   matching `create-velodom`, and smoke-test `npm create velodom@latest` from a
-  clean directory. Publication is explicitly deferred by the owner while the
-  local package version remains `1.0.0`.
+  clean directory. Version alignment alone does not authorize publication.
 - [ ] Create the first official Git tag/GitHub release and move verified notes
   from `Unreleased` into a dated changelog section matching the approved,
   publishable V1 version. Do not tag the unpublished `1.0.0` as a new release.

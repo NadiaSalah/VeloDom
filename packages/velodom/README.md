@@ -37,7 +37,7 @@ node packages/velodom/bin/create-velodom.js my-app --no-install
 
 For a pre-release trial, also pack the built library from the repository root
 with `npm pack ./packages/velodom --ignore-scripts --pack-destination .`, then
-run `npm install ../velodom-1.0.0.tgz` in `my-app` before `npm run dev`.
+run `npm install ../velodom-1.0.1.tgz` in `my-app` before `npm run dev`.
 Use the filename printed by `npm pack` if the version changes. The generator's
 plain `npm install` hint assumes an already published registry version.
 

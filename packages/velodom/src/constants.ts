@@ -355,7 +355,7 @@ export const VD_ERROR = Object.freeze({
 
 /** Stable optional plugin-manifest vocabulary for the V1 package contract. */
 export const VD_PLUGIN = Object.freeze({
-  FRAMEWORK_VERSION: "1.0.0",
+  FRAMEWORK_VERSION: "1.0.1",
   CAPABILITIES: Object.freeze(["browser", "build", "node"]),
   CODES: Object.freeze({
     CAPABILITY: "VD_PLUGIN_CAPABILITY",

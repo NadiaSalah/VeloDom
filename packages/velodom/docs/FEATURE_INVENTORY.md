@@ -1,6 +1,6 @@
 # VeloDom Feature Inventory
 
-Status reflects package version 1.0.0 implementation, public exports, and the
+Status reflects package version 1.0.1 implementation, public exports, and the
 repository test suite. `Stable` is a public V1 contract; `Supported` is
 implemented but optional/specialized; `Partial` names a deliberate boundary;
 `Not provided` explicitly excludes a capability; `Legacy` exists for compatibility.
@@ -93,7 +93,7 @@ before use.
 
 ## Explicitly Not Provided
 
-These are not VeloDom 1.0.0 features:
+These are not VeloDom 1.0.1 features:
 
 - JSX/TSX rendering or React hooks
 - a virtual DOM

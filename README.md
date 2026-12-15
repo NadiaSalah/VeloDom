@@ -96,9 +96,9 @@ node packages/velodom/bin/create-velodom.js my-app --no-install
 ```
 
 Before publication, a generated project's plain `npm install` would still
-look for `velodom@^1.0.0` on npm. For a local end-to-end trial, pack the built
+look for `velodom@^1.0.1` on npm. For a local end-to-end trial, pack the built
 library with `npm pack ./packages/velodom --ignore-scripts --pack-destination .`,
-then run `npm install ../velodom-1.0.0.tgz` inside `my-app` (use the filename
+then run `npm install ../velodom-1.0.1.tgz` inside `my-app` (use the filename
 printed by `npm pack` if the version changes). The complete beginner sequence
 is in the [package Quick Start](packages/velodom/docs/QUICK_START.md).
 
@@ -173,7 +173,7 @@ a browser. `npm run performance:check` measures that separate concern.
 
 ## Current Status
 
-The package source is version `1.0.0`. Its public contract exposes 14 package
+The package source is version `1.0.1`. Its public contract exposes 14 package
 entry points, 80 browser/build public values, 43 preferred directive names,
 and 25 CLI commands. Release checks cover TypeScript, ESLint, documentation consistency,
 the automated test suite, production builds, package boundaries, an installed
@@ -247,13 +247,10 @@ passed build (including performance budgets), regression tests, package audit,
 and the strict five-target browser matrix. Local `npm run pack:check` passed
 both packed package consumers and six JS/TS starter combinations.
 
-Publication remains blocked by version selection: the public npm registry
-records `velodom` as unpublished, and npm does not allow `velodom@1.0.0` to
-be published again. You chose to keep both local manifests at `1.0.0` and
-postpone publication. No version, package, or tag was changed. The release
-checks must be repeated on the exact publishable commit if a new version is
-chosen later; any official changelog section and tag must use that approved
-version, not the unpublished `1.0.0`. [TODO](docs/TODO.md), [release policy](docs/RELEASING.md),
+The local release candidate is now `1.0.1`. The earlier unpublished
+`velodom@1.0.0` cannot be published again. Run the release gates on the exact
+candidate commit and verify registry availability before any separately approved
+publication or tag. [TODO](docs/TODO.md), [release policy](docs/RELEASING.md),
 and [NOTES](docs/NOTES.md) record this boundary.
 
 The later [strict run on `e0a25c3`](https://github.com/NadiaSalah/VeloDom/actions/runs/37118083064)
@@ -331,10 +328,10 @@ The remaining decisions are evidence-led:
   promotion. The remaining AI, migration, CMS, locale, virtualization and
   realtime research was evaluated against existing generic helpers and actual
   example workloads; none is promoted into Core, a V1 command, or a dependency.
-- Choose a publishable V1 version and rerun the complete package/performance
-  and strict cross-browser gates on that exact commit. The current `1.0.0`
-  manifest cannot be republished for `velodom`, despite the passing `d98aaac`
-  technical gate. Publication is deferred by owner decision; reverify both
+- Verify the `1.0.1` candidate with the complete package/performance and strict
+  cross-browser gates on that exact commit. The old `1.0.0` manifest cannot be
+  republished for `velodom`, despite the passing `d98aaac` technical gate.
+  Publication requires separate approval; reverify both
   registry package states with the owner account and obtain separate approval
   before any future publishing or tagging.
 

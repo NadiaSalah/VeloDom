@@ -1031,11 +1031,14 @@ test("CLI exposes help and version without starting project prompts", async () =
   assert.match(output.join("\n"), /--lab \| --no-lab/);
   assert.match(output.join("\n"), /--pwa \| --no-pwa/);
   output.length = 0;
+  const manifest = JSON.parse(await readFile(
+    new URL("../../../packages/velodom/package.json", import.meta.url), "utf8"
+  ));
   assert.equal(await runVeloDomCli(["--version"], io), 0);
-  assert.match(output.join("\n"), /^1\.0\.0$/);
+  assert.equal(output.join("\n"), manifest.version);
   output.length = 0;
   assert.equal(await runVeloDomCli(["-v"], io), 0);
-  assert.match(output.join("\n"), /^1\.0\.0$/);
+  assert.equal(output.join("\n"), manifest.version);
 });
 
 test("CLI types generates optional project declarations from conventions", async () => {
