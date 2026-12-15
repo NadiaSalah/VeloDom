@@ -22,11 +22,18 @@ documentation. Before release, a repository checkout uses the local build:
 
 ```bash
 npm run package:build
+npm pack ./packages/velodom --ignore-scripts --pack-destination .
 node packages/velodom/bin/create-velodom.js my-app --template minimal --javascript --css --yes --no-install
 cd my-app
-npm install
+npm install ../velodom-1.0.0.tgz
 npm run dev
 ```
+
+Use the filename printed by `npm pack` if the local package version changes.
+The generated CLI prints a generic `npm install` hint, but before publication
+that would try to resolve `velodom` from the registry. Installing the local
+tarball replaces the generated dependency with a local file reference for
+this pre-release test; do not commit that file reference as a portable app.
 
 The generator refuses non-empty destinations and composes Minimal, Blog, or
 Empty with optional JavaScript/TypeScript, Tailwind, ESLint, Prettier, route

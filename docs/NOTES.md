@@ -25,9 +25,13 @@ publication, follow the source-checkout command in
 local setup**, not npm registry onboarding. Give the participant the Quick
 Start without explaining the answers. Set up Node/dependencies first and time
 that separately so first-page time is comparable.
+The source-checkout Quick Start now packs the local library and installs that
+tarball into the generated app; the generator's generic `npm install` hint
+would otherwise request the unpublished registry version. Record the tarball
+filename and package-install result with the tested commit.
 
 1. Starting from Minimal + JavaScript + plain CSS, change the home heading,
-   make the counter respond to a click, create/render `welcome-note), change
+   make the counter respond to a click, create/render `welcome-note`, change
    one ordinary CSS rule, then build and preview. Start the first-page timer
    when they open the generated project; stop it when the first working page
    appears. Record build/preview separately.

@@ -37,6 +37,10 @@ application policy, not a new Core form API.
 Corrected the Store dirty badge to emit string `data-dirty` tokens; a boolean
 `vd-attr` value is a presence attribute and did not match the existing warning
 CSS selector. The browser assertion now checks the rendered token.
+Corrected the source-checkout Quick Start to install a locally packed VeloDom
+tarball into generated projects before publication, rather than asking npm
+to resolve the unpublished `1.0.0` registry dependency. This changes only
+pre-release instructions, not the generated manifest or public CLI contract.
 
 ### Added
 

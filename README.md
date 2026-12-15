@@ -95,6 +95,13 @@ npm run package:build
 node packages/velodom/bin/create-velodom.js my-app --no-install
 ```
 
+Before publication, a generated project's plain `npm install` would still
+look for `velodom@^1.0.0` on npm. For a local end-to-end trial, pack the built
+library with `npm pack ./packages/velodom --ignore-scripts --pack-destination .`,
+then run `npm install ../velodom-1.0.0.tgz` inside `my-app` (use the filename
+printed by `npm pack` if the version changes). The complete beginner sequence
+is in the [package Quick Start](packages/velodom/docs/QUICK_START.md).
+
 From a globally/locally available VeloDom CLI, the same engine is used by:
 
 ```bash

@@ -546,6 +546,12 @@ npx --yes --package velodom create-velodom my-site --no-install
 Inside this repository, run `npm run package:build` first, then use
 `node packages/velodom/bin/vd.js ...` because the wrappers load the generated
 `packages/velodom/lib/cli.js`.
+For a generated app before publication, first run
+`npm pack ./packages/velodom --ignore-scripts --pack-destination .` from the
+repository root, then install the printed tarball from the new app (currently
+`npm install ../velodom-1.0.0.tgz`). A plain `npm install` would try the
+unavailable registry dependency. The [package Quick Start](../packages/velodom/docs/QUICK_START.md)
+has the complete sequence.
 Every creation entry point calls one Node-only scaffolder. The dedicated
 `create-velodom` package enables npm's conventional `npm create velodom`
 resolution after it is published. The existing `velodom` package binaries and

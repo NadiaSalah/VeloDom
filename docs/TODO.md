@@ -96,6 +96,10 @@ These tasks reuse current contracts, not new directives or a new runtime layer.
   private import paths, and produces the production build before the advanced
   alternatives are introduced. Independent human observation remains the
   separately open validation task below rather than being inferred from tests.
+  The pre-release Quick Start now installs the locally packed library into the
+  generated project; a bare `npm install` would incorrectly request the
+  unpublished registry version. This corrects study setup without closing
+  the independent observation task or changing the 6/8 counter.
 - [x] **P1 / V1 / Medium:** Audit common list and form recipes against the existing
   request/auto-state/validation helpers. Remove unnecessary example boilerplate,
   show loading/error/empty/success states, and test the taught snippets. Do not
