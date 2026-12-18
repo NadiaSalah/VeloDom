@@ -153,9 +153,14 @@ These results are local evidence, not publication approval or a new CI result.
 
 ## TODO and handoff
 
-Finish the release gates and independent beginner validation in
-[TODO](docs/TODO.md) before expanding Core. No new server runtime, Store starter,
-AI provider, or migration layer is implied by a research item.
+The reordered [TODO](docs/TODO.md) prioritizes browser regressions and deployment
+transitions, measured runtime weight, one small beginner path, independent user
+testing, and a backend-connected pilot. Start with M1; reuse existing tools and
+examples instead of adding parallel systems. Each task records its owner,
+acceptance criteria, complexity and CLI impact. Release gates remain separate;
+guide splitting and a Store/Admin starter are conditional V1.x work.
+This roadmap update changes no runtime, syntax, CLI option or package version.
+No new server runtime, AI provider or migration layer is implied by research.
 
 Read `AGENTS.md` and the package AI context before editing. The package manifest
 is the source of truth for framework version; regenerate the lockfile with npm,

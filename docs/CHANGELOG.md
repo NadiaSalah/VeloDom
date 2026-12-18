@@ -20,6 +20,16 @@ The documentation showcase now offers a bounded reload and accessible fallback
 for failed lazy module loads after deployment or network interruption. This
 application-only recovery does not change the public router contract.
 
+### Roadmap prioritization
+
+- Reordered TODO around V1 reliability/deployment evidence, measurable runtime
+  weight, beginner onboarding and one independent backend-connected pilot.
+- Added owners, complexity, CLI impact and observable acceptance criteria;
+  retained release gates R1–R4, beginner study P1, conditional P2/C08 and research
+  decisions without marking unimplemented work complete.
+- Updated README, handbook handoff and engineering notes. This is planning-only:
+  no runtime, public API, syntax, template, dependency or version change.
+
 ### Maintenance consolidation
 
 - Consolidated current README, TODO and engineering decisions, keeping detailed

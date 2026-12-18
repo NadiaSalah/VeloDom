@@ -5703,9 +5703,12 @@ live in the consolidated architecture section above.
 The implemented V1 baseline is separate from release approval. Remaining work
 includes exact-commit verification across all five browser targets, registry
 and ownership checks, approved publication with a clean registry install, and
-the official release record. Independent beginner testing and an optional
-Store/Admin starter remain evidence-dependent follow-ups, not missing Core
-requirements. Research items are not promised APIs. None authorizes a mandatory
+the official release record. The active maturity queue prioritizes reproducible
+browser/deployment behavior, runtime measurements, a small beginner path and
+an independent backend-connected pilot using existing APIs. Guide splitting and
+a Store/Admin starter remain conditional V1.x follow-ups, not missing Core
+requirements. These are roadmap tasks, not new capabilities. Research items
+are not promised APIs. None authorizes a mandatory
 virtual DOM, JSX, CMS, global store, or universal SSR runtime.
 
 When continuing development:

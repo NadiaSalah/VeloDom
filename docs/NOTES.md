@@ -133,6 +133,14 @@ setup and passes installed JS/TS combinations.
 
 ## Deferred decisions
 
+[TODO](TODO.md) now separates V1 reliability, beginner experience and real-world
+validation from conditional V1.x additions and release governance. Reuse current
+benchmark scripts, diagnostics, starters and Store contracts before introducing
+new systems. Completing a roadmap-writing task does not complete its proposed
+implementation. Current CLI impact: NONE; future per-task classifications in
+TODO apply only if those tasks are implemented. No package docs, starter files
+or educational UI should present the proposed work as already available.
+
 [TODO](TODO.md) owns the research queue and acceptance criteria. SSR/hydration,
 fine-grained reactivity, streaming/Edge, critical CSS, AI/migrations, vendor CMS,
 request-time locale policy, virtualization and realtime remain unpromoted.

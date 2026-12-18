@@ -11,6 +11,24 @@ Completed capability details belong in the
 [handbook](README.md). Historical work remains in [CHANGELOG](CHANGELOG.md)
 and Git history. Old green CI runs do not verify a new commit.
 
+## Execution policy
+
+Prioritize reliability, measurable weight, a small beginner path and independent
+application evidence before adding more APIs. This update is planning only;
+unchecked tasks are not implemented features and do not authorize publication.
+
+Work in this order: **M1 → M2 → M3 → DX1 → P1 → DX2 → APP1**, then evaluate
+the conditional V1.x items. Release gates R1–R4 are a separate ordered checklist,
+not a feature phase: run them only for an explicitly selected release candidate.
+Do not carry an old R1 result across later implementation changes.
+
+When independent participants or backend access are unavailable, mark that task
+blocked and continue independent local work. Never invent participant results,
+registry availability or production evidence to make a counter reach 100%.
+
+Next local task: **M1**, establish reproducible evidence for the existing browser
+reports before changing implementation. No new syntax or browser runtime is needed.
+
 ## V1 local baseline
 
 Progress: **6/6 capability groups implemented (100%)**.
@@ -23,7 +41,116 @@ This measures source implementation, not release approval or ecosystem maturity.
 - [x] Build-time content, SEO/static output, localization/RTL, optional PWA and diagnostics.
 - [x] CLI, composable starters, language tooling, installed-consumer tests and reference apps.
 
-## Release gates — do these next
+## P0 — V1 reliability and measurable runtime weight
+
+Progress: **0/3 tasks completed (0%)**.
+
+- [ ] **M1 — Close reproducible browser regressions.** V1; complexity: medium;
+  owner: maintainer; CLI impact: NONE.
+  Extend the existing browser gate, not a second harness. Investigate the Store
+  administration stale-value report and Firefox input-delivery observation with
+  input events, write/read responses and lifecycle ownership. This improves
+  confidence in normal HTML forms without adding framework abstractions.
+  Done when a reproduced failure has a root-cause explanation and regression
+  test, or an unreproduced report has a precise open disposition and evidence;
+  verify three consecutive relevant runs with no hidden retries, relaxed
+  assertions or increased timeouts. Keep unresolved release risks visible in R1.
+- [ ] **M2 — Verify deployment transitions and lazy-load recovery.** V1;
+  complexity: medium; owner: maintainer/site owner; CLI impact: NONE.
+  Build on the blog's existing error boundary and static-hosting guidance.
+  Add a local two-build fixture covering fresh entry, an already-open tab after
+  rollout, direct dynamic routes, hash navigation, unavailable old chunks,
+  offline mode and storage denial. Verify bounded recovery, usable manual
+  feedback, retained assets and route-specific SEO HTML. This prevents blank
+  pages without putting hosting policy inside Core. Document observed HTTP/MIME/
+  cache failures, not assumed causes. Fixture success does not close the original
+  hosted incident; that still needs an authorized authenticated browser check.
+- [ ] **M3 — Prove and preserve lightweight behavior.** V1;
+  complexity: medium; owner: maintainer; CLI impact: NONE.
+  Extend existing performance/build reports with a reproducible Minimal app
+  baseline, separately measuring framework code, application content, initial
+  versus lazy JS, compressed transfer and repeated-navigation cleanup.
+  Record environment, artifact SHA, method and before/after measurements.
+  Investigate the narrow current showcase JS budget margin; optimize only traced
+  costs, preserving source maps, compatibility and optional feature boundaries.
+  Done when repeatable measurements and agreed ceilings are recorded, and any
+  chosen optimization passes dependent tests. Do not raise ceilings merely to
+  pass, create another benchmark command, or claim superiority from unlike apps.
+
+## P1 — V1 beginner experience using the existing framework
+
+Progress: **0/3 tasks completed (0%)**.
+
+- [ ] **DX1 — One small recommended learning path.** V1;
+  complexity: low–medium; owner: documentation/CLI maintainer;
+  CLI impact: DEFAULT_INCLUDED for existing welcome/help copy, no new option.
+  Refine the current Minimal starter and Quick Start rather than creating a
+  fourth starter or more aliases. Teach HTML, small state, interpolation/events,
+  one component and an optional request; introduce advanced features later.
+  Group existing help into everyday and advanced commands without hiding or
+  removing supported syntax. Done when the same copyable path works in JS and
+  TS from a packed package, matches generated README/welcome content and the
+  blog's first lesson, and distinguishes local pre-release from npm onboarding.
+- [ ] **P1 — Independent beginner study.** V1 validation;
+  complexity: medium/external; owner: project owner and 3–5 volunteers;
+  CLI impact: NONE.
+  Use the unfilled protocol in [NOTES](NOTES.md) on the DX1 path. Record setup
+  time, time to first page/component, manual edits, failed builds, unclear
+  diagnostics and discovery of request/auth/RTL lessons. Include a small
+  catalog/dashboard task to avoid judging only static pages. Done when consented,
+  anonymized observations and prioritized findings exist. Agent reenactments
+  and successful automated starter builds are not independent participant data.
+- [ ] **DX2 — Fix observed friction in existing diagnostics.** V1;
+  complexity: medium; owner: maintainer; CLI impact: NONE (existing tools).
+  Prioritize confirmed beginner failures from P1 or already reproducible issue
+  reports. Improve existing compiler errors, stable diagnostic codes, `vd doctor`
+  and `vd explain`; do not add a second error system or another health command.
+  Done when each selected issue reports the relevant file/location, ownership
+  and an actionable supported fix, with regression tests and synchronized lesson
+  examples. Preserve safe production messages and avoid exposing secrets or
+  inventing fixes that static analysis cannot prove.
+
+## P2 — V1 validation beyond the documentation blog
+
+Progress: **0/1 task completed (0%)**.
+
+- [ ] **APP1 — One independent backend-connected pilot.** V1 validation;
+  complexity: high/external; owner: application developer/backend owner;
+  CLI impact: NONE.
+  Reuse public requests, auth-provider hooks, forms, guards and freshness APIs in
+  a small catalog/admin application connected to an explicitly chosen persistent
+  backend. The existing mock Store is the reference, not evidence this pilot is
+  complete. Exercise session expiry, slow/failing requests, conflicting edits,
+  server validation, post-write reads, keyboard navigation and production builds.
+  Record setup friction, defects and deployment observations against one artifact.
+  Keep persistence, authorization, inventory and any payment policy on the server;
+  no new Core backend or real payments. Use synthetic data and owner-approved
+  infrastructure; credentials, hosting spend and external deployment require
+  separate authority. Done when the workflow is repeatable and findings are
+  triaged into fixes, documented boundaries or evidence-backed future work.
+
+## V1.x — Conditional simplifications, not automatic expansion
+
+Progress: **0/2 conditional items completed (0%)**.
+These retain the original P2 and C08 identifiers. They are not release blockers
+and should remain deferred if their prerequisite evidence does not exist.
+
+- [ ] **P2 — Smaller teaching lessons when navigation evidence warrants it.**
+  V1.x; complexity: medium; owner: documentation maintainer; CLI impact: NONE.
+  Use P1 findings to split the long guide only where readers repeatedly get
+  lost. Preserve `/features#...` links, literal code samples and the canonical
+  syntax reference; do not maintain competing manuals. Done when affected users
+  can find and complete the same tasks and navigation/accessibility checks pass.
+- [ ] **C08 — Optional Store/Admin starter when repeated setup warrants it.**
+  V1.x; complexity: medium; owner: scaffolder/application maintainers;
+  CLI impact: STARTER_SPECIFIC only if approved after P1 and APP1.
+  Promote a minimal proven subset of the reference app, reusing existing feature
+  installers and JS/TS choices. Require measured setup savings, safe placeholder
+  backend boundaries and packed build/feature-combination tests. Avoid shipping
+  the full Store or domain policy as framework code. No Store/Admin template
+  flag exists today; this task does not add one.
+
+## Release gates — separate from feature progress
 
 Progress: **0/4 final release gates closed (0%)**.
 Local checks and previous deployments are evidence, not substitutes for these gates.
@@ -46,27 +173,6 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   create the matching tag/release and move verified notes from `Unreleased`
   into a dated CHANGELOG section. Do not reset source history or claim npm
   publication from a website deployment.
-
-## Quality and adoption — evidence before expansion
-
-Progress: **0/3 external/conditional follow-ups closed (0%)**.
-These preserve the previous P1, P2 and C08 tasks; consolidation does not mark
-them implemented.
-
-- [ ] **P1 — Independent beginner study.** Observe 3–5 volunteers building a
-  first page/component and a small catalog/dashboard. Record time, unclear
-  errors, manual setup, production surprises, and ability to find request/auth/RTL
-  lessons. Use the unfilled protocol in [NOTES](NOTES.md). Agent-run tests cannot
-  stand in for independent participants.
-- [ ] **P2 — Teaching navigation.** Split the long guide into smaller lessons
-  only if the study demonstrates navigation friction. Preserve existing
-  `/features#...` links, literal code samples and the canonical syntax reference.
-  Complexity: medium; CLI impact: NONE.
-- [ ] **C08 — Optional Store/Admin starter.** Promote only a minimal proven
-  subset of the reference app after users demonstrate repeated setup costs.
-  Reuse existing installers and JS/TS options; verify packed builds and feature
-  combinations. Complexity: medium; CLI impact: STARTER_SPECIFIC if approved.
-  No Store/Admin template flag exists today.
 
 ## Maintenance validation
 
