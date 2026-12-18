@@ -21,6 +21,7 @@ import {
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { installApplicationFeatures } from "./features/application-files.ts";
+import { readPackageVersion } from "../shared/package-version.ts";
 import { writeProjectConfiguration } from "./features/package-files.ts";
 import {
   formatPackageScript,
@@ -52,7 +53,7 @@ export async function createVeloDomProject(
     await copyStarter(plan);
     await normalizeTemplateDotfiles(plan.destination);
     await removeGeneratedMetadata(plan.destination);
-    const version = await readFrameworkVersion();
+    const version = await readPackageVersion();
     await installApplicationFeatures(plan);
     await writeProjectConfiguration(plan, version);
     await writeProjectReadme(plan);
@@ -157,17 +158,6 @@ async function removeGeneratedMetadata(destination: string) {
     "vite.config.js",
     "vite.config.ts"
   ].map(file => rm(join(destination, file), { force: true })));
-}
-
-/** Reads the framework version. */
-async function readFrameworkVersion() {
-  const manifest = JSON.parse(await readFile(
-    fileURLToPath(new URL("../../package.json", import.meta.url)),
-    "utf8"
-  )) as { version?: string };
-
-  if (!manifest.version) throw new Error("VeloDom package version is missing.");
-  return manifest.version;
 }
 
 /** Attempts optional Git setup without making Git a prerequisite for creation. */

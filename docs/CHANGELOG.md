@@ -20,35 +20,28 @@ The documentation showcase now offers a bounded reload and accessible fallback
 for failed lazy module loads after deployment or network interruption. This
 application-only recovery does not change the public router contract.
 
-Release readiness: the `d98aaac` strict Linux run and local packed-consumer
-checks passed. The public npm registry still records an unpublished
-`velodom@1.0.0`; that name/version combination cannot be reused. A new V1
-version and fresh exact-commit gates require owner approval before this section
-can move into a dated release. The owner previously chose to keep local `1.0.0`
-and defer publication; the local candidate is now `1.0.1`.
-The subsequent `9a8805f` strict Linux run and its documentation-only
-follow-up both passed all five browser targets after the JSON-client/cache
-correction. The preceding failure was intermittent, so these runs do not
-replace the exact-commit gate for a future publishable version.
-The next `0ef81f0` run failed WebKit with a revision-3, no-store detail read
-whose name was stale. Browser verification now checks the submitted PUT body
-and accepted PUT response separately before the detail read. This is a
-diagnostic gate improvement, not a claim that the remaining issue is fixed.
-The `5222a50` strict run isolated the old name in the submitted PUT body;
-the browser gate now records passive input/submit snapshots on that failure.
-The strict CI workflow temporarily repeats desktop WebKit three times to
-capture the intermittent trace without changing production code.
-The first tripled Linux run and three repeated local WebKit runs passed.
-The Store example now prevents unchanged-draft submits, and its browser gate
-asserts clean/dirty transitions before each accepted edit attempt; this is
-application policy, not a new Core form API.
-Corrected the Store dirty badge to emit string `data-dirty` tokens; a boolean
-`vd-attr` value is a presence attribute and did not match the existing warning
-CSS selector. The browser assertion now checks the rendered token.
-Corrected the source-checkout Quick Start to install a locally packed VeloDom
-tarball into generated projects before publication, rather than asking npm
-to resolve the unpublished `1.0.0` registry dependency. This changes only
-pre-release instructions, not the generated manifest or public CLI contract.
+### Maintenance consolidation
+
+- Consolidated current README, TODO and engineering decisions, keeping detailed
+  syntax/examples in the handbook and historical changes in this file/Git.
+- Unified CLI/scaffolder package-version reading and added a local release-drift
+  gate across workspace manifests, lockfile, runtime metadata and install docs.
+- Kept the framework candidate at `1.0.1`; generated app and protocol versions
+  are intentionally independent. No registry/tag/push/deployment is implied.
+- Bounded showcase chunk recovery across routes to one automatic reload per tab
+  per minute, without recording URL/query data; retained manual offline/storage
+  failure recovery. The original hosted import failure remains unconfirmed.
+- Corrected handbook links after documentation consolidation and clarified
+  independent application/plugin versions in the blog's architecture lesson.
+- Strengthened the Firefox form gate with pointer focus and an immediate input
+  value assertion. A local trace showed the initial fill sometimes produced no
+  input event; five click/fill/validation probes passed without retry or longer
+  timeouts. No Core form behavior changed and temporary trace code was removed.
+
+Earlier browser investigations observed intermittent stale Store administration
+form values. Instrumentation now checks PUT payload/response, private detail
+reads and dirty-state transitions; repeated WebKit runs remain a release gate.
+Historical passing retries are not proof of root cause or of this candidate.
 
 ### Added
 

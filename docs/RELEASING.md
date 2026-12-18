@@ -18,12 +18,13 @@ VeloDom follows Semantic Versioning for the public package entry points:
 
 ## Version Rules
 
-Current repository package identity: `1.0.1`. The manifest declares
+Current source version: `1.0.1`. The manifest declares
 `publishConfig.access = public`, but repository state does not prove registry
 availability. Verify the [npm package page](https://www.npmjs.com/package/velodom)
 and dist-tags immediately before and after any approved publication.
-The public registry currently records `velodom` as unpublished. Because npm
-never permits reuse of an unpublished name/version pair, `velodom@1.0.0`
+The recorded earlier registry response marked `velodom` as unpublished; it is
+historical evidence, not a live registry check. Because npm does not permit
+reuse of an unpublished name/version pair, `velodom@1.0.0`
 cannot be the next publishable artifact. The owner selected the local `1.0.1`
 candidate for both manifests. Do not infer permission to publish or tag from
 version alignment or passing CI.
@@ -72,6 +73,10 @@ Completing local checks never implies permission to publish.
 
 - Confirm the release scope: patch, minor, major, or pre-release.
 - Confirm the package version follows the rules above.
+- Run `npm run version:check`; change the framework manifest, aligned consumers,
+  plugin version and current install examples together, then regenerate the
+  lockfile with npm. Never rewrite independent app/protocol versions or
+  historical compatibility fixtures.
 - Confirm `CHANGELOG.md` describes all user-visible changes.
 - Confirm `README.md`, `TODO.md`, and `NOTES.md` match the current behavior.
 - Confirm the Browser Policy and Current Release Decision sections in this
@@ -88,8 +93,9 @@ Completing local checks never implies permission to publish.
 - Re-confirm ownership or availability of the intended npm package name.
 - Confirm the npm publishing account, organization, access level, and 2FA
   requirements.
-- For a future version, keep the package publication guard enabled until
-  npm-name ownership, account access, and release approval are all decided.
+- Keep publication an explicit owner-approved operation. The root workspace is
+  private; the two publishable packages intentionally are not. Do not invent a
+  private-package flag as a release gate that the manifests do not contain.
 
 ### 3. Local Verification
 

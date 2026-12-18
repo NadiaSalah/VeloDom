@@ -10,7 +10,7 @@ JavaScript or TypeScript independently for every page and component.
 
 Source repository: [github.com/NadiaSalah/VeloDom](https://github.com/NadiaSalah/VeloDom).
 
-> Project status: the VeloDom package source is version `1.0.1` and lives at
+> Current source version: `1.0.1`. The framework lives at
 > `packages/velodom`; public API names are protected by package-boundary tests.
 > Registry publication is a separate owner-authorized action. The earlier
 > unpublished `velodom@1.0.0` cannot be republished under npm's immutable
@@ -70,7 +70,7 @@ Source repository: [github.com/NadiaSalah/VeloDom](https://github.com/NadiaSalah
 - [Best Practices](#best-practices)
 - [Current Limitations](#current-limitations)
 - [Roadmap and Handoff](#roadmap-and-handoff)
-- [Documentation and Maintenance](#documentation-and-maintenance)
+- [Documentation and Maintenance](../AGENTS.md)
 
 AI assistants generating VeloDom applications should begin with the package-local
 [AI_CONTEXT.md](../packages/velodom/AI_CONTEXT.md), then confirm exact syntax in
@@ -4206,6 +4206,12 @@ HTML:
 /*.html    Cache-Control: no-cache
 ```
 
+Retain prior hashed assets while open tabs may still import them after a release.
+Revalidate route HTML as well as `index.html`; atomic uploads alone do not refresh
+already-running JavaScript. Preserve the build's per-route SEO documents.
+The showcase uses an application-owned error boundary with a bounded module-load
+reload fallback. This does not make deployment/network failures Core router bugs.
+
 Generated `sitemap.xml` and `robots.txt` can be cached, but keep the cache short
 while content is changing often.
 
@@ -4215,7 +4221,7 @@ while content is changing often.
 - Add `seo.entries` for dynamic routes that must be crawlable at build time.
 - Mark private/action pages with `robots: "noindex,nofollow"`.
 - Confirm direct route HTML contains the expected title, description, canonical,
-  and visible summary before the app hydrates.
+  and visible summary before the client takes over.
 - Confirm unknown routes load the SPA fallback instead of returning a server
   404 page.
 
@@ -5592,197 +5598,32 @@ starter selection, and runtime weight are unchanged by this recipe.
 
 ## Verification
 
-The current source baseline is verified through repeatable repository commands,
-not historical run counts or registry state. The required gates cover:
+Run `npm run check`, `npm test`, `npm run build` and `npm run pack:check`
+from the repository root. These check version parity, documentation, TypeScript,
+ESLint, compiler/runtime behavior, public exports, isolated installed consumers,
+generated JS/TS starters, the teaching apps, and performance/package budgets.
 
-- source documentation headers and documentation consistency
-- TypeScript, ESLint, and automated tests
-- ESM and declaration generation
-- package-contract and package dry-run validation
-- npm tarball includes the focused package README and license while repository
-  docs, examples, tests, and raw framework TypeScript remain outside it
-- an isolated local-tarball TypeScript/Vite consumer passes
-- local rendering benchmark script passes
-- JavaScript performance budget check passes
-- production showcase build passes
-- local browser smoke coverage plus the strict Chromium, Firefox, WebKit, and
-  mobile WebKit workflow on the exact release commit
-- deployment/static SEO contract passes locally for root HTML, generated route
-  folders, dynamic SEO entries, and unknown-route SPA fallback
+Run the strict browser workflow on the exact release commit. Unit and happy-dom
+tests do not prove real-browser compatibility. Local tarballs do not prove npm
+publication, and historical workflow runs do not verify current source.
 
-Current V1 source baseline:
-
-- Consolidated roadmap, release, architecture, browser, and engineering
-  Markdown under `docs/`, with a deliberately short repository README that
-  directs contributors to this complete guide.
-- Separated the publishable `velodom` package into `packages/velodom` and
-  moved the documentation blog to `examples/velodom-blog`, where it consumes only
-  public package exports like a real client project.
-- Added flexible client imports: stable `velodom/*` package subpaths, a short
-  Vite/editor `@` alias, standards-based `#app/*` imports, and unchanged
-  relative imports. New CLI projects generate the required config.
-- Added optional typed `config.ts` for folder pages across Vite runtime
-  discovery, static SEO generation, CLI analysis, doctor/docs output, and
-  `vd create page --ts`; Vanilla `config.js` remains dependency-free.
-- Split the monolithic CLI implementation into focused analyzer, reporter,
-  scaffold, and shared-contract modules while preserving command/output
-  compatibility; `cli.ts` now concentrates on command orchestration.
-- Added the beginner-first `mountVeloDom()` Vite bootstrap with automatic
-  request-route and application-middleware registry discovery.
-- Kept `createViteApp()` and generic `createApp()` as progressively more
-  explicit composition levels rather than removing advanced control.
-- Updated CLI project generation to emit a complete HTML shell and the same
-  one-call bootstrap used by the documentation.
-- Reduced showcase CSS from about 1.16 MB to about 70 KB by using the daisyUI
-  Tailwind plugin instead of its complete prebuilt stylesheet.
-- Aligned the package, scaffolder, examples and current guides to the local
-  `1.0.1` candidate without claiming registry availability or publication.
-- Added provider-neutral deployment recipes to the deployment section.
-- Added optional `velodom/content` build-time helpers for Markdown
-  collections, SEO entries, sitemap records, RSS XML, search-index records,
-  and typed content metadata.
-- Added optional static SEO content rendering through `seo.renderPage`.
-- Updated framework contracts, SEO constants, Vite plugin options, and static
-  renderer behavior in `packages/velodom/src`.
-- Added focused coverage in `tools/tests/compiler/seo-renderer.test.js`.
-- Added reusable structured-data fixtures for WebSite, BlogPosting,
-  BreadcrumbList, FAQPage, and Product JSON-LD validation coverage.
-- Added an internal naming guard that freezes `page-router.ts` and
-  `requests/request-router.ts` as framework-owned module filenames.
-- Added `vd-auto-state` as the preferred friendly alias for automatic request
-  loading/error state while keeping `vd-request-state` compatible.
-- Froze automatic request state suffixes as `Result`, `Loading`, and `Error`,
-  including nested state-path behavior.
-- Froze the component public API pattern as `return { state, expose }` and
-  exported the `ComponentExpose` TypeScript contract.
-- Added compiler-first text interpolation with `{{ expression }}` so inline
-  reactive text no longer requires extra wrapper elements.
-- Added literal interpolation escapes with `\{{ expression }}` and raw
-  `vd-pre` sections for documentation/code examples.
-- Added optional `src/layouts/` support with default, named, and disabled page
-  layouts selected through page config.
-- Migrated the showcase pages to `src/layouts/default.vd` so nav/footer are
-  shared from one application-owned layout instead of repeated in every page.
-- Added declarative request debounce through `debounceMs` in request config and
-  the `vd-debounce` shorthand attribute.
-- Added declarative request throttle through `throttleMs` in request config and
-  the `vd-throttle` shorthand attribute.
-- Added declarative request retry through `retry`, `retries`, and
-  `retryDelayMs` in request config.
-- Added opt-in auth-failure redirects through `authRedirect` on routes and
-  `redirectOnAuthFailure` in request config.
-- Added global `requestHooks.beforeRequest` / `requestHooks.afterRequest` and
-  per-request `onSuccess` callbacks.
-- Verified the optional native validation API, built-in required/min/max/pattern
-  handling, error marker conventions, and request-flow integration.
-- Added build-time RTL CSS diagnostics for folder CSS and `.vd` style blocks.
-- Added UTF-8 app-shell diagnostics and scoped CSS `:global(...)` escapes for
-  document-level direction selectors.
-- Added optional `createRtlFlipStyles()` CSS generation and the bounded
-  build-time localization DX surface: typed keys, native `Intl`, locale paths,
-  and locale-aware canonical/`hreflang` output.
-- Optimized loop rendering so unchanged item structures keep existing DOM nodes
-  while nested directives still update normally.
-- Reduced unnecessary DOM writes in text, attribute, value, boolean, class, and
-  style bindings when evaluated values are unchanged.
-- Expanded `npm run benchmark:rendering` with a stable-loop update case and
-  added `npm run performance:check` to enforce generated JavaScript budgets.
-- Added `vd` / `create-velodom` package binaries for static inspection,
-  project stats, route listing, and convention-first scaffolding.
-- Added `vd doctor` for local static diagnostics covering compiler issues,
-  missing components, broken request references, and page config path mistakes.
-- Added `vd build-report` for machine-readable build/project intelligence.
-- Added `vd graph` for JSON/Mermaid project relationship graphs.
-- Added `vd health` with an advisory score, optional thresholds, SEO and
-  accessibility signals, and simple security checks.
-- Added `vd docs` for generated Markdown/JSON project documentation.
-- Extended the project analyzer manifest to include CSS files, refs, events,
-  state keys, exposed names, and SEO config files.
-- Extended `vd doctor` with warnings for broken `$refs`, duplicate declarative
-  `vd-state` names, unknown event handlers, unsafe dynamic directive
-  expressions, unused components/request routes/middleware, unreachable
-  showcase files, circular component dependencies, and large templates.
-- Extended `vd graph` with statically provable ref, event, state, and expose
-  relationships.
-- Extended `vd build-report` with unused directive families, largest route
-  chunks, repeated heavy-dependency signals where visible in generated chunks,
-  and advisory optimization suggestions.
-- Added `vd benchmark` as a CLI wrapper around the repeatable local rendering
-  benchmark script.
-- Converted the application showcase into the first VeloDom framework site: a
-  local documentation blog with V1 positioning, framework articles, examples,
-  and SEO entries.
-- Removed obsolete DummyJSON, login, category, and CRUD studio application
-  files from `src/pages`, `src/api`, and `src/components`.
-- Simplified `src/main.js` to mount the V1 site with the Vite adapter and the
-  one local article request route used by examples.
-- Fixed modal overlay semantics and the footer external-link security signal.
-- Updated the browser E2E smoke path to cover the V1 site routes,
-  one-file page, local request examples, article page, and no-JavaScript SEO.
-- Added `velodom/testing` with `mountTestPage()` and `mountTestComponent()`
-  for public DOM test helpers.
-- Added DX, future research, and framework identity documents under `docs/`.
-- Added optional direction management through `createDirectionPlugin()` and
-  compiler support for explicit `vd-rtl-flip` directional icon markers.
-- Updated `TODO.md`, `NOTES.md`, `CHANGELOG.md`, and the consolidated architecture
-  section to
-  distinguish client takeover from
-  true SSR hydration.
-- The static-hosting contract verifies real files and generated directories
-  before fallback to `/index.html`; generated SEO HTML includes metadata,
-  canonical links, visible fallback content, and JSON-LD for dynamic routes.
-
-Test coverage includes:
-
-- compiler directives, expressions, diagnostics, manifests, and optimizers
-- optional `.vd` single-file parsing, resource mapping, static SEO config, and
-  runtime-module generation
-- compiler accessibility warnings for common static template issues
-- resource-map and package boundaries
-- routes, guards, params, and query parsing
-- hash-fragment navigation, scroll restoration, router-managed focus, and
-  opt-in route prefetch
-- reactive state, lifecycle, events, refs, plugins, optional shared state,
-  optional validation, optional request cache/retry, and optional devtools
-  bridge behavior
-- real DOM directives, components, navigation, errors, and requests
-- loop structural rerender skipping for unchanged item identities
-- recoverable page and component error-boundary fallback and retry behavior
-- keyboard modifier, focusable-order, and semantic fallback output integration
-  checks
-- auth providers, role checks, middleware modes, request bindings, and HTTP
-  behavior
-- runtime/static SEO, API/CMS-backed dynamic SEO entries, and
-  installed-package SEO generation
-- frozen public runtime, compiler, Vite adapter, Vite plugin, type, and package
-  subpath exports
-- package-boundary guardrails that keep SSR and hydration APIs deferred
-- CLI inspection, stats, route listing, benchmark delegation, diagnostics,
-  build reporting, and scaffolding behavior
-- JSON and Mermaid project graph generation, including static refs/events/
-  state/expose relationships
-- generated route/component/request/reference/state/expose documentation
-- public page/component testing utilities
-- source-aware adapter errors and user-file loader failure reporting
-- a real-browser Playwright matrix for Chromium/Chrome/Edge plus optional
-  Firefox, WebKit, and mobile WebKit coverage of routing, form model updates,
-  request fulfillment, and no-JavaScript static SEO HTML
-
-Strict CI execution for every browser target still depends on installing the
-matching Playwright browser binaries. Current fast DOM integration uses
-happy-dom.
+The framework package manifest owns the version. `npm run version:check` validates
+the workspace manifests, lockfile, runtime plugin version and current install
+examples. Generated applications retain their own independent `0.0.0` version.
+Release decisions and remaining external work are maintained only in
+[RELEASING](RELEASING.md) and [TODO](TODO.md), not a second completion log here.
 
 ## Release Decision
 
 The repository is aligned to the local `1.0.1` V1 candidate. The earlier
 `1.0.0` cannot be republished after the npm unpublish. No official release or
 registry availability is inferred from the source tree.
-[Current Release Decision](#current-release-decision) records the verification
+[Current Release Decision](RELEASING.md#current-release-decision) records the verification
 and explicit owner-approval requirements before publishing or tagging.
 
 ## Browser Support
 
-The V1 candidate browser policy is documented in the [Browser Policy](#browser-policy)
+The V1 candidate browser policy is documented in the [Browser Policy](RELEASING.md#browser-policy)
 section of the release guide.
 VeloDom targets modern evergreen browsers:
 
@@ -5859,11 +5700,13 @@ in [RELEASING.md](RELEASING.md).
 DX acceptance rules, optional AI and migration research, and VeloDom positioning
 live in the consolidated architecture section above.
 
-The local V1 release candidate is functionally complete. Remaining unchecked
-items are release governance, a strict Firefox-capable browser run, starter
-presets that depend on the public npm path, and intentionally deferred advanced
-capabilities. None authorizes a mandatory virtual DOM, JSX, CMS, global store,
-or universal SSR runtime.
+The implemented V1 baseline is separate from release approval. Remaining work
+includes exact-commit verification across all five browser targets, registry
+and ownership checks, approved publication with a clean registry install, and
+the official release record. Independent beginner testing and an optional
+Store/Admin starter remain evidence-dependent follow-ups, not missing Core
+requirements. Research items are not promised APIs. None authorizes a mandatory
+virtual DOM, JSX, CMS, global store, or universal SSR runtime.
 
 When continuing development:
 

@@ -33,6 +33,11 @@ When information disagrees, use this order:
 
 Never promote a TODO or issue into an implemented feature.
 
+Check the installed version with `vd --version` and read that package's docs.
+Do not infer npm publication from a Git tag or source manifest. The generated
+application's own version is independent of its `velodom` dependency; protocol
+and schema numbers are not framework release versions.
+
 For accessible bindings, use `vd-attr="{ 'aria-busy': loading }"` directly:
 booleans serialize as ARIA tokens. Preserve CSS variable casing in `vd-style`
 maps. Static CLI navigation diagnostics inspect literal `href` attributes;

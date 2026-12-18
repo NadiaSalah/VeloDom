@@ -36,7 +36,8 @@
     "browser:check": "node tools/scripts/browser/check-browser-e2e.mjs",
     "test:browser": "npm run build && npm run browser:check",
     "lint": "eslint .",
-    "check": "npm run docs:check && npm run typecheck && npm run typecheck:strict && npm run lint"
+    "version:check": "node tools/scripts/package/check-versions.mjs",
+    "check": "npm run version:check && npm run docs:check && npm run typecheck && npm run typecheck:strict && npm run lint"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

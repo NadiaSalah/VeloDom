@@ -27,6 +27,7 @@ import {
 } from "node:path";
 import { pathToFileURL } from "node:url";
 import { VD_DIRECTIVE_RUNTIME_FEATURES } from "./constants.ts";
+import { readPackageVersion } from "./shared/package-version.ts";
 import {
   readVeloDomBuildMetadata,
   type VeloDomBuildChunkMetadata,
@@ -303,7 +304,7 @@ export async function runVeloDomCli(
       command === undefined
       && (parsed.flags.has("version") || parsed.flags.has("v"))
     ) {
-      context.stdout(await readCliVersion());
+      context.stdout(await readPackageVersion());
       return 0;
     }
 
@@ -318,7 +319,7 @@ export async function runVeloDomCli(
       case "version":
       case "--version":
       case "-v":
-        context.stdout(await readCliVersion());
+        context.stdout(await readPackageVersion());
         return 0;
       case "inspect":
         if (values[0] === "build") {
@@ -3716,16 +3717,6 @@ function parseArgs(args: string[]): ParsedArgs {
     options,
     values
   };
-}
-
-/** Reads the cli version. */
-async function readCliVersion() {
-  const manifest = JSON.parse(await readFile(
-    new URL("../package.json", import.meta.url),
-    "utf8"
-  )) as { version?: string };
-
-  return manifest.version || "unknown";
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {

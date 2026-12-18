@@ -40,10 +40,13 @@ template-size warning; it is not a compiler or runtime error. These lessons
 are teaching material, not additional Core APIs.
 
 The showcase handles navigation chunk-load failures with an accessible reload
-fallback. When online it reloads once per URL per minute to acquire the current
+fallback. When online it reloads at most once per tab per minute to acquire the current
 build; offline or repeated failures leave a manual reload button. Static hosts
 should retain prior hashed assets during rollout and revalidate HTML rather than
 cache it indefinitely. This is application deployment policy, not Core behavior.
+The retry timestamp is tab-local and contains no URL or query data. Changing
+routes does not bypass the cooldown; unavailable or malformed storage leaves
+the manual fallback available.
 
 The cache lesson distinguishes request-cache clearing from explicit page-data
 invalidation/refetch after a confirmed write. Its snippet updates mounted
@@ -61,6 +64,8 @@ Core telemetry service.
 
 `/features#architecture` explains feature-owned application modules, optional
 JSDoc/TS wire contracts, dependency direction and browser/server configuration.
+Its plugin example distinguishes the plugin's own version from its supported
+VeloDom range and the application package version.
 It follows the store reference rather than inventing a service registry.
 The repository package-consumer gate builds and inspects this site and the
 store from an installed local artifact outside the workspace.

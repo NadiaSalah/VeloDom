@@ -2,6 +2,10 @@
 
 The official Node-only project scaffolder for the HTML-first VeloDom framework.
 
+Use the command below after both `velodom` and `create-velodom` are available
+from npm. A source checkout or a local version number does not prove publication;
+see the repository Quick Start for local-tarball verification.
+
 ```bash
 npm create velodom@latest
 ```

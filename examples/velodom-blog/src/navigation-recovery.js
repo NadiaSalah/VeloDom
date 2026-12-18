@@ -12,7 +12,7 @@ export function isModuleLoadFailure(error) {
     /(?:error loading dynamically imported module|failed to fetch dynamically imported module|importing a module script failed|unable to preload css)/i.test(message);
 }
 
-/** Builds an accessible fallback and reloads at most once per URL in the retry window. */
+/** Builds an accessible fallback and reloads at most once per tab in the retry window. */
 export function recoverNavigation(context, browser = window) {
   if (context.phase !== "navigation" || !isModuleLoadFailure(context.error)) return false;
 
@@ -35,10 +35,11 @@ export function recoverNavigation(context, browser = window) {
   if (browser.navigator.onLine !== false) {
     try {
       const now = Date.now();
-      const previous = JSON.parse(browser.sessionStorage.getItem(RECOVERY_KEY) || "null");
-      const url = browser.location.href;
-      if (!previous || previous.url !== url || now - previous.time > RETRY_WINDOW_MS) {
-        browser.sessionStorage.setItem(RECOVERY_KEY, JSON.stringify({ url, time: now }));
+      const previous = browser.sessionStorage.getItem(RECOVERY_KEY);
+      // One timestamp bounds recovery across redirects/routes without storing
+      // URLs or query parameters. Unknown legacy/corrupt values stay manual.
+      if (previous === null || (/^\d+$/.test(previous) && now - Number(previous) > RETRY_WINDOW_MS)) {
+        browser.sessionStorage.setItem(RECOVERY_KEY, String(now));
         browser.setTimeout(() => browser.location.reload(), 0);
       }
     } catch {

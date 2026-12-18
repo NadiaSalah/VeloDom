@@ -804,7 +804,7 @@ import {
 const integration = definePlugin({
   manifest: {
     name: "example-tools",
-    version: "1.0.1",
+    version: "0.1.0",
     velodom: "^1.0.1",
     capabilities: ["browser"]
   },
@@ -816,6 +816,7 @@ inspectPluginConformance(integration, { target: "browser" });
 // Do not import velodom/lib/* or packages/velodom/src/*
 // Those are framework internals, not application APIs.</code></pre>
       </div>
+      <p class="mt-3">A plugin's <code>version</code> identifies the plugin itself. Its <code>velodom</code> range declares compatible framework versions; your application's own package version is independent too. Use <code>vd --version</code> to inspect the installed framework.</p>
       <h3>Grow by feature ownership, not another module system.</h3>
       <p class="mt-3">Keep discovered pages, components, layouts and API routes in their usual folders. Move reusable business behavior into explicitly imported application modules. The store reference separates catalog, cart, account UX and admin behavior; these folder names do not register framework services.</p>
       <div class="code-window">

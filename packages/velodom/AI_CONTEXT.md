@@ -41,6 +41,8 @@ server start.
 See `docs/QUICK_START.md` for the full pre-release command sequence.
 
 The generated project is user-owned. Never edit `node_modules/velodom`.
+Use `vd --version` to identify the installed framework. The application's own
+version and internal protocol/schema numbers are independent of that release.
 The repository's `examples/velodom-blog` is the complete educational website,
 and `examples/velodom-store` is a separate storefront/admin reference consumer.
 The Store's production diagnostics helper is an unmounted application recipe:

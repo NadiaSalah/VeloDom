@@ -894,7 +894,13 @@ async function assertNativeFormRecipes(page, origin) {
   // The static SEO fallback can show the heading before the page binds events.
   await waitForFormStep(page, 1);
   const name = page.locator("#lesson-name");
+  // Exercise real pointer focus before Firefox's text insertion. Check delivery
+  // separately so missing input is not misreported as an async validator failure.
+  await name.click();
   await name.fill("admin");
+  if (await name.inputValue() !== "admin") {
+    throw new Error("The display-name input did not receive the reserved-name test value.");
+  }
   await waitForPageText(page, "This demo name is reserved.");
   await name.fill("Reader");
   await page.locator("#lesson-name-error").waitFor({ state: "hidden" });
