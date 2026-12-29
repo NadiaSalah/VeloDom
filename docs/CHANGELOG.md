@@ -22,6 +22,11 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Started M1/M2 verification: retain three independent Firefox and WebKit CI
+  runs, protect the policy with a regression assertion, and extract the local
+  static fixture from the browser runner. Missing assets now return 404 instead
+  of HTML; tests cover route HTML, cache headers, release switching, backend
+  passthrough and encoded traversal. Full browser rollout scenarios remain open.
 - Reordered TODO around V1 reliability/deployment evidence, measurable runtime
   weight, beginner onboarding and one independent backend-connected pilot.
 - Added owners, complexity, CLI impact and observable acceptance criteria;

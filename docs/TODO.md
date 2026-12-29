@@ -14,7 +14,7 @@ and Git history. Old green CI runs do not verify a new commit.
 ## Execution policy
 
 Prioritize reliability, measurable weight, a small beginner path and independent
-application evidence before adding more APIs. This update is planning only;
+application evidence before adding more APIs. Execution is tracked below;
 unchecked tasks are not implemented features and do not authorize publication.
 
 Work in this order: **M1 → M2 → M3 → DX1 → P1 → DX2 → APP1**, then evaluate
@@ -26,8 +26,9 @@ When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next local task: **M1**, establish reproducible evidence for the existing browser
-reports before changing implementation. No new syntax or browser runtime is needed.
+Next local task: **M1**, isolate the Firefox Store category/history navigation
+timeout observed after extracting the static server, then resume M2's two-real-build
+browser rollout fixture. Keep the hosted incident separately open.
 
 ## V1 local baseline
 
@@ -55,6 +56,15 @@ Progress: **0/3 tasks completed (0%)**.
   test, or an unreproduced report has a precise open disposition and evidence;
   verify three consecutive relevant runs with no hidden retries, relaxed
   assertions or increased timeouts. Keep unresolved release risks visible in R1.
+  Local evidence collected on 2026-12-29: three independent Firefox runs and
+  three WebKit runs passed, including native validation, Store writes, conflict
+  handling and fresh post-write reads. CI retains the same repetition policy,
+  protected by a contract test. The Store report remains unreproduced/open;
+  no speculative Core fix or root-cause claim. See NOTES for evidence boundaries.
+  Still open: the subsequent extracted-server matrix passed Chromium/WebKit but
+  Firefox timed out in Store category/history navigation at the workspace URL.
+  Isolate event readiness versus hosting/cache behavior before closing this task;
+  earlier passes do not override this newer failure.
 - [ ] **M2 — Verify deployment transitions and lazy-load recovery.** V1;
   complexity: medium; owner: maintainer/site owner; CLI impact: NONE.
   Build on the blog's existing error boundary and static-hosting guidance.
@@ -65,6 +75,10 @@ Progress: **0/3 tasks completed (0%)**.
   pages without putting hosting policy inside Core. Document observed HTTP/MIME/
   cache failures, not assumed causes. Fixture success does not close the original
   hosted incident; that still needs an authorized authenticated browser check.
+  In progress: extracted the shared static fixture and added HTTP regressions
+  for asset 404/MIME, HTML revalidation, same-origin release switching, dynamic
+  route HTML, backend passthrough and encoded traversal. These small HTTP fixtures
+  are not the pending two-real-build browser rollout/retention/offline scenario.
 - [ ] **M3 — Prove and preserve lightweight behavior.** V1;
   complexity: medium; owner: maintainer; CLI impact: NONE.
   Extend existing performance/build reports with a reproducible Minimal app

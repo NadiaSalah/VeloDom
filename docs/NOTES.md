@@ -87,6 +87,30 @@ generated route-specific SEO HTML with the home page while preparing hosting.
 
 ## Browser release evidence
 
+M1 local disposition (2026-12-29): source baseline `8a16e99`, Node 24.12.0,
+Windows x64, Playwright 1.61.1. The strict target list
+`firefox,firefox,firefox,webkit,webkit,webkit` returned six passes with fresh
+browser instances and reset backend fixtures. Existing checks verified input
+delivery, dirty-state transitions, submitted/accepted writes and private reads.
+The Store stale-value report was not reproduced and remains open for release
+monitoring; passing repetitions are not a root-cause explanation. Firefox's
+pointer-focus delivery regression remains explicitly checked. No timeout or
+failure assertion was relaxed. Remote CI has not been run for these changes.
+After the server extraction, a desktop matrix passed Chromium/WebKit but failed
+Firefox in `storefront`, waiting for category/history navigation while still at
+`/?category=workspace&sort=price-asc`. This is not proven to be the old submit
+issue or a Core defect. M1 remains open pending isolation of event readiness and
+the new fixture cache policy. All 443 Node tests and static checks passed; this
+does not turn the failed real-browser matrix into a pass.
+
+The local browser fixture is shared in `tools/scripts/browser/static-server.mjs`.
+Missing assets must return 404, never a 200 HTML SPA fallback; otherwise module
+failures are misclassified as successful HTTP responses with a wrong MIME type.
+HTML uses revalidation and built assets use immutable caching. Release-directory
+selection is test-owned, not a hosting service or Core API. HTTP fixture tests
+do not replace the planned two-build browser deployment test. CLI impact: NONE;
+no npm payload, template, syntax or application behavior changes.
+
 Use the exact candidate SHA for browser CI. Local DOM tests cannot replace
 Chromium, mobile Chromium, Firefox, WebKit and mobile WebKit. A local graphics
 or browser-installation failure is an environment limitation, not a passing

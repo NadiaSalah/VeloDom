@@ -45,6 +45,7 @@ jobs:
         env:
           VELODOM_BROWSER_STRICT: "1"
           VELODOM_BROWSER_E2E_DEBUG: "1"
-          # Repeat desktop WebKit while tracing intermittent admin form drift.
-          VELODOM_BROWSER_TARGETS: chromium,mobile-chromium,firefox,webkit,webkit,webkit,mobile-webkit
+          # Independent runs, not retries: retain every Firefox/WebKit result
+          # while tracking form input delivery and intermittent admin drift.
+          VELODOM_BROWSER_TARGETS: chromium,mobile-chromium,firefox,firefox,firefox,webkit,webkit,webkit,mobile-webkit
         run: npm run browser:check

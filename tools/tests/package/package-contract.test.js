@@ -127,6 +127,11 @@ test("workspace maintenance commands resolve organized scripts and CI uses the s
   assert.match(workflow, /run: npm run browser:check/);
   assert.match(workflow, /run: npm test/);
   assert.match(workflow, /run: npm run pack:report/);
+  const browserTargets = workflow.match(/^\s+VELODOM_BROWSER_TARGETS:\s*(.+)$/m)?.[1].trim().split(",") || [];
+  for (const target of ["firefox", "webkit"]) {
+    assert.equal(browserTargets.filter(name => name === target).length, 3,
+      `${target} must retain three independent regression runs, not retry only failures`);
+  }
   assert.match(workspaceManifest.scripts["browser:check"], /browser\/check-browser-e2e\.mjs/);
   assert.match(workspaceManifest.scripts["pack:check"], /npm run pack:report/);
 });

@@ -186,9 +186,10 @@ The repository includes
 `.github/workflows/release-browser-matrix.yml`. It provisions Chromium,
 Firefox, and WebKit on Ubuntu, builds the package, and runs the strict five-target
 desktop/mobile matrix on pull requests, pushes to `main`, or manual dispatch.
-Desktop WebKit currently runs three times per workflow to investigate an
-intermittent Store administration form submission; this is a temporary test
-stress measure, not a wider browser-support promise.
+Desktop Firefox and WebKit each run three times per workflow to investigate
+input delivery and intermittent Store administration form submission. Every
+result is retained; this is independent repetition, not retry-on-failure or
+a wider browser-support promise.
 Its successful run is the required replacement for an unavailable local
 Firefox compositor.
 

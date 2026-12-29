@@ -110,6 +110,14 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+- Roadmap execution has started: CI retains three independent Firefox and
+  WebKit runs (not retries). The shared browser fixture now returns 404 for
+  missing assets instead of the SPA shell, revalidates HTML and can switch
+  release directories. HTTP regression tests cover this preparation for M2;
+  the full two-build browser rollout scenario is still pending.
+- Current verification: 443 Node tests and static checks pass. Three independent
+  Firefox and WebKit form/Store runs passed before fixture extraction, but the
+  later matrix exposed a Firefox Store category/history timeout; M1 remains open.
 - Consolidated current status and TODO; moved historical evidence out of active
   instructions instead of treating old CI runs as approval for this commit.
 - Unified the Node-only version reader for CLI and project creation.
