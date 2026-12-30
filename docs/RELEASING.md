@@ -223,6 +223,31 @@ allowlist, consumer fixture, generated starter, production build, and GitHub
 Actions browser matrix are release gates. Passing them prepares a release; it
 does not prove or perform registry publication.
 
+### Local candidate verification — 2026-12-30
+
+- Selected source: `e1f67b7fc10d6ca24c62bd105be002d4332ad453` (`1.0.1`).
+  Windows x64, Node 24.12.0, npm 11.7.0, Playwright 1.61.1.
+- Passed: `npm ci`, `npm run check`, all 450 Node tests, `npm run build`
+  and `npm run pack:check` (including both package artifacts and seven
+  generated starter combinations). No tracked source or lockfile was changed
+  during verification.
+- Strict local browser matrix: 8/9 passed. One Firefox run timed out waiting
+  for “No charge or payment provider was used.” after the mock checkout action;
+  the page remained at `/checkout`. Both Chromium profiles, the other two
+  Firefox runs, all three desktop WebKit runs and mobile WebKit passed.
+  This is not the historical Store administration report; root cause is
+  unconfirmed. Actual GitHub Actions CI for this SHA was not run.
+- npm audit snapshot: 16 workspace findings (2 critical, 4 high, 10 moderate).
+  `--omit=dev` retained Vite and source-map-js findings. Vite 8.1.3 is in the
+  workspace and allowed by the generated starter's lower bound; the published
+  framework treats Vite as an optional peer, not bundled browser code.
+  Review [Vite](https://github.com/advisories/GHSA-p4f5-76q4-ffq7),
+  [cross-spawn](https://github.com/advisories/GHSA-w3gc-668g-rf8f) and
+  [source-map-js](https://github.com/advisories/GHSA-68fv-2mgg-jv7q).
+  No automatic dependency fixes were applied.
+- Decision: keep R1 open. Address the dependency findings, diagnose Firefox
+  checkout, then verify any replacement candidate at its own SHA.
+
 ### Publication Policy
 
 - Do not publish or change the `latest` tag without explicit approval for

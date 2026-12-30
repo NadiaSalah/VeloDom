@@ -191,6 +191,9 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   `npm test`, `npm run build`, `npm run pack:check`, and the strict
   Chromium/mobile Chromium/Firefox/WebKit/mobile WebKit workflow on the exact
   candidate commit. Record the SHA and results in the release record.
+  Local verification of `e1f67b7` passed install, 450 tests, build and packing;
+  one Firefox checkout run failed, and the dependency audit needs remediation.
+  See [candidate evidence](RELEASING.md#local-candidate-verification--2026-12-30).
   Keep the intermittent Store administration form report under observation;
   do not close it solely because one retry passed.
 - [ ] **R2 — Registry and ownership check.** Immediately before an approved

@@ -110,6 +110,11 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+- [Local R1 candidate verification](docs/RELEASING.md#local-candidate-verification--2026-12-30):
+  `e1f67b7` passed install, 450 tests, build and packing. The browser matrix
+  passed 8/9 runs; Firefox checkout and dependency findings need follow-up.
+  No GitHub Actions run, version change or publication was performed.
+
 - Added a [validation runbook](docs/VALIDATION.md) for preparing a fixed local
   artifact, collecting anonymized learner feedback and verifying persistence
   in an independent app. No participants, backend choice or release approvals
