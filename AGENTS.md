@@ -5,6 +5,18 @@ designing, generating, or refactoring a VeloDom application. It is the compact,
 machine-oriented package contract; [docs/README.md](docs/README.md) remains the
 complete repository handbook.
 
+## Context and token budget
+
+- Start with requested files and direct dependencies. Use `rg` or `rg --files`
+  to locate references; read relevant sections instead of scanning everything.
+- Read the compact package AI context and affected syntax, inventory and
+  handbook sections. Expand scope when evidence warrants it.
+- Keep examples and teaching content in the repository; inspect them when the
+  changed behavior affects them, not on every task. Prefer targeted tests during
+  iteration and broader gates for shared runtime, compiler or public API changes.
+- The post-change protocol still applies. Report unaffected layers briefly;
+  never skip relevant verification to save tokens.
+
 ## Non-negotiable identity
 
 - VeloDom is HTML-first, compiler-first, folder-first, convention-over-

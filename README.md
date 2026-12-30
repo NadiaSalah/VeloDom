@@ -183,7 +183,10 @@ guide splitting and a Store/Admin starter are conditional V1.x work.
 This roadmap update changes no runtime, syntax, CLI option or package version.
 No new server runtime, AI provider or migration layer is implied by research.
 
-Read `AGENTS.md` and the package AI context before editing. The package manifest
-is the source of truth for framework version; regenerate the lockfile with npm,
+Read `AGENTS.md` and the package AI context before editing.
+For token-efficient maintenance, `AGENTS.md` directs agents to read affected
+sections and test direct dependencies first, expanding checks when warranted.
+Examples remain available for integration verification.
+The package manifest is the source of truth for framework version; regenerate the lockfile with npm,
 never reset Git history or delete compatibility code to make versions look new.
 Keep application behavior outside Core and update the affected tests/docs together.
