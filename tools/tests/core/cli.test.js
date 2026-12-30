@@ -1107,6 +1107,36 @@ test("CLI types generates optional project declarations from conventions", async
   }
 });
 
+test("CLI diagnoses original single-file source positions and malformed blocks", async () => {
+  const root = await mkdtemp(join(tmpdir(), "velodom-cli-positions-"));
+  const file = "src/pages/guide.vd";
+  try {
+    await writeFixtureFile(root, file, [
+      "<script>", 'export const state = { sample: "#intro" };', "</script>",
+      "<template>", "  <main>", '    <a href="#intro" vd-nav>Intro</a>',
+      '    <p vd-txet="sample">Sample</p>', "  </main>", "</template>"
+    ].join("\r\n"));
+    await writeFixtureFile(root, "src/pages/broken.vd", "<script>export const state = {};</script>");
+    const output = [];
+    const io = { cwd: root, stdout: line => output.push(line), stderr: line => assert.fail(line) };
+    assert.equal(await runVeloDomCli(["doctor", "--json"], io), 1);
+    const { issues } = JSON.parse(output.join("\n"));
+    const nav = issues.find(issue => issue.code === "VD_PROJECT_NAV_TARGET");
+    assert.equal(nav.file, file);
+    assert.deepEqual(nav.location, { line: 6, column: 8 });
+    assert.match(nav.suggestion, /\/page#intro/);
+    assert.ok(issues.some(issue => issue.file === "src/pages/broken.vd" && issue.code === "VD_PROJECT_TEMPLATE_INVALID"));
+    const typo = issues.find(issue => issue.code === "VD_COMPILER_UNKNOWN_DIRECTIVE");
+    assert.equal(typo.location.line, 7);
+    output.length = 0;
+    assert.equal(await runVeloDomCli(["explain", file], io), 0);
+    assert.match(output.join("\n"), /VD_COMPILER_UNKNOWN_DIRECTIVE src\/pages\/guide\.vd:7:\d+/);
+    assert.match(output.join("\n"), /Suggestion: Correct the spelling/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("CLI doctor reports static project problems", async () => {
   const root = await mkdtemp(join(tmpdir(), "velodom-cli-"));
   const output = [];

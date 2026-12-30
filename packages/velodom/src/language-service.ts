@@ -11,6 +11,7 @@
  */
 
 import { compileTemplate } from "./compiler/index.ts";
+import { getSourceLocation } from "./compiler/source-location.ts";
 import { parseVeloDomSingleFile } from "./vite-plugin/single-file.ts";
 import { PREFERRED_DIRECTIVES } from "./shared/directives.ts";
 import type {
@@ -96,10 +97,9 @@ function mapDiagnostic(
   return {
     ...diagnostic,
     offset: originalOffset,
-    location: toLocation(source, originalOffset)
+    location: getSourceLocation(source, originalOffset)
   };
 }
-
 /** Maps the metadata. */
 function mapMetadata(
   metadata: DirectiveMetadata,
@@ -113,16 +113,6 @@ function mapMetadata(
   return {
     ...metadata,
     offset: originalOffset,
-    location: toLocation(source, originalOffset)
-  };
-}
-
-/** Performs the internal `toLocation()` operation. */
-function toLocation(source: string, offset: number) {
-  const lines = source.slice(0, offset).split("\n");
-
-  return {
-    line: lines.length,
-    column: (lines.at(-1)?.length || 0) + 1
+    location: getSourceLocation(source, originalOffset)
   };
 }

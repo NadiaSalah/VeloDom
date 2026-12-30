@@ -571,7 +571,9 @@ This adds no directive or default browser behavior. A worker is emitted and
 registered only when `serviceWorker` is explicitly enabled in the Vite plugin.
 
 Development tooling does not add template syntax. `vd explain` analyzes files,
-framework topics, or stable diagnostic codes; `vd doctor --json` reports a
+framework topics, or stable diagnostic codes. File explanations show compiler
+findings at the original line and column, including blocks before `<template>`
+in `.vd` files. `vd doctor --json` reports a
 category, code, suggestion, and a one-based source location when provable.
 `vd check` composes the available static gates without writing source or
 pretending that a production build replaces real browser tests.

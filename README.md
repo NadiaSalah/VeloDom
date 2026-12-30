@@ -110,6 +110,12 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+- CLI diagnostics now point to the original `.vd` file and line, even when
+  scripts precede the template. `vd explain` prints the source position and
+  `vd doctor` points to the actual invalid navigation attribute. The CLI project
+  index reuses the build's single-file parser instead of extracting blocks
+  separately; compiler and editor tooling share the location helper.
+
 - The Minimal/plain-CSS beginner path now aligns the generated README, package
   Quick Start, teaching site's first lesson and CLI help. The packed-consumer
   audit copies the documented JS/TS snippets and builds both projects. The
@@ -128,8 +134,8 @@ process real payments. Lab is optional and development-only.
   M3 added a [pristine Minimal baseline](docs/NOTES.md#minimal-build-baseline-m3)
   to the packed consumer report and a 25-round-trip navigation cleanup test.
   The full build and performance gates passed; P0 is 3/3 (100%).
-  DX1 is locally complete. P1 requires independent learners; DX2 is the next
-  local implementation task if they are not available.
+  DX1 and DX2 are locally complete. P1 requires independent learners and APP1
+  needs a persistent backend and independent application developer.
   Store monitoring, hosted-incident verification and exact-commit CI remain open.
 - Consolidated current status and TODO; moved historical evidence out of active
   instructions instead of treating old CI runs as approval for this commit.

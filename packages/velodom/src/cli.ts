@@ -33,7 +33,7 @@ import {
   type VeloDomBuildChunkMetadata,
   type VeloDomBuildMetadata
 } from "./build-metadata.ts";
-import { compileTemplate } from "./compiler/index.ts";
+import { getSourceLocation } from "./compiler/source-location.ts";
 import type {
   CompilerDiagnostic,
   TemplateAst
@@ -53,13 +53,13 @@ import {
   toRoutePath
 } from "./cli/analyzer.ts";
 import {
+  compileProjectTemplate,
   createProjectSourceIndex,
   findIndexedTemplate,
   type ProjectSourceIndex
 } from "./cli/project-index.ts";
 import {
   explainDiagnostic,
-  locateSourceToken,
   suggestNearestName,
   type ProjectDiagnostic,
   type ProjectDiagnosticCategory
@@ -733,8 +733,10 @@ async function printExplanation(
     context.stdout("Diagnostics:");
     explanation.diagnostics.forEach(diagnostic => {
       context.stdout(
-        `  - ${diagnostic.severity.toUpperCase()} ${diagnostic.code}: ${diagnostic.message}`
+        `  - ${diagnostic.severity.toUpperCase()} ${diagnostic.code} ${diagnostic.filename}:${diagnostic.location.line}:${diagnostic.location.column}: ${diagnostic.message}`
       );
+      const suggestion = explainDiagnostic(diagnostic.code)?.details[0];
+      if (suggestion && !suggestion.startsWith("Run vd explain")) context.stdout("    Suggestion: " + suggestion);
     });
   }
 }
@@ -933,14 +935,8 @@ async function explainTemplateFile(
   file: string
 ): Promise<CliExplanation> {
   const source = await readFile(file, "utf8");
-  const template = file.endsWith(".vd")
-    ? source.match(/<template\b[^>]*>([\s\S]*?)<\/template>/i)?.[1] || ""
-    : source;
   const subject = relative(root, file).replaceAll("\\", "/");
-  const result = compileTemplate(template, {
-    filename: subject,
-    mode: "development"
-  });
+  const { result } = compileProjectTemplate(source, subject);
 
   return {
     details: [
@@ -1529,9 +1525,15 @@ async function runDoctor(
     const template = indexed.module;
     const analysisHtml = indexed.analysisHtml;
     const script = indexed.script;
+    const locate = (token: string) => {
+      const offset = token ? analysisHtml.indexOf(token) : -1;
+      return offset < 0 ? undefined : getSourceLocation(indexed.rawSource, indexed.templateOffset + offset);
+    };
 
     if (indexed.compileError) {
       issues.push({
+        category: "compiler",
+        code: "VD_PROJECT_TEMPLATE_INVALID",
         file: template.source,
         level: "error",
         message: indexed.compileError
@@ -1572,7 +1574,7 @@ async function runDoctor(
           code: "VD_PROJECT_COMPONENT_MISSING",
           file: template.source,
           level: "error",
-          location: locateSourceToken(indexed.html, component),
+          location: locate(component),
           message: `Component "${component}" was referenced but not discovered.`,
           suggestion: nearest
             ? `Did you mean "${nearest}"?`
@@ -1590,7 +1592,7 @@ async function runDoctor(
           code: "VD_PROJECT_REQUEST_MISSING",
           file: template.source,
           level: "error",
-          location: locateSourceToken(indexed.html, request),
+          location: locate(request),
           message: `Request "${request}" was referenced but not registered in src/api/routes.`,
           suggestion: nearest
             ? `Did you mean "${nearest}"?`
@@ -1606,8 +1608,8 @@ async function runDoctor(
           code: "VD_PROJECT_REF_MISSING",
           file: template.source,
           level: "warning",
-          location: locateSourceToken(indexed.html, `$refs.${ref}`)
-            || locateSourceToken(indexed.html, ref),
+          location: locate(`$refs.${ref}`)
+            || locate(ref),
           message: `Ref "${ref}" is used in an expression but no matching vd-ref was found in this template.`
         });
       }
@@ -1622,7 +1624,7 @@ async function runDoctor(
         code: "VD_PROJECT_HANDLER_MISSING",
         file: template.source,
         level: "warning",
-        location: locateSourceToken(indexed.html, binding.handler),
+        location: locate(binding.handler),
         message: `Event handler "${binding.handler}" used by "${binding.event}" was not found in the paired script.`
       });
     });
@@ -1633,7 +1635,7 @@ async function runDoctor(
         code: "VD_PROJECT_STATE_DUPLICATE",
         file: template.source,
         level: "warning",
-        location: locateSourceToken(indexed.html, name),
+        location: locate(name),
         message: `State key "${name}" is declared more than once in the same template scope.`
       });
     });
@@ -1644,7 +1646,7 @@ async function runDoctor(
         code: "VD_PROJECT_UNSAFE_EXPRESSION",
         file: template.source,
         level: "warning",
-        location: locateSourceToken(indexed.html, expression.split("=").slice(1).join("=")),
+        location: locate(expression.split("=").slice(1).join("=")),
         message: `Directive expression "${expression}" uses unsafe dynamic evaluation.`
       });
     });
@@ -1657,7 +1659,7 @@ async function runDoctor(
         code: "VD_PROJECT_NAV_TARGET",
         file: template.source,
         level: "error",
-        location: locateSourceToken(indexed.html, target.value),
+        location: getSourceLocation(indexed.rawSource, indexed.templateOffset + target.offset),
         message: `vd-nav target "${target.value}" is not an app-relative path.`,
         suggestion: target.value.startsWith("#")
           ? `Use the current route plus the hash, for example "/page${target.value}".`
@@ -1676,7 +1678,7 @@ async function runDoctor(
         code: "VD_PROJECT_REQUEST_TARGET",
         file: template.source,
         level: "error",
-        location: locateSourceToken(indexed.html, target),
+        location: locate(target),
         message: protectedKey
           ? `Request target "${target}" reaches protected state key "${protectedKey}".`
           : `Request target "${target}" is not a writable state path.`
@@ -1697,7 +1699,7 @@ async function runDoctor(
           code: "VD_PROJECT_COMPONENT_PROP",
           file: template.source,
           level: "error",
-          location: locateSourceToken(indexed.html, usage.component),
+          location: locate(usage.component),
           message: `Component "${usage.component}" requires prop "${name}".`
         });
       });
@@ -1710,7 +1712,7 @@ async function runDoctor(
           code: "VD_PROJECT_COMPONENT_PROP",
           file: template.source,
           level: "warning",
-          location: locateSourceToken(indexed.html, `vd-prop-${name}`),
+          location: locate(`vd-prop-${name}`),
           message: `Component "${usage.component}" does not declare prop "${name}".`,
           suggestion: nearest ? `Did you mean "${nearest}"?` : undefined
         });
@@ -1729,7 +1731,7 @@ async function runDoctor(
         code: "VD_PROJECT_COMPONENT_EXPOSE",
         file: template.source,
         level: "error",
-        location: locateSourceToken(indexed.html, `$refs.${refUsage.ref}.${refUsage.member}`),
+        location: locate(`$refs.${refUsage.ref}.${refUsage.member}`),
         message: `Component ref "${refUsage.ref}" calls "${refUsage.member}", but "${componentUsage.component}" does not expose it.`,
         suggestion: suggestNearestName(refUsage.member, contract.exposes)
           ? `Did you mean "${suggestNearestName(refUsage.member, contract.exposes)}"?`
@@ -2589,14 +2591,18 @@ function findComponentReferences(source: string) {
 
 /** Uses compiler attributes so bound expressions and literal examples are not URLs. */
 function findNavigationTargets(ast: TemplateAst | undefined) {
-  const targets: Array<{ value: string }> = [];
+  const targets: Array<{ value: string; offset: number }> = [];
 
   for (const node of ast?.children || []) {
     if (node.type !== "ElementStart" || node.preserveText || !Array.isArray(node.attributes)) continue;
     const attributes = new Map<string, string>();
+    let hrefOffset = 0;
     for (const attribute of node.attributes as Array<Record<string, unknown>>) {
       if (typeof attribute.name === "string" && typeof attribute.value === "string") {
         attributes.set(attribute.name.toLowerCase(), attribute.value);
+        if (attribute.name.toLowerCase() === "href" && typeof attribute.offset === "number") {
+          hrefOffset = attribute.offset;
+        }
       }
     }
     if (!attributes.has("vd-nav") && !attributes.has("data-vd-nav")) continue;
@@ -2604,7 +2610,7 @@ function findNavigationTargets(ast: TemplateAst | undefined) {
     if (["vd-href", "vd-bind:href", "data-vd-href", "vd-attr", "vd-bind:attr", "data-vd-attr"]
       .some(name => attributes.has(name))) continue;
     const value = attributes.get("href")?.trim();
-    if (value !== undefined) targets.push({ value });
+    if (value !== undefined) targets.push({ value, offset: hrefOffset });
   }
 
   return targets;

@@ -22,6 +22,10 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Fixed original-file coordinates for single-file CLI diagnostics. Added a
+  stable malformed-template finding, precise literal navigation locations and
+  text explanations with source positions.
+
 - Aligned the Minimal JavaScript/TypeScript beginner path across packed docs,
   generated README, CLI help and the showcase. Fixed the generated folder
   component's implicit-any hook for `vd create component --ts`. The packed

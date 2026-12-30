@@ -247,6 +247,8 @@ remove them. Other generic booleans retain presence/removal semantics.
 `vd-style` preserves CSS custom-property casing and clears stale bound styles
 when changing between strings and objects. Bound navigation expressions are
 validated at runtime, not treated as literal URLs by `vd doctor`.
+Use `vd doctor` for a literal navigation problem or malformed `.vd` block, and
+`vd explain <template-file>` for compiler findings at original file coordinates.
 Import bundled images in scripts and bind their URLs with `vd-src`; runtime
 HTML strings do not receive Vite entry-HTML rewriting of `/src/assets/...`.
 Public-directory asset URLs are another supported option.

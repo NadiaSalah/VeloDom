@@ -26,8 +26,8 @@ When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next: **P1** needs 3–5 independent volunteers. Without them, continue locally
-with **DX2** on a reproducible diagnostic issue. Keep the historical Store report under release monitoring
+Next: **P1** needs 3–5 independent volunteers; **APP1** needs an independent
+application developer and a chosen persistent backend. Keep the historical Store report under release monitoring
 and the hosted incident separately open.
 
 ## V1 local baseline
@@ -102,7 +102,7 @@ Progress: **3/3 tasks completed (100%)**.
 
 ## P1 — V1 beginner experience using the existing framework
 
-Progress: **1/3 tasks completed (33%)**.
+Progress: **2/3 tasks completed (67%)**.
 
 - [x] **DX1 — One small recommended learning path.** V1;
   complexity: low–medium; owner: documentation/CLI maintainer;
@@ -126,7 +126,7 @@ Progress: **1/3 tasks completed (33%)**.
   catalog/dashboard task to avoid judging only static pages. Done when consented,
   anonymized observations and prioritized findings exist. Agent reenactments
   and successful automated starter builds are not independent participant data.
-- [ ] **DX2 — Fix observed friction in existing diagnostics.** V1;
+- [x] **DX2 — Fix observed friction in existing diagnostics.** V1;
   complexity: medium; owner: maintainer; CLI impact: NONE (existing tools).
   Prioritize confirmed beginner failures from P1 or already reproducible issue
   reports. Improve existing compiler errors, stable diagnostic codes, `vd doctor`
@@ -135,6 +135,9 @@ Progress: **1/3 tasks completed (33%)**.
   and an actionable supported fix, with regression tests and synchronized lesson
   examples. Preserve safe production messages and avoid exposing secrets or
   inventing fixes that static analysis cannot prove.
+  Reproduced and fixed `.vd` locations in doctor and explain. Literal navigation
+  points to the actual href; malformed single-file blocks receive a stable code
+  and remediation. Regression coverage includes CRLF and an earlier script.
 
 ## P2 — V1 validation beyond the documentation blog
 

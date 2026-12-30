@@ -15,6 +15,8 @@
 
 import { dirname, join } from "node:path";
 import { compileTemplate } from "../compiler/index.ts";
+import { getSourceLocation } from "../compiler/source-location.ts";
+import { parseVeloDomSingleFile } from "../vite-plugin/single-file.ts";
 import type { TemplateCompileResult } from "../compiler/types.ts";
 import {
   discoverFiles,
@@ -39,6 +41,7 @@ export interface IndexedProjectTemplate {
   module: DiscoveredModule;
   rawSource: string;
   script: string;
+  templateOffset: number;
 }
 
 /** One complete, build-time snapshot of a VeloDom application. */
@@ -112,21 +115,22 @@ async function indexTemplate(
   module: DiscoveredModule
 ): Promise<IndexedProjectTemplate> {
   const rawSource = await readOptionalText(join(root, module.source));
-  const html = extractBlock(rawSource, module.source, "template");
-  const script = module.source.endsWith(".vd")
-    ? extractBlock(rawSource, module.source, "script")
-    : await readCompanionScript(root, module.source);
-  const config = kind === "page"
-    ? await readPageConfig(root, module.source, rawSource)
-    : undefined;
+  let html = "";
+  let templateOffset = 0;
+  let script = "";
+  let config: { file: string; source: string } | undefined;
   let compileResult: TemplateCompileResult | undefined;
   let compileError: string | undefined;
 
   try {
-    compileResult = compileTemplate(html, {
-      filename: module.source,
-      mode: "development"
-    });
+    const compiled = compileProjectTemplate(rawSource, module.source);
+    ({ html, templateOffset, result: compileResult } = compiled);
+    script = compiled.descriptor?.script ?? await readCompanionScript(root, module.source);
+    if (kind === "page") {
+      config = compiled.descriptor
+        ? (compiled.descriptor.config ? { file: module.source, source: compiled.descriptor.config } : undefined)
+        : await readPageConfigSource(root, dirname(module.source));
+    }
   } catch (error) {
     compileError = error instanceof Error ? error.message : String(error);
   }
@@ -141,23 +145,24 @@ async function indexTemplate(
     kind,
     module,
     rawSource,
-    script
+    script,
+    templateOffset
   };
 }
 
-/** Reads page config from a `.vd` block or its folder-mode companion file. */
-async function readPageConfig(
-  root: string,
-  source: string,
-  rawSource: string
-): Promise<{ file: string; source: string } | undefined> {
-  if (source.endsWith(".vd")) {
-    const configSource = extractBlock(rawSource, source, "config");
-
-    return configSource ? { file: source, source: configSource } : undefined;
+/** Compiles a template with diagnostics mapped to the original authoring file. */
+export function compileProjectTemplate(source: string, filename: string) {
+  const descriptor = filename.endsWith(".vd") ? parseVeloDomSingleFile(source, filename) : undefined;
+  const html = descriptor?.template ?? source;
+  const templateOffset = descriptor?.templateOffset ?? 0;
+  const result = compileTemplate(html, { filename, mode: "development" });
+  if (templateOffset) {
+    result.diagnostics = result.diagnostics.map(diagnostic => {
+      const offset = diagnostic.offset + templateOffset;
+      return { ...diagnostic, offset, location: getSourceLocation(source, offset) };
+    });
   }
-
-  return await readPageConfigSource(root, dirname(source));
+  return { descriptor, html, templateOffset, result };
 }
 
 /** Reads the first supported script companion in convention priority order. */
@@ -178,15 +183,6 @@ async function readCompanionScript(root: string, source: string) {
   }
 
   return "";
-}
-
-/** Extracts one optional block from a single-file resource. */
-function extractBlock(rawSource: string, source: string, tag: string) {
-  if (!source.endsWith(".vd")) return tag === "template" ? rawSource : "";
-
-  const pattern = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i");
-
-  return rawSource.match(pattern)?.[1] || "";
 }
 
 /**

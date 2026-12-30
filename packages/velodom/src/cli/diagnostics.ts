@@ -50,6 +50,16 @@ interface DiagnosticCatalogEntry {
 }
 
 const DIAGNOSTIC_CATALOG: Record<string, DiagnosticCatalogEntry> = {
+  VD_PROJECT_TEMPLATE_INVALID: {
+    category: "compiler",
+    summary: "The template could not be parsed.",
+    details: ["Check the parser message. A .vd file needs one non-empty <template> and at most one of each optional block."]
+  },
+  VD_COMPILER_UNKNOWN_DIRECTIVE: {
+    category: "compiler",
+    summary: "A template uses an unrecognized directive.",
+    details: ["Correct the spelling using the documented vd-* syntax, or remove the attribute."]
+  },
   VD_PROJECT_COMPONENT_MISSING: {
     category: "component",
     summary: "A template references a component that project discovery cannot find.",
@@ -230,23 +240,6 @@ export function explainDiagnostic(
   }
 
   return null;
-}
-
-/** Finds a one-based source location for the first matching token. */
-export function locateSourceToken(
-  source: string,
-  token: string
-): SourceLocation | undefined {
-  const offset = source.indexOf(token);
-
-  if (offset < 0) return undefined;
-
-  const lines = source.slice(0, offset).split("\n");
-
-  return {
-    line: lines.length,
-    column: (lines.at(-1) || "").length + 1
-  };
 }
 
 /** Returns the nearest known name when a conservative typo match exists. */

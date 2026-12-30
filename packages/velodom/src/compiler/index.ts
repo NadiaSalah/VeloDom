@@ -19,11 +19,11 @@ import {
 } from "../expression/parser.ts";
 import { getThrownString } from "../shared/thrown.ts";
 import { runTemplateOptimizers } from "./optimizer.ts";
+import { getSourceLocation } from "./source-location.ts";
 import type {
   CompilerDiagnostic,
   CompilerOptions,
   DirectiveMetadata,
-  SourceLocation,
   TemplateCompileResult,
   TemplateAst
 } from "./types.ts";
@@ -1110,17 +1110,6 @@ function createDiagnostic(
     filename,
     offset,
     location: getSourceLocation(source, offset)
-  };
-}
-
-/** Returns the source location. */
-function getSourceLocation(source: string, offset: number): SourceLocation {
-  const before = source.slice(0, offset);
-  const lines = before.split("\n");
-
-  return {
-    line: lines.length,
-    column: (lines.at(-1) || "").length + 1
   };
 }
 
