@@ -25,6 +25,16 @@ not to the registry install. Participants build the local scaffolder as shown
 there, but skip its packing command: install the exact shared tarball rather
 than generating another. A local tarball study cannot measure public npm onboarding.
 
+Before sharing it, validate the actual tarball with the existing consumer audit:
+
+```bash
+node tools/scripts/package/check-package-consumer.mjs ./velodom-1.0.1.tgz
+```
+
+Use the real filename when it differs. The audit prints the SHA-256 of the bytes
+it installs in its offline fixture. Match that fingerprint to the file shared
+with participants. A passing audit is an artifact check, not a participant result.
+
 ## P1: beginner study
 
 Recruit 3–5 independent volunteers, including beginners. Ask for consent before

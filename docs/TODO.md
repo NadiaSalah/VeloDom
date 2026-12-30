@@ -127,6 +127,8 @@ Progress: **2/3 tasks completed (67%)**.
   catalog/dashboard task to avoid judging only static pages. Done when consented,
   anonymized observations and prioritized findings exist. Agent reenactments
   and successful automated starter builds are not independent participant data.
+  The handoff can validate the exact shared tarball with the existing consumer
+  audit; this does not advance the participant counter.
 - [x] **DX2 — Fix observed friction in existing diagnostics.** V1;
   complexity: medium; owner: maintainer; CLI impact: NONE (existing tools).
   Prioritize confirmed beginner failures from P1 or already reproducible issue

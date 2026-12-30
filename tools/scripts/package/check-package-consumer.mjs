@@ -29,6 +29,7 @@ import {
 } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { Window } from "happy-dom";
 import { measureBuildChunks, readJavaScriptPayloads } from "../performance/build-chunk-stats.mjs";
 
@@ -77,37 +78,7 @@ try {
     consumerManifestPath,
     `${JSON.stringify(consumerManifest, null, 2)}\n`
   );
-  await mkdir(artifactsRoot, {
-    recursive: true
-  });
-
-  const packOutput = await run(npmCommand, [
-    ...npmArguments,
-    "pack",
-    "--ignore-scripts",
-    "--pack-destination",
-    artifactsRoot
-  ], {
-    cwd: packageRoot,
-    env: {
-      ...process.env,
-      npm_config_dry_run: "false",
-      npm_config_cache: cacheRoot
-    }
-  });
-  const tarballName = packOutput
-    .trim()
-    .split(/\r?\n/)
-    .filter(Boolean)
-    .at(-1);
-
-  if (!tarballName) {
-    throw new Error("npm pack did not return a tarball filename");
-  }
-
-  const tarballPath = join(artifactsRoot, basename(tarballName));
-
-  await access(tarballPath);
+  const tarballPath = await resolveConsumerTarball();
   await run(npmCommand, [
     ...npmArguments,
     "install",
@@ -766,6 +737,55 @@ async function reportMinimalBaseline(starterRoot) {
   ]) {
     if (bytes > ceiling) throw new Error("Minimal " + label + " exceeds " + ceiling + " bytes: " + bytes);
   }
+}
+
+/** Verify the supplied bytes without replacing them with a fresh package. */
+async function resolveConsumerTarball() {
+  const args = process.argv.slice(2);
+  if (args.length > 1) throw new Error("Expected at most one local tarball path");
+  if (args[0]) {
+    const supplied = resolve(args[0]);
+    if (!supplied.endsWith(".tgz")) throw new Error("Expected a local .tgz artifact");
+    await mkdir(artifactsRoot, { recursive: true });
+    const snapshot = join(artifactsRoot, basename(supplied));
+    const bytes = await readFile(supplied);
+    await writeFile(snapshot, bytes);
+    console.log("Pinned consumer tarball:", basename(snapshot), createHash("sha256").update(bytes).digest("hex"));
+    return snapshot;
+  }
+
++  await mkdir(artifactsRoot, {
+    recursive: true
+  });
+
+  const packOutput = await run(npmCommand, [
+    ...npmArguments,
+    "pack",
+    "--ignore-scripts",
+    "--pack-destination",
+    artifactsRoot
+  ], {
+    cwd: packageRoot,
+    env: {
+      ...process.env,
+      npm_config_dry_run: "false",
+      npm_config_cache: cacheRoot
+    }
+  });
+  const tarballName = packOutput
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .at(-1);
+
+  if (!tarballName) {
+    throw new Error("npm pack did not return a tarball filename");
+  }
+
+  const tarballPath = join(artifactsRoot, basename(tarballName));
+
+  await access(tarballPath);
+  return tarballPath;
 }
 
 function formatKilobytes(bytes) {

@@ -114,6 +114,8 @@ process real payments. Lab is optional and development-only.
   artifact, collecting anonymized learner feedback and verifying persistence
   in an independent app. No participants, backend choice or release approvals
   are assumed; those TODO items remain open.
+  The existing consumer audit accepts a local tarball path to verify the exact
+  shared artifact without repacking; the runbook gives the command.
 
 - CLI diagnostics now point to the original `.vd` file and line, even when
   scripts precede the template. `vd explain` prints the source position and
