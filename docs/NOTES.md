@@ -231,26 +231,12 @@ Lifecycle regression: 25 round trips delivered one event per active owner,
 zero per departed owner, and left no page listener or non-aborted home scope
 after router destruction. This is an ownership check, not a browser heap claim.
 
-## Independent beginner study (unfilled)
+## Independent validation handoff
 
-No independent participant results are recorded. Recruit 3–5 volunteers,
-including beginners, using one fixed commit/package artifact. For local tarballs,
-label the study pre-release local setup rather than registry onboarding.
-
-1. Follow the package Quick Start without coaching. Change a home heading,
-   use the counter, add/render a component, edit ordinary CSS, build and preview.
-2. Add a small inventory page with three local records, a filter and empty state.
-   Record repeated setup and which Store reference files participants reuse.
-3. Find request/auth/RTL lessons using navigation, without direct links.
-
-Record anonymous participant ID, experience, artifact SHA, setup time, time to
-first working page, build outcome, commands/files edited, unclear diagnostics,
-failed navigation paths, and suggested simplifications. Do not collect secrets;
-obtain consent for recordings. Automated reenactments are not independent users.
-
-Promote guide splitting only after repeated navigation friction. Promote a
-Store/Admin starter only after a minimal prototype measurably reduces repeated
-setup and passes installed JS/TS combinations.
+Use [VALIDATION.md](VALIDATION.md) to prepare one artifact, run the independent
+beginner study, and agree on the backend pilot's acceptance checks. No participant
+or pilot findings have been recorded. Automated consumer checks do not count
+as independent feedback, and the in-memory Store does not prove persistence.
 
 ## Deferred decisions
 

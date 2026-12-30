@@ -120,7 +120,8 @@ Progress: **2/3 tasks completed (67%)**.
 - [ ] **P1 — Independent beginner study.** V1 validation;
   complexity: medium/external; owner: project owner and 3–5 volunteers;
   CLI impact: NONE.
-  Use the unfilled protocol in [NOTES](NOTES.md) on the DX1 path. Record setup
+  Use the [independent validation handoff](VALIDATION.md#p1-beginner-study)
+  on the DX1 path. Record setup
   time, time to first page/component, manual edits, failed builds, unclear
   diagnostics and discovery of request/auth/RTL lessons. Include a small
   catalog/dashboard task to avoid judging only static pages. Done when consented,
@@ -145,7 +146,7 @@ Progress: **0/1 task completed (0%)**.
 
 - [ ] **APP1 — One independent backend-connected pilot.** V1 validation;
   complexity: high/external; owner: application developer/backend owner;
-  CLI impact: NONE.
+  CLI impact: NONE. Use the [pilot evidence checklist](VALIDATION.md#app1-persistent-backend-pilot).
   Reuse public requests, auth-provider hooks, forms, guards and freshness APIs in
   a small catalog/admin application connected to an explicitly chosen persistent
   backend. The existing mock Store is the reference, not evidence this pilot is

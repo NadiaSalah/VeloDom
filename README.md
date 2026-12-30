@@ -110,6 +110,11 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+- Added a [validation runbook](docs/VALIDATION.md) for preparing a fixed local
+  artifact, collecting anonymized learner feedback and verifying persistence
+  in an independent app. No participants, backend choice or release approvals
+  are assumed; those TODO items remain open.
+
 - CLI diagnostics now point to the original `.vd` file and line, even when
   scripts precede the template. `vd explain` prints the source position and
   `vd doctor` points to the actual invalid navigation attribute. The CLI project
