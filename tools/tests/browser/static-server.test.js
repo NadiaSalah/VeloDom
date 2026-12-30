@@ -55,6 +55,22 @@ test("static fixture can switch releases on one origin without stale route HTML"
   } finally { await server.close(); }
 });
 
+test("rollout retention preserves old assets without serving old route HTML", async t => {
+  const root = await fixture(t);
+  const server = await createStaticServer(join(root, "b"), null, () => join(root, "a"));
+  try {
+    const old = await fetch(server.origin + "/assets/a.js");
+    assert.equal(old.status, 200);
+    assert.match(old.headers.get("cache-control"), /immutable/);
+    assert.match(old.headers.get("content-type"), /javascript/);
+    assert.match(await old.text(), /'a'/);
+    const article = await fetch(server.origin + "/posts/welcome");
+    assert.equal(await article.text(), "<title>Article b</title>");
+    const missing = await fetch(server.origin + "/assets/missing.js");
+    assert.equal(missing.status, 404);
+  } finally { await server.close(); }
+});
+
 test("static fixture preserves backend handlers and rejects encoded traversal", async t => {
   const root = await fixture(t);
   await assert.rejects(resolveStaticFile(join(root, "a"), "/%2e%2e%2fb/index.html"), /Unsafe static path/);

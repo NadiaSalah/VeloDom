@@ -26,9 +26,9 @@ When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next local task: **M2**, resume the two-real-build browser rollout fixture.
-M1's local regression/disposition criteria passed; keep the historical Store
-report under release monitoring and the hosted incident separately open.
+Next local task: **M3**, measure the Minimal starter's runtime weight and
+navigation cleanup. Keep the historical Store report under release monitoring
+and the hosted incident separately open.
 
 ## V1 local baseline
 
@@ -44,7 +44,7 @@ This measures source implementation, not release approval or ecosystem maturity.
 
 ## P0 — V1 reliability and measurable runtime weight
 
-Progress: **1/3 tasks completed (33%)**.
+Progress: **2/3 tasks completed (67%)**.
 
 - [x] **M1 — Close reproducible browser regressions.** V1; complexity: medium;
   owner: maintainer; CLI impact: NONE.
@@ -70,7 +70,7 @@ Progress: **1/3 tasks completed (33%)**.
   Firefox, three consecutive WebKit and mobile WebKit, including the new layout
   regression. Local M1 criteria are met; exact-commit CI and the unresolved
   historical stale-write report remain separate R1 concerns. See NOTES.
-- [ ] **M2 — Verify deployment transitions and lazy-load recovery.** V1;
+- [x] **M2 — Verify deployment transitions and lazy-load recovery.** V1;
   complexity: medium; owner: maintainer/site owner; CLI impact: NONE.
   Build on the blog's existing error boundary and static-hosting guidance.
   Add a local two-build fixture covering fresh entry, an already-open tab after
@@ -80,10 +80,10 @@ Progress: **1/3 tasks completed (33%)**.
   pages without putting hosting policy inside Core. Document observed HTTP/MIME/
   cache failures, not assumed causes. Fixture success does not close the original
   hosted incident; that still needs an authorized authenticated browser check.
-  In progress: extracted the shared static fixture and added HTTP regressions
-  for asset 404/MIME, HTML revalidation, same-origin release switching, dynamic
-  route HTML, backend passthrough and encoded traversal. These small HTTP fixtures
-  are not the pending two-real-build browser rollout/retention/offline scenario.
+  Local verification: two real Vite builds on one origin; Chromium, Firefox,
+  WebKit and both mobile profiles passed all rollout scenarios. The HTTP
+  retention regression and the full Node suite passed (446 tests). The hosted
+  incident and exact-commit release CI remain separately open.
 - [ ] **M3 — Prove and preserve lightweight behavior.** V1;
   complexity: medium; owner: maintainer; CLI impact: NONE.
   Extend existing performance/build reports with a reproducible Minimal app

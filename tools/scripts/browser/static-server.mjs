@@ -3,21 +3,31 @@ import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
-/** Serves a directory (or current-release resolver) with an optional backend handler. */
-export async function createStaticServer(root, requestHandler = null) {
+/** Serves a release, optionally retaining hashed assets from the previous build. */
+export async function createStaticServer(root, requestHandler = null, previousAssetsRoot = () => null) {
   const server = createServer(async (request, response) => {
     try {
       if (requestHandler && await requestHandler(request, response)) return;
 
       const url = new URL(request.url || "/", "http://127.0.0.1");
       const directory = typeof root === "function" ? root() : root;
-      const file = await resolveStaticFile(directory, url.pathname);
+      let servedFrom = directory;
+      let file;
+      try {
+        file = await resolveStaticFile(directory, url.pathname);
+      } catch (error) {
+        if (!url.pathname.startsWith("/assets/")) throw error;
+        servedFrom = previousAssetsRoot();
+        if (!servedFrom) throw error;
+        file = await resolveStaticFile(servedFrom, url.pathname);
+        if (!file.startsWith(`${resolve(servedFrom, "assets")}${sep}`)) throw error;
+      }
       const source = await readFile(file);
 
       response.writeHead(200, {
         "content-type": getContentType(file),
         "cache-control": extname(file) === ".html" ? "no-cache"
-          : file.startsWith(`${resolve(directory, "assets")}${sep}`)
+          : file.startsWith(`${resolve(servedFrom, "assets")}${sep}`)
             ? "public, max-age=31536000, immutable" : "no-store"
       });
       response.end(source);

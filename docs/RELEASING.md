@@ -1,5 +1,19 @@
 # VeloDom Release Policy
 
+## Local deployment-transition check
+
+After `npm run build`, `npm run browser:check` also builds a small consumer
+twice in temporary directories and switches them on one local origin. It uses
+the showcase's actual error-boundary policy. The check verifies direct article
+SEO HTML, revalidation headers, retained immutable JavaScript, same-page hash
+navigation, and a missing chunk returning plain-text 404 rather than SPA HTML.
+It checks one automatic reload per tab in the retry window and the manual
+fallback when offline or when session storage is denied.
+
+For production, keep previous hashed assets through a rollout and revalidate
+HTML. The local fixture does not test a deployed CDN or close a hosted incident;
+verify fresh and already-open tabs against the actual deployment separately.
+
 VeloDom follows Semantic Versioning for the public package entry points:
 
 - `velodom`

@@ -1,0 +1,10 @@
+<template>
+  <main>
+    <h1 vd-text="title"></h1>
+    <a href="/posts/welcome#details" vd-nav>Open rollout article</a>
+  </main>
+</template>
+
+<script>
+export const state = { title: "Rollout home " + __ROLLOUT_RELEASE__ };
+</script>

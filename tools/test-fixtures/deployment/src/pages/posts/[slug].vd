@@ -1,0 +1,35 @@
+<template>
+  <main>
+    <h1 vd-text="title"></h1>
+    <p vd-text="slug"></p>
+    <button vd-on:click="increment()" vd-text="count"></button>
+    <a href="/posts/welcome#more" vd-nav>Jump to more</a>
+    <section id="details"><h2>Rollout details</h2></section>
+    <section id="more"><h2>More details</h2></section>
+  </main>
+</template>
+
+<script>
+export const state = { title: "Rollout article " + __ROLLOUT_RELEASE__, slug: "", count: 0 };
+
+export function init({ state, ctx }) {
+  state.slug = ctx.route.params.slug;
+  state.increment = () => { state.count += 1; };
+}
+</script>
+
+<config>
+export default {
+  seo: {
+    title: "Rollout article",
+    description: "A dynamic rollout fixture.",
+    entries: [{
+      path: "/posts/welcome",
+      title: "Welcome rollout article",
+      description: "A route-specific rollout fixture.",
+      canonical: "/posts/welcome",
+      summary: { heading: "Welcome static article", text: "Rendered before JavaScript." }
+    }]
+  }
+};
+</config>

@@ -29,6 +29,7 @@ import { createStoreBackendFixture } from "../../../examples/velodom-store/serve
 import { handleStoreBackendNodeRequest } from "../../../examples/velodom-store/server/node-backend.js";
 import { formatBrowserFailureAnnotations } from "./ci-annotations.mjs";
 import { createStaticServer } from "./static-server.mjs";
+import { assertDeploymentRollout, withDeploymentBuilds } from "./deployment-rollout.mjs";
 
 const projectRoot = resolve(
   fileURLToPath(new URL("../../..", import.meta.url))
@@ -65,14 +66,17 @@ const results = [];
 try {
   await assertStaticSeo(server.origin, storeServer.origin);
 
-  for (const target of selectedTargets) {
-    storeBackend.reset();
-    results.push(await runBrowserTarget(
-      target,
-      server.origin,
-      storeServer.origin
-    ));
-  }
+  await withDeploymentBuilds(projectRoot, async releases => {
+    for (const target of selectedTargets) {
+      storeBackend.reset();
+      results.push(await runBrowserTarget(
+        target,
+        server.origin,
+        storeServer.origin,
+        releases
+      ));
+    }
+  });
 
   printBrowserSummary(results);
 
@@ -196,7 +200,7 @@ function getSelectedTargets(registry) {
   return requested.map(name => registry[name]);
 }
 
-async function runBrowserTarget(target, origin, storeOrigin) {
+async function runBrowserTarget(target, origin, storeOrigin, releases) {
   let browser;
 
   try {
@@ -227,6 +231,7 @@ async function runBrowserTarget(target, origin, storeOrigin) {
 
   try {
     await assertNoJavaScriptSeo(browser, target, origin);
+    await assertDeploymentRollout(browser, target.contextOptions, releases);
     await assertInteractiveSmoke(browser, target, origin);
     await assertStorefrontSmoke(browser, target, storeOrigin);
 

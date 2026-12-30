@@ -22,6 +22,10 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Added two real Vite builds to the existing browser gate to verify deployment
+  transitions, old asset retention, route SEO, and the showcase's automatic and
+  manual recovery. No package runtime or CLI changes.
+
 - Fixed late initial scroll reset after asynchronous mounting. Initial URLs
   without hashes preserve existing scroll; subsequent navigation, history and
   hash targeting keep their behavior. Added lifecycle regressions and synchronized

@@ -85,6 +85,13 @@ Keep previous hashed assets through rollouts and revalidate HTML. Verify both
 fresh direct entry and navigation from an already-open tab. Do not overwrite
 generated route-specific SEO HTML with the home page while preparing hosting.
 
+The deployment browser fixture builds a minimal consumer with the public Vite
+adapter and imports the showcase recovery policy directly. Old modules are
+tested in a tab that has not loaded the article yet. Independent contexts
+exercise retention, missing hashed asset (404 with plain-text MIME), offline
+mode and denied session storage; the second stale navigation in one tab must
+offer manual recovery. It does not substitute for checking the hosted incident.
+
 ## Browser release evidence
 
 M1 local disposition (2026-12-29): source baseline `8a16e99`, Node 24.12.0,
