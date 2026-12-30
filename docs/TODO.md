@@ -26,8 +26,8 @@ When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next local task: **M3**, measure the Minimal starter's runtime weight and
-navigation cleanup. Keep the historical Store report under release monitoring
+Next local task: **DX1**, align the beginner path across the generated starter,
+Quick Start and CLI help. Keep the historical Store report under release monitoring
 and the hosted incident separately open.
 
 ## V1 local baseline
@@ -44,7 +44,7 @@ This measures source implementation, not release approval or ecosystem maturity.
 
 ## P0 — V1 reliability and measurable runtime weight
 
-Progress: **2/3 tasks completed (67%)**.
+Progress: **3/3 tasks completed (100%)**.
 
 - [x] **M1 — Close reproducible browser regressions.** V1; complexity: medium;
   owner: maintainer; CLI impact: NONE.
@@ -84,7 +84,7 @@ Progress: **2/3 tasks completed (67%)**.
   WebKit and both mobile profiles passed all rollout scenarios. The HTTP
   retention regression and the full Node suite passed (446 tests). The hosted
   incident and exact-commit release CI remain separately open.
-- [ ] **M3 — Prove and preserve lightweight behavior.** V1;
+- [x] **M3 — Prove and preserve lightweight behavior.** V1;
   complexity: medium; owner: maintainer; CLI impact: NONE.
   Extend existing performance/build reports with a reproducible Minimal app
   baseline, separately measuring framework code, application content, initial
@@ -95,6 +95,10 @@ Progress: **2/3 tasks completed (67%)**.
   Done when repeatable measurements and agreed ceilings are recorded, and any
   chosen optimization passes dependent tests. Do not raise ceilings merely to
   pass, create another benchmark command, or claim superiority from unlike apps.
+  Verified: the packed consumer audit reports and enforces a reproducible
+  pristine Minimal baseline. The 25-round-trip cleanup regression and existing
+  showcase ceilings pass. See NOTES for byte counts, artifact fingerprint and
+  attribution limits. No speculative runtime split was made.
 
 ## P1 — V1 beginner experience using the existing framework
 

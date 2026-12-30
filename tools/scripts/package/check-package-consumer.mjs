@@ -16,7 +16,6 @@ import {
   readFile,
   readdir,
   rm,
-  stat,
   symlink,
   writeFile
 } from "node:fs/promises";
@@ -31,6 +30,7 @@ import {
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
 import { Window } from "happy-dom";
+import { measureBuildChunks, readJavaScriptPayloads } from "../performance/build-chunk-stats.mjs";
 
 const workspaceRoot = resolve(
   fileURLToPath(new URL("../../..", import.meta.url))
@@ -257,9 +257,6 @@ try {
       cwd: temporaryRoot
     });
 
-    if (starterCase.name === "minimal-javascript") {
-      await applyBeginnerJourney(starterRoot, installedPackageRoot);
-    }
 
     const starterSource = await readProjectText(starterRoot);
 
@@ -298,14 +295,12 @@ try {
       ], { cwd: starterRoot });
     }
 
-    await run(process.execPath, [
-      join(workspaceRoot, "node_modules", "vite", "bin", "vite.js"),
-      "build"
-    ], {
-      cwd: starterRoot
-    });
+    await buildStarter(starterRoot);
     await access(join(starterRoot, "dist", "index.html"));
     if (starterCase.name === "minimal-javascript") {
+      await reportMinimalBaseline(starterRoot);
+      await applyBeginnerJourney(starterRoot, installedPackageRoot);
+      await buildStarter(starterRoot);
       await assertBeginnerProductionOutput(starterRoot);
     }
     const buildStats = await readStarterBuildStats(starterRoot);
@@ -727,16 +722,37 @@ async function readJavaScriptAssets(directory) {
 }
 
 async function readStarterBuildStats(starterRoot) {
-  const assetsRoot = join(starterRoot, "dist", "assets");
-  const files = await readdir(assetsRoot, { withFileTypes: true });
-  const sizes = await Promise.all(files
-    .filter(entry => entry.isFile() && entry.name.endsWith(".js"))
-    .map(async entry => (await stat(join(assetsRoot, entry.name))).size));
+  const sizes = (await readJavaScriptPayloads(join(starterRoot, "dist"))).map(item => item.source.length);
 
   return {
     largestJavaScriptBytes: Math.max(0, ...sizes),
     totalJavaScriptBytes: sizes.reduce((total, size) => total + size, 0)
   };
+}
+
+function buildStarter(starterRoot) {
+  return run(process.execPath, [
+    join(workspaceRoot, "node_modules", "vite", "bin", "vite.js"), "build"
+  ], { cwd: starterRoot });
+}
+
+async function reportMinimalBaseline(starterRoot) {
+  const dist = join(starterRoot, "dist");
+  const { chunks } = JSON.parse(await readFile(join(dist, "velodom-build-meta.json"), "utf8"));
+  const report = measureBuildChunks(chunks, await readJavaScriptPayloads(dist));
+  if (!report.initial.rendered.framework || !report.deferred.rendered.application) {
+    throw new Error("Minimal build attribution did not identify framework and deferred application modules");
+  }
+  console.log("Pristine Minimal JavaScript baseline", process.version, process.platform, process.arch);
+  console.log(JSON.stringify(report, null, 2));
+  for (const [label, bytes, ceiling] of [
+    ["entry graph", report.initial.bytes, 120 * 1024],
+    ["all JS", report.initial.bytes + report.deferred.bytes, 140 * 1024],
+    ["entry graph gzip", report.initial.gzipBytes, 41 * 1024],
+    ["all JS gzip", report.initial.gzipBytes + report.deferred.gzipBytes, 50 * 1024]
+  ]) {
+    if (bytes > ceiling) throw new Error("Minimal " + label + " exceeds " + ceiling + " bytes: " + bytes);
+  }
 }
 
 function formatKilobytes(bytes) {

@@ -119,7 +119,10 @@ process real payments. Lab is optional and development-only.
 - Current verification (2026-12-30): 445 Node tests, static checks, build/package
   gates and all nine browser runs passed, including three consecutive Firefox
   and WebKit runs (M1). M2 added a retention regression (446 Node tests total)
-  and passed all five local browser profiles. P0 is 2/3 (67%); M3 is next.
+  and passed all five local browser profiles.
+  M3 added a [pristine Minimal baseline](docs/NOTES.md#minimal-build-baseline-m3)
+  to the packed consumer report and a 25-round-trip navigation cleanup test.
+  The full build and performance gates passed; P0 is 3/3 (100%). DX1 is next.
   Store monitoring, hosted-incident verification and exact-commit CI remain open.
 - Consolidated current status and TODO; moved historical evidence out of active
   instructions instead of treating old CI runs as approval for this commit.
@@ -178,7 +181,7 @@ These results are local evidence, not publication approval or a new CI result.
 
 The reordered [TODO](docs/TODO.md) prioritizes browser regressions and deployment
 transitions, measured runtime weight, one small beginner path, independent user
-testing, and a backend-connected pilot. Continue with M3; reuse existing tools and
+testing, and a backend-connected pilot. Continue with DX1; reuse existing tools and
 examples instead of adding parallel systems. Each task records its owner,
 acceptance criteria, complexity and CLI impact. Release gates remain separate;
 guide splitting and a Store/Admin starter are conditional V1.x work.

@@ -373,6 +373,45 @@ test("initial hash navigation still locates its section after async mounting", a
   }
 });
 
+test("repeated navigation releases each page listener and aborts its scope", async () => {
+  let active = 0;
+  let delivered = 0;
+  const scopes = [];
+  const router = createPageRouter(adapter({ modules: { home: async () => ({
+    init({ ctx }) {
+      active++;
+      scopes.push(ctx.signal);
+      const listener = () => { delivered++; };
+      window.addEventListener("fixture-page-event", listener);
+      ctx.onCleanup(() => {
+        window.removeEventListener("fixture-page-event", listener);
+        active--;
+      });
+    }
+  }) } }));
+  try {
+    await router.init();
+    for (let index = 0; index < 25; index++) {
+      assert.equal(active, 1);
+      window.dispatchEvent(new Event("fixture-page-event"));
+      assert.equal(delivered, index + 1);
+      await router.navigate("/fast");
+      assert.equal(active, 0);
+      assert.ok(scopes.at(-1).aborted);
+      window.dispatchEvent(new Event("fixture-page-event"));
+      assert.equal(delivered, index + 1);
+      await router.navigate("/");
+    }
+  } finally {
+    await router.destroy();
+  }
+  assert.equal(active, 0);
+  assert.equal(scopes.length, 26);
+  assert.ok(scopes.every(signal => signal.aborted));
+  window.dispatchEvent(new Event("fixture-page-event"));
+  assert.equal(delivered, 25);
+});
+
 function adapter(overrides = {}) {
   return { pages: {
     ...overrides,

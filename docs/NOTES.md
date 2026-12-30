@@ -196,6 +196,41 @@ The subsequent strict local matrix passed Chromium, mobile Chromium, Firefox,
 WebKit and mobile WebKit. Keep the exact-commit CI requirement and historical
 Store investigation separate from this successful local run.
 
+## Minimal build baseline (M3)
+
+The packed-consumer check measures a pristine Minimal JavaScript starter before
+applying the separate beginner lesson. Reproduce with `npm run package:consumer`.
+Two independent builds agreed on Node 24.12.0, Vite 8.1.3, Windows x64:
+
+| JavaScript group | Emitted bytes | Sum of per-file gzip bytes | Framework / app / other rendered estimates |
+| --- | ---: | ---: | ---: |
+| HTML entry and transitive static imports | 119703 | 40066 | 215481 / 250 / 3408 |
+| Remaining emitted chunks | 17700 | 8566 | 32362 / 1122 / 0 |
+
+JS artifact SHA-256:
+`54001ed448274a4837f703d8e0b10cf87346da12f0f6040c27694cfbce583fc6`.
+It hashes sorted asset names and byte lengths followed by each file's bytes.
+Rendered estimates are bundler metadata, not additive shares of minified or
+compressed bytes. Deferred means outside the static entry graph; the home
+route can still request some deferred chunks on first visit. Gzip is an
+estimate for separately compressed responses, not a network measurement.
+The pristine fixture ceilings are 120/140 KiB raw and 41/50 KiB gzip for
+entry/all JS. Existing showcase and edited-starter ceilings did not change.
+
+Showcase baseline: 128.7/130 KiB initial and 262.5/264 KiB total. The largest
+initial asset is the app entry (68071 bytes; router, mount and Vite adapter
+among its largest modules). Request routing is also static (28843 bytes;
+runtime configuration imports it). The largest deferred asset is the features
+lesson (47600 bytes of compiled application HTML). No runtime optimization
+was justified in this measurement change: splitting request setup needs a
+separate before/after check of boot, plugin and navigation semantics, and
+splitting the lesson is conditional on usability evidence. Before/after
+Minimal artifact and showcase budgets stayed unchanged.
+
+Lifecycle regression: 25 round trips delivered one event per active owner,
+zero per departed owner, and left no page listener or non-aborted home scope
+after router destruction. This is an ownership check, not a browser heap claim.
+
 ## Independent beginner study (unfilled)
 
 No independent participant results are recorded. Recruit 3–5 volunteers,

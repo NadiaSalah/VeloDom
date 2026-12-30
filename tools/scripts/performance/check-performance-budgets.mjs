@@ -6,6 +6,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
+import { initialChunkFiles } from "./build-chunk-stats.mjs";
 
 // The working directory also supports isolated build fixtures in regression tests.
 const workspaceRoot = process.cwd();
@@ -168,20 +169,7 @@ async function readInitialDistStats(stats) {
   try {
     const metadata = JSON.parse(await readFile(distMetadataFile, "utf8"));
     const chunks = Array.isArray(metadata?.chunks) ? metadata.chunks : [];
-    const byFile = new Map(chunks.map(chunk => [chunk.fileName, chunk]));
-    const initialFiles = new Set();
-    const visit = fileName => {
-      if (initialFiles.has(fileName)) return;
-      initialFiles.add(fileName);
-      const chunk = byFile.get(fileName);
-
-      if (!chunk || !Array.isArray(chunk.imports)) return;
-      chunk.imports.forEach(visit);
-    };
-
-    chunks.filter(chunk => chunk.isEntry === true).forEach(chunk => {
-      visit(chunk.fileName);
-    });
+    const initialFiles = initialChunkFiles(chunks);
 
     if (initialFiles.size === 0) return stats;
 

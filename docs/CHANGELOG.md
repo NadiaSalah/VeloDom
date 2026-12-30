@@ -22,6 +22,11 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Added a pristine Minimal JS baseline to the packed consumer audit: static
+  entry/deferred raw and gzip payloads, separate rendered-module attribution,
+  artifact fingerprint and fixture ceilings. Added repeated navigation cleanup
+  coverage without changing runtime or showcase budgets.
+
 - Added two real Vite builds to the existing browser gate to verify deployment
   transitions, old asset retention, route SEO, and the showcase's automatic and
   manual recovery. No package runtime or CLI changes.
