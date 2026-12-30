@@ -47,7 +47,7 @@ function createManifest(plan: ScaffoldPlan, velodomVersion: string) {
     velodom: `^${velodomVersion}`
   };
   const devDependencies: Record<string, string> = {
-    vite: "^8.1.3"
+    vite: "^8.3.7"
   };
 
   if (plan.lab) scripts.lab = "vd lab";

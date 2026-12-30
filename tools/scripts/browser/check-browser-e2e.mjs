@@ -530,7 +530,7 @@ async function assertStorefrontSmoke(browser, target, origin) {
       await waitForPageText(page, "Signed in as Casey Customer");
       await page.locator('a:has-text("Continue")').click();
       await waitForPageText(page, "No payment can occur here.");
-      await page.locator('button:has-text("Create mock order")').click();
+      await submitMockOrder(page);
       await waitForPageText(page, "No charge or payment provider was used.");
       await waitForPageText(page, "Payment status: not-charged");
 
@@ -833,6 +833,22 @@ async function assertStorefrontSmoke(browser, target, origin) {
     );
   } finally {
     await context.close();
+  }
+}
+
+/** Distinguishes a missed activation from a rejected or unrendered order. */
+async function submitMockOrder(page) {
+  const isOrder = request => request.method() === "POST"
+    && new URL(request.url()).pathname === "/__fixture-api/orders";
+  const button = page.getByRole("button", { name: "Create mock order" });
+  try {
+    const [response] = await Promise.all([
+      page.waitForResponse(response => isOrder(response.request())),
+      button.click()
+    ]);
+    if (!response.ok()) throw new Error("Mock order write returned HTTP " + response.status());
+  } catch (cause) {
+    throw new Error("Store checkout did not receive a successful mock order response: " + cause.message, { cause });
   }
 }
 

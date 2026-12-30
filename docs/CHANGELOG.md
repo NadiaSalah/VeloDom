@@ -22,6 +22,10 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Updated locked build/test dependencies and raised the Vite baseline for
+  generated projects. Added a mock order response assertion to the browser
+  gate to distinguish checkout activation/backend failures from rendering.
+
 - Fixed original-file coordinates for single-file CLI diagnostics. Added a
   stable malformed-template finding, precise literal navigation locations and
   text explanations with source positions.

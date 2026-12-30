@@ -194,6 +194,10 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   Local verification of `e1f67b7` passed install, 450 tests, build and packing;
   one Firefox checkout run failed, and the dependency audit needs remediation.
   See [candidate evidence](RELEASING.md#local-candidate-verification--2026-12-30).
+  Dependency remediation follow-up: the clean workspace install reported no
+  known findings. The checkout test now distinguishes the order HTTP response
+  from the success UI. Nine strict local runs passed after the update; the
+  original Firefox root cause and exact-commit CI remain open.
   Keep the intermittent Store administration form report under observation;
   do not close it solely because one retry passed.
 - [ ] **R2 — Registry and ownership check.** Immediately before an approved

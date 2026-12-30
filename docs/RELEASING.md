@@ -248,6 +248,21 @@ does not prove or perform registry publication.
 - Decision: keep R1 open. Address the dependency findings, diagnose Firefox
   checkout, then verify any replacement candidate at its own SHA.
 
+### Dependency follow-up
+
+The remediation uses an updated workspace lockfile, Vite `^8.3.7` in the
+scaffolder/reference manifests, and happy-dom `^21.0.4` for repository tests.
+The clean install resolved Vite 8.4.6, cross-spawn 7.1.2 and source-map-js 1.3.0
+and reported zero known findings, down from 16 in the recorded audit. This
+does not assert that previously installed consumer lockfiles are remediated.
+The checkout browser test now observes the mock POST response and still
+requires the success UI. After the update, all 450 tests, build/pack checks
+and all nine strict local browser runs passed, including three Firefox runs.
+Both full and production-only npm audits reported zero known findings.
+The prior Firefox failure was not reproduced; keep it under observation
+rather than treating the improved assertion as a root-cause fix. Exact-commit
+GitHub Actions verification remains open.
+
 ### Publication Policy
 
 - Do not publish or change the `latest` tag without explicit approval for

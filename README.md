@@ -110,6 +110,12 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+- Refreshed the build and test dependency lockfile after the local R1 audit.
+  Project generation and the reference apps now require Vite `^8.3.7`;
+  the clean install resolves Vite 8.4.6 and reports no known findings. The
+  browser checkout test now checks the mock order HTTP result before the UI.
+  All 450 tests, build/pack checks and nine strict local browser runs passed.
+
 - [Local R1 candidate verification](docs/RELEASING.md#local-candidate-verification--2026-12-30):
   `e1f67b7` passed install, 450 tests, build and packing. The browser matrix
   passed 8/9 runs; Firefox checkout and dependency findings need follow-up.

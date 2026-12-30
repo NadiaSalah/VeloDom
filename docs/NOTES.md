@@ -198,6 +198,12 @@ Store investigation separate from this successful local run.
 
 ## Minimal build baseline (M3)
 
+Dependency refresh comparison (Vite 8.4.6, same Node/OS as below): the
+pristine Minimal entry measured 118802 raw / 39596 gzip bytes and the remaining
+chunks 17393 raw / 8548 gzip bytes. JavaScript SHA-256:
+`0a4d9c9f706aa69614d7899fa782ffa9369694b9fd7824f88ca5797fdedfa0a6`.
+The original readings below are retained for comparison.
+
 The packed-consumer check measures a pristine Minimal JavaScript starter before
 applying the separate beginner lesson. Reproduce with `npm run package:consumer`.
 Two independent builds agreed on Node 24.12.0, Vite 8.1.3, Windows x64:
