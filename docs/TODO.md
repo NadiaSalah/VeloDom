@@ -26,8 +26,8 @@ When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next local task: **DX1**, align the beginner path across the generated starter,
-Quick Start and CLI help. Keep the historical Store report under release monitoring
+Next: **P1** needs 3–5 independent volunteers. Without them, continue locally
+with **DX2** on a reproducible diagnostic issue. Keep the historical Store report under release monitoring
 and the hosted incident separately open.
 
 ## V1 local baseline
@@ -102,9 +102,9 @@ Progress: **3/3 tasks completed (100%)**.
 
 ## P1 — V1 beginner experience using the existing framework
 
-Progress: **0/3 tasks completed (0%)**.
+Progress: **1/3 tasks completed (33%)**.
 
-- [ ] **DX1 — One small recommended learning path.** V1;
+- [x] **DX1 — One small recommended learning path.** V1;
   complexity: low–medium; owner: documentation/CLI maintainer;
   CLI impact: DEFAULT_INCLUDED for existing welcome/help copy, no new option.
   Refine the current Minimal starter and Quick Start rather than creating a
@@ -114,6 +114,9 @@ Progress: **0/3 tasks completed (0%)**.
   removing supported syntax. Done when the same copyable path works in JS and
   TS from a packed package, matches generated README/welcome content and the
   blog's first lesson, and distinguishes local pre-release from npm onboarding.
+  Verified: the packed Quick Start snippets built in both plain-CSS projects;
+  TypeScript passed strict checking after the folder-component scaffold fix.
+  Seven generated combinations passed. This is not independent learner evidence.
 - [ ] **P1 — Independent beginner study.** V1 validation;
   complexity: medium/external; owner: project owner and 3–5 volunteers;
   CLI impact: NONE.

@@ -3,8 +3,8 @@
 ## Recommended Beginner Journey
 
 Complete this path before choosing optional integrations. It deliberately uses
-the Minimal starter, Vanilla JavaScript, and ordinary CSS; TypeScript, Tailwind,
-folder/`.vd` alternatives, and additional tooling remain available afterward.
+the Minimal starter and ordinary CSS. Start with Vanilla JavaScript, or choose
+TypeScript for the same steps. Save Tailwind, `.vd`, and other additions for later.
 
 ### 1. Create the Project
 
@@ -30,6 +30,8 @@ npm run dev
 ```
 
 Use the filename printed by `npm pack` if the local package version changes.
+For TypeScript, replace `--javascript` with `--typescript` in either creation
+command and use `script.ts` below.
 The generated CLI prints a generic `npm install` hint, but before publication
 that would try to resolve `velodom` from the registry. Installing the local
 tarball replaces the generated dependency with a local file reference for
@@ -43,13 +45,14 @@ No leaves the project unchanged.
 
 ### 2. Edit the Home Page
 
-Replace the generated home files with this smallest interactive page. The HTML
-stays readable, while behavior remains in the nearby application-owned script.
+First, edit the heading in the generated home page and try its counter. Then
+replace only the HTML and script below to build that interaction yourself.
+Leave the existing route config, bootstrap and layout in place.
 
 ```html
 <!-- src/pages/home/index.html -->
 <main>
-  <h1>{{ title }}</h1>
+  <h1>My first VeloDom page</h1>
   <p aria-live="polite">Count: {{ count }}</p>
   <button type="button" vd-on:click="increment()">
     Add one
@@ -59,10 +62,7 @@ stays readable, while behavior remains in the nearby application-owned script.
 
 ```js
 // src/pages/home/script.js
-export const state = {
-  title: "My VeloDom site",
-  count: 0
-};
+export const state = { count: 0 };
 
 export function init({ state }) {
   state.increment = () => {
@@ -71,15 +71,19 @@ export function init({ state }) {
 }
 ```
 
-```js
-// src/pages/home/config.js
-export default {
-  path: "/",
-  seo: {
-    title: "Home",
-    description: "My first VeloDom page."
-  }
-};
+For TypeScript, keep the HTML and use this instead:
+
+```ts
+// src/pages/home/script.ts
+import type { PageScriptContext } from "velodom";
+
+export const state = { count: 0 };
+
+export function init({ state }: PageScriptContext<{ count: number; increment?: () => void }>) {
+  state.increment = () => {
+    state.count += 1;
+  };
+}
 ```
 
 ### 3. Add a Component
@@ -91,7 +95,8 @@ your application:
 npx vd create component welcome-note
 ```
 
-Render it from `src/pages/home/index.html`:
+Use `npx vd create component welcome-note --ts` for TypeScript.
+Render it inside `<main>` in `src/pages/home/index.html`:
 
 ```html
 <vd-component
@@ -100,7 +105,7 @@ Render it from `src/pages/home/index.html`:
 ></vd-component>
 ```
 
-Edit `src/components/welcome-note/index.html`, `script.js`, and `style.css` as
+Edit `src/components/welcome-note/index.html`, `script.js` (or `script.ts`), and `style.css` as
 ordinary application files. No framework-internal import is needed.
 
 ### 4. Use Ordinary CSS
@@ -132,9 +137,14 @@ same way.
 
 ## Continue When the First Journey Works
 
+When the page needs data, follow the [request example](SYNTAX_REFERENCE.md#requests).
+Keep the loading, error and empty states visible; no request is required for the
+counter or component above.
+
 ### Add Another Page
 
 For a quick orientation, run `npx vd help`. The interactive help includes the
+most common commands first, with advanced usage listed separately. It shows the
 large VeloDom CLI wordmark; use `--no-logo` in scripts or `--no-color` for plain
 terminal output. On narrow terminals the logo becomes a compact title.
 Use `npx vd create --help` (or `-h`) to inspect choices without generating files.

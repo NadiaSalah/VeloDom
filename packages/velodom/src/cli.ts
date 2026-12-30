@@ -191,11 +191,18 @@ interface ProjectGraph {
 const HELP = `VeloDom CLI
 
 Usage:
+  vd create [project-name] [project options]
+  vd init [project-name] [project options]
+  create-velodom [project-name] [project options]
+  vd create page <name> [--ts] [--single-file] [--demo <kind>] [--root <dir>]
+  vd create component <name> [--ts] [--single-file] [--root <dir>]
+  vd check [--json] [--root <dir>]
+  vd doctor [--json] [--root <dir>]
+
+Advanced usage:
   vd lab [--check] [--debug] [--root <dir>]
   vd inspect [--json] [--root <dir>]
   vd inspect routes|components|config|css|assets|build [--json] [--root <dir>]
-  vd doctor [--json] [--root <dir>]
-  vd check [--json] [--root <dir>]
   vd fix [--write] [--json] [--root <dir>]
   vd explain <file|topic> [--json] [--root <dir>]
   vd stats [--json] [--root <dir>]
@@ -214,16 +221,11 @@ Usage:
   vd preset apply <file> [--root <dir>]
   vd test [all|unit|browser|compiler|route|request|component|a11y] [--root <dir>]
   vd i18n extract|check [--json] [--root <dir>]
-  vd create [project-name] [project options]
-  vd init [project-name] [project options]
-  vd create page <name> [--ts] [--single-file] [--demo <kind>] [--root <dir>]
-  vd create component <name> [--ts] [--single-file] [--root <dir>]
   vd create api <name> [--root <dir>]
   vd create demo <name> [--root <dir>]
   vd create feature <name> [--blog] [--root <dir>]
   vd create middleware [--root <dir>]
   vd create plugin <name> [--root <dir>]
-  create-velodom [project-name] [project options]
 
 Project options:
   --template minimal|blog|empty
@@ -264,7 +266,7 @@ Examples:
   vd i18n check
   vd create feature articles --blog
   vd create my-site --recommended
-  npx create-velodom@latest my-site --template minimal --typescript
+  vd create component welcome-note
 `;
 
 const RESOURCE_TYPES = new Set([

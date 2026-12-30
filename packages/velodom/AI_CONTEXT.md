@@ -39,6 +39,8 @@ Minimal, Blog, and Empty with optional JS/TS, Tailwind, quality
 tools, routing examples, localization, an optional PWA build, tests, local Lab, Git, install, and
 server start.
 See `docs/QUICK_START.md` for the full pre-release command sequence.
+For a first project, follow its Minimal/plain-CSS lesson with JavaScript or
+TypeScript. Use `vd help` for everyday commands first and advanced options later.
 
 The generated project is user-owned. Never edit `node_modules/velodom`.
 Use `vd --version` to identify the installed framework. The application's own

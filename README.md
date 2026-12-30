@@ -110,6 +110,11 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+- The Minimal/plain-CSS beginner path now aligns the generated README, package
+  Quick Start, teaching site's first lesson and CLI help. The packed-consumer
+  audit copies the documented JS/TS snippets and builds both projects. The
+  TypeScript folder-component command now emits a typed lifecycle hook.
+
 - Roadmap execution has started: CI retains three independent Firefox and
   WebKit runs (not retries). The shared browser fixture now returns 404 for
   missing assets instead of the SPA shell, revalidates HTML and can switch
@@ -122,7 +127,9 @@ process real payments. Lab is optional and development-only.
   and passed all five local browser profiles.
   M3 added a [pristine Minimal baseline](docs/NOTES.md#minimal-build-baseline-m3)
   to the packed consumer report and a 25-round-trip navigation cleanup test.
-  The full build and performance gates passed; P0 is 3/3 (100%). DX1 is next.
+  The full build and performance gates passed; P0 is 3/3 (100%).
+  DX1 is locally complete. P1 requires independent learners; DX2 is the next
+  local implementation task if they are not available.
   Store monitoring, hosted-incident verification and exact-commit CI remain open.
 - Consolidated current status and TODO; moved historical evidence out of active
   instructions instead of treating old CI runs as approval for this commit.
@@ -181,7 +188,7 @@ These results are local evidence, not publication approval or a new CI result.
 
 The reordered [TODO](docs/TODO.md) prioritizes browser regressions and deployment
 transitions, measured runtime weight, one small beginner path, independent user
-testing, and a backend-connected pilot. Continue with DX1; reuse existing tools and
+testing, and a backend-connected pilot. Reuse existing tools and
 examples instead of adding parallel systems. Each task records its owner,
 acceptance criteria, complexity and CLI impact. Release gates remain separate;
 guide splitting and a Store/Admin starter are conditional V1.x work.

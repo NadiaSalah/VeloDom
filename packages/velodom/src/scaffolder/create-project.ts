@@ -252,8 +252,9 @@ This is the shortest path for the Minimal starter. Finish it before adding
 optional tooling or changing authoring modes.
 
 1. Keep \`${formatPackageScript(plan.packageManager, "dev")}\` running and edit the heading in
-   \`src/pages/home/index.html\`. The page already demonstrates interpolation,
-   a click event, and the nearby \`src/pages/home/script.${extension}\` state.
+   \`src/pages/home/index.html\`. Click the counter and watch interpolation update
+   from \`src/pages/home/script.${extension}\` without reloading. The package's
+   \`docs/QUICK_START.md\` shows how to rebuild this interaction from two files.
 2. Add one conventional folder component:
 
    \`\`\`bash

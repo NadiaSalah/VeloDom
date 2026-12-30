@@ -50,8 +50,8 @@
     <p class="eyebrow">New to VeloDom? Start here</p>
     <h2 id="first-feature" class="section-heading mt-3 scroll-mt-24">One page. Two files. One interaction.</h2>
     <p class="section-copy max-w-3xl">
-      Choose the Minimal JavaScript starter, keep its bootstrap and layout, then
-      replace these two files. Open the home route and press the button: the count
+      Choose Minimal with plain CSS. Edit its heading and try its counter, then
+      keep its bootstrap and layout and replace these two files. Press the button: the count
       changes without a page reload. You do not need to learn the entire API first.
     </p>
     <div class="mt-6 grid min-w-0 gap-5 lg:grid-cols-2">
@@ -78,9 +78,10 @@ export function init({ state }) {
     </div>
     <ol class="mt-6 grid gap-4 md:grid-cols-3">
       <li class="feature-card"><h3 class="font-bold">1. Make it work</h3><p class="mt-2 text-slate-600">HTML describes the page. State holds values. A script function handles the event.</p><a href="/playground#bindings" vd-nav class="mt-3 inline-block font-bold text-indigo-700">Try a live binding →</a></li>
-      <li class="feature-card"><h3 class="font-bold">2. Reuse when needed</h3><p class="mt-2 text-slate-600">Extract repeated UI into a component. Share navigation and a footer with a layout.</p><a href="/features#components" vd-nav class="mt-3 inline-block font-bold text-indigo-700">Learn composition →</a></li>
+      <li class="feature-card"><h3 class="font-bold">2. Reuse when needed</h3><p class="mt-2 text-slate-600">Run <code>npx vd create component welcome-note</code> and add it inside the page. Use <code>--ts</code> for TypeScript.</p><a href="/features#components" vd-nav class="mt-3 inline-block font-bold text-indigo-700">Learn composition →</a></li>
       <li class="feature-card"><h3 class="font-bold">3. Add real data</h3><p class="mt-2 text-slate-600">Introduce a request with loading, error, and empty states only when your page needs data.</p><a href="/features#requests" vd-nav class="mt-3 inline-block font-bold text-indigo-700">Learn requests →</a></li>
     </ol>
+    <p class="section-copy mt-4">Adjust <code>src/style.css</code>, then run <code>npm run build</code> and <code>npm run preview</code>. The package Quick Start has the typed script and local tarball instructions.</p>
     <div class="mt-6 rounded-3xl border border-indigo-100 bg-indigo-50 p-6 text-indigo-950">
       <h3 class="font-bold">This website is the teaching example, not the installed framework.</h3>
       <p class="mt-2 leading-7">Its source is <code>examples/velodom-blog</code>. The npm package contains the framework,

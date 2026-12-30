@@ -22,6 +22,11 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Aligned the Minimal JavaScript/TypeScript beginner path across packed docs,
+  generated README, CLI help and the showcase. Fixed the generated folder
+  component's implicit-any hook for `vd create component --ts`. The packed
+  consumer audit builds both copied lessons and type-checks the TypeScript one.
+
 - Added a pristine Minimal JS baseline to the packed consumer audit: static
   entry/deferred raw and gzip payloads, separate rendered-module attribution,
   artifact fingerprint and fixture ceilings. Added repeated navigation cleanup

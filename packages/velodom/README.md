@@ -170,7 +170,8 @@ middleware preserves cancellation and does not start another operation after
 abort. Forward the request signal to I/O. Cancellation cannot roll back an
 already accepted backend write; recover through status/idempotency and refetch.
 
-- [Quick Start](docs/QUICK_START.md) — verified setup and first edits.
+- [Quick Start](docs/QUICK_START.md) — the Minimal/plain-CSS lesson in JavaScript
+  or TypeScript, with separate registry and local-tarball setup.
 - [Syntax Reference](docs/SYNTAX_REFERENCE.md) — canonical public syntax.
 - [Feature Inventory](docs/FEATURE_INVENTORY.md) — implemented feature status.
 - [AI Guide](docs/AI_GUIDE.md) — rules for coding assistants.

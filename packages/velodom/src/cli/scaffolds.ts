@@ -179,7 +179,7 @@ async function createComponent(
   const scriptName = flags.has("ts") ? "script.ts" : "script.js";
 
   await writeNewFile(join(folder, "index.html"), createComponentHtmlTemplate());
-  await writeNewFile(join(folder, scriptName), createComponentScriptTemplate(name));
+  await writeNewFile(join(folder, scriptName), createComponentScriptTemplate(name, flags.has("ts")));
   await writeNewFile(join(folder, "style.css"), createStyleTemplate());
   context.stdout(`Created component ${relativePath(context.cwd, folder)}`);
 }
@@ -509,11 +509,13 @@ function createComponentHtmlTemplate() {
 }
 
 /** Creates the component script template. */
-function createComponentScriptTemplate(name: string) {
+function createComponentScriptTemplate(name: string, typed = false) {
   const title = titleFromName(name);
+  const context = typed ? ": ComponentScriptContext" : "";
 
   return [
-    "export function init({ state, props }) {",
+    ...(typed ? ['import type { ComponentScriptContext } from "velodom";', ""] : []),
+    `export function init({ state, props }${context}) {`,
     `  state.title = props.title || "${title}";`,
     "}",
     ""

@@ -68,6 +68,20 @@ test("help is side-effect free for create, init, and mutating commands", async (
   }
 });
 
+test("CLI help presents everyday creation before advanced usage without hiding commands", async () => {
+  const output = [];
+  assert.equal(await runVeloDomCli(["help", "--no-logo"], {
+    stdout: message => output.push(message), stderr: message => assert.fail(message)
+  }), 0);
+  const help = output.join("\n");
+  const [everyday, advanced] = help.split("Advanced usage:");
+  assert.match(everyday, /vd create component <name>/);
+  assert.match(everyday, /vd check/);
+  assert.match(advanced, /vd inspect/);
+  assert.match(advanced, /vd preset apply/);
+  assert.match(advanced, /Project options:/);
+});
+
 test("project creation accepts presentation flags without changing scaffold options", async () => {
   const root = await mkdtemp(join(tmpdir(), "velodom-display-"));
   try {

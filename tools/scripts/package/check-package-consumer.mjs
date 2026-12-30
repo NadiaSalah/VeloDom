@@ -202,6 +202,11 @@ try {
       name: "minimal-javascript"
     },
     {
+      args: ["--template", "minimal", "--typescript", "--css"],
+      name: "minimal-typescript-css",
+      typecheck: true
+    },
+    {
       args: ["--template", "minimal", "--typescript", "--tailwind"],
       name: "minimal-typescript-tailwind",
       typecheck: true
@@ -279,15 +284,6 @@ try {
 
     await linkStarterDependencies(starterRoot, installedPackageRoot);
 
-    if (starterCase.typecheck) {
-      await run(process.execPath, [
-        join(workspaceRoot, "node_modules", "typescript", "bin", "tsc"),
-        "--noEmit",
-        "--project",
-        join(starterRoot, "tsconfig.json")
-      ], { cwd: starterRoot });
-    }
-
     if (starterCase.testUnit) {
       await run(process.execPath, [
         "--test",
@@ -299,9 +295,19 @@ try {
     await access(join(starterRoot, "dist", "index.html"));
     if (starterCase.name === "minimal-javascript") {
       await reportMinimalBaseline(starterRoot);
-      await applyBeginnerJourney(starterRoot, installedPackageRoot);
+    }
+    if (["minimal-javascript", "minimal-typescript-css"].includes(starterCase.name)) {
+      await applyBeginnerJourney(starterRoot, installedPackageRoot, starterCase.typecheck ? "ts" : "js");
       await buildStarter(starterRoot);
       await assertBeginnerProductionOutput(starterRoot);
+    }
+    if (starterCase.typecheck) {
+      await run(process.execPath, [
+        join(workspaceRoot, "node_modules", "typescript", "bin", "tsc"),
+        "--noEmit",
+        "--project",
+        join(starterRoot, "tsconfig.json")
+      ], { cwd: starterRoot });
     }
     const buildStats = await readStarterBuildStats(starterRoot);
 
@@ -626,17 +632,18 @@ void payment;
   ], { cwd: projectRoot });
 }
 
-async function applyBeginnerJourney(starterRoot, installedPackageRoot) {
+async function applyBeginnerJourney(starterRoot, installedPackageRoot, extension) {
   await run(process.execPath, [
     join(installedPackageRoot, "bin", "vd.js"),
     "create",
     "component",
     "welcome-note",
+    ...(extension === "ts" ? ["--ts"] : []),
     "--root",
     starterRoot
   ], { cwd: starterRoot });
 
-  const lesson = await readBeginnerJourney();
+  const lesson = await readBeginnerJourney(installedPackageRoot, extension);
   const page = lesson.html.replace(
     "</main>",
     `  <vd-component
@@ -651,7 +658,7 @@ async function applyBeginnerJourney(starterRoot, installedPackageRoot) {
     `${page.trim()}\n`
   );
   await writeFile(
-    join(starterRoot, "src", "pages", "home", "script.js"),
+    join(starterRoot, "src", "pages", "home", "script." + extension),
     `${lesson.script.trim()}\n`
   );
 
@@ -664,7 +671,12 @@ async function applyBeginnerJourney(starterRoot, installedPackageRoot) {
   ));
 }
 
-async function readBeginnerJourney() {
+async function readBeginnerJourney(installedPackageRoot, extension) {
+  const guide = await readFile(join(installedPackageRoot, "docs", "QUICK_START.md"), "utf8");
+  const blocks = [...guide.matchAll(/^\x60{3}(?:html|js|ts)\r?\n([^\r\n]+)\r?\n([\s\S]*?)^\x60{3}$/gm)];
+  const snippet = path => blocks.find(([, header]) => header.includes(path))?.[2].replaceAll("\r\n", "\n").trim();
+  const html = snippet("src/pages/home/index.html");
+  const script = snippet("src/pages/home/script." + extension);
   const source = await readFile(join(
     workspaceRoot,
     "examples",
@@ -681,13 +693,14 @@ async function readBeginnerJourney() {
   )].map(node => node.textContent);
 
   await window.close();
-  if (snippets.length !== 2 || snippets.some(snippet => !snippet.trim())) {
-    throw new Error("The copy-to-project beginner lesson must contain HTML and script snippets");
+  if (!html || !script || snippets.length !== 2
+    || snippets[0].trim() !== html || snippets[1].trim() !== snippet("src/pages/home/script.js")) {
+    throw new Error("Packed Quick Start snippets and the teaching site's HTML/JS lesson must agree");
   }
 
   return {
-    html: snippets[0],
-    script: snippets[1]
+    html,
+    script
   };
 }
 

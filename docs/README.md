@@ -736,6 +736,9 @@ choose Minimal, Customize, JavaScript, and Plain CSS, or run
 `create-velodom my-app --template minimal --javascript --css --yes`. The shipped
 Quick Start and generated README then lead through one page, one component,
 ordinary CSS, build, and preview before presenting advanced alternatives.
+Choose TypeScript instead to follow the same path with the typed script and
+`vd create component welcome-note --ts`. General CLI help lists everyday
+commands before advanced usage without removing any options.
 
 ### Focused Page Demos
 
