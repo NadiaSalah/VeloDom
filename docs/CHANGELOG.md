@@ -22,6 +22,17 @@ application-only recovery does not change the public router contract.
 
 ### Roadmap prioritization
 
+- Fixed late initial scroll reset after asynchronous mounting. Initial URLs
+  without hashes preserve existing scroll; subsequent navigation, history and
+  hash targeting keep their behavior. Added lifecycle regressions and synchronized
+  the handbook, package syntax/AI context and blog routing lesson. Browser Store
+  failures now distinguish category clicks from Back/Forward transitions.
+- Reserved the blog navbar's layout space before its lazy component mounts;
+  a controlled browser regression verifies that content remains stationary.
+- Completed local M1 verification: 445 Node tests, build/consumer/package checks
+  and nine browser runs passed on 2026-12-30. P0 is 1/3; M2 is next. This does
+  not close historical Store monitoring, hosted incidents or release CI gates.
+
 - Started M1/M2 verification: retain three independent Firefox and WebKit CI
   runs, protect the policy with a regression assertion, and extract the local
   static fixture from the browser runner. Missing assets now return 404 instead

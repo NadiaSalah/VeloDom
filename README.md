@@ -115,9 +115,10 @@ process real payments. Lab is optional and development-only.
   missing assets instead of the SPA shell, revalidates HTML and can switch
   release directories. HTTP regression tests cover this preparation for M2;
   the full two-build browser rollout scenario is still pending.
-- Current verification: 443 Node tests and static checks pass. Three independent
-  Firefox and WebKit form/Store runs passed before fixture extraction, but the
-  later matrix exposed a Firefox Store category/history timeout; M1 remains open.
+- Current verification (2026-12-30): 445 Node tests, static checks, build/package
+  gates and all nine browser runs passed, including three consecutive Firefox
+  and WebKit runs. M1 is locally complete; P0 is 1/3 (33%). M2 is next. Historical
+  Store monitoring, hosted-incident verification and exact-commit CI remain open.
 - Consolidated current status and TODO; moved historical evidence out of active
   instructions instead of treating old CI runs as approval for this commit.
 - Unified the Node-only version reader for CLI and project creation.
@@ -136,6 +137,18 @@ limited to navigation recovery and the plugin-version lesson. Related tests,
 the browser gate, package AI guides, and repository docs were synchronized.
 
 ## Verification
+
+Current router maintenance: initial mounting without a hash now preserves scroll
+instead of resetting it after asynchronous components/hooks finish. This avoids
+moving a visible link during a click. Navigation, Back/Forward and initial hashes
+retain their scroll behavior. The router, lifecycle regressions, browser failure
+labels, package syntax/AI context, handbook and blog routing lesson were updated;
+temporary pointer probes were removed. CLI impact: NONE; no API/version change.
+The blog layout reserves space for its lazy navbar so mounting it does not shift
+interactive controls. A delayed-chunk browser regression reproduced the previous
+65px shift; the layout and CSS now share that reserved header boundary.
+Fresh build and browser verification passed; results and evidence boundaries are
+tracked in TODO and NOTES.
 
 ```bash
 npm run version:check
@@ -163,7 +176,7 @@ These results are local evidence, not publication approval or a new CI result.
 
 The reordered [TODO](docs/TODO.md) prioritizes browser regressions and deployment
 transitions, measured runtime weight, one small beginner path, independent user
-testing, and a backend-connected pilot. Start with M1; reuse existing tools and
+testing, and a backend-connected pilot. Continue with M2; reuse existing tools and
 examples instead of adding parallel systems. Each task records its owner,
 acceptance criteria, complexity and CLI impact. Release gates remain separate;
 guide splitting and a Store/Admin starter are conditional V1.x work.

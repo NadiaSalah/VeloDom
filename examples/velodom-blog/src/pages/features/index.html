@@ -199,6 +199,7 @@ state.openFeatured = () =&gt; {
       </div>
       <div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> functions run before the matched page's <code>beforeEnter</code>. They improve navigation UX; private data still requires server authorization.</div>
       <div class="callout"><strong>Same-page hashes:</strong> the router updates history, scrolls and focuses without remounting, then emits <code>hashchange</code> for route-aware UI.</div>
+      <p class="mt-4">Initial mounting without a hash preserves your scroll position, even when components finish loading later. Subsequent page changes reset to the top; Back/Forward restores saved positions. An initial hash URL still opens its matching section.</p>
     </section>
 
     <section id="requests" class="doc-section">

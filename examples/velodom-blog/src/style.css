@@ -24,8 +24,14 @@ pre {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
+.site-header-slot {
+  @apply sticky top-0 z-40;
+  /* Reserve the navbar and its border while the lazy component is loading. */
+  min-block-size: calc(4rem + 1px);
+}
+
 .site-nav {
-  @apply sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl;
+  @apply border-b border-slate-200/80 bg-white/85 backdrop-blur-xl;
 }
 
 .site-frame {

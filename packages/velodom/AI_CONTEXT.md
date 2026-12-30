@@ -87,6 +87,9 @@ helpers must not import page scripts; never import a server module into browser
 source. JS JSDoc and app-owned `.d.ts` contracts can support TS callers without
 duplicating the application. Types are not runtime input/response validation.
 Vite `base` handles assets, not automatic route/API path prefixes.
+Initial mounting without a hash preserves existing scroll; it does not reset an
+already interactive page when async mounting finishes. Hash targets and later
+navigation/Back/Forward retain their documented scroll behavior.
 
 For complex edits, compare an application-owned draft against its last saved
 record and compose existing `router.beforeEach` for links/Back; register a

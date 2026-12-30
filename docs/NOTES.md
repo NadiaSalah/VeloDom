@@ -99,9 +99,64 @@ failure assertion was relaxed. Remote CI has not been run for these changes.
 After the server extraction, a desktop matrix passed Chromium/WebKit but failed
 Firefox in `storefront`, waiting for category/history navigation while still at
 `/?category=workspace&sort=price-asc`. This is not proven to be the old submit
-issue or a Core defect. M1 remains open pending isolation of event readiness and
-the new fixture cache policy. All 443 Node tests and static checks passed; this
+issue. All 443 Node tests and static checks passed at that checkpoint; this
 does not turn the failed real-browser matrix into a pass.
+
+Follow-up isolated a late initial scroll reset. In Firefox, a category press
+reached the anchor but pointer-up/click could reach its surrounding DIV. A
+coordinate probe observed the original node still connected, while scroll
+changed; a scroll-call probe recorded Core's initial `scrollTo(0, 0)` at 226 ms
+with the viewport already at y=514, just before pointer-down at 228 ms. The
+Store's smooth scrolling amplified the asynchronous mount/interaction race.
+This is evidence for the initial navigation failure, not the older stale-value
+report, nor evidence that HTTP cache headers caused it.
+
+Core now preserves existing scroll on initial mounting without a hash. Normal
+navigation, Back/Forward and initial hash targeting remain unchanged. Two
+deterministic lifecycle tests cover delayed mounting and initial hashes;
+all 445 Node tests pass. Temporary pointer/scroll probes were removed, and
+Store browser failure labels distinguish link/back/forward operations. The
+three pre-fix diagnostic runs passed intermittently and are not post-fix proof.
+Fresh build and package-content gates passed, including all six JS/TS starter
+combinations and installed Blog/Store consumers. The first sandboxed build was
+blocked by Windows junction permissions; the authorized rerun passed. CLI impact: NONE;
+no exports, signatures, directives, starter options or version changed. Existing
+templates inherit the runtime fix; the package syntax/AI context, handbook and
+blog routing lesson teach the same behavior.
+
+The first post-router-fix nine-run matrix passed Chromium/mobile Chromium, one
+Firefox, three WebKit and mobile WebKit, but two Firefox runs failed in the
+Playground. A controlled delayed-navigation-chunk regression then reproduced a
+separate 65px layout shift while the page button was already interactive. The
+blog's default layout now reserves its navbar's space and owns its sticky shell;
+this application CSS is not part of Core. The regression clicks the live binding
+while the navbar is held, then checks the main content position after release.
+No sleeps, retries, timeout increases or disabled animations were introduced.
+Temporary pointer diagnostics were removed.
+
+Final local matrix (2026-12-30) passed all nine independent runs:
+`chromium,mobile-chromium,firefox,firefox,firefox,webkit,webkit,webkit,mobile-webkit`.
+It includes the delayed-navbar regression, unchanged Playground assertions,
+Store writes/fresh reads, history, hashes, native forms and static SEO. All six
+generated starter cases and installed Blog/Store consumers passed again after
+the layout change. M1's local criteria are complete; the historical stale-write
+report remains unreproduced/open for R1 monitoring. No remote CI or hosted-site
+verification is implied. M2 remains the next local task.
+
+Final blog fingerprint: 54 files,
+`548231dccf4b652ed30e21ae6e8611bd8f7661cb77cd195b9e9b70590175c593`.
+The Store artifact below is unchanged by the blog-only layout fix.
+
+Router-only artifact fingerprints, superseded by the navbar layout rebuild
+(SHA-256 of each sorted relative filename followed
+by its file bytes, recursively; Node 24.12.0, Windows x64):
+
+- Blog: 54 files, `5ad295efce06c6e619272d16605be1e93613efacb2c5e76d84dab613e0f47834`.
+- Store: 67 files, `feaafc27ab5775c8d06d822736f50b4f1d3bc56b382297587774333e328abff6`.
+
+Package dry-run: velodom 338 files / 692.0 KiB packed; create-velodom 4 files /
+1.9 KiB packed. All current performance ceilings passed without increases.
+These are local artifacts, not registry releases or exact-commit CI evidence.
 
 The local browser fixture is shared in `tools/scripts/browser/static-server.mjs`.
 Missing assets must return 404, never a 200 HTML SPA fallback; otherwise module

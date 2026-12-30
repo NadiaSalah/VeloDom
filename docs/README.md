@@ -1520,7 +1520,11 @@ Routes may include hash fragments:
 After navigation, VeloDom scrolls to the matching `id` or named anchor when it
 exists. Browser scroll restoration is managed manually so back/forward
 navigation restores the previous scroll position. `ctx.route.hash` exposes the
-current fragment without the leading `#`. When only the hash changes on the
+current fragment without the leading `#`. Initial mounting without a hash
+preserves the current scroll position: finishing an asynchronous component or
+`mounted()` hook must not pull an already interactive page back to the top.
+Later route changes still reset to the top, and Back/Forward restores saved
+positions. When only the hash changes on the
 current path and query, VeloDom updates browser history and scrolls directly
 without remounting the current page or rerunning route guards. Since intercepted
 `history.pushState()`

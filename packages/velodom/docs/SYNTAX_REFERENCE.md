@@ -297,7 +297,10 @@ for older split component/request paths; prefer a complete slash/dot name.
 ```
 
 Only app-relative paths are router targets. Same-path hash navigation updates
-history and scrolls without remounting. Route context exposes:
+history and scrolls without remounting. Initial mounting without a hash preserves
+existing scroll, including scrolling before async mounting finishes. Subsequent
+route changes reset to the top; Back/Forward restores saved positions. Initial
+hash URLs still scroll to their target. Route context exposes:
 
 Core fences late results from cancelled resource/data/style/init/mounted/error
 fallback work. Forward `ctx.signal` in async page/component hooks and check it

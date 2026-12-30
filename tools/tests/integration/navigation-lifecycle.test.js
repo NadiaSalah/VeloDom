@@ -336,6 +336,43 @@ test("a failed page destroy still releases lifecycle callbacks and permits recov
   await router.destroy();
 });
 
+test("initial async mounting preserves scroll while later navigation still resets it", async t => {
+  const mounted = deferred();
+  const started = deferred();
+  const scrollTo = t.mock.method(window, "scrollTo", () => {});
+  const router = createPageRouter(adapter({ modules: { home: async () => ({
+    mounted() { started.resolve(); return mounted.promise; }
+  }) } }));
+  try {
+    const pending = router.init();
+    await started.promise;
+    assert.equal(document.querySelector("h1")?.textContent, "Home");
+    // The visible page is interactive before the asynchronous hook settles.
+    window.scrollTo(0, 514);
+    mounted.resolve();
+    await pending;
+    assert.deepEqual(scrollTo.mock.calls.map(call => call.arguments), [[0, 514]]);
+    await router.navigate("/fast");
+    assert.deepEqual(scrollTo.mock.calls.at(-1).arguments, [0, 0]);
+  } finally {
+    mounted.resolve();
+    await router.destroy();
+  }
+});
+
+test("initial hash navigation still locates its section after async mounting", async t => {
+  history.replaceState({}, "", "/#section");
+  const targets = [];
+  t.mock.method(Element.prototype, "scrollIntoView", function () { targets.push(this.id); });
+  const router = createPageRouter(adapter());
+  try {
+    await router.init();
+    assert.deepEqual(targets, ["section"]);
+  } finally {
+    await router.destroy();
+  }
+});
+
 function adapter(overrides = {}) {
   return { pages: {
     ...overrides,

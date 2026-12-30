@@ -1219,6 +1219,10 @@ function restoreScrollPosition(
   positions: Map<string, ScrollPosition>,
   historyMode: string
 ): void {
+  // Initial mounting can finish after the visible page has already been scrolled
+  // or focused. Do not move an interaction target underneath the user's pointer.
+  if (!historyMode && !route.hash) return;
+
   if (route.hash && scrollToHashTarget(route.hash)) {
     return;
   }

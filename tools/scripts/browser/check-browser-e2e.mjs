@@ -341,6 +341,14 @@ async function assertInteractiveSmoke(browser, target, origin) {
     await context.close();
   }
 
+  const layoutContext = await browser.newContext(target.contextOptions);
+  try {
+    await runInteractiveStep(layoutContext, target, "lazy-navigation-layout", async page => {
+      await assertLazyNavigationLayout(page, origin);
+    });
+  } finally {
+    await layoutContext.close();
+  }
   await assertCompactDesktopNavigation(browser, target, origin);
 }
 
@@ -461,6 +469,15 @@ async function assertStoreBrowserBoundary(root) {
   }
 }
 
+/** Keeps a failed link distinct from a failed back/forward transition. */
+async function waitForStoreCategory(page, category, action) {
+  try {
+    await page.waitForURL(url => url.searchParams.get("category") === category);
+  } catch (error) {
+    throw new Error(`Store ${action} did not reach category ${category}: ${error.message}`, { cause: error });
+  }
+}
+
 async function assertStorefrontSmoke(browser, target, origin) {
   const context = await browser.newContext(target.contextOptions);
 
@@ -477,13 +494,13 @@ async function assertStorefrontSmoke(browser, target, origin) {
       });
 
       await page.locator('a.category-link:has-text("Carry")').click();
-      await page.waitForURL(url => url.searchParams.get("category") === "carry");
+      await waitForStoreCategory(page, "carry", "category link");
       await waitForPageText(page, "Canvas day pack");
       await page.goBack();
-      await page.waitForURL(url => url.searchParams.get("category") === "workspace");
+      await waitForStoreCategory(page, "workspace", "history back");
       await waitForPageText(page, "Focus dial timer");
       await page.goForward();
-      await page.waitForURL(url => url.searchParams.get("category") === "carry");
+      await waitForStoreCategory(page, "carry", "history forward");
       await waitForPageText(page, "Canvas day pack");
 
       await page.goto(`${origin}/products/aurora-lamp`);
@@ -918,6 +935,39 @@ async function waitForFormStep(page, step) {
   await page.waitForFunction(expected => (
     document.querySelector('p[aria-live="polite"]')?.textContent?.includes(expected)
   ), `Step ${step} of 3`);
+}
+
+/** Holds the lazy header while exercising a real button below its reserved space. */
+async function assertLazyNavigationLayout(page, origin) {
+  let release;
+  let intercepted = false;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route("**/assets/nav-*.js", async route => {
+    intercepted = true;
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto(`${origin}/playground`, { waitUntil: "commit" });
+    await page.waitForFunction(() => (
+      document.querySelector('[data-demo-action="binding-toggle"]')?.getAttribute("aria-pressed") === "false"
+    ));
+    const top = await page.locator("main").evaluate(node => node.getBoundingClientRect().top + scrollY);
+    await page.locator('[data-demo-action="binding-toggle"]').click();
+    await page.waitForFunction(() => (
+      document.querySelector('[data-demo-action="binding-toggle"]')?.getAttribute("aria-pressed") === "true"
+    ));
+    release();
+    await page.locator(".site-nav").waitFor();
+    if (!intercepted) throw new Error("Lazy navigation chunk was not intercepted; update the fixture matcher.");
+    const mountedTop = await page.locator("main").evaluate(node => node.getBoundingClientRect().top + scrollY);
+    if (Math.abs(mountedTop - top) > 1) {
+      throw new Error(`Lazy navigation moved interactive content by ${mountedTop - top}px.`);
+    }
+  } finally {
+    release();
+    await page.unrouteAll({ behavior: "wait" });
+  }
 }
 
 async function assertRequestExamples(page, origin) {

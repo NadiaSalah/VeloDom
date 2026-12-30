@@ -26,9 +26,9 @@ When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next local task: **M1**, isolate the Firefox Store category/history navigation
-timeout observed after extracting the static server, then resume M2's two-real-build
-browser rollout fixture. Keep the hosted incident separately open.
+Next local task: **M2**, resume the two-real-build browser rollout fixture.
+M1's local regression/disposition criteria passed; keep the historical Store
+report under release monitoring and the hosted incident separately open.
 
 ## V1 local baseline
 
@@ -44,9 +44,9 @@ This measures source implementation, not release approval or ecosystem maturity.
 
 ## P0 — V1 reliability and measurable runtime weight
 
-Progress: **0/3 tasks completed (0%)**.
+Progress: **1/3 tasks completed (33%)**.
 
-- [ ] **M1 — Close reproducible browser regressions.** V1; complexity: medium;
+- [x] **M1 — Close reproducible browser regressions.** V1; complexity: medium;
   owner: maintainer; CLI impact: NONE.
   Extend the existing browser gate, not a second harness. Investigate the Store
   administration stale-value report and Firefox input-delivery observation with
@@ -61,10 +61,15 @@ Progress: **0/3 tasks completed (0%)**.
   handling and fresh post-write reads. CI retains the same repetition policy,
   protected by a contract test. The Store report remains unreproduced/open;
   no speculative Core fix or root-cause claim. See NOTES for evidence boundaries.
-  Still open: the subsequent extracted-server matrix passed Chromium/WebKit but
-  Firefox timed out in Store category/history navigation at the workspace URL.
-  Isolate event readiness versus hosting/cache behavior before closing this task;
-  earlier passes do not override this newer failure.
+  Follow-up: pointer/scroll tracing isolated a late initial scroll reset after
+  async mounting; Core now preserves initial no-hash scroll. Two lifecycle
+  regressions, 445 Node tests, the full build/consumer matrix and pack content
+  gates pass. A delayed-chunk regression also reproduced the blog navbar's 65px
+  layout shift; the application layout now reserves that space. On 2026-12-30,
+  the fresh nine-run matrix passed Chromium/mobile Chromium, three consecutive
+  Firefox, three consecutive WebKit and mobile WebKit, including the new layout
+  regression. Local M1 criteria are met; exact-commit CI and the unresolved
+  historical stale-write report remain separate R1 concerns. See NOTES.
 - [ ] **M2 — Verify deployment transitions and lazy-load recovery.** V1;
   complexity: medium; owner: maintainer/site owner; CLI impact: NONE.
   Build on the blog's existing error boundary and static-hosting guidance.
