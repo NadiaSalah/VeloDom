@@ -179,7 +179,10 @@ The workspace-targeted `lab` command opens the optional local read-only VeloDom 
 same application runs through Vite. The normal `dev` and production `build`
 paths remain free of Lab bootstrap code.
 
-When adding a lesson, update the page/lesson map, keep the example source
-literal-safe with `vd-pre`, and add or update browser coverage for direct route
-and hash navigation. Keep framework behavior changes in `packages/velodom` and
-document public contract changes in `docs/README.md`.
+The Features and Reference pages render the package's
+[lessons](../../packages/velodom/docs/LESSONS.md) at build time. Edit those
+Markdown files rather than duplicating text in the page shells. Run
+`npm run docs:sync` and `npm run docs:check` from the repository root.
+The Vite integration reloads changed lessons during development and keeps code
+examples literal with `vd-pre`. Preserve section IDs for existing hash links.
+See the [authoring guide](../../packages/velodom/docs/lessons/README.md).

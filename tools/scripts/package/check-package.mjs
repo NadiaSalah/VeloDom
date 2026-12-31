@@ -212,6 +212,10 @@ for (const starter of ["minimal", "blog", "empty"]) {
 
 for (const file of [
   "AI_CONTEXT.md",
+  "docs/LESSONS.md",
+  "docs/lessons/README.md",
+  "docs/lessons/features/requests.md",
+  "docs/lessons/reference/cli.md",
   "docs/QUICK_START.md",
   "docs/SYNTAX_REFERENCE.md",
   "docs/FEATURE_INVENTORY.md",

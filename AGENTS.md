@@ -5,6 +5,17 @@ designing, generating, or refactoring a VeloDom application. It is the compact,
 machine-oriented package contract; [docs/README.md](docs/README.md) remains the
 complete repository handbook.
 
+## Educational documentation synchronization
+
+- Edit explanations and examples in `packages/velodom/docs/lessons/` once.
+  The teaching site's Features and Reference pages render those sources.
+- Run `npm run docs:sync` to regenerate `docs/LESSONS.md` in the package,
+  then `npm run docs:check`. Never hand-edit the generated index.
+- After a public change, update the affected lesson plus the specialized
+  syntax reference, inventory and AI contract where relevant. Keep TODO,
+  changelog and release evidence independent; sync does not invent explanations
+  or change source code. Verify the site build for lesson changes.
+
 ## Context and token budget
 
 - Start with requested files and direct dependencies. Use `rg` or `rg --files`

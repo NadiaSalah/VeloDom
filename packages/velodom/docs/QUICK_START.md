@@ -1,5 +1,13 @@
 # VeloDom Quick Start
 
+<!-- lessons:generated:start -->
+## Related educational lessons
+
+- [Start here](lessons/features/start.md) — New to the framework? Choose Minimal, JavaScript, and ordinary CSS first. Keep the generated bootstrap and layout, then follow the two-file homepage walkthrough. The full site you are reading lives in examples/velodom-blog; the…
+- [Pages and state](lessons/features/pages.md) — Folder mode is the default for a growing feature. The optional .vd format co-locates template, script, style, and config without replacing folders. Both use the same compiler and runtime contracts.
+- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
+<!-- lessons:generated:end -->
+
 ## Recommended Beginner Journey
 
 Complete this path before choosing optional integrations. It deliberately uses

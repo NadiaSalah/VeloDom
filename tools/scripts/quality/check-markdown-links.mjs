@@ -27,6 +27,10 @@ for (const file of files) {
   for (const match of source.matchAll(/\[[^\]\n]+\]\(([^)\s]+)(?:\s+[^)]*)?\)/g)) {
     const target = match[1];
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|<)/i.test(target)) continue;
+    // Site routes in packaged lessons are checked by sync-lessons, not as
+    // filesystem paths (the package can be installed without the site).
+    if (file.replaceAll("\\", "/").startsWith("packages/velodom/docs/lessons/") &&
+        target.startsWith("/")) continue;
     const [path, fragment] = target.split("#");
     let destination;
     try {

@@ -1,0 +1,32 @@
+---
+page: reference
+id: requests
+label: "Requests and auth"
+order: 3
+eyebrow: "03 · data boundary"
+---
+
+## Requests, middleware, and auth share one policy engine.
+
+
+<!-- code-meta: {"title":"advanced request API","label":"velodom"} -->
+```text
+import {
+  ApiError, VD_AUTH, VD_MIDDLEWARE, VD_REQUEST,
+  createAuthRuntime, createServerSessionAuthProvider,
+  defineRequestMiddleware, defineRequestRoute,
+  normalizeAuthSession, requestJson, createHttpClient
+} from "velodom";
+
+export const audit = defineRequestMiddleware(async (context, next) => {
+  const startedAt = performance.now();
+  const result = await next();
+  console.info(context.route, performance.now() - startedAt);
+  return result;
+});
+
+const post = await requestJson("/api/posts/1");
+```
+
+
+`createLocalStorageAuthProvider` is a demonstration/client-only provider. Prefer `createServerSessionAuthProvider` for production session authority. Constants centralize framework-owned request defaults; application routes and middleware remain under `src/api`.

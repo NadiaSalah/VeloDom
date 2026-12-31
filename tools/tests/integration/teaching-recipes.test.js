@@ -9,7 +9,6 @@
  */
 
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { compileTemplate } from "../../../packages/velodom/src/compiler/index.ts";
 import { applyDirectives } from "../../../packages/velodom/src/directives.ts";
@@ -19,6 +18,7 @@ import { createState } from "../../../packages/velodom/src/reactive.ts";
 import { configureRequestRuntime } from "../../../packages/velodom/src/requests/request-router.ts";
 import { createValidationPlugin } from "../../../packages/velodom/src/validation.ts";
 import { installDom, waitFor } from "../../test-support/dom.js";
+import { readLessons, renderLessonPage } from "../../../examples/velodom-blog/tools/lesson-source.mjs";
 
 const removeDom = installDom();
 
@@ -134,10 +134,7 @@ test("taught progressive form preserves native validation and server feedback", 
 });
 
 async function readRecipe(name) {
-  const source = await readFile(new URL(
-    "../../../examples/velodom-blog/src/pages/features/index.html",
-    import.meta.url
-  ), "utf8");
+  const source = await renderLessonPage("features", await readLessons());
   const page = document.createElement("div");
   page.innerHTML = source;
   const recipe = page.querySelector(`pre[data-recipe="${name}"] code`);

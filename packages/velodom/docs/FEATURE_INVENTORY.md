@@ -1,5 +1,14 @@
 # VeloDom Feature Inventory
 
+<!-- lessons:generated:start -->
+## Related educational lessons
+
+- [Architecture](lessons/features/architecture.md) — VeloDom Core receives resources from adapters. It does not discover your disk, own your business data, or import a framework-specific server. This boundary keeps an application free to use JavaScript or TypeScript while framework…
+- [Tooling and testing](lessons/features/tooling.md) — The vd CLI reads the visible project structure and compiler metadata. It can diagnose, describe, graph, and measure an application without adding a telemetry service or a runtime panel to every page.
+- [SEO and production](lessons/features/production.md) — Page config owns SEO metadata. Static route HTML, prerender entries, JSON-LD, sitemap and robots records are build output. Content, localization, and image helpers live in explicit Node/build subpaths so ordinary browser pages do not…
+- [Optional PWA](lessons/features/pwa.md) — The normal VeloDom runtime never installs a service worker. Projects that need installability can add a static manifest, application-owned offline page, and bounded cache policy through the separate velodom/pwa entry point.
+<!-- lessons:generated:end -->
+
 Status reflects package version 1.0.1 implementation, public exports, and the
 repository test suite. `Stable` is a public V1 contract; `Supported` is
 implemented but optional/specialized; `Partial` names a deliberate boundary;

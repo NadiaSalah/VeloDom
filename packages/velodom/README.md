@@ -1,5 +1,14 @@
 # VeloDom
 
+<!-- lessons:generated:start -->
+## Related educational lessons
+
+- [Start here](docs/lessons/features/start.md) — New to the framework? Choose Minimal, JavaScript, and ordinary CSS first. Keep the generated bootstrap and layout, then follow the two-file homepage walkthrough. The full site you are reading lives in examples/velodom-blog; the…
+- [Pages and state](docs/lessons/features/pages.md) — Folder mode is the default for a growing feature. The optional .vd format co-locates template, script, style, and config without replacing folders. Both use the same compiler and runtime contracts.
+- [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
+- [Requests and forms](docs/lessons/features/requests.md) — File route discovery and explicit registries both produce named request handlers. The browser can bind a request to a result destination and derive loading/error state. Middleware, auth providers, retry, cache, debounce, throttle,…
+<!-- lessons:generated:end -->
+
 VeloDom is an HTML-first, compiler-first frontend framework. Pages,
 components, layouts, APIs, and styles remain visible as ordinary project files;
 the compiler validates small `vd-*` directives and selects the runtime features
@@ -127,6 +136,10 @@ entries, retained work is bounded, and no cache API or browser code is added to
 applications.
 
 ## Documentation Shipped With the Package
+
+The [lesson index](docs/LESSONS.md) links the canonical explanations and code
+examples. The repository's educational site renders these same Markdown files;
+no separate copy of the lessons needs editing.
 
 Optional `createRequestCache` coordinates only explicitly cached GET reads:
 finite `ttlMs`, bounded `maxEntries`, independent cancellation and app-owned

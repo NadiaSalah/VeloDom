@@ -1,13 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { Window } from "happy-dom";
+import { readLessons, renderLessonPage } from "../../../examples/velodom-blog/tools/lesson-source.mjs";
 
 test("the blog prerender lesson is executable and escapes untrusted text", async () => {
-  const source = await readFile(
-    new URL("../../../examples/velodom-blog/src/pages/features/index.html", import.meta.url),
-    "utf8"
-  );
+  const source = await renderLessonPage("features", await readLessons());
   const window = new Window();
   try {
     window.document.body.innerHTML = source;

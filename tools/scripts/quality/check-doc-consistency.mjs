@@ -12,6 +12,7 @@
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readLessons, renderLessonPage } from "../../../examples/velodom-blog/tools/lesson-source.mjs";
 
 const workspaceRoot = resolve(
   fileURLToPath(new URL("../../..", import.meta.url))
@@ -28,12 +29,9 @@ const syntaxReference = await readWorkspaceFile(
 const featureInventory = await readWorkspaceFile(
   "packages/velodom/docs/FEATURE_INVENTORY.md"
 );
-const showcaseReference = await readWorkspaceFile(
-  "examples/velodom-blog/src/pages/reference/index.html"
-);
-const showcaseFeatures = await readWorkspaceFile(
-  "examples/velodom-blog/src/pages/features/index.html"
-);
+const lessons = await readLessons();
+const showcaseReference = await renderLessonPage("reference", lessons);
+const showcaseFeatures = await renderLessonPage("features", lessons);
 const showcaseHome = await readWorkspaceFile("examples/velodom-blog/src/pages/home/index.html");
 const showcaseLearning = await readWorkspaceFile(
   "examples/velodom-blog/src/content/learning.js"

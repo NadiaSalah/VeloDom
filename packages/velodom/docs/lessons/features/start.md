@@ -1,0 +1,28 @@
+---
+page: features
+id: start
+label: "Start here"
+order: 1
+eyebrow: "01 · begin"
+---
+
+## Start with one normal Vite entry point.
+
+
+New to the framework? Choose Minimal, JavaScript, and ordinary CSS first. Keep the generated bootstrap and layout, then follow the [two-file homepage walkthrough](/#first-feature). The full site you are reading lives in `examples/velodom-blog`; the generated Blog starter is a smaller editable application.
+
+
+The recommended application bootstrap discovers pages, components, layouts, file API routes, and middleware conventions. Advanced apps can still use `createViteApp()` or `createApp()` explicitly.
+
+
+<!-- code-meta: {"title":"src/main.js","label":"JavaScript or TypeScript"} -->
+```js
+import { mountVeloDom } from "velodom/vite";
+
+await mountVeloDom();
+```
+
+
+<!-- vd-html -->
+<div class="callout"><strong>Mental model:</strong> Folder = feature. HTML = template. A nearby script owns behavior, a config owns route policy and SEO, and the compiler assembles the resource map.</div>
+<!-- /vd-html -->

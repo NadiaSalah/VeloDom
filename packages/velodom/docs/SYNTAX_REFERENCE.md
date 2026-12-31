@@ -1,5 +1,14 @@
 # VeloDom Syntax Reference
 
+<!-- lessons:generated:start -->
+## Related educational lessons
+
+- [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
+- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
+- [Routing](lessons/features/routing.md) — Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
+- [Requests and forms](lessons/features/requests.md) — File route discovery and explicit registries both produce named request handlers. The browser can bind a request to a result destination and derive loading/error state. Middleware, auth providers, retry, cache, debounce, throttle,…
+<!-- lessons:generated:end -->
+
 This is the canonical package-local syntax reference for VeloDom 1.0.1. It
 documents implemented public authoring syntax, not roadmap ideas. New code
 should use preferred `vd-*` attributes; `data-vd-*` remains a compatibility

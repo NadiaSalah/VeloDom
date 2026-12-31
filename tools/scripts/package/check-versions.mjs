@@ -22,7 +22,7 @@ for (const path of [
   "packages/velodom/README.md", "packages/velodom/AI_CONTEXT.md",
   "packages/velodom/docs/QUICK_START.md", "packages/velodom/docs/AI_GUIDE.md",
   "packages/velodom/docs/SYNTAX_REFERENCE.md", "packages/velodom/docs/FEATURE_INVENTORY.md",
-  "examples/velodom-blog/src/pages/features/index.html"
+  "packages/velodom/docs/lessons/features/architecture.md"
 ]) {
   const source = await read(path);
   // Historical changelogs and semantic-version compatibility fixtures are not

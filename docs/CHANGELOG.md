@@ -8,6 +8,10 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Moved the teaching site's Features and Reference explanations into packaged
+  Markdown lessons. The site renders them during Vite builds and development;
+  `docs:sync` regenerates the lesson index and `docs:check` verifies it.
+
 - Aligned the roadmap link, HTTP helper reference, package boundary map and
   teaching-route catalog with the current source. Documentation checks now
   validate local Markdown links and anchors across maintained guides.

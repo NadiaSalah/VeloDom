@@ -22,6 +22,7 @@ Source repository: [github.com/NadiaSalah/VeloDom](https://github.com/NadiaSalah
 ## Contents
 
 - [Package AI Context](../packages/velodom/AI_CONTEXT.md)
+- [Canonical educational lessons](../packages/velodom/docs/LESSONS.md)
 - [Canonical Syntax Reference](../packages/velodom/docs/SYNTAX_REFERENCE.md)
 - [Feature Inventory](../packages/velodom/docs/FEATURE_INVENTORY.md)
 - [What Works Today](#what-works-today)

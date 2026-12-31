@@ -17,6 +17,8 @@ are separate operations requiring owner approval.
 
 - [Complete handbook and examples](docs/README.md)
 - [Package Quick Start](packages/velodom/docs/QUICK_START.md)
+- [Canonical educational lessons](packages/velodom/docs/LESSONS.md) — edit
+  the linked Markdown files to update the teaching site.
 - [Syntax reference](packages/velodom/docs/SYNTAX_REFERENCE.md)
 - [Feature inventory and limitations](packages/velodom/docs/FEATURE_INVENTORY.md)
 - [AI context](packages/velodom/AI_CONTEXT.md) and [AI guide](packages/velodom/docs/AI_GUIDE.md)
@@ -136,3 +138,8 @@ the package syntax/AI guides, CLI and starter templates, tests, and the
 [educational site](examples/velodom-blog/README.md). Keep business logic in the
 application, not Core. Read [AGENTS.md](AGENTS.md) before continuing work.
 Do not push, tag or publish without explicit approval.
+
+For educational changes, edit `packages/velodom/docs/lessons/`, then run
+`npm run docs:sync` and `npm run docs:check`. The site renders these sources
+directly; the sync command regenerates the package lesson index. Keep API types,
+syntax compatibility and release history in their specialized documents.
