@@ -56,7 +56,9 @@ const publicApiSources = await Promise.all([
   "packages/velodom/src/devtools.ts",
   "packages/velodom/src/adapters/vite.ts",
   "packages/velodom/src/vite-plugin/index.ts",
-  "packages/velodom/src/testing.ts"
+  "packages/velodom/src/testing.ts",
+  "packages/velodom/src/cli.ts",
+  "packages/velodom/src/scaffolder/index.ts"
 ].map(readWorkspaceFile));
 const currentGuides = await Promise.all([
   "README.md",
@@ -147,6 +149,9 @@ for (const publicApiName of publicApiNames) {
     violations.push(
       `docs/README.md must document public API "${publicApiName}"`
     );
+  }
+  if (!new RegExp(`\\b${publicApiName}\\b`).test(showcaseReference)) {
+    violations.push(`the showcase reference must name public value "${publicApiName}"`);
   }
 }
 

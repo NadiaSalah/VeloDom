@@ -24,7 +24,7 @@
         source tree.
       </p>
       <div class="mt-7 flex flex-wrap gap-2">
-        <span class="badge badge-primary badge-outline">81 public values</span>
+        <span class="badge badge-primary badge-outline">84 public values</span>
         <span class="badge badge-primary badge-outline">14 package exports</span>
         <span class="badge badge-primary badge-outline">43 preferred directives</span>
         <span class="badge badge-primary badge-outline">25 CLI commands</span>
@@ -153,6 +153,7 @@ const rss = createContentRssFeed(posts.entries, {
     <section id="localization" class="doc-section">
       <p class="eyebrow">06 · localization and RTL</p>
       <h2>Typed messages and locale SEO without a mandatory i18n runtime.</h2>
+      <p class="mt-3"><code>generateLocaleKeyDeclaration</code> produces a key declaration for tooling; <code>extractLocaleKeyUsage</code> finds statically quoted translation keys for checks.</p>
       <div class="code-window">
         <div class="code-toolbar"><span>src/localization.js</span><span>velodom/localization</span></div>
         <pre class="code-example" vd-pre><code>import {
@@ -215,6 +216,7 @@ const image = createResponsiveImageAttributes({
     <section id="pwa" class="doc-section">
       <p class="eyebrow">08 · optional PWA build</p>
       <h2>Offline behavior is explicit build policy, never a runtime surprise.</h2>
+      <p class="mt-3"><code>inspectPwaManifest</code> returns diagnostics. The lower-level <code>createPwaServiceWorker</code> and <code>createPwaRegistrationScript</code> generate assets for custom build pipelines; prefer <code>velodomPwa</code> for the Vite integration.</p>
       <div class="code-window">
         <div class="code-toolbar"><span>vite.config.js</span><span>velodom/pwa</span></div>
         <pre class="code-example" vd-pre><code>import { defineConfig } from "vite";
@@ -280,7 +282,7 @@ await request.handler(route.params);
 const a11y = inspectAccessibilitySmoke(pageResource);
 await mounted.cleanup();</code></pre>
       </div>
-      <p class="mt-4">The Node adapter converts Node HTTP to Fetch request/response semantics; it is not automatic SSR. The devtools inspector, Lab, and structured-error overlay are explicit development tools. The overlay only groups bounded reports; application error boundaries still own recovery. Test mounts use browser-like DOM environments and preserve normal lifecycle cleanup.</p>
+      <p class="mt-4">The Node adapter converts Node HTTP to Fetch request/response semantics; it is not automatic SSR. The devtools inspector, Lab, and structured-error overlay are explicit development tools. The overlay only groups bounded reports; application error boundaries still own recovery. Test mounts use browser-like DOM environments and preserve normal lifecycle cleanup. Use <code>compileTestFixture</code> to compile a template in a test and <code>dispatchTestEvent</code> to exercise DOM event bindings.</p>
     </section>
 
     <section id="syntax" class="doc-section">
@@ -298,6 +300,7 @@ await mounted.cleanup();</code></pre>
     <section id="cli" class="doc-section">
       <p class="eyebrow">11 · project intelligence</p>
       <h2>Static tooling lives outside application runtime.</h2>
+      <p class="mt-3">For Node-only integrations, <code>runVeloDomCli</code> is exported from <code>velodom/cli</code>; <code>createVeloDomProject</code> and <code>detectPackageManager</code> are exported from <code>velodom/scaffolder</code>. Browser code should use the generated application, not import these tools.</p>
       <div class="code-window">
         <div class="code-toolbar"><span>terminal</span><span>vd CLI</span></div>
         <pre class="code-example" vd-pre><code>vd help

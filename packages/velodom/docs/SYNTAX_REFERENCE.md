@@ -581,7 +581,7 @@ Primary `velodom` values:
 - application/reactive: `createApp`, `computed`, `effect`, `watch`
 - declaration helpers: `definePageConfig`, `definePlugin`,
   `defineRequestRoute`, `defineResourceAdapter`
-- requests/auth: `requestJson`, `ApiError`, `defineRequestMiddleware`,
+- requests/auth: `requestJson`, `createHttpClient`, `ApiError`, `defineRequestMiddleware`,
   `createAuthRuntime`, auth providers, request constants
 - optional plugins/helpers: shared state, direction, validation, progressive
   forms, request cache/retry, devtools bridge, plugin manager

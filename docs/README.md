@@ -5125,67 +5125,15 @@ static-tooling problem are deferred or rejected.
 
 ## Public Package Boundaries
 
-Intended public imports:
+The [source-verified catalog](#source-verified-public-feature-catalog) is the
+single import/value map. Import only package entry points, not internal files
+such as `page-router.ts` or `requests/request-router.ts`. Node-only CLI,
+scaffolding and server helpers must stay out of browser bundles.
 
-### `velodom`
-
-Runtime:
-
-- `createApp`
-- `definePageConfig`
-- `defineRequestRoute`
-- `definePlugin`
-- `defineResourceAdapter`
-- `assertPluginConformance`
-- `inspectPluginConformance`
-- `assertResourceAdapterConformance`
-- `createDevtoolsPlugin`
-- `createDirectionPlugin`
-- `createPluginManager`
-- `createRequestCache`
-- `createRtlFlipStyles`
-- `createSharedState`
-- `createValidationPlugin`
-- `createProgressiveFormsPlugin`
-- `computed`
-- `watch`
-- `effect`
-- `withRequestRetry`
-- `requestJson`
-- `ApiError`
-- `defineRequestMiddleware`
-- `createAuthRuntime`
-- `createServerSessionAuthProvider`
-- `createLocalStorageAuthProvider`
-- `normalizeAuthSession`
-- `VD_AUTH`
-- `VD_MIDDLEWARE`
-- `VD_REQUEST`
-
-Public types include page/component contexts, page-data cache policy,
-route/auth/request/plugin
-contracts, request hook payloads, optional cache/retry/devtools contracts,
-direction plugin contracts, shared-state contracts, validation plugin options,
-SEO contracts, application options, and HTTP options.
-
-### Explicit subpaths
-
-| Import | Stable purpose |
-| --- | --- |
-| `velodom/vite` | `mountVeloDom`, `createViteApp`, and the Vite resource adapter |
-| `velodom/vite-plugin` | HTML compilation, manifests, diagnostics, and static SEO |
-| `velodom/compiler` | standalone compiler, optimizers, and language helpers |
-| `velodom/localization` | dictionaries, typed keys, `Intl`, locale paths, and locale SEO |
-| `velodom/content` | Markdown collections and external content normalization |
-| `velodom/assets` | Node image inspection and responsive attributes |
-| `velodom/pwa` | opt-in manifest validation and bounded service-worker generation |
-| `velodom/node` | explicit Node HTTP-to-Fetch request bridge |
-| `velodom/devtools` | opt-in inspector, Lab host, and versioned protocol constant |
-| `velodom/testing` | browser-like page/component test mounting |
-
-These paths are intentionally explicit. Files such as `page-router.ts`,
-`directives.ts`, and `requests/request-router.ts` are framework internals even
-though they are visible in the repository.
+The package publishes ESM, declarations, templates and consumer docs; repository
+examples and tests are not package assets. See [RELEASING.md](RELEASING.md) for
+publication approval and artifact checks. Public API changes require explicit
+compatibility review and package-boundary tests.
 
 ## Adapter Contract and Optional Types
 
@@ -5498,6 +5446,7 @@ features itself.
 | `/blog/posts/html-first` | dynamic article route, local API data, and `vd-request` reload |
 | `/features` | framework feature documentation with code examples, page data, prefetch, recovery, and compiler safety guidance |
 | `/playground` | live reactive state, components, slots, refs, expose, and local request exercises |
+| `/forms` | native multi-step and repeatable fields with cancellable local validation |
 | `/reference` | source-verified package/API catalog and preferred template syntax index |
 | `/single-file` | optional `.vd` page/component authoring with scoped style and config blocks |
 | `/404` | route-not-found recovery experience with a normal VeloDom page config |

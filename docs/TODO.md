@@ -18,7 +18,8 @@ application evidence before adding more APIs. Execution is tracked below;
 unchecked tasks are not implemented features and do not authorize publication.
 
 Local implementation order: **M1–M3 → DX1–DX2 → CLEAN1–CLEAN3 → DX3–DX5**.
-Continue with CLEAN4 only where measurements or duplication justify work.
+Continue with the conditional teaching cleanup (CLEAN4/P2) only where
+measurements or learner evidence justify work.
 CLEAN1–CLEAN2 and the CLEAN3 ownership review are now complete. CLEAN3 is not
 an instruction to split runtime code without evidence.
 Backend contract checks can run locally; do not wait for external pilots.
@@ -188,6 +189,8 @@ and should remain deferred if their prerequisite evidence does not exist.
   lost. Preserve `/features#...` links, literal code samples and the canonical
   syntax reference; do not maintain competing manuals. Done when affected users
   can find and complete the same tasks and navigation/accessibility checks pass.
+  This also owns CLEAN4's optional UI extraction; do not maintain a second
+  cleanup task for the same long feature page.
 - [ ] **C08 — Optional Store/Admin starter when repeated setup warrants it.**
   V1.x; complexity: medium; owner: scaffolder/application maintainers;
   CLI impact: STARTER_SPECIFIC only if approved after P1 and APP1.
@@ -228,26 +231,12 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   into a dated CHANGELOG section. Do not reset source history or claim npm
   publication from a website deployment.
 
-## Maintenance validation
+## Maintenance evidence
 
-- [x] **2026-12-18 maintenance pass:** remove duplicate version readers; add
-  manifest/lock/runtime/documentation version checks; consolidate current docs;
-  synchronize the blog's version lesson and bounded navigation recovery;
-  verify 440 tests, package/consumer builds and the strict five-browser matrix
-  locally. This does not close R1's exact-commit CI requirement or diagnose the
-  separately reported hosted module-load failure.
-
-- Keep `npm run version:check` passing when changing release metadata. The
-  framework manifest is authoritative; app `0.0.0` versions and protocol/schema
-  version numbers must not be replaced with the framework version.
-- Keep compiler/runtime/types/exports, starter code, blog examples and package
-  docs synchronized. Compatibility inputs remain supported.
-- Test deployment from an already-open tab as well as a fresh direct route.
-  Revalidate HTML and retain prior hashed assets during rollout. The blog's
-  bounded reload fallback does not diagnose network/auth/CDN failures.
-- Do not claim the hosted navigation report is resolved without an authenticated
-  browser check. The reported chunk was present in the saved artifact; its
-  original browser/network failure has not been reproduced conclusively.
+Completed maintenance is recorded in [CHANGELOG](CHANGELOG.md); exact local
+and release evidence lives in [RELEASING](RELEASING.md). The hosted navigation
+report remains unconfirmed; a saved chunk and local recovery test do not prove
+the original browser/network cause. Verify the deployed site separately.
 
 ## Code consolidation review — maintenance backlog
 
@@ -276,13 +265,8 @@ tests and no public API changes:
   Ownership and cancellation boundaries are recorded in [NOTES](NOTES.md#runtime-consolidation-review).
   No speculative runtime split was made; revisit only with a concrete defect
   or measured benefit.
-- [ ] **CLEAN4 — Reduce teaching-page repetition.** Audit the long blog features
-  template against the canonical syntax reference, extract only repeated UI
-  structure that improves readability, and preserve anchor URLs and literal
-  examples. Low–medium complexity; verify navigation and production build.
-  The initial audit retained literal code and stable anchors; defer structural
-  extraction until a repeated pattern can be changed without breaking copied
-  snippets or navigation.
+**CLEAN4** is tracked under P2, not as a separate task. Preserve anchors and
+literal code when learner evidence justifies changing the long features page.
 
 CLI impact: NONE for this internal cleanup. No new flags, templates, runtime
 services or package exports are planned. File size alone is not proof of dead
@@ -340,16 +324,12 @@ external. The remaining options require a separate decision:
    adapters; consider an optional separate integration only for demonstrated
    recurring needs. Do not add per-language Core runtimes or mandatory SDKs.
 
-4. **B4, shared backend client recipes** (V1.x conditional, medium; CLI: NONE).
-   Reuse `requestJson` / `createHttpClient`, file request routes, middleware
-   and auth hooks rather than adding language-specific Core commands. Show one
-   app-owned typed operation against the same HTTP contract with interchangeable
-   base URLs; document that `src/api` is browser code. Verify validation,
-   cancellation, session expiry and server authorization against a real backend
-   under APP1. Keep CORS, CSRF, credentials and persistence server-owned.
-   Consider OpenAPI-generated clients only under B2/C10 with a real consumer.
-   This is separate from native platform capabilities: an HTTP backend can be
-   shared by web and desktop, but native IPC is not an HTTP authentication layer.
+4. **B4, shared backend client recipes** (local teaching complete; CLI: NONE).
+   [Backend examples](../examples/backend-contract/README.md) show one HTTP
+   contract with interchangeable Laravel and FastAPI servers. Remaining real
+   session, validation and authorization evidence belongs to APP1, not a second
+   implementation task. Native IPC is separate from HTTP; OpenAPI generation
+   remains under B2/C10.
 
 ## Rendering boundary — local teaching and future research
 
@@ -401,10 +381,9 @@ flag is shipped. Do not add native dependencies to Core.
 These are candidates, not implemented APIs. Reuse existing tools before adding
 new commands, dependencies or syntax.
 
-- [ ] **Q1 — Deployment transition evidence** (V1.x, medium; CLI: NONE).
-  Extend the existing rollout checks only for uncovered failures: old tabs,
-  missing chunks, offline recovery and direct deep links. Document hosting
-  cache/asset retention rules; keep bounded recovery application-owned.
+**Q1** is covered by M2's deployment-transition fixture. Reopen only for a
+newly reproduced gap; hosting cache/asset retention and bounded recovery
+remain application-owned.
 - [ ] **Q2 — Accessibility and performance evidence** (V1.x, medium;
   CLI: NONE). Add targeted keyboard/focus and screen-reader review recipes
   alongside existing automated checks. Measure route-level loading and
@@ -427,9 +406,9 @@ the existing research queue until real consumers justify their complexity.
 
 | Topic | Decision and prerequisite | Complexity / CLI impact |
 | --- | --- | --- |
-| C10 API-contract generation | Future-major investigation. Need a real local OpenAPI consumer, deterministic ownership and refusal to overwrite user handlers; keep manual JS and backend validation valid | High / POST_CREATE_STEP only if approved |
+| C10 API-contract generation | Tracked once under B2. Require a real local OpenAPI consumer, deterministic ownership and refusal to overwrite user code | High / undecided |
 | Fine-grained reactivity | No promotion without a traced bottleneck and a measured net runtime benefit; preserve shallow-state semantics | High / NONE |
-| SSR, hybrid rendering and hydration | Not implemented. Need per-request isolation, serialization, cache/security and takeover semantics before an optional server contract | High / undecided |
+| SSR, hybrid rendering and hydration | Tracked under SSR1. Not implemented; require isolation, safe serialization, caching and takeover semantics | High / undecided |
 | Islands and partial hydration | Depend on a proven server-rendered fragment contract; current lazy routes are not hydration | High / undecided |
 | Streaming and Edge adapters | Need a named platform and abort/backpressure/cookie tests; current Node adapter is a buffered HTTP bridge | High / optional integration |
 | Critical CSS | Need route-level LCP evidence and cascade-safe build analysis; current CSS advice is not extraction | High / optional build configuration |
