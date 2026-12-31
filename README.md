@@ -210,6 +210,12 @@ These results are local evidence, not publication approval or a new CI result.
 
 ## TODO and handoff
 
+The latest maintenance pass moved CLI graph serialization to
+`packages/velodom/src/cli/project-graph.ts` and shared literal regex escaping
+through `packages/velodom/src/shared/regexp.ts`. This removes duplicate helpers
+without changing CLI syntax. See the [cleanup backlog](docs/TODO.md#code-consolidation-review--maintenance-backlog)
+for larger, test-gated splits; do not remove compatibility paths based on size.
+
 The reordered [TODO](docs/TODO.md) prioritizes browser regressions and deployment
 transitions, measured runtime weight, one small beginner path, independent user
 testing, and a backend-connected pilot. Reuse existing tools and

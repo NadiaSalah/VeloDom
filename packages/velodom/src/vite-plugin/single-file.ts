@@ -10,6 +10,7 @@
  */
 
 import { VD_SINGLE_FILE } from "../constants.ts";
+import { escapeRegExp } from "../shared/regexp.ts";
 
 /** Parsed top-level blocks from one .vd page or component file. */
 export interface VeloDomSingleFileDescriptor {
@@ -290,11 +291,6 @@ function removeSourceRanges(
   chunks.push(source.slice(cursor));
 
   return chunks.join("");
-}
-
-/** Escapes a value for safe use inside a regular expression. */
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /** Rewrites the default export. */

@@ -234,6 +234,35 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   browser check. The reported chunk was present in the saved artifact; its
   original browser/network failure has not been reproduced conclusively.
 
+## Code consolidation review — maintenance backlog
+
+This is a targeted review, not authorization to remove compatibility paths.
+The CLI graph formatting and repeated regex escaping were consolidated; existing
+CLI output remains the contract. Prioritize the following only with regression
+tests and no public API changes:
+
+- [ ] **CLEAN1 — Split CLI orchestration by responsibility.** `src/cli.ts` still
+  contains command dispatch, inspection, report formatting and source heuristics.
+  Extract build attribution/reporting and graph construction into `src/cli/`
+  incrementally; keep command output and exit codes stable. Medium complexity;
+  compare JSON/terminal fixtures and run packed CLI checks.
+- [ ] **CLEAN2 — Review CLI source analysis boundaries.** Group related state,
+  event, component and ref extraction near the project index; check differences
+  before consolidating regex heuristics. Medium–high complexity; preserve
+  conservative diagnostics and original source locations with fixture tests.
+- [ ] **CLEAN3 — Review large runtime modules.** Map request-router, page-router,
+  compiler and mount ownership before splitting; distinguish lifecycle and
+  cancellation semantics from superficially similar code. High complexity;
+  require targeted integration and browser regression gates for each extraction.
+- [ ] **CLEAN4 — Reduce teaching-page repetition.** Audit the long blog features
+  template against the canonical syntax reference, extract only repeated UI
+  structure that improves readability, and preserve anchor URLs and literal
+  examples. Low–medium complexity; verify navigation and production build.
+
+CLI impact: NONE for this internal cleanup. No new flags, templates, runtime
+services or package exports are planned. File size alone is not proof of dead
+code; retain compatibility and unknown paths until their usage is established.
+
 ## Future research — not promised APIs
 
 | Topic | Decision and prerequisite | Complexity / CLI impact |

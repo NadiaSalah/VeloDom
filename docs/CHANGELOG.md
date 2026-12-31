@@ -8,6 +8,11 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Consolidated internal CLI graph serialization and shared regular-expression
+  escaping across CLI, CSS inspection and single-file parsing. No public API,
+  command syntax or generated starter changes. Recorded scoped cleanup candidates
+  in the roadmap.
+
 The current repository is the V1 source baseline. Its package manifests now use
 `1.0.1`, but this changelog does not yet represent an official public release
 or claim that a matching package is available from a registry.

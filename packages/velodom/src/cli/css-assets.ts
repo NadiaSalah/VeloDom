@@ -22,6 +22,7 @@ import {
   type AssetImageInspection
 } from "../assets.ts";
 import { VD_CSS_ASSET_INTELLIGENCE } from "../constants.ts";
+import { escapeRegExp } from "../shared/regexp.ts";
 import { analyzeRtlCss } from "../vite-plugin/rtl-css-diagnostics.ts";
 import {
   discoverFiles,
@@ -832,11 +833,6 @@ function countFindings(report: CssAssetIntelligenceReport) {
     + report.assets.oversized.length
     + report.assets.responsiveAdvice.length
     + report.assets.unused.length;
-}
-
-/** Escapes one literal for a generated regular expression. */
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /** Keeps finding output stable across operating systems. */

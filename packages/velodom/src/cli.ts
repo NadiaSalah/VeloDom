@@ -28,6 +28,7 @@ import {
 import { pathToFileURL } from "node:url";
 import { VD_DIRECTIVE_RUNTIME_FEATURES } from "./constants.ts";
 import { readPackageVersion } from "./shared/package-version.ts";
+import { escapeRegExp } from "./shared/regexp.ts";
 import {
   readVeloDomBuildMetadata,
   type VeloDomBuildChunkMetadata,
@@ -101,6 +102,12 @@ import {
 import { runProjectTestCommand } from "./cli/test-runner.ts";
 import { runLocalizationCommand } from "./cli/localization.ts";
 import {
+  addGraphNode,
+  dedupeGraphEdges,
+  toMermaidGraph,
+  type ProjectGraph
+} from "./cli/project-graph.ts";
+import {
   createCssAssetIntelligence,
   type CssAssetFinding,
   type CssAssetIntelligenceReport
@@ -173,19 +180,6 @@ interface CheckStep {
 interface ComponentPropFacts {
   all: Set<string>;
   required: Set<string>;
-}
-
-interface ProjectGraph {
-  edges: Array<{
-    from: string;
-    label: string;
-    to: string;
-  }>;
-  nodes: Array<{
-    id: string;
-    label: string;
-    type: string;
-  }>;
 }
 
 const HELP = `VeloDom CLI
@@ -2474,11 +2468,6 @@ function normalizeDependencyName(name: string) {
   return clean.split("/")[0];
 }
 
-/** Escapes a value for safe use inside a regular expression. */
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 /** Discovers the request routes. */
 async function discoverRequestRoutes(root: string, apiFiles: string[]) {
   const routeFiles = [
@@ -3483,67 +3472,6 @@ function dedupeCycles(cycles: string[][]) {
     seen.add(key);
     return true;
   });
-}
-
-/** Adds the graph node. */
-function addGraphNode(
-  nodes: Map<string, ProjectGraph["nodes"][number]>,
-  id: string,
-  label: string | undefined,
-  type: string
-) {
-  if (nodes.has(id)) return;
-
-  nodes.set(id, {
-    id,
-    label: label || id,
-    type
-  });
-}
-
-/** Deduplicates the graph edges. */
-function dedupeGraphEdges(edges: ProjectGraph["edges"]) {
-  const seen = new Set<string>();
-
-  return edges.filter(edge => {
-    const key = `${edge.from}\0${edge.label}\0${edge.to}`;
-
-    if (seen.has(key)) return false;
-
-    seen.add(key);
-    return true;
-  }).sort((left, right) => (
-    `${left.from}:${left.label}:${left.to}`
-      .localeCompare(`${right.from}:${right.label}:${right.to}`)
-  ));
-}
-
-/** Performs the internal `toMermaidGraph()` operation. */
-function toMermaidGraph(graph: ProjectGraph) {
-  const lines = [
-    "flowchart TD"
-  ];
-
-  graph.nodes.forEach(node => {
-    lines.push(`  ${toMermaidId(node.id)}["${escapeMermaidLabel(node.label)}"]`);
-  });
-  graph.edges.forEach(edge => {
-    lines.push(
-      `  ${toMermaidId(edge.from)} -->|"${escapeMermaidLabel(edge.label)}"| ${toMermaidId(edge.to)}`
-    );
-  });
-
-  return lines.join("\n");
-}
-
-/** Performs the internal `toMermaidId()` operation. */
-function toMermaidId(value: string) {
-  return value.replace(/[^A-Za-z0-9_]/g, "_");
-}
-
-/** Escapes the mermaid label. */
-function escapeMermaidLabel(value: string) {
-  return value.replaceAll("\"", "&quot;");
 }
 
 /** Runs the child. */
