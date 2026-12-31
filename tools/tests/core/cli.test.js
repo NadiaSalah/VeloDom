@@ -95,6 +95,12 @@ test("project creation accepts presentation flags without changing scaffold opti
       stderr: message => assert.fail(message)
     }), 0);
     await access(join(root, "site", "src/pages/home/index.html"));
+    const env = await readFile(join(root, "site", ".env.example"), "utf8");
+    assert.match(env, /VITE_API_BASE_URL=\/api/);
+    assert.match(env, /VELODOM_API_PROXY_TARGET=/);
+    const config = await readFile(join(root, "site", "vite.config.js"), "utf8");
+    assert.match(config, /loadEnv\(mode, process\.cwd\(\), "VELODOM_API_PROXY_"\)/);
+    assert.match(config, /preview: \{ proxy: \{\} \}/);
     assert.doesNotMatch(output.join("\n"), /██╗/);
     assert.equal(stripVTControlCharacters(output.join("\n")), output.join("\n"));
     const css = await readFile(join(root, "site", "src/style.css"), "utf8");

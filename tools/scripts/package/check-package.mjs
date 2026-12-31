@@ -190,6 +190,7 @@ for (const required of allowedPackageFiles) {
 const requiredExampleFiles = [
   "AGENTS.md",
   "_gitignore",
+  "_env.example",
   "public/velodom-favicon.svg"
 ];
 

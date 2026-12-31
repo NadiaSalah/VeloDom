@@ -1,0 +1,6 @@
+# Public browser configuration. Never put secrets in VITE_* values.
+VITE_API_BASE_URL=/api
+
+# Optional Vite development proxy target (server-side only, not a production proxy).
+# Example: http://127.0.0.1:8000
+VELODOM_API_PROXY_TARGET=

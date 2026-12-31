@@ -327,6 +327,16 @@ tenant/resource authorization, authoritative business totals, and sensitive
 state transitions. Do not add payment credentials to a VeloDom client or retry
 non-idempotent writes without an explicit server contract.
 
+## Separate HTTP backends
+
+Use `createHttpClient({ baseUrl: import.meta.env.VITE_API_BASE_URL || "/api" })`
+only when a scoped client is useful; direct `requestJson` remains supported.
+Pass the lifecycle signal to requests. For cookie writes, configure the
+application's CSRF token reader/header to match the server. Never invent a
+token or put secrets in `VITE_*`. The generated `.env.example` documents the
+development-only proxy. Configure production routing/CORS, server validation,
+authorization and CSRF independently. `src/api` is browser code, not a server.
+
 ## Completion Checklist
 
 - syntax is listed in the canonical reference

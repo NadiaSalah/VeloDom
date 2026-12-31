@@ -295,11 +295,14 @@ improvements, not new directives or runtime services:
 VeloDom is a browser frontend, not a backend language runtime. Existing
 `requestJson`, request middleware and auth-provider hooks can call HTTP APIs
 regardless of server language. `src/api` is browser code; the optional Node
-adapter does not run PHP, Python, Java or .NET. No new integration is approved
-by this proposal. Choose a scope before promoting any item:
+adapter does not run PHP, Python, Java or .NET. The scoped HTTP client and
+environment setup are implemented; real backend security validation remains
+external. The remaining options require a separate decision:
 
-1. **Recommended first: B1, portable HTTP recipe** (V1.x candidate, low–medium,
-   CLI NONE). Teach base URLs, JSON errors, cancellation, session cookies,
+1. **B1, portable HTTP recipe** (partially implemented, low–medium).
+   Scoped HTTP client, env template and dev proxy now exist; CLI impact:
+   DEFAULT_INCLUDED for generated config. Verify real backend contracts for
+   JSON errors, cancellation, session cookies,
    same-origin reverse proxies and explicit CORS/CSRF policy with a local
    contract fixture. Start with one real backend; show equivalent HTTP
    contracts for Laravel/PHP, Django/FastAPI/Python, Spring/Java and ASP.NET

@@ -210,6 +210,11 @@ These results are local evidence, not publication approval or a new CI result.
 
 ## TODO and handoff
 
+The optional `createHttpClient` connects to independently deployed HTTP
+backends. Generated projects include `.env.example` and an optional Vite dev
+proxy. `VITE_*` values are public; production proxy, CORS, authorization and
+CSRF enforcement remain server-owned. See the [backend guide](docs/README.md#connect-an-independent-backend).
+
 The CLI build-analysis helpers now live in
 `packages/velodom/src/cli/build-analysis.ts`; `cli.ts` coordinates inspection
 and output. The roadmap's authoring-clarity section tracks proposed human/AI

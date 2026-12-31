@@ -451,6 +451,35 @@ bindings suppress late notifications after async `onSuccess`. Cancellation
 does not undo an accepted backend write or state already applied before a
 callback; use status/idempotency and explicit refetch for ambiguous outcomes.
 
+### Separate backend and public environment configuration
+
+`createHttpClient` is optional; it uses the existing JSON transport and accepts
+relative endpoint paths under one explicit base. It does not read environment
+variables, authenticate users, or validate response schemas:
+
+```js
+// src/api/client.js
+import { createHttpClient } from "velodom";
+
+export const api = createHttpClient({
+  baseUrl: import.meta.env.VITE_API_BASE_URL || "/api",
+  credentials: "same-origin",
+  // Optional for cookie-authenticated writes; match your backend's contract.
+  getCsrfToken: () => document.querySelector('meta[name="csrf-token"]')?.content
+});
+// In an application handler: await api.request("products", { signal });
+```
+
+For an explicitly allowed cross-origin cookie session use `credentials:
+"include"` and configure CORS and CSRF on the server. The optional CSRF reader
+is called for non-GET/HEAD/OPTIONS methods unless the caller supplies the header;
+configure `csrfHeader` for your server's header name. This is not server-side
+CSRF enforcement. The client rejects absolute endpoints, path traversal and
+redirects; use `requestJson` for other transport policies. Do not put secrets in
+`VITE_*`: Vite embeds those values into the browser build. Generated projects
+include `.env.example`; `VELODOM_API_PROXY_TARGET` configures only the Vite dev
+proxy for `/api`. Deploy a separate reverse proxy or configure CORS in production.
+
 ## Optional Request Cache
 
 `createRequestCache({ ttlMs: 5000, maxEntries: 40, scope: "public" })` wraps the

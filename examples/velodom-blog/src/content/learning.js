@@ -5,7 +5,7 @@
  */
 
 export const homeMetrics = [
-  { label: "Public values", value: "80" },
+  { label: "Public values", value: "81" },
   { label: "Directives", value: "43" },
   { label: "Package exports", value: "14" },
   { label: "CLI commands", value: "25" }
@@ -35,7 +35,7 @@ export const learningPath = [
   { level: "Composition", duration: "15 min", title: "Components and layouts", description: "Reuse HTML through component folders, props, slots, refs, and application-owned layouts.", href: "/features#components" },
   { level: "Practice", duration: "8 min", title: "Interactive playground", description: "Use reactive state, a component public API, named slots, refs, and local request routes.", href: "/playground" },
   { level: "Data", duration: "18 min", title: "Requests and forms", description: "Connect local handlers, automatic loading/error state, validation, and progressive form behavior.", href: "/features#requests" },
-  { level: "Application", duration: "16 min", title: "API, middleware, and auth", description: "Discover handlers from folders, declare route policy, and use a provider-based server session boundary.", href: "/features#api" },
+  { level: "Application", duration: "16 min", title: "API, middleware, and auth", description: "Connect an independent HTTP backend, configure public environment values, and use a provider-based session boundary.", href: "/features#api" },
   { level: "Resilience", duration: "10 min", title: "Cache and retry", description: "Cache public reads deliberately and keep retry behavior explicit for safe requests.", href: "/features#cache" },
   { level: "International", duration: "11 min", title: "RTL and direction", description: "Set language direction through an optional plugin and author layouts with logical CSS.", href: "/features#rtl" },
   { level: "Performance", duration: "9 min", title: "Assets and lazy loading", description: "Use native loading, explicit responsive variants, and build-only CSS/asset inspection.", href: "/features#assets" },

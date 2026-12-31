@@ -8,6 +8,10 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Added opt-in `createHttpClient` over the JSON transport, public environment
+  and development-proxy starter configuration, and separate-backend guidance.
+  Server-side security policy remains application-owned.
+
 - Split CLI build attribution and size analysis into an internal module, with
   regression coverage. Added human/AI authoring and backend interoperability
   proposals to the roadmap; no new backend runtime or syntax is implied.

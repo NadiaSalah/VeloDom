@@ -227,7 +227,7 @@ marketing list.
 
 | Import | Public values |
 | --- | --- |
-| `velodom` | `createApp`, `computed`, `effect`, `watch`, `definePageConfig`, `definePlugin`, `defineRequestRoute`, `defineResourceAdapter`, `assertResourceAdapterConformance`, `createDirectionPlugin`, `createRtlFlipStyles`, `createSharedState`, `createDevtoolsPlugin`, `createRequestCache`, `withRequestRetry`, `createValidationPlugin`, `createProgressiveFormsPlugin`, `assertPluginConformance`, `inspectPluginConformance`, `createPluginManager`, `ApiError`, `createAuthRuntime`, `createLocalStorageAuthProvider`, `createServerSessionAuthProvider`, `defineRequestMiddleware`, `normalizeAuthSession`, `requestJson`, `VD_AUTH`, `VD_MIDDLEWARE`, `VD_REQUEST` |
+| `velodom` | `createApp`, `computed`, `effect`, `watch`, `definePageConfig`, `definePlugin`, `defineRequestRoute`, `defineResourceAdapter`, `assertResourceAdapterConformance`, `createDirectionPlugin`, `createRtlFlipStyles`, `createSharedState`, `createDevtoolsPlugin`, `createRequestCache`, `withRequestRetry`, `createValidationPlugin`, `createProgressiveFormsPlugin`, `assertPluginConformance`, `inspectPluginConformance`, `createPluginManager`, `ApiError`, `createAuthRuntime`, `createLocalStorageAuthProvider`, `createServerSessionAuthProvider`, `defineRequestMiddleware`, `normalizeAuthSession`, `requestJson`, `createHttpClient`, `VD_AUTH`, `VD_MIDDLEWARE`, `VD_REQUEST` |
 | `velodom/compiler` | `analyzeVeloDomDocument`, `compileTemplate`, `createRuntimeFeatureManifest`, `defineTemplateOptimizer`, `getVeloDomDirectiveCompletions`, `runTemplateOptimizers` |
 | `velodom/content` | `loadContentCollection`, `loadExternalContentCollection`, `createContentCollection`, `createContentIndex`, `parseMarkdownContent`, `createContentSeoEntries`, `createContentSitemap`, `createContentSearchIndex`, `createContentRssFeed` |
 | `velodom/localization` | `defineLocaleDictionary`, `definePluralMessage`, `createLocalization`, `generateLocaleKeyDeclaration`, `getLocaleKeyCompletions`, `extractLocaleKeyUsage`, `createLocaleFormatter`, `inspectLocalization` |
@@ -2264,6 +2264,44 @@ resource owner, role, and tenant; enforce CSRF/session expiry; and send
 guards and request `roles` remain navigation/UX policy only. Sensitive writes
 need explicit idempotency semantics; do not apply automatic retry to order or
 payment transitions unless the server contract makes repetition safe.
+
+### Connect an independent backend
+
+The backend can be Laravel, FastAPI, Spring, ASP.NET or any HTTP service with
+the same JSON contract. For a generated project, copy `.env.example` to
+`.env.local`, set `VELODOM_API_PROXY_TARGET=http://127.0.0.1:8000` for local
+development, and keep `VITE_API_BASE_URL=/api`. The Vite proxy forwards `/api`
+unchanged; configure the production reverse proxy separately. Alternatively set
+the public base to an HTTPS API origin/path and configure server CORS. Never
+put secrets in `VITE_*`; they are included in the browser build.
+
+```js
+// src/api/client.js
+import { createHttpClient } from "velodom";
+
+export const api = createHttpClient({
+  baseUrl: import.meta.env.VITE_API_BASE_URL || "/api",
+  credentials: "same-origin",
+  getCsrfToken: () => document.querySelector('meta[name="csrf-token"]')?.content
+});
+
+export function getProducts({ signal } = {}) {
+  return api.request("products", { signal });
+}
+```
+
+The token reader is optional and must match your backend's CSRF scheme. For
+cross-origin cookie sessions explicitly use `credentials: "include"` and
+configure allowed origins and credentials on the server. Set `csrfHeader` if
+the server expects a different header. The client rejects redirects and
+absolute endpoint paths; use `requestJson` directly when a different transport
+policy is intentional. Server-side authorization, validation, cookie flags,
+CSRF checks and private cache headers remain mandatory. No language runtime or
+server is installed by the frontend scaffold.
+
+The source repository also contains [independent backend examples](../examples/backend-contract/README.md)
+for FastAPI and Laravel. They expose the same public read-only product contract;
+their runtimes are not included in the npm package.
 
 ### HTTP Handler
 

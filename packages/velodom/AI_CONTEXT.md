@@ -300,9 +300,13 @@ Application request routes live in `src/api`. Trigger them declaratively:
 server boundary. Keep credentials, authorization, CSRF/session policy,
 authoritative pricing/inventory/tax, and sensitive state transitions on a real
 backend. Browser guards and route `roles` improve UX but never replace server
-checks. Use idempotency keys for sensitive writes and enable retry only when the
-endpoint contract makes repetition safe. The repository's
-`examples/velodom-store` demonstrates this separation with a local fixture.
+checks. Retry writes only when the backend defines safe idempotency semantics.
+
+Use optional `createHttpClient({ baseUrl })` for a scoped HTTP boundary to any
+backend language. Configure public `VITE_API_BASE_URL` in the application; never
+put secrets in VITE variables. Generated `.env.example` also documents the
+development-only `VELODOM_API_PROXY_TARGET`; configure production separately.
+The repository's `examples/velodom-store` demonstrates this separation with a local fixture.
 
 ```html
 <button

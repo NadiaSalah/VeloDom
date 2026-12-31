@@ -24,7 +24,7 @@
         source tree.
       </p>
       <div class="mt-7 flex flex-wrap gap-2">
-        <span class="badge badge-primary badge-outline">80 public values</span>
+        <span class="badge badge-primary badge-outline">81 public values</span>
         <span class="badge badge-primary badge-outline">14 package exports</span>
         <span class="badge badge-primary badge-outline">43 preferred directives</span>
         <span class="badge badge-primary badge-outline">25 CLI commands</span>
@@ -91,7 +91,7 @@ ui.state.theme = "dark";</code></pre>
   ApiError, VD_AUTH, VD_MIDDLEWARE, VD_REQUEST,
   createAuthRuntime, createServerSessionAuthProvider,
   defineRequestMiddleware, defineRequestRoute,
-  normalizeAuthSession, requestJson
+  normalizeAuthSession, requestJson, createHttpClient
 } from "velodom";
 
 export const audit = defineRequestMiddleware(async (context, next) =&gt; {

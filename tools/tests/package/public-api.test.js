@@ -38,6 +38,7 @@ test("runtime public exports are frozen for the V1 package boundary", () => {
     "createAuthRuntime",
     "createDevtoolsPlugin",
     "createDirectionPlugin",
+    "createHttpClient",
     "createLocalStorageAuthProvider",
     "createPluginManager",
     "createProgressiveFormsPlugin",
@@ -144,6 +145,10 @@ test("runtime public type exports are frozen for application authors", () => {
   assert.deepEqual(readTypeExportNames(rootEntrySource, "./requests/index.ts"), [
     "ApiErrorOptions",
     "JsonRequestOptions"
+  ]);
+  assert.deepEqual(readTypeExportNames(rootEntrySource, "./requests/http-client-configured.ts"), [
+    "HttpClient",
+    "HttpClientOptions"
   ]);
 });
 

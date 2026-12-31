@@ -164,6 +164,15 @@ export {
   VD_REQUEST
 } from "./requests/index.ts";
 
+/** Optional configured HTTP client. */
+export { createHttpClient } from "./requests/http-client-configured.ts";
+
+/** Optional configured HTTP client contracts. */
+export type {
+  HttpClient,
+  HttpClientOptions
+} from "./requests/http-client-configured.ts";
+
 /** Public HTTP request option and error contracts. */
 export type {
   ApiErrorOptions,

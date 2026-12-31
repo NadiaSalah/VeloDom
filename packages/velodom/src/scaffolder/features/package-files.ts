@@ -114,7 +114,7 @@ function createViteConfig(plan: ScaffoldPlan) {
   const extension = plan.language === "typescript" ? "ts" : "js";
   const imports = [
     'import { fileURLToPath, URL } from "node:url";',
-    'import { defineConfig } from "vite";',
+    'import { defineConfig, loadEnv } from "vite";',
     ...(plan.tailwind ? ['import tailwindcss from "@tailwindcss/vite";'] : []),
     'import { velodom } from "velodom/vite-plugin";',
     ...(plan.pwa ? ['import { velodomPwa } from "velodom/pwa";'] : []),
@@ -128,13 +128,25 @@ function createViteConfig(plan: ScaffoldPlan) {
     ...(plan.tailwind ? ["tailwindcss()"] : [])
   ];
 
-  return `${imports.join("\n")}\n\nexport default defineConfig({
+  return `${imports.join("\n")}\n\nexport default defineConfig(({ mode }) => {
+  const target = loadEnv(mode, process.cwd(), "VELODOM_API_PROXY_").VELODOM_API_PROXY_TARGET;
+  if (target) {
+    const url = new URL(target);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password
+      || url.pathname !== "/" || url.search || url.hash) {
+      throw new Error("VELODOM_API_PROXY_TARGET must be an HTTP(S) origin without credentials");
+    }
+  }
+  return {
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
   plugins: [${plugins.join(", ")}],
+  server: target ? { proxy: { "/api": { target } } } : undefined,
+  preview: { proxy: {} },
+  };
 });
 `;
 }

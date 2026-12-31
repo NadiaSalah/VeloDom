@@ -302,6 +302,17 @@ export default {
         </div>
       </div>
       <div class="callout"><strong>Ownership:</strong> <code>src/api</code> is browser code. Keep database credentials, payment secrets, permission decisions, and authoritative business totals on a separately deployed backend. This folder organizes the calls to that backend.</div>
+      <p class="mt-4">For any HTTP backend, optionally configure one client in the application. Set the public <code>VITE_API_BASE_URL</code> in your environment; never put secrets in Vite variables. A generated development proxy can forward <code>/api</code> using <code>VELODOM_API_PROXY_TARGET</code>. Production proxy/CORS and CSRF enforcement belong to your server.</p>
+      <div class="code-window">
+        <div class="code-toolbar"><span>src/api/client.js</span><span>independent backend</span></div>
+        <pre class="code-example" vd-pre><code>import { createHttpClient } from "velodom";
+
+export const api = createHttpClient({
+  baseUrl: import.meta.env.VITE_API_BASE_URL || "/api"
+});
+
+// In a handler: return api.request("posts", { signal });</code></pre>
+      </div>
     </section>
 
     <section id="auth" class="doc-section">

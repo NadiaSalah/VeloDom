@@ -146,6 +146,12 @@ async function normalizeTemplateDotfiles(destination: string) {
   });
 
   if (exists !== null) await rename(source, target);
+  const envSource = join(destination, "_env.example");
+  const envExists = await readFile(envSource, "utf8").catch(error => {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  });
+  if (envExists !== null) await rename(envSource, join(destination, ".env.example"));
 }
 
 /** Removes the generated metadata. */
@@ -213,6 +219,18 @@ ${createStarterJourney(plan, extension)}
 - Pages: \`src/pages/\`
 - Components: \`src/components/\` when the starter needs them
 - Global styles: \`src/style.css\`
+
+## Connect a separate backend
+
+Copy \`.env.example\` to \`.env.local\` when needed. Set
+\`VELODOM_API_PROXY_TARGET\` to your local backend origin (for example
+\`http://127.0.0.1:8000\`); Vite proxies \`/api\` during development without
+rewriting the path. Configure your production reverse proxy separately.
+\`VITE_API_BASE_URL\` is public browser configuration; never put secrets in
+\`VITE_*\`. Use \`createHttpClient({ baseUrl: import.meta.env.VITE_API_BASE_URL || "/api" })\`
+from \`velodom\` in an application-owned helper. The backend must enforce
+authentication, authorization, validation and CSRF. For cross-origin cookies,
+configure explicit allowed origins and credentials on the backend.
 
 VeloDom discovers pages and components from folders. Keep application logic here
 and import framework capabilities only from public \`velodom/*\` entry points.

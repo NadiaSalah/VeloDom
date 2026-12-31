@@ -68,10 +68,11 @@ export async function requestJson(
     ...fetchOptions
   } = options;
   const method = String(suppliedMethod || "GET").toUpperCase();
-  const headers: Record<string, string> = {
-    Accept: "application/json",
-    ...(suppliedHeaders || {})
-  };
+  const headers: Record<string, string> = { ...(suppliedHeaders || {}) };
+  const hasHeader = (name: string) => Object.keys(headers).some(
+    key => key.toLowerCase() === name.toLowerCase()
+  );
+  if (!hasHeader("Accept")) headers.Accept = "application/json";
   const requestOptions: RequestInit = {
     ...fetchOptions,
     method,
@@ -79,7 +80,7 @@ export async function requestJson(
   };
 
   if (body !== undefined) {
-    headers["Content-Type"] ??= "application/json";
+    if (!hasHeader("Content-Type")) headers["Content-Type"] = "application/json";
     requestOptions.body = typeof body === "string"
       ? body
       : JSON.stringify(body);
