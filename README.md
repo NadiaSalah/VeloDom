@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nadiasalah.github.io/VeloDom/"><strong>Visit VeloDom Learning →</strong></a>
+  <a href="https://nadiasalah.github.io/VeloDom/" target="_blank" rel="noopener noreferrer"><strong>Visit VeloDom Learning →</strong></a>
 </p>
 
 VeloDom is an HTML-first, compiler-first frontend framework with folder-based
