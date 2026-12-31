@@ -8,6 +8,9 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Refined the desktop roadmap into an optional platform contract and added
+  backend-neutral client recipe recommendations without introducing runtime APIs.
+
 - Recorded opt-in desktop compatibility, security and starter research and
   additional production/DX recommendations in the roadmap; no runtime added.
 

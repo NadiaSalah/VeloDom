@@ -340,6 +340,17 @@ external. The remaining options require a separate decision:
    adapters; consider an optional separate integration only for demonstrated
    recurring needs. Do not add per-language Core runtimes or mandatory SDKs.
 
+4. **B4, shared backend client recipes** (V1.x conditional, medium; CLI: NONE).
+   Reuse `requestJson` / `createHttpClient`, file request routes, middleware
+   and auth hooks rather than adding language-specific Core commands. Show one
+   app-owned typed operation against the same HTTP contract with interchangeable
+   base URLs; document that `src/api` is browser code. Verify validation,
+   cancellation, session expiry and server authorization against a real backend
+   under APP1. Keep CORS, CSRF, credentials and persistence server-owned.
+   Consider OpenAPI-generated clients only under B2/C10 with a real consumer.
+   This is separate from native platform capabilities: an HTTP backend can be
+   shared by web and desktop, but native IPC is not an HTTP authentication layer.
+
 ## Rendering boundary — local teaching and future research
 
 Progress: **1/1 local teaching task completed (100%)**. This does not mean
@@ -355,35 +366,35 @@ request-time SSR or hydration is implemented.
   A separate backend may serve HTML today; do not claim the Node adapter
   renders templates or hydrates them. Defer until evidence warrants it.
 
-## Desktop and cross-platform delivery — opt-in roadmap
+## Universal platform adapters — opt-in roadmap
 
-VeloDom can supply the web renderer in principle; Electron and Tauri integration
-has not been verified or shipped. Keep native capabilities outside Core and
-preserve the same HTML, folder and JS/TS authoring model. No desktop CLI flag
-or native dependency is currently provided.
+Keep one HTML/JS/TS renderer where possible; native capabilities differ by
+host. Browser/PWA are web targets, Electron/Tauri are desktop hosts, and
+Capacitor is a possible mobile host. No unified platform API or desktop CLI
+flag is shipped. Do not add native dependencies to Core.
 
-- [ ] **D1 — Electron compatibility spike** (V1.x, medium; CLI: NONE).
-  Build a minimal independent renderer with Vite and Electron. Verify dev HMR,
-  packaged offline startup, asset URLs, nested routes, refresh and Back/Forward
-  on Windows. Test a secure custom protocol or equivalent route strategy:
-  the current History API router must not be assumed to work with `file://`.
-  Record results before promising support; extend to macOS/Linux only with
-  platform evidence.
-- [ ] **D2 — Secure desktop recipe** (V1.x after D1, medium; CLI: NONE).
-  Document main/preload/renderer boundaries, context isolation, sandboxing,
-  narrow typed bridge methods, sender and input validation, CSP and navigation
-  restrictions. Demonstrate a user-selected file dialog without exposing
-  raw filesystem or IPC access to the renderer. Test denied requests and
-  untrusted navigation. Keep secrets and privileged operations out of HTML.
-- [ ] **D3 — Optional Electron starter** (V1.x conditional, medium–high;
-  CLI: STARTER_SPECIFIC). Only after D1/D2, evaluate an opt-in generated layer
-  with explicit dev/build/package scripts and JS/TS parity. Verify packaged
-  launch, asset loading and route navigation in CI; document signing and
-  distribution separately. Do not install Electron for web-only apps.
-- [ ] **D4 — Tauri feasibility** (Future Research, medium–high; CLI: undecided).
-  Reuse the renderer build, assess WebView differences, routing, capabilities
-  and narrowly scoped Rust commands. Require platform tests and demand before
-  offering a starter. Do not add Rust or Tauri to Core.
+- [ ] **D1 — Define a minimal platform contract** (V1.x research, medium;
+  CLI: NONE). Start from concrete file-open/save and external-link use cases.
+  Evaluate a capability check and explicit unsupported/denied/cancelled results;
+  propose typed app-owned adapters before adding any `ctx.platform` API.
+  Browser fallbacks must not pretend to grant native filesystem access.
+  Avoid generic raw IPC, universal secret storage or mandatory global state.
+- [ ] **D2 — Prove Browser + Electron and the security boundary** (V1.x
+  conditional after D1, medium–high; CLI: NONE). Build a minimal independent
+  Vite renderer and secure main/preload bridge. Test input and sender
+  validation, context isolation, sandboxing, CSP and navigation restrictions.
+  Verify HMR, packaged offline startup, assets, nested routes, refresh and
+  Back/Forward on Windows using a secure custom protocol or proven alternative;
+  do not assume History API works on `file://`. Document capability differences.
+- [ ] **D3 — Optional desktop scaffolding** (V1.x conditional after D2,
+  medium–high; CLI: STARTER_SPECIFIC). Evaluate opt-in Electron scripts and
+  JS/TS templates only after packaged tests pass. Preserve the web default;
+  verify macOS/Linux separately and document signing and distribution.
+- [ ] **D4 — Tauri and mobile feasibility** (Future Research, medium–high;
+  CLI: undecided). Reuse the renderer contract where it fits; assess Tauri
+  WebViews, permissions and narrow Rust commands first. Evaluate Capacitor
+  separately for mobile lifecycle, permissions and safe areas. Require real
+  device/platform evidence before starters; no Rust/mobile SDK in Core.
 
 ## Additional DX and production recommendations
 
