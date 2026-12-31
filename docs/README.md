@@ -375,6 +375,24 @@ The state seed is merged before `init()`. This is why `vd-on:click="count++"`
 works for simple counters while async work, cleanup, and complex logic remain
 visible in `init()`.
 
+### Choose the smallest authoring tool
+
+| Task | Start with | Move to script when |
+| --- | --- | --- |
+| Display a sentence | `Hello {{ name }}` | Formatting needs a reusable function |
+| Replace an element's text | `<h1 vd-text="title"></h1>` | The value comes from asynchronous work |
+| Link to an app page | `<a href="/about" vd-nav>About</a>` | The path depends on application state |
+| Bind a general attribute | `<a vd-bind:href="downloadUrl">Download</a>` | URL construction needs validation |
+| Trigger a named app request | `<button vd-request="posts.list" vd-target="posts" vd-auto-state>Load</button>` | The action needs custom sequencing or cancellation |
+| Call an independent HTTP backend | `requestJson` or `createHttpClient` in an app helper | Several endpoints share a base URL and policy |
+
+Template expressions are not arbitrary JavaScript. Put loops, imports and
+multi-step logic in the page script, then expose a function through `state`.
+For example, `{{ items.map(item => item.name) }}` contains an unsupported
+arrow function; compute the display values in the script instead. See the
+[canonical syntax reference](../packages/velodom/docs/SYNTAX_REFERENCE.md)
+for supported expressions and directives.
+
 ## First Page Walkthrough
 
 For this repository workspace, these commands build the local `velodom`
@@ -2303,6 +2321,35 @@ The source repository also contains [independent backend examples](../examples/b
 for FastAPI and Laravel. They expose the same public read-only product contract;
 their runtimes are not included in the npm package.
 
+### Handle backend failures without guessing
+
+`requestJson` and `createHttpClient` reject with `ApiError` for HTTP
+failures and network failures. A network failure has status 0; a 401/403 is a
+server authentication/authorization decision, while a 422 commonly indicates
+validation errors. Inspect the response body only according to your backend's
+contract. Cancellation is an `AbortError`, not a validation failure.
+
+```js
+import { ApiError, requestJson } from "velodom";
+
+export async function loadProducts(signal) {
+  try {
+    return await requestJson("/api/products", { signal });
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
+    if (error instanceof ApiError && error.status === 0) {
+      throw new Error("Cannot reach the server.", { cause: error });
+    }
+    throw error; // Let the page handle authorization or validation.
+  }
+}
+```
+
+Use a page lifecycle signal when available. An aborted write may already have
+reached the server: check its status before retrying, or use a server-defined
+idempotency key. The local HTTP contract test exercises transport and rejection
+handling; it does not certify production authentication, CORS or CSRF policy.
+
 ### HTTP Handler
 
 ```js
@@ -3944,7 +3991,10 @@ export default {
       { path: "/blog/html-first", data: { title: "HTML First" } }
     ],
     render: ({ data }) => ({
-      html: `<article><h1>${data.title}</h1></article>`,
+      // Escape text before inserting it into trusted HTML.
+      html: `<article><h1>${String(data.title).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char])}</h1></article>`,
       mode: "replace",
       hydration: "client-takeover"
     })
@@ -3953,8 +4003,10 @@ export default {
 ```
 
 The `prerender` block runs only after the production build, is removed from
-browser page configuration, rejects dynamic or unsafe output, and requires
-page SEO metadata. It does not create an SSR server or reconcile a server DOM.
+browser page configuration, requires concrete routes and page SEO metadata,
+and rejects script tags. Rendered HTML is trusted application output, not
+sanitized input: escape untrusted text and validate URLs before interpolation.
+It does not create an SSR server or reconcile a server DOM.
 
 ### SSR and Hydration Policy
 

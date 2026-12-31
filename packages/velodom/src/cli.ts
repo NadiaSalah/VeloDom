@@ -29,6 +29,21 @@ import { pathToFileURL } from "node:url";
 import { VD_DIRECTIVE_RUNTIME_FEATURES } from "./constants.ts";
 import { readPackageVersion } from "./shared/package-version.ts";
 import { escapeRegExp } from "./shared/regexp.ts";
+import {
+  findComponentReferences,
+  findEventBindings,
+  findEventReferences,
+  findExposeNames,
+  findExportedStateKeys,
+  findMissingRefUsages,
+  findRefReferences,
+  findRequestReferences,
+  findSlotReferences,
+  findStateAssignments,
+  findStateDeclarationReferences,
+  hasScriptSymbol,
+  readTopLevelObjectKeys
+} from "./cli/source-analysis.ts";
 import { readVeloDomBuildMetadata } from "./build-metadata.ts";
 import { getSourceLocation } from "./compiler/source-location.ts";
 import type {
@@ -103,12 +118,9 @@ import {
   sumSizeReports,
   topSizes
 } from "./cli/build-analysis.ts";
-import {
-  addGraphNode,
-  dedupeGraphEdges,
-  toMermaidGraph,
-  type ProjectGraph
-} from "./cli/project-graph.ts";
+import { toMermaidGraph, type ProjectGraph } from "./cli/project-graph.ts";
+import { buildProjectGraph } from "./cli/project-graph-builder.ts";
+import { toMarkdownDocs } from "./cli/documentation-formatter.ts";
 import {
   createCssAssetIntelligence,
   type CssAssetFinding,
@@ -2083,144 +2095,9 @@ async function createDocumentationReport(root: string) {
   };
 }
 
-/** Creates the project graph. */
+/** Collect filesystem-backed facts before constructing the graph. */
 async function createProjectGraph(root: string): Promise<ProjectGraph> {
-  const inspection = await inspectProject(root);
-  const nodes = new Map<string, ProjectGraph["nodes"][number]>();
-  const edges: ProjectGraph["edges"] = [];
-  const templates = [
-    ...inspection.pages.map(page => ({
-      ...page,
-      ownerType: "page"
-    })),
-    ...inspection.components.map(component => ({
-      ...component,
-      ownerType: "component"
-    })),
-    ...inspection.layouts.map(layout => ({
-      ...layout,
-      ownerType: "layout"
-    }))
-  ];
-
-  inspection.pages.forEach(page => {
-    addGraphNode(nodes, `page:${page.name}`, page.name, "page");
-    addGraphNode(nodes, `route:${page.route}`, page.route || page.name, "route");
-    edges.push({
-      from: `page:${page.name}`,
-      label: "route",
-      to: `route:${page.route}`
-    });
-  });
-
-  inspection.components.forEach(component => {
-    addGraphNode(nodes, `component:${component.name}`, component.name, "component");
-  });
-  inspection.layouts.forEach(layout => {
-    addGraphNode(nodes, `layout:${layout.name}`, layout.name, "layout");
-  });
-  inspection.requestRoutes.forEach(route => {
-    addGraphNode(nodes, `request:${route}`, route, "request");
-  });
-  inspection.middleware.forEach(file => {
-    addGraphNode(nodes, `middleware:${file}`, file, "middleware");
-  });
-
-  templates.forEach(template => {
-    const ownerId = `${template.ownerType}:${template.name}`;
-    const indexed = findIndexedTemplate(inspection, template.source);
-    const source = indexed?.analysisHtml || "";
-    const script = indexed?.script || "";
-
-    findComponentReferences(source).forEach(component => {
-      addGraphNode(nodes, `component:${component}`, component, "component");
-      edges.push({
-        from: ownerId,
-        label: "uses component",
-        to: `component:${component}`
-      });
-    });
-
-    findRequestReferences(source).forEach(request => {
-      addGraphNode(nodes, `request:${request}`, request, "request");
-      edges.push({
-        from: ownerId,
-        label: "requests",
-        to: `request:${request}`
-      });
-    });
-
-    findRefReferences(source).forEach(ref => {
-      addGraphNode(nodes, `ref:${template.name}:${ref}`, ref, "ref");
-      edges.push({
-        from: ownerId,
-        label: "declares ref",
-        to: `ref:${template.name}:${ref}`
-      });
-    });
-
-    findEventBindings(source).forEach(binding => {
-      const eventId = `event:${template.name}:${binding.event}:${binding.expression}`;
-
-      addGraphNode(nodes, eventId, `${binding.event}: ${binding.expression}`, "event");
-      edges.push({
-        from: ownerId,
-        label: "handles event",
-        to: eventId
-      });
-
-      if (!binding.handler) return;
-
-      addGraphNode(
-        nodes,
-        `state:${template.name}:${binding.handler}`,
-        binding.handler,
-        "state"
-      );
-      edges.push({
-        from: eventId,
-        label: "calls",
-        to: `state:${template.name}:${binding.handler}`
-      });
-    });
-
-    findStateAssignments(script).forEach(state => {
-      addGraphNode(nodes, `state:${template.name}:${state}`, state, "state");
-      edges.push({
-        from: ownerId,
-        label: "owns state",
-        to: `state:${template.name}:${state}`
-      });
-    });
-
-    findExposeNames(script).forEach(name => {
-      addGraphNode(nodes, `expose:${template.name}:${name}`, name, "expose");
-      edges.push({
-        from: ownerId,
-        label: "exposes",
-        to: `expose:${template.name}:${name}`
-      });
-    });
-  });
-
-  const middlewareEdges = await discoverRequestMiddlewareEdges(root);
-
-  middlewareEdges.forEach(edge => {
-    addGraphNode(nodes, `request:${edge.route}`, edge.route, "request");
-    addGraphNode(nodes, `middleware:${edge.middleware}`, edge.middleware, "middleware");
-    edges.push({
-      from: `request:${edge.route}`,
-      label: "middleware",
-      to: `middleware:${edge.middleware}`
-    });
-  });
-
-  return {
-    edges: dedupeGraphEdges(edges),
-    nodes: [...nodes.values()].sort((left, right) => (
-      left.id.localeCompare(right.id)
-    ))
-  };
+  return buildProjectGraph(await inspectProject(root), await discoverRequestMiddlewareEdges(root));
 }
 
 /** Reads the module sizes. */
@@ -2375,20 +2252,6 @@ async function discoverComponentProps(
   return props;
 }
 
-/** Finds the component references. */
-function findComponentReferences(source: string) {
-  const names = new Set<string>();
-
-  for (const match of source.matchAll(/<vd-component\b[^>]*\bname=["']([^"']+)["'][^>]*>/gi)) {
-    names.add(normalizeModuleName(match[1] || ""));
-  }
-
-  for (const match of source.matchAll(/\b(?:data-)?vd-component=["']([^"']+)["']/gi)) {
-    names.add(normalizeModuleName(match[1] || ""));
-  }
-
-  return [...names].filter(Boolean).sort();
-}
 
 /** Uses compiler attributes so bound expressions and literal examples are not URLs. */
 function findNavigationTargets(ast: TemplateAst | undefined) {
@@ -2537,13 +2400,6 @@ function findStaticallyUnusedState(script: string, template: string) {
   });
 }
 
-/** Finds the request references. */
-function findRequestReferences(source: string) {
-  return [...source.matchAll(/\b(?:data-)?vd-request=["']([^"'{]+)["']/gi)]
-    .map(match => match[1]?.trim() || "")
-    .filter(Boolean)
-    .sort();
-}
 
 /** Finds the directive expressions. */
 function findDirectiveExpressions(source: string) {
@@ -2576,260 +2432,7 @@ function findUnsafeDirectiveExpressions(source: string) {
     .sort();
 }
 
-/** Finds the ref references. */
-function findRefReferences(source: string) {
-  return [...source.matchAll(/\b(?:data-)?vd-ref=["']([^"']+)["']/gi)]
-    .map(match => match[1]?.trim() || "")
-    .filter(Boolean)
-    .sort();
-}
 
-/** Finds the missing ref usages. */
-function findMissingRefUsages(source: string) {
-  const refs = new Set<string>();
-
-  for (const match of source.matchAll(/\$refs\.([A-Za-z_$][\w$]*)/g)) {
-    const name = match[1];
-
-    if (name) refs.add(name);
-  }
-
-  for (const match of source.matchAll(/\$refs\[['"]([^'"]+)['"]\]/g)) {
-    const name = match[1]?.trim();
-
-    if (name) refs.add(name);
-  }
-
-  return [...refs].filter(Boolean).sort();
-}
-
-/** Finds the event references. */
-function findEventReferences(source: string) {
-  return findEventBindings(source).map(binding => (
-    `${binding.event} -> ${binding.expression}`
-  ));
-}
-
-/** Finds the event bindings. */
-function findEventBindings(source: string) {
-  const events = new Map<string, {
-    event: string;
-    expression: string;
-    handler?: string;
-  }>();
-
-  for (const match of source.matchAll(/\bvd-on:([\w:-]+)=["']([^"']+)["']/gi)) {
-    const event = match[1];
-    const expression = match[2]?.trim();
-
-    if (!event || !expression) continue;
-
-    events.set(`${event}:${expression}`, {
-      event,
-      expression,
-      handler: findHandlerName(expression)
-    });
-  }
-
-  for (const match of source.matchAll(/\bdata-vd-on-([\w:-]+)=["']([^"']+)["']/gi)) {
-    const event = match[1];
-    const expression = match[2]?.trim();
-
-    if (!event || !expression) continue;
-
-    events.set(`${event}:${expression}`, {
-      event,
-      expression,
-      handler: findHandlerName(expression)
-    });
-  }
-
-  return [...events.values()].sort((left, right) => (
-    `${left.event}:${left.expression}`.localeCompare(`${right.event}:${right.expression}`)
-  ));
-}
-
-/** Finds the slot references. */
-function findSlotReferences(source: string) {
-  const slots = new Set<string>();
-
-  for (const match of source.matchAll(/\b(?:data-)?vd-get-child=["']([^"']*)["']/gi)) {
-    slots.add(match[1]?.trim() || "default");
-  }
-
-  return [...slots].sort();
-}
-
-/** Finds the handler name. */
-function findHandlerName(expression: string) {
-  return expression.match(/^([A-Za-z_$][\w$]*)\s*(?:\(|$)/)?.[1];
-}
-
-/** Finds the state assignments. */
-function findStateAssignments(source: string) {
-  const names = new Set(findExportedStateKeys(source));
-
-  for (const match of source.matchAll(/\bstate\s*\.\s*([A-Za-z_$][\w$]*)\s*=/g)) {
-    const name = match[1];
-
-    if (name) names.add(name);
-  }
-
-  return [...names].sort();
-}
-
-/** Finds the exported state keys. */
-function findExportedStateKeys(source: string) {
-  const declaration = /\bexport\s+const\s+state(?:\s*:[^=]+)?\s*=\s*\{/g
-    .exec(source);
-
-  if (!declaration) return [];
-
-  const objectStart = source.indexOf("{", declaration.index);
-
-  return readTopLevelObjectKeys(source, objectStart);
-}
-
-/**
- * Reads top-level object keys while skipping strings, comments, and nested
- * values. The CLI stays dependency-free and does not require TypeScript merely
- * to inspect ordinary application objects such as `state` and `expose`.
- */
-function readTopLevelObjectKeys(source: string, objectStart: number) {
-  const keys = new Set<string>();
-  let braces = 1;
-  let brackets = 0;
-  let parentheses = 0;
-  let segmentStart = objectStart + 1;
-  let quote = "";
-
-  for (let index = objectStart + 1; index < source.length; index += 1) {
-    const character = source[index];
-    const next = source[index + 1];
-
-    if (quote) {
-      if (character === "\\") {
-        index += 1;
-      } else if (character === quote) {
-        quote = "";
-      }
-      continue;
-    }
-
-    if (character === '"' || character === "'" || character === "`") {
-      quote = character;
-      continue;
-    }
-
-    if (character === "/" && next === "/") {
-      index = source.indexOf("\n", index + 2);
-      if (index === -1) break;
-      continue;
-    }
-
-    if (character === "/" && next === "*") {
-      const closing = source.indexOf("*/", index + 2);
-
-      if (closing === -1) break;
-      index = closing + 1;
-      continue;
-    }
-
-    if (character === "{") braces += 1;
-    if (character === "[") brackets += 1;
-    if (character === "(") parentheses += 1;
-
-    if (character === "}") {
-      if (braces === 1) {
-        addTopLevelObjectKey(keys, source.slice(segmentStart, index));
-        break;
-      }
-      braces -= 1;
-    }
-    if (character === "]") brackets -= 1;
-    if (character === ")") parentheses -= 1;
-
-    if (
-      character === ","
-      && braces === 1
-      && brackets === 0
-      && parentheses === 0
-    ) {
-      addTopLevelObjectKey(keys, source.slice(segmentStart, index));
-      segmentStart = index + 1;
-    }
-  }
-
-  return [...keys].sort();
-}
-
-/** Adds the top level object key. */
-function addTopLevelObjectKey(keys: Set<string>, segment: string) {
-  const value = segment.replace(
-    /^(?:\s|\/\/[^\r\n]*(?:\r?\n|$)|\/\*[\s\S]*?\*\/)*/,
-    ""
-  );
-
-  if (!value || value.startsWith("...")) return;
-
-  const quoted = value.match(/^(["'])([^"']+)\1\s*:/);
-  const identifier = value.match(/^([A-Za-z_$][\w$]*)\s*(?=:|\(|$)/);
-  const key = quoted?.[2] || identifier?.[1];
-
-  if (key) keys.add(key);
-}
-
-/** Finds the state declaration references. */
-function findStateDeclarationReferences(source: string) {
-  return [...source.matchAll(/\b(?:data-)?vd-state=["']([^"']+)["']/gi)]
-    .map(match => match[1]?.trim() || "")
-    .filter(Boolean)
-    .sort();
-}
-
-/** Finds the expose names. */
-function findExposeNames(source: string) {
-  const names = new Set<string>();
-  const arraySource = source.match(/\bexpose\s*[:=]\s*\[([^\]]*)\]/)?.[1] || "";
-
-  for (const match of arraySource.matchAll(/["']([^"']+)["']/g)) {
-    const name = match[1]?.trim();
-
-    if (name) names.add(name);
-  }
-
-  for (const match of source.matchAll(/\bexpose\s*\(\s*["']([^"']+)["']\s*\)/g)) {
-    const name = match[1]?.trim();
-
-    if (name) names.add(name);
-  }
-
-  const objectPattern = /\bexpose(?:\s*:\s*\{|(?:\s*:\s*[^=;\r\n]+)?\s*=\s*\{)/g;
-
-  for (const match of source.matchAll(objectPattern)) {
-    const objectStart = source.indexOf("{", match.index);
-
-    readTopLevelObjectKeys(source, objectStart).forEach(name => names.add(name));
-  }
-
-  return [...names].filter(Boolean).sort();
-}
-
-/** Evaluates the `hasScriptSymbol()` condition for the supplied input. */
-function hasScriptSymbol(source: string, name: string) {
-  if (!source.trim()) return false;
-
-  const escaped = escapeRegExp(name);
-  const patterns = [
-    new RegExp(`\\bstate\\s*\\.\\s*${escaped}\\s*=`),
-    new RegExp(`\\bfunction\\s+${escaped}\\s*\\(`),
-    new RegExp(`\\bexport\\s+(?:async\\s+)?function\\s+${escaped}\\s*\\(`),
-    new RegExp(`\\b(?:const|let|var)\\s+${escaped}\\b`),
-    new RegExp(`\\b${escaped}\\s*:\\s*(?:async\\s*)?(?:function|\\(|[A-Za-z_$][\\w$]*\\s*=>)`)
-  ];
-
-  return patterns.some(pattern => pattern.test(source));
-}
 
 /** Finds the duplicate values. */
 function findDuplicateValues(values: string[]) {
@@ -2849,60 +2452,6 @@ function findDuplicateValues(values: string[]) {
 }
 
 /** Performs the internal `toMarkdownDocs()` operation. */
-function toMarkdownDocs(docs: Awaited<ReturnType<typeof createDocumentationReport>>) {
-  const lines = [
-    "# VeloDom Project Documentation",
-    "",
-    "## Routes",
-    ""
-  ];
-
-  docs.routes.forEach(route => {
-    lines.push(`- \`${route.path}\` — \`${route.name}\` (${route.source})`);
-    pushNestedList(lines, "components", route.components);
-    pushNestedList(lines, "requests", route.requests);
-    pushNestedList(lines, "refs", route.refs);
-    pushNestedList(lines, "events", route.events);
-    pushNestedList(lines, "state", route.state);
-    pushNestedList(lines, "exposes", route.exposes);
-    lines.push(`  - seo: ${route.hasSeo ? "yes" : "no"}`);
-  });
-
-  lines.push("", "## Components", "");
-  docs.components.forEach(component => {
-    lines.push(`- \`${component.name}\` (${component.source})`);
-    pushNestedList(lines, "child components", component.components);
-    pushNestedList(lines, "slots", component.slots);
-    pushNestedList(lines, "refs", component.refs);
-    pushNestedList(lines, "events", component.events);
-    pushNestedList(lines, "state", component.state);
-    pushNestedList(lines, "exposes", component.exposes);
-  });
-
-  lines.push("", "## Requests", "");
-  docs.requests.forEach(request => {
-    lines.push(`- \`${request.name}\` (${request.source})`);
-  });
-
-  lines.push("", "## Middleware", "");
-  docs.middleware.forEach(file => {
-    lines.push(`- ${file}`);
-  });
-
-  lines.push("", "## Plugins", "");
-  docs.plugins.forEach(file => {
-    lines.push(`- ${file}`);
-  });
-
-  lines.push(
-    "",
-    "## SEO",
-    "",
-    `- pages with SEO config: ${docs.seo.pagesWithSeo}/${docs.seo.totalPages}`
-  );
-
-  return lines.join("\n");
-}
 
 /** Creates the application declarations. */
 function createApplicationDeclarations(
@@ -2994,15 +2543,6 @@ function quoteTypeKey(value: string) {
 }
 
 /** Performs the internal `pushNestedList()` operation. */
-function pushNestedList(
-  lines: string[],
-  label: string,
-  values: string[]
-) {
-  if (!values.length) return;
-
-  lines.push(`  - ${label}: ${values.map(value => `\`${value}\``).join(", ")}`);
-}
 
 /** Compares the inspection item. */
 function compareInspectionItem(

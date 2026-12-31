@@ -110,6 +110,12 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+The CLI now separates source analysis, graph construction and Markdown
+formatting from command dispatch. The handbook and package AI context explain
+the smallest syntax choices and backend error boundaries; a local HTTP contract test covers
+success, rejection and cancellation. Independent learner/backend validation
+and release approval remain separate in [the roadmap](docs/TODO.md).
+
 - Refreshed the build and test dependency lockfile after the local R1 audit.
   Project generation and the reference apps now require Vite `^8.3.7`;
   the clean install resolves Vite 8.4.6 and reports no known findings. The

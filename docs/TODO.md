@@ -17,18 +17,24 @@ Prioritize reliability, measurable weight, a small beginner path and independent
 application evidence before adding more APIs. Execution is tracked below;
 unchecked tasks are not implemented features and do not authorize publication.
 
-Work in this order: **M1 → M2 → M3 → DX1 → P1 → DX2 → APP1**, then evaluate
-the conditional V1.x items. Release gates R1–R4 are a separate ordered checklist,
-not a feature phase: run them only for an explicitly selected release candidate.
+Local implementation order: **M1–M3 → DX1–DX2 → CLEAN1–CLEAN3 → DX3–DX5**.
+Continue with CLEAN4 only where measurements or duplication justify work.
+CLEAN1–CLEAN2 and the CLEAN3 ownership review are now complete. CLEAN3 is not
+an instruction to split runtime code without evidence.
+Backend contract checks can run locally; do not wait for external pilots.
+Independent developer studies (P1, APP1, DX6) and release gates R1–R4 are
+separate tracks, not blockers for continued local development. Run release
+gates only for an explicitly selected release candidate.
 Do not carry an old R1 result across later implementation changes.
 
 When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
 registry availability or production evidence to make a counter reach 100%.
 
-Next: **P1** needs 3–5 independent volunteers; **APP1** needs an independent
-application developer and a chosen persistent backend. Keep the historical Store report under release monitoring
-and the hosted incident separately open.
+External validation: **P1** needs 3–5 independent volunteers; **APP1** needs an
+independent application developer and a chosen persistent backend. Keep the
+historical Store report under release monitoring and the hosted incident
+separately open.
 
 ## V1 local baseline
 
@@ -102,7 +108,8 @@ Progress: **3/3 tasks completed (100%)**.
 
 ## P1 — V1 beginner experience using the existing framework
 
-Progress: **2/3 tasks completed (67%)**.
+Progress: **2/2 local tasks completed (100%)**. Independent validation is
+tracked separately below.
 
 - [x] **DX1 — One small recommended learning path.** V1;
   complexity: low–medium; owner: documentation/CLI maintainer;
@@ -117,18 +124,6 @@ Progress: **2/3 tasks completed (67%)**.
   Verified: the packed Quick Start snippets built in both plain-CSS projects;
   TypeScript passed strict checking after the folder-component scaffold fix.
   Seven generated combinations passed. This is not independent learner evidence.
-- [ ] **P1 — Independent beginner study.** V1 validation;
-  complexity: medium/external; owner: project owner and 3–5 volunteers;
-  CLI impact: NONE.
-  Use the [independent validation handoff](VALIDATION.md#p1-beginner-study)
-  on the DX1 path. Record setup
-  time, time to first page/component, manual edits, failed builds, unclear
-  diagnostics and discovery of request/auth/RTL lessons. Include a small
-  catalog/dashboard task to avoid judging only static pages. Done when consented,
-  anonymized observations and prioritized findings exist. Agent reenactments
-  and successful automated starter builds are not independent participant data.
-  The handoff can validate the exact shared tarball with the existing consumer
-  audit; this does not advance the participant counter.
 - [x] **DX2 — Fix observed friction in existing diagnostics.** V1;
   complexity: medium; owner: maintainer; CLI impact: NONE (existing tools).
   Prioritize confirmed beginner failures from P1 or already reproducible issue
@@ -142,10 +137,24 @@ Progress: **2/3 tasks completed (67%)**.
   points to the actual href; malformed single-file blocks receive a stable code
   and remediation. Regression coverage includes CRLF and an earlier script.
 
-## P2 — V1 validation beyond the documentation blog
 
-Progress: **0/1 task completed (0%)**.
+## External developer validation — non-blocking
 
+Progress: **0/3 independent evidence tasks completed (0%)**. These require
+real participants or a chosen persistent backend; local tests do not close them.
+
+- [ ] **P1 — Independent beginner study.** V1 validation;
+  complexity: medium/external; owner: project owner and 3–5 volunteers;
+  CLI impact: NONE.
+  Use the [independent validation handoff](VALIDATION.md#p1-beginner-study)
+  on the DX1 path. Record setup
+  time, time to first page/component, manual edits, failed builds, unclear
+  diagnostics and discovery of request/auth/RTL lessons. Include a small
+  catalog/dashboard task to avoid judging only static pages. Done when consented,
+  anonymized observations and prioritized findings exist. Agent reenactments
+  and successful automated starter builds are not independent participant data.
+  The handoff can validate the exact shared tarball with the existing consumer
+  audit; this does not advance the participant counter.
 - [ ] **APP1 — One independent backend-connected pilot.** V1 validation;
   complexity: high/external; owner: application developer/backend owner;
   CLI impact: NONE. Use the [pilot evidence checklist](VALIDATION.md#app1-persistent-backend-pilot).
@@ -160,6 +169,12 @@ Progress: **0/1 task completed (0%)**.
   infrastructure; credentials, hosting spend and external deployment require
   separate authority. Done when the workflow is repeatable and findings are
   triaged into fixes, documented boundaries or evidence-backed future work.
+
+- [ ] **DX6 — Measure authoring friction before changing syntax.** Use the P1
+  study and packed JS/TS consumers to record confusing names and AI-generated
+  mistakes. Prefer actionable diagnostics and examples; only propose aliases
+  with evidence and a compatibility plan. Medium/external; CLI: NONE unless
+  a measured need warrants an existing-command improvement.
 
 ## V1.x — Conditional simplifications, not automatic expansion
 
@@ -241,24 +256,33 @@ The CLI graph formatting and repeated regex escaping were consolidated; existing
 CLI output remains the contract. Prioritize the following only with regression
 tests and no public API changes:
 
-- [ ] **CLEAN1 — Split CLI orchestration by responsibility.** `src/cli.ts` still
+- [x] **CLEAN1 — Split CLI orchestration by responsibility.** `src/cli.ts` still
   contains command dispatch, inspection, report formatting and source heuristics.
-  Build attribution and graph serialization now live in `src/cli/` helpers.
-  Extract graph construction and remaining report orchestration incrementally;
-  keep command output and exit codes stable. Medium complexity;
-  compare JSON/terminal fixtures and run packed CLI checks.
-- [ ] **CLEAN2 — Review CLI source analysis boundaries.** Group related state,
+  Build attribution, graph construction and serialization now live in
+  `src/cli/` helpers, along with Markdown formatting. Keep dispatch and
+  filesystem orchestration in the CLI entry point; splitting those further
+  without a concrete boundary would add indirection. Existing CLI output and
+  exit codes are preserved by regression and packed-consumer checks.
+- [x] **CLEAN2 — Review CLI source analysis boundaries.** Group related state,
   event, component and ref extraction near the project index; check differences
   before consolidating regex heuristics. Medium–high complexity; preserve
   conservative diagnostics and original source locations with fixture tests.
-- [ ] **CLEAN3 — Review large runtime modules.** Map request-router, page-router,
+  Extracted state, event, component, request, ref and slot heuristics without
+  changing their rules; focused regression tests cover compatibility forms.
+- [x] **CLEAN3 — Review large runtime modules.** Map request-router, page-router,
   compiler and mount ownership before splitting; distinguish lifecycle and
   cancellation semantics from superficially similar code. High complexity;
   require targeted integration and browser regression gates for each extraction.
+  Ownership and cancellation boundaries are recorded in [NOTES](NOTES.md#runtime-consolidation-review).
+  No speculative runtime split was made; revisit only with a concrete defect
+  or measured benefit.
 - [ ] **CLEAN4 — Reduce teaching-page repetition.** Audit the long blog features
   template against the canonical syntax reference, extract only repeated UI
   structure that improves readability, and preserve anchor URLs and literal
   examples. Low–medium complexity; verify navigation and production build.
+  The initial audit retained literal code and stable anchors; defer structural
+  extraction until a repeated pattern can be changed without breaking copied
+  snippets or navigation.
 
 CLI impact: NONE for this internal cleanup. No new flags, templates, runtime
 services or package exports are planned. File size alone is not proof of dead
@@ -269,26 +293,26 @@ code; retain compatibility and unknown paths until their usage is established.
 Keep existing syntax compatible. These are proposed documentation/tooling
 improvements, not new directives or runtime services:
 
-- [ ] **DX3 — Show the shortest correct path.** In the handbook, package AI
+- [x] **DX3 — Show the shortest correct path.** In the handbook, package AI
   context and blog, pair a small state/event example with the point at which
   `init()` is useful. Explain template expressions versus script code and show
   a diagnostic for an unsupported expression. Low complexity; verify copied
   JS/TS examples against the packed starter and compiler tests. CLI: NONE.
-- [ ] **DX4 — Make directive choices discoverable.** Compare interpolation vs
+  Existing packed Quick Start lessons remain the copyable path; the handbook,
+  AI context and syntax reference now show the expression boundary.
+- [x] **DX4 — Make directive choices discoverable.** Compare interpolation vs
   `vd-text`, `vd-bind:href` vs `vd-nav`, and `vd-request` vs `requestJson` with
   task-oriented examples. Keep the syntax reference authoritative and link to
   it from AI guidance and lessons rather than maintaining parallel inventories.
   Low–medium complexity; check links, snippets and compiler behavior. CLI: NONE.
-- [ ] **DX5 — Clarify ownership and failures.** Teach that `src/api` runs in the
+  Added task-oriented comparisons to the handbook, package AI context and blog.
+- [x] **DX5 — Clarify ownership and failures.** Teach that `src/api` runs in the
   browser, show an external HTTP call and distinguish transport, validation,
   and authorization errors. Document cancellation and safe write retries.
   Medium complexity; verify examples with a local backend fixture and avoid
-  implying client guards enforce security. CLI: NONE.
-- [ ] **DX6 — Measure authoring friction before changing syntax.** Use the P1
-  study and packed JS/TS consumers to record confusing names and AI-generated
-  mistakes. Prefer actionable diagnostics and examples; only propose aliases
-  with evidence and a compatibility plan. Medium/external; CLI: NONE unless
-  a measured need warrants an existing-command improvement.
+  implying client guards enforce security. CLI: NONE. A loopback HTTP fixture
+  covers success, 403, 422 and cancellation; production backend security and
+  independent validation remain external.
 
 ## Backend interoperability — proposal for owner review
 
@@ -299,14 +323,14 @@ adapter does not run PHP, Python, Java or .NET. The scoped HTTP client and
 environment setup are implemented; real backend security validation remains
 external. The remaining options require a separate decision:
 
-1. **B1, portable HTTP recipe** (partially implemented, low–medium).
+1. **B1, portable HTTP recipe** (local implementation complete, low–medium).
    Scoped HTTP client, env template and dev proxy now exist; CLI impact:
-   DEFAULT_INCLUDED for generated config. Verify real backend contracts for
-   JSON errors, cancellation, session cookies,
-   same-origin reverse proxies and explicit CORS/CSRF policy with a local
-   contract fixture. Start with one real backend; show equivalent HTTP
-   contracts for Laravel/PHP, Django/FastAPI/Python, Spring/Java and ASP.NET
-   Core/C# only when verified. Keep credentials and authorization on server.
+   DEFAULT_INCLUDED for generated config. A loopback HTTP fixture verifies
+   success, 403/422 and cancellation; read-only Laravel and FastAPI recipes
+   share a JSON contract. Real session cookies, CORS/CSRF, reverse-proxy
+   configuration and persistence require independent backend verification
+   under APP1. Spring/.NET recipes are deferred until verified demand exists.
+   Keep credentials and authorization on the server.
 2. **B2, optional OpenAPI client types** (Future Research, high, CLI undecided).
    Evaluate a pinned local OpenAPI document, deterministic generated files,
    drift checks and safe regeneration without overwriting application code.
@@ -315,6 +339,21 @@ external. The remaining options require a separate decision:
 3. **B3, vendor adapters** (defer). Prefer ordinary HTTP and app-owned auth
    adapters; consider an optional separate integration only for demonstrated
    recurring needs. Do not add per-language Core runtimes or mandatory SDKs.
+
+## Rendering boundary — local teaching and future research
+
+Progress: **1/1 local teaching task completed (100%)**. This does not mean
+request-time SSR or hydration is implemented.
+
+- [x] **SSG1 — Make the existing prerender boundary explicit.** The handbook
+  and blog now show escaping text in build-time HTML and distinguish static
+  output/client takeover from SSR. A test executes the blog snippet with
+  hostile text. Validate URLs separately; the hook is not a sanitizer.
+- [ ] **SSR1 — Research request-time rendering.** Future Research, high
+  complexity, CLI undecided. Require a real use case and a design for
+  per-request isolation, safe serialization, caching and failure handling.
+  A separate backend may serve HTML today; do not claim the Node adapter
+  renders templates or hydrates them. Defer until evidence warrants it.
 
 ## Future research — not promised APIs
 

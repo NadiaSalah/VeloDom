@@ -126,6 +126,7 @@ export const state = {
       </div>
       <p class="mt-4">ARIA booleans become <code>"true"</code> or <code>"false"</code>; use <code>null</code> to remove an attribute. CSS variables retain their case. <a href="/playground#bindings" vd-nav class="link link-primary">Try the accessible binding example.</a></p>
       <div class="callout"><strong>Expression boundary:</strong> VeloDom parses expressions into an AST instead of using <code>eval</code> or <code>new Function</code>. Keep complex business logic in the page or component script.</div>
+      <p class="mt-4">Use <code vd-pre>{{ title }}</code> inside a sentence and <code>vd-text="title"</code> for an element's whole text. Use <code>vd-nav</code> for app navigation and <code>vd-bind:href</code> to compute the link attribute; combine them for a dynamic app link. Move arrow functions and multi-step logic into the script's <code>init()</code>.</p>
     </section>
 
     <section id="components" class="doc-section">
@@ -302,6 +303,7 @@ export default {
         </div>
       </div>
       <div class="callout"><strong>Ownership:</strong> <code>src/api</code> is browser code. Keep database credentials, payment secrets, permission decisions, and authoritative business totals on a separately deployed backend. This folder organizes the calls to that backend.</div>
+      <p class="mt-4">Choose <code>vd-request</code> for a named browser route and automatic loading/error state. Use <code>requestJson</code> in a script for explicit sequencing, or <code>createHttpClient</code> to share a backend base URL. Network failures have status 0; handle 401/403 and 422 separately. Cancellation does not undo a write already accepted by the server.</p>
       <p class="mt-4">For any HTTP backend, optionally configure one client in the application. Set the public <code>VITE_API_BASE_URL</code> in your environment; never put secrets in Vite variables. A generated development proxy can forward <code>/api</code> using <code>VELODOM_API_PROXY_TARGET</code>. Production proxy/CORS and CSRF enforcement belong to your server.</p>
       <div class="code-window">
         <div class="code-toolbar"><span>src/api/client.js</span><span>independent backend</span></div>
@@ -545,9 +547,18 @@ vd inspect assets   # hashes, usage, dimensions, variants, possible LCP hints</c
   prerender: {
     entries: async () =&gt; [
       { path: "/articles/html-first", data: { title: "HTML-first" } }
-    ]
+    ],
+    render: ({ data }) =&gt; ({
+      html: "&lt;article&gt;&lt;h1&gt;" + escapeText(data.title) + "&lt;/h1&gt;&lt;/article&gt;",
+      mode: "replace"
+    })
   }
-};</code></pre>
+};
+
+function escapeText(value) {
+  const entities = { "&amp;": "&amp;amp;", "&lt;": "&amp;lt;", "&gt;": "&amp;gt;" };
+  return String(value).replace(/[&amp;&lt;&gt;]/g, char =&gt; entities[char]);
+}</code></pre>
       </div>
       <div class="grid gap-5 lg:grid-cols-2">
         <div class="code-window">
@@ -589,6 +600,7 @@ const posts = await loadContentCollection({
         </div>
       </div>
       <div class="callout"><strong>Terminology matters:</strong> static SEO HTML and prerender output are not request-time SSR. Client takeover is not hydration. <code>velodom/node</code> adapts Node HTTP to Fetch-style application handlers; it does not render templates or manage sessions automatically.</div>
+      <p class="mt-4">Prerender HTML is trusted application output, not sanitized input. Escape text before inserting it into HTML and validate URLs separately. The renderer rejects script tags but is not an HTML sanitizer.</p>
       <div class="code-window mt-6">
         <div class="code-toolbar"><span>optional production diagnostics</span><span>application-owned recipe</span></div>
         <pre class="code-example" vd-pre><code>const diagnostics = createProductionDiagnostics({

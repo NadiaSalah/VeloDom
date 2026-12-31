@@ -105,6 +105,10 @@ Statements, declarations, arrow functions, `new`, arbitrary browser globals,
 `eval`, and `new Function` do not belong in expressions. Put complex behavior
 in `script.js` or `script.ts`.
 
+For example, `items.map(item => item.name)` produces an expression syntax
+diagnostic because it contains an arrow function. Compute the list in the
+script and bind the resulting state with `vd-for` instead.
+
 ## Text and Literal Content
 
 Recommended equivalents:

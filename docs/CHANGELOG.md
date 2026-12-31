@@ -8,6 +8,14 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Split CLI source heuristics, graph construction and Markdown formatting into internal modules;
+  preserved command formats and compatibility inputs. Added focused source
+  analysis and local HTTP contract regressions.
+- Clarified minimal authoring choices, expression boundaries and backend error
+  ownership in the handbook, package AI context, syntax reference and blog.
+- Made the blog's build-time prerender example escape text and added a test
+  that executes the displayed code. Documented static HTML trust boundaries.
+
 - Added opt-in `createHttpClient` over the JSON transport, public environment
   and development-proxy starter configuration, and separate-backend guidance.
   Server-side security policy remains application-owned.

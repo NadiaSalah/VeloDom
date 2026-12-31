@@ -321,6 +321,22 @@ Use package request/auth APIs from `velodom` and keep tokens, server policy,
 credentials, and business authorization application-owned. Client guards and
 visibility are never server authorization.
 
+### Choose an authoring path
+
+- Use `{{ title }}` inside text; use `vd-text="title"` when binding the
+  element's entire text. Both are text, not HTML.
+- Use `vd-nav` for app links; use `vd-bind:href` for a dynamic attribute.
+  Combine them for a dynamic app link, and keep the URL app-relative.
+- Use `vd-request` for a named browser `src/api` route with declarative
+  loading/error state. Use `requestJson` or `createHttpClient` in application
+  code for explicit sequencing or an independently deployed HTTP backend.
+- Keep multi-step logic in `script.js` / `script.ts` and expose it through
+  state in `init`. Template expressions do not support arrow functions or
+  statements; for example, move `items.map(item => item.name)` into the script.
+- Distinguish network errors (`ApiError.status === 0`), authorization (401/403)
+  and validation (often 422). Propagate cancellation; it cannot undo an
+  accepted write. See the syntax reference for the full contract.
+
 ## Styling, SEO, and Optional Capabilities
 
 - Folder `style.css` and `.vd` `<style>` blocks are scoped to their resource.

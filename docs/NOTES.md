@@ -278,5 +278,36 @@ browser CORS is enforced by server response headers, not by a frontend flag.
 See the [OpenAPI specification](https://spec.openapis.org/oas/latest.html) and
 [MDN CORS guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
 For cookie sessions, configure credentials, allowed origins and CSRF protection
-on the actual server; never put secrets in browser code. The proposed B1/B2/B3
-options in TODO are not approved implementations or shipped features.
+on the actual server; never put secrets in browser code. B1's scoped client and
+development configuration are implemented; B2/B3 remain research or deferred.
+
+## Runtime consolidation review
+
+- `page-router.ts` owns accepted navigation, guards, history, scroll/focus and
+  page lifecycle cancellation. `mount.ts` owns component instances, slots and
+  subtree disposal. Similar cleanup code is not interchangeable: it must
+  release the captured owner, not a newly mounted root.
+- `requests/request-router.ts` owns declarative request scheduling, status,
+  authorization/middleware coordination and latest-request fencing. Its
+  cancellation semantics differ from navigation; do not merge the two merely
+  to reduce line count. Extract pure normalization helpers only with targeted
+  tests and browser regression evidence.
+- The compiler owns parsing, source locations and diagnostics. Keep parser
+  changes separate from runtime cleanup; compare generated metadata and
+  production output before moving code.
+- The blog's code blocks intentionally retain literal examples and anchor
+  URLs. A UI abstraction is worthwhile only if it preserves copied snippets,
+  section navigation and readability; do not replace them with runtime HTML
+  injection just to shorten the page.
+
+## CLI and authoring synchronization
+
+CLI impact for the source-analysis and graph-builder extraction is **NONE**:
+the existing commands, flags, output shape and starter files are unchanged.
+The new modules are internal build-time tooling, not public imports or browser
+services. Keep compatibility aliases in the static analysis until a separately
+approved deprecation; do not treat heuristics as a security parser.
+
+The prerender lesson uses trusted application HTML with explicit text escaping.
+Script-tag rejection is not a general sanitizer. Client takeover replaces the
+static view; it is not hydration. No SSR server or backend SDK was added.

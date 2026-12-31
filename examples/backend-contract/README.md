@@ -42,3 +42,11 @@ policy first. Configure production routing separately; the Vite proxy is only
 for development. If using another origin, configure CORS on the backend and
 explicitly opt into credentials only when needed. Never expose secrets through
 `VITE_*` variables.
+
+The repository's local HTTP contract test covers successful reads and writes,
+403/422 responses and cancellation with a synthetic Node fixture. Run
+`node --test tools/tests/requests/backend-contract.test.js` from the repository
+root. It is not a substitute for testing the chosen backend's real sessions,
+CSRF, CORS, authorization or persistence. An aborted write may have been
+accepted: check server status or use a server-defined idempotency contract
+before retrying.
