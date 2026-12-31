@@ -355,6 +355,63 @@ request-time SSR or hydration is implemented.
   A separate backend may serve HTML today; do not claim the Node adapter
   renders templates or hydrates them. Defer until evidence warrants it.
 
+## Desktop and cross-platform delivery — opt-in roadmap
+
+VeloDom can supply the web renderer in principle; Electron and Tauri integration
+has not been verified or shipped. Keep native capabilities outside Core and
+preserve the same HTML, folder and JS/TS authoring model. No desktop CLI flag
+or native dependency is currently provided.
+
+- [ ] **D1 — Electron compatibility spike** (V1.x, medium; CLI: NONE).
+  Build a minimal independent renderer with Vite and Electron. Verify dev HMR,
+  packaged offline startup, asset URLs, nested routes, refresh and Back/Forward
+  on Windows. Test a secure custom protocol or equivalent route strategy:
+  the current History API router must not be assumed to work with `file://`.
+  Record results before promising support; extend to macOS/Linux only with
+  platform evidence.
+- [ ] **D2 — Secure desktop recipe** (V1.x after D1, medium; CLI: NONE).
+  Document main/preload/renderer boundaries, context isolation, sandboxing,
+  narrow typed bridge methods, sender and input validation, CSP and navigation
+  restrictions. Demonstrate a user-selected file dialog without exposing
+  raw filesystem or IPC access to the renderer. Test denied requests and
+  untrusted navigation. Keep secrets and privileged operations out of HTML.
+- [ ] **D3 — Optional Electron starter** (V1.x conditional, medium–high;
+  CLI: STARTER_SPECIFIC). Only after D1/D2, evaluate an opt-in generated layer
+  with explicit dev/build/package scripts and JS/TS parity. Verify packaged
+  launch, asset loading and route navigation in CI; document signing and
+  distribution separately. Do not install Electron for web-only apps.
+- [ ] **D4 — Tauri feasibility** (Future Research, medium–high; CLI: undecided).
+  Reuse the renderer build, assess WebView differences, routing, capabilities
+  and narrowly scoped Rust commands. Require platform tests and demand before
+  offering a starter. Do not add Rust or Tauri to Core.
+
+## Additional DX and production recommendations
+
+These are candidates, not implemented APIs. Reuse existing tools before adding
+new commands, dependencies or syntax.
+
+- [ ] **Q1 — Deployment transition evidence** (V1.x, medium; CLI: NONE).
+  Extend the existing rollout checks only for uncovered failures: old tabs,
+  missing chunks, offline recovery and direct deep links. Document hosting
+  cache/asset retention rules; keep bounded recovery application-owned.
+- [ ] **Q2 — Accessibility and performance evidence** (V1.x, medium;
+  CLI: NONE). Add targeted keyboard/focus and screen-reader review recipes
+  alongside existing automated checks. Measure route-level loading and
+  bundle budgets on representative devices; do not claim automated checks
+  establish accessibility or raise budgets without evidence.
+- [ ] **Q3 — Larger-app authoring friction** (V1.x conditional, medium;
+  CLI: NONE). Use the Store and independent APP1/P1 evidence to identify
+  repeated pagination, session expiry and conflict-handling work. Prefer
+  small app-owned recipes over new directives or mandatory global state.
+- [ ] **Q4 — Editor and AI diagnostics** (V1.x conditional, medium;
+  CLI: NONE). Evaluate existing language-service diagnostics and package
+  guidance against reproducible JS/TS authoring mistakes. Add only proven
+  fixes with source-location tests; preserve existing syntax and avoid
+  mandatory AI services.
+
+Keep OpenAPI generation, full SSR/hydration and vendor-specific adapters in
+the existing research queue until real consumers justify their complexity.
+
 ## Future research — not promised APIs
 
 | Topic | Decision and prerequisite | Complexity / CLI impact |

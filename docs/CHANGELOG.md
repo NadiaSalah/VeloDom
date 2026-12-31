@@ -8,6 +8,9 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Recorded opt-in desktop compatibility, security and starter research and
+  additional production/DX recommendations in the roadmap; no runtime added.
+
 - Split CLI source heuristics, graph construction and Markdown formatting into internal modules;
   preserved command formats and compatibility inputs. Added focused source
   analysis and local HTTP contract regressions.

@@ -110,6 +110,11 @@ process real payments. Lab is optional and development-only.
 
 ## Current maintenance update
 
+The [roadmap](docs/TODO.md#desktop-and-cross-platform-delivery--opt-in-roadmap)
+now records optional Electron/Tauri feasibility and security work, plus
+deployment, accessibility, larger-app and editor recommendations. Desktop
+support is not yet a shipped integration.
+
 The CLI now separates source analysis, graph construction and Markdown
 formatting from command dispatch. The handbook and package AI context explain
 the smallest syntax choices and backend error boundaries; a local HTTP contract test covers
