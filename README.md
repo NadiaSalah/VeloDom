@@ -4,6 +4,10 @@
   <img src="docs/assets/VeloDom-logo.svg" alt="VeloDom logo" width="260">
 </p>
 
+<p align="center">
+  <a href="https://nadiasalah.github.io/VeloDom/"><strong>Visit VeloDom Learning →</strong></a>
+</p>
+
 VeloDom is an HTML-first, compiler-first frontend framework with folder-based
 pages, optional `.vd` files, and a lightweight reactive runtime. Framework
 source is TypeScript; application authors choose Vanilla JavaScript or TypeScript.
@@ -27,7 +31,6 @@ are separate operations requiring owner approval.
 
 Repository: [NadiaSalah/VeloDom](https://github.com/NadiaSalah/VeloDom).
 
-Learning site: [VeloDom on GitHub Pages](https://nadiasalah.github.io/VeloDom/).
 The `Deploy learning site to GitHub Pages` workflow builds and deploys the blog
 from `main`. In repository **Settings → Pages → Build and deployment**, select
 **GitHub Actions**. Check **Actions** for deployment status and the published URL.
