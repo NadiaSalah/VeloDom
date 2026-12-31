@@ -270,3 +270,13 @@ Read the root README, TODO, package AI context and affected syntax first.
 Use source/tests as evidence, update related docs and executable examples, and
 record limitations honestly. Never count an external gate as complete from
 local checks; do not bump, publish, push or change site access without authority.
+## Backend interoperability proposal
+
+Prefer a language-independent HTTP contract over bundling backend runtimes.
+OpenAPI can describe that contract without requiring the backend source language;
+browser CORS is enforced by server response headers, not by a frontend flag.
+See the [OpenAPI specification](https://spec.openapis.org/oas/latest.html) and
+[MDN CORS guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
+For cookie sessions, configure credentials, allowed origins and CSRF protection
+on the actual server; never put secrets in browser code. The proposed B1/B2/B3
+options in TODO are not approved implementations or shipped features.

@@ -210,6 +210,12 @@ These results are local evidence, not publication approval or a new CI result.
 
 ## TODO and handoff
 
+The CLI build-analysis helpers now live in
+`packages/velodom/src/cli/build-analysis.ts`; `cli.ts` coordinates inspection
+and output. The roadmap's authoring-clarity section tracks proposed human/AI
+learning improvements separately from implemented syntax. Backend integration
+remains an explicit HTTP boundary, not a bundled server.
+
 The latest maintenance pass moved CLI graph serialization to
 `packages/velodom/src/cli/project-graph.ts` and shared literal regex escaping
 through `packages/velodom/src/shared/regexp.ts`. This removes duplicate helpers

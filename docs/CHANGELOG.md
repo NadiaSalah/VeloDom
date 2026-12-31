@@ -8,6 +8,15 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Split CLI build attribution and size analysis into an internal module, with
+  regression coverage. Added human/AI authoring and backend interoperability
+  proposals to the roadmap; no new backend runtime or syntax is implied.
+
+- Extracted CLI build attribution, size summaries and suggestions into an
+  internal build-analysis module. Preserved report fields and command syntax.
+  Added authoring-clarity review tasks to the roadmap; no backend integrations
+  or public syntax were added.
+
 - Consolidated internal CLI graph serialization and shared regular-expression
   escaping across CLI, CSS inspection and single-file parsing. No public API,
   command syntax or generated starter changes. Recorded scoped cleanup candidates

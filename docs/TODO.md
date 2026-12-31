@@ -243,8 +243,9 @@ tests and no public API changes:
 
 - [ ] **CLEAN1 — Split CLI orchestration by responsibility.** `src/cli.ts` still
   contains command dispatch, inspection, report formatting and source heuristics.
-  Extract build attribution/reporting and graph construction into `src/cli/`
-  incrementally; keep command output and exit codes stable. Medium complexity;
+  Build attribution and graph serialization now live in `src/cli/` helpers.
+  Extract graph construction and remaining report orchestration incrementally;
+  keep command output and exit codes stable. Medium complexity;
   compare JSON/terminal fixtures and run packed CLI checks.
 - [ ] **CLEAN2 — Review CLI source analysis boundaries.** Group related state,
   event, component and ref extraction near the project index; check differences
@@ -262,6 +263,55 @@ tests and no public API changes:
 CLI impact: NONE for this internal cleanup. No new flags, templates, runtime
 services or package exports are planned. File size alone is not proof of dead
 code; retain compatibility and unknown paths until their usage is established.
+
+## Authoring clarity — human and AI review
+
+Keep existing syntax compatible. These are proposed documentation/tooling
+improvements, not new directives or runtime services:
+
+- [ ] **DX3 — Show the shortest correct path.** In the handbook, package AI
+  context and blog, pair a small state/event example with the point at which
+  `init()` is useful. Explain template expressions versus script code and show
+  a diagnostic for an unsupported expression. Low complexity; verify copied
+  JS/TS examples against the packed starter and compiler tests. CLI: NONE.
+- [ ] **DX4 — Make directive choices discoverable.** Compare interpolation vs
+  `vd-text`, `vd-bind:href` vs `vd-nav`, and `vd-request` vs `requestJson` with
+  task-oriented examples. Keep the syntax reference authoritative and link to
+  it from AI guidance and lessons rather than maintaining parallel inventories.
+  Low–medium complexity; check links, snippets and compiler behavior. CLI: NONE.
+- [ ] **DX5 — Clarify ownership and failures.** Teach that `src/api` runs in the
+  browser, show an external HTTP call and distinguish transport, validation,
+  and authorization errors. Document cancellation and safe write retries.
+  Medium complexity; verify examples with a local backend fixture and avoid
+  implying client guards enforce security. CLI: NONE.
+- [ ] **DX6 — Measure authoring friction before changing syntax.** Use the P1
+  study and packed JS/TS consumers to record confusing names and AI-generated
+  mistakes. Prefer actionable diagnostics and examples; only propose aliases
+  with evidence and a compatibility plan. Medium/external; CLI: NONE unless
+  a measured need warrants an existing-command improvement.
+
+## Backend interoperability — proposal for owner review
+
+VeloDom is a browser frontend, not a backend language runtime. Existing
+`requestJson`, request middleware and auth-provider hooks can call HTTP APIs
+regardless of server language. `src/api` is browser code; the optional Node
+adapter does not run PHP, Python, Java or .NET. No new integration is approved
+by this proposal. Choose a scope before promoting any item:
+
+1. **Recommended first: B1, portable HTTP recipe** (V1.x candidate, low–medium,
+   CLI NONE). Teach base URLs, JSON errors, cancellation, session cookies,
+   same-origin reverse proxies and explicit CORS/CSRF policy with a local
+   contract fixture. Start with one real backend; show equivalent HTTP
+   contracts for Laravel/PHP, Django/FastAPI/Python, Spring/Java and ASP.NET
+   Core/C# only when verified. Keep credentials and authorization on server.
+2. **B2, optional OpenAPI client types** (Future Research, high, CLI undecided).
+   Evaluate a pinned local OpenAPI document, deterministic generated files,
+   drift checks and safe regeneration without overwriting application code.
+   Coordinate with C10; do not generate server handlers or imply TS validates
+   responses at runtime. Require a real consumer before adding a dependency.
+3. **B3, vendor adapters** (defer). Prefer ordinary HTTP and app-owned auth
+   adapters; consider an optional separate integration only for demonstrated
+   recurring needs. Do not add per-language Core runtimes or mandatory SDKs.
 
 ## Future research — not promised APIs
 

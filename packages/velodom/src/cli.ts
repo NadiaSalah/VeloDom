@@ -29,11 +29,7 @@ import { pathToFileURL } from "node:url";
 import { VD_DIRECTIVE_RUNTIME_FEATURES } from "./constants.ts";
 import { readPackageVersion } from "./shared/package-version.ts";
 import { escapeRegExp } from "./shared/regexp.ts";
-import {
-  readVeloDomBuildMetadata,
-  type VeloDomBuildChunkMetadata,
-  type VeloDomBuildMetadata
-} from "./build-metadata.ts";
+import { readVeloDomBuildMetadata } from "./build-metadata.ts";
 import { getSourceLocation } from "./compiler/source-location.ts";
 import type {
   CompilerDiagnostic,
@@ -92,7 +88,6 @@ import { createResource } from "./cli/scaffolds.ts";
 import type {
   CliContext,
   DiscoveredModule,
-  FileSizeReport,
   ParsedArgs
 } from "./cli/types.ts";
 import {
@@ -101,6 +96,13 @@ import {
 } from "./scaffolder/package-manager.ts";
 import { runProjectTestCommand } from "./cli/test-runner.ts";
 import { runLocalizationCommand } from "./cli/localization.ts";
+import {
+  createBuildAttribution,
+  createBuildSuggestions,
+  findRepeatedHeavyDependencies,
+  sumSizeReports,
+  topSizes
+} from "./cli/build-analysis.ts";
 import {
   addGraphNode,
   dedupeGraphEdges,
@@ -2256,18 +2258,6 @@ async function readFileSize(file: string) {
   }
 }
 
-/** Performs the internal `sumSizeReports()` operation. */
-function sumSizeReports(files: FileSizeReport[]) {
-  return files.reduce((total, file) => total + file.bytes, 0);
-}
-
-/** Performs the internal `topSizes()` operation. */
-function topSizes(files: FileSizeReport[], count = 5) {
-  return [...files]
-    .sort((left, right) => right.bytes - left.bytes)
-    .slice(0, count);
-}
-
 /** Finds the unused directives. */
 function findUnusedDirectives(usage: Record<string, number>) {
   const used = new Set(
@@ -2283,189 +2273,11 @@ function findUnusedDirectives(usage: Record<string, number>) {
   });
 }
 
-/** Attributes Rollup chunks to application concepts using recorded modules. */
-function createBuildAttribution(metadata: VeloDomBuildMetadata | null) {
-  if (!metadata) {
-    return {
-      componentChunks: [],
-      initialChunks: [],
-      lazyFeatureChunks: [],
-      routeChunks: [],
-      sharedChunks: []
-    };
-  }
-
-  const initialNames = findInitialChunkNames(metadata.chunks);
-  const importCounts = countChunkImporters(metadata.chunks);
-  const matchesModule = (
-    chunk: VeloDomBuildChunkMetadata,
-    pattern: RegExp
-  ) => chunk.modules.some(module => pattern.test(module.id));
-  const select = (predicate: (chunk: VeloDomBuildChunkMetadata) => boolean) => (
-    topSizes(metadata.chunks.filter(predicate).map(toBuildChunkSize))
-  );
-
-  return {
-    initialChunks: select(chunk => initialNames.has(chunk.fileName)),
-    routeChunks: select(chunk => matchesModule(chunk, /(?:^|\/)src\/pages\//)),
-    componentChunks: select(chunk => (
-      matchesModule(chunk, /(?:^|\/)src\/components\//)
-    )),
-    lazyFeatureChunks: select(chunk => (
-      matchesModule(chunk, /(?:^|\/)(?:src|lib)\/directives\/features\//)
-    )),
-    sharedChunks: select(chunk => (importCounts.get(chunk.fileName) || 0) > 1)
-  };
-}
-
-/** Finds entry chunks and every statically imported chunk needed initially. */
-function findInitialChunkNames(chunks: VeloDomBuildChunkMetadata[]) {
-  const byName = new Map(chunks.map(chunk => [chunk.fileName, chunk]));
-  const initial = new Set<string>();
-  const visit = (name: string) => {
-    if (initial.has(name)) return;
-    initial.add(name);
-    byName.get(name)?.imports.forEach(visit);
-  };
-
-  chunks.filter(chunk => chunk.isEntry).forEach(chunk => visit(chunk.fileName));
-
-  return initial;
-}
-
-/** Counts static and dynamic chunk importers without guessing from emitted code. */
-function countChunkImporters(chunks: VeloDomBuildChunkMetadata[]) {
-  const importers = new Map<string, Set<string>>();
-
-  chunks.forEach(chunk => {
-    [...chunk.imports, ...chunk.dynamicImports].forEach(imported => {
-      const owners = importers.get(imported) || new Set<string>();
-      owners.add(chunk.fileName);
-      importers.set(imported, owners);
-    });
-  });
-
-  return new Map(
-    [...importers].map(([name, owners]) => [name, owners.size])
-  );
-}
-
-/** Measures duplicated dependency bytes from Rollup module contributions. */
-function findRepeatedHeavyDependencies(metadata: VeloDomBuildMetadata | null) {
-  if (!metadata) return [];
-
-  const dependencies = new Map<string, Map<string, number>>();
-
-  metadata.chunks.forEach(chunk => {
-    chunk.modules.forEach(module => {
-      const name = readDependencyName(module.id);
-
-      if (!name || module.renderedBytes <= 0) return;
-
-      const chunks = dependencies.get(name) || new Map<string, number>();
-      chunks.set(
-        chunk.fileName,
-        (chunks.get(chunk.fileName) || 0) + module.renderedBytes
-      );
-      dependencies.set(name, chunks);
-    });
-  });
-
-  return [...dependencies.entries()].map(([name, chunks]) => {
-    const chunkBytes = [...chunks.values()];
-    const totalChunkBytes = chunkBytes.reduce((total, bytes) => total + bytes, 0);
-    const duplicatedBytes = totalChunkBytes - Math.max(...chunkBytes);
-
-    return {
-      chunks: [...chunks.keys()].sort(),
-      duplicatedBytes,
-      measurement: "rollup-rendered-module-bytes" as const,
-      name,
-      totalChunkBytes
-    };
-  }).filter(record => (
-    record.chunks.length > 1 && record.duplicatedBytes > 10_000
-  )).sort((left, right) => right.duplicatedBytes - left.duplicatedBytes)
-    .slice(0, 10);
-}
-
-/** Converts one metadata chunk into the common CLI size shape. */
-function toBuildChunkSize(chunk: VeloDomBuildChunkMetadata): FileSizeReport {
-  return {
-    bytes: chunk.bytes,
-    name: chunk.fileName.split("/").at(-1) || chunk.fileName,
-    source: `dist/${chunk.fileName}`
-  };
-}
-
-/** Reads a package name from one normalized node_modules module ID. */
-function readDependencyName(id: string) {
-  const marker = "node_modules/";
-  const index = id.lastIndexOf(marker);
-
-  if (index < 0) return "";
-
-  return normalizeDependencyName(id.slice(index + marker.length));
-}
-
-/** Creates the build suggestions. */
-function createBuildSuggestions(input: {
-  hasBuildMetadata: boolean;
-  largestComponents: FileSizeReport[];
-  largestJsChunks: FileSizeReport[];
-  largestPages: FileSizeReport[];
-}) {
-  const suggestions: string[] = [];
-  const largePage = input.largestPages.find(page => page.bytes > 30_000);
-  const largeComponent = input.largestComponents.find(component => (
-    component.bytes > 20_000
-  ));
-  const largeChunk = input.largestJsChunks.find(chunk => chunk.bytes > 120_000);
-
-  if (!input.hasBuildMetadata) {
-    suggestions.push(
-      "Run a production build with velodom/vite-plugin before requesting chunk attribution."
-    );
-  }
-
-  if (largePage) {
-    suggestions.push(
-      `Consider route-level prefetch or splitting "${largePage.name}" because its source is ${formatBytes(largePage.bytes)}.`
-    );
-  }
-
-  if (largeComponent) {
-    suggestions.push(
-      `Consider component splitting for "${largeComponent.name}" because its source is ${formatBytes(largeComponent.bytes)}.`
-    );
-  }
-
-  if (largeChunk) {
-    suggestions.push(
-      `Review production chunk "${largeChunk.name}" (${formatBytes(largeChunk.bytes)}) for lazy routes or heavy dependencies.`
-    );
-  }
-
-  return suggestions;
-}
-
 /** Normalizes the directive attribute. */
 function normalizeDirectiveAttribute(attribute: string) {
   return attribute
     .replace(/^data-vd-/, "")
     .replace(/^vd-/, "");
-}
-
-/** Normalizes the dependency name. */
-function normalizeDependencyName(name: string) {
-  const clean = name.replaceAll("\\", "/").replace(/^\.pnpm\//, "");
-
-  if (!clean || clean.startsWith(".")) return "";
-  if (clean.startsWith("@")) {
-    return clean.split("/").slice(0, 2).join("/");
-  }
-
-  return clean.split("/")[0];
 }
 
 /** Discovers the request routes. */
