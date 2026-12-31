@@ -21,7 +21,10 @@ folders such as `src/domain`, `src/content`, or `src/utils` are explicit ordinar
 imports, not a service registry. JS JSDoc and app-owned `.d.ts` files can share
 wire contracts with TS modules without a second implementation. Server modules
 must stay outside browser imports. Vite asset `base` does not automatically
-prefix page routes, navigation links, or API endpoints.
+prefix page routes, navigation links, or API endpoints. For subpath hosting,
+set `router: { basePath: import.meta.env.BASE_URL }` when mounting the app,
+and configure Vite's `base` to match. Native link `href` values must include
+that prefix; logical paths passed to `navigate()` remain app-relative.
 
 ### Pages
 

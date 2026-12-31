@@ -50,7 +50,10 @@ import {
   getDevtoolsRuntimeSession
 } from "./devtools/hook.ts";
 import {
+  addBasePath,
   isAppRelativePath,
+  normalizeBasePath,
+  stripBasePath,
   normalizeFolderPath
 } from "./shared/path.ts";
 import { getThrownString } from "./shared/thrown.ts";
@@ -130,6 +133,11 @@ export function createPageRouter(
   } = {}
 ): PageRouter {
   const resources = validateResourceAdapter(adapter);
+  const basePath = normalizeBasePath(options.basePath);
+  const currentRoutePath = getCurrentLocationPath;
+  const writeHistory = (mode: string, path: string) => (
+    applyHistoryMode(mode, addBasePath(path, basePath))
+  );
   const pageResources = resources.pages;
   const componentResources = resources.components;
   const layoutResources = resources.layouts;
@@ -175,6 +183,7 @@ export function createPageRouter(
     redirectDepth = 0,
     navigationId = ++latestNavigationId
   ): Promise<boolean | void> {
+    path = stripBasePath(path, basePath);
     const guardController = redirectDepth > 0 && latestGuardController
       ? latestGuardController : new AbortController();
     if (redirectDepth === 0) {
@@ -206,7 +215,7 @@ export function createPageRouter(
     function commitHistory() {
       if (historyCommitted) return;
       saveScrollPosition(scrollPositions, previousScrollKey);
-      applyHistoryMode(historyMode, path);
+      writeHistory(historyMode, path);
       historyCommitted = true;
     }
     // Plugins are installed after router construction and before init(). Read
@@ -242,7 +251,8 @@ export function createPageRouter(
           currentRoute,
           targetUrl,
           pagePath,
-          historyMode
+          historyMode,
+          basePath
         )
       ) {
         // Hash navigation cancels a pending replacement, never the visible page.
@@ -250,7 +260,7 @@ export function createPageRouter(
         const previousUrl = window.location.href;
 
         saveScrollPosition(scrollPositions, previousScrollKey);
-        applyHistoryMode(historyMode, path);
+        writeHistory(historyMode, path);
         currentRoute.hash = route.hash;
         devtools?.setRoute(currentRoute);
         activeLocationPath = getCurrentLocationPath();
@@ -422,7 +432,7 @@ export function createPageRouter(
       if (initialDataRevision !== pageDataRuntime.revision(page)) return load(path, pagePath, historyMode);
       commitHistory();
 
-      applyPageSeo(pageConfigs[page]?.seo, route.path);
+      applyPageSeo(pageConfigs[page]?.seo, route.path, document, basePath);
       app.innerHTML = layoutName && layoutTemplate
         ? renderPageLayout(layoutTemplate, html, layoutName)
         : html;
@@ -621,12 +631,12 @@ export function createPageRouter(
             : null;
 
           assertRequestActive(signal);
-          applyPageSeo(pageConfigs[notFoundPage]?.seo, route.path);
+          applyPageSeo(pageConfigs[notFoundPage]?.seo, route.path, document, basePath);
           app.innerHTML = layoutName && layoutTemplate
             ? renderPageLayout(layoutTemplate, html, layoutName)
             : html;
         } else {
-          applyPageSeo(undefined, route.path);
+          applyPageSeo(undefined, route.path, document, basePath);
           app.innerHTML = `<h1>Page "${page}" not found</h1>`;
         }
         currentRoute = { ...route, page: notFoundPage, matched: false };
@@ -696,12 +706,13 @@ export function createPageRouter(
     setManualScrollRestoration();
 
     const onDocumentClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
       const link = getClosestEventElement(e,
         VD.selector(VD.NAV)
       );
 
-      if (!link) return;
+      if (!link || link.hasAttribute("download") || (link.getAttribute("target") && link.getAttribute("target") !== "_self")) return;
 
       e.preventDefault();
 
@@ -714,7 +725,7 @@ export function createPageRouter(
 
     const onPopState = (): void => {
       saveScrollPosition(scrollPositions, getCurrentScrollKey());
-      load(getCurrentLocationPath(), "", VD_ROUTER.HISTORY_POP);
+      load(currentRoutePath(), "", VD_ROUTER.HISTORY_POP);
     };
 
     const onPrefetchIntent = (e: Event) => {
@@ -743,7 +754,7 @@ export function createPageRouter(
       }
     };
 
-    return load(getCurrentLocationPath());
+    return load(currentRoutePath());
   }
 
   /** Prefetches the route. */
@@ -791,7 +802,7 @@ export function createPageRouter(
 
     return pagePath
       ? createLegacyRoute(path, pagePath)
-      : resolveRouteLocation(path, routeTable);
+      : resolveRouteLocation(stripBasePath(path, basePath), routeTable);
   }
 
   /** Releases resources owned by this module instance. */
@@ -1171,7 +1182,8 @@ function canHandleSamePageHashNavigation(
   route: RouteLocation | null,
   targetUrl: URL,
   pagePath: string,
-  historyMode: string
+  historyMode: string,
+  basePath: string
 ): route is RouteLocation {
   return Boolean(
     route
@@ -1179,7 +1191,8 @@ function canHandleSamePageHashNavigation(
     && historyMode !== VD_ROUTER.HISTORY_POP
     && targetUrl.hash
     && route.path === normalizeLocationPathname(targetUrl.pathname)
-    && location.pathname === normalizeLocationPathname(targetUrl.pathname)
+    && normalizeLocationPathname(stripBasePath(location.pathname, basePath)).replace(/\/$/, "")
+      === normalizeLocationPathname(targetUrl.pathname).replace(/\/$/, "")
     && location.search === targetUrl.search
   );
 }

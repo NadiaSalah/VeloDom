@@ -8,6 +8,9 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Added GitHub Pages deployment for the learning site, with an optional router
+  base path and static-hosting link handling. The workflow builds from `main`.
+
 - Moved the teaching site's Features and Reference explanations into packaged
   Markdown lessons. The site renders them during Vite builds and development;
   `docs:sync` regenerates the lesson index and `docs:check` verifies it.

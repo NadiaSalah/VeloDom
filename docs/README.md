@@ -4233,8 +4233,14 @@ export default {
 };
 ```
 
-Use app-relative route paths in VeloDom navigation, such as `/features`; Vite
-handles asset URLs through `base`.
+Use app-relative route paths in VeloDom navigation, such as `/features`.
+When hosting under a subpath, set both Vite's `base` and the router's
+`basePath`, for example `mountVeloDom({ router: { basePath: import.meta.env.BASE_URL } })`.
+Native links must also include the deployment prefix so opening them in a new
+tab works. The learning site installs a small link adapter for this purpose.
+Its GitHub Pages workflow uploads the build and supplies a `404.html` fallback
+for client routes without a generated document. GitHub Pages returns HTTP 404
+for those fallback URLs even when the client renders them successfully.
 
 ### Netlify and Cloudflare Pages
 

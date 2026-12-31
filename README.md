@@ -27,6 +27,14 @@ are separate operations requiring owner approval.
 
 Repository: [NadiaSalah/VeloDom](https://github.com/NadiaSalah/VeloDom).
 
+Learning site: [VeloDom on GitHub Pages](https://nadiasalah.github.io/VeloDom/).
+The `Deploy learning site to GitHub Pages` workflow builds and deploys the blog
+from `main`. In repository **Settings → Pages → Build and deployment**, select
+**GitHub Actions**. Check **Actions** for deployment status and the published URL.
+The generated site is uploaded as an Actions artifact, not committed to Git.
+The deployment uses a repository subpath; see the deployment section of the
+handbook for router base-path configuration.
+
 ## Technology
 
 The package uses TypeScript and ESM, with optional Vite integration.

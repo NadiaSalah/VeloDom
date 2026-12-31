@@ -1,0 +1,48 @@
+name: Deploy learning site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - run: npm run package:build
+      - name: Build the learning site
+        run: npm run build --workspace @velodom/velodom-blog
+        env:
+          VELODOM_PAGES: "1"
+      - run: node examples/velodom-blog/tools/prepare-pages.mjs
+      - run: node tools/scripts/quality/check-pages-build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: examples/velodom-blog/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

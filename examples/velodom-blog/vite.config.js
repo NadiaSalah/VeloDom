@@ -6,6 +6,7 @@ import { viteLessons } from "./tools/vite-lessons.mjs";
 
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
+  base: process.env.VELODOM_PAGES === "1" ? "/VeloDom/" : "/",
   resolve: {
     alias: [
       {

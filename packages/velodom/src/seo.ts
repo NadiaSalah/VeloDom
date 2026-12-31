@@ -10,6 +10,7 @@
 
 import { VD_SEO } from "./constants.ts";
 import { isPlainObject } from "./shared/object.ts";
+import { addBasePath } from "./shared/path.ts";
 import type {
   SeoConfig,
   SeoMetadata,
@@ -80,7 +81,8 @@ export function resolvePageSeo(
 export function applyPageSeo(
   config: SeoConfig | undefined,
   path: string,
-  doc: Document = document
+  doc: Document = document,
+  basePath = "/"
 ) {
   preserveDocumentDefaults(doc);
   removeManagedSeoNodes(doc);
@@ -108,8 +110,11 @@ export function applyPageSeo(
     seo.keywords?.join(", ")
   );
 
+  const canonicalPath = seo.canonical?.startsWith("/") && !seo.canonical.startsWith("//")
+    ? addBasePath(seo.canonical, basePath)
+    : seo.canonical;
   const canonical = resolveCanonicalUrl(
-    seo.canonical,
+    canonicalPath,
     doc.baseURI
   );
 

@@ -251,6 +251,8 @@ export interface PageDataCachePolicy {
 
 /** Browser router options accepted by createApp. */
 export interface RouterOptions {
+  /** Public deployment prefix, such as /VeloDom/. Defaults to the origin root. */
+  basePath?: string;
   beforeEach?: NavigationGuard | NavigationGuard[];
   notFoundPage?: string;
 }
