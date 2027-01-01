@@ -26,9 +26,16 @@ const stop = watch(() => state.query, search);
 
 const ui = createSharedState({ theme: "system" }, { name: "ui" });
 
-createApp({ adapter, plugins: [ui.plugin] });
+const forms = createProgressiveFormsPlugin({
+  allowedActionOrigins: ["https://api.example.test"],
+  allowedRedirectOrigins: ["https://checkout.example.test"]
+});
+
+createApp({ adapter, plugins: [ui.plugin, forms] });
 ui.state.theme = "dark";
 ```
 
+
+The form allowlists are optional, independent, and exact origins; omit both for same-origin defaults. Use JSON redirects rather than automatically following HTTP redirects. See [Requests and forms](/features#requests).
 
 Also public for conformance and integrations: `defineResourceAdapter`, `assertResourceAdapterConformance`, `inspectPluginConformance`, `assertPluginConformance`, `createRtlFlipStyles`, and `createDevtoolsPlugin`. Plugin inspection validates optional compatibility, browser/build/Node capabilities, duplicates, and conflicts without executing setup code. Use these APIs only when authoring infrastructure rather than an ordinary page.

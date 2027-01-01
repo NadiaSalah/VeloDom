@@ -8,6 +8,23 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Synchronized security examples in the educational API/auth/compiler/runtime
+  lessons and generated AI lesson links; added precise Firefox form-input
+  assertions for the intermittent step-2 regression.
+
+- Hardened request and form URL boundaries: named-only HTML requests, no
+  transport overrides from directive config, strict relative/HTTP(S) API
+  targets, same-origin form actions/redirects with separate opt-in origin
+  lists, and safe default redirect handling. Server-session reads are no-store.
+- Hardened request memory cache and optional PWA storage against private or
+  non-retainable responses; fenced stale cache writes and rotated old worker
+  cache namespaces. Preserved public reads, scoped identities and cancellation.
+- Guarded framework-managed state, URL dictionaries, request parameter maps
+  and component/DOM refs against prototype-sensitive keys without treating
+  arbitrary nested application data as sanitized. Measured the security cost
+  and narrowly adjusted browser graph/showcase ceilings; retained all other
+  artifact and size gates.
+
 - Hardened dedicated and generic reactive URL/attribute bindings: reject
   executable URL schemes, unsafe active-element targets, inline event
   attributes and `srcdoc`, and preserve normal links, image assets and ARIA

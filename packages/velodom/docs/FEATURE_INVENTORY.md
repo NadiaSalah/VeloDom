@@ -54,7 +54,7 @@ before use.
 | Configured HTTP client | Requests | Supported | `createHttpClient({ baseUrl })` | direct `requestJson` | public helper; opt-in CSRF header and cookie policy | Yes |
 | Request middleware | Requests | Stable | `src/api/middleware.js` | inline function | middleware APIs | Yes |
 | Request auth providers | Auth | Stable | app provider registry | server/local demo providers | auth APIs | Yes |
-| Request cache/retry | Requests | Supported | helper wrappers; bounded LRU GET cache, independent cancellation, explicit scope/clear fencing; abortable retry waits and no AbortError retry | application-owned; no automatic write refresh, rollback or private page caching | public helpers + cache/retry options | Yes |
+| Request cache/retry | Requests | Supported | helper wrappers; bounded GET cache with HTTP retention limits, independent cancellation, explicit scope/clear fencing; abortable retry waits and no AbortError retry | application-owned; no automatic write refresh, rollback or private page caching | public helpers + cache/retry options | Yes |
 | Native form requests | Forms | Stable | `vd-form` | ordinary submit handler | request runtime | Yes |
 | Validation plugin | Forms | Supported | `vd-validate` | browser constraints | `createValidationPlugin` | Yes |
 | Progressive forms | Forms | Supported | plugin opt-in; native GET/POST/multipart FormData, accessible server-field errors, detached-request abort | declarative `vd-request` path; no upload progress/resume | public plugin | Yes |
@@ -75,7 +75,7 @@ before use.
 | Hydration | Server | Not provided | client takeover of static output instead | explicit static-content policy | no DOM reconciliation/hydration API | Boundary tested |
 | Asset inspection | Build | Supported | `velodom/assets`, `vd inspect assets` | metadata helpers plus duplicate/usage/dimension/responsive/LCP advice | public helpers + package binary | Yes |
 | CSS build intelligence | DX | Supported | `vd inspect css` | route attribution, repeated declarations, possible unused selectors, logical-property advice | package binary | Yes |
-| Optional PWA build | Build | Supported | `velodom/pwa`, `--pwa`, `vd add pwa` | static manifest validation, bounded cache policies, explicit offline fallback/registration | public build API + scaffolder | Yes |
+| Optional PWA build | Build | Supported | `velodom/pwa`, `--pwa`, `vd add pwa` | validated manifest, anonymous precache, private/nonretainable response exclusion, explicit offline fallback/registration | public build API + scaffolder | Yes |
 | Devtools inspector | DX | Supported | `velodom/devtools` | read-only inspector and grouped error overlay | public helper | Yes |
 | VeloDom Lab | DX | Experimental | `vd lab`, optional `--lab` starter choice | ownership tree, state diffs, request waterfall, route timeline, source diagnostics | `velodom/devtools`, Vite plugin | Yes |
 | Deterministic explain | DX | Supported | `vd explain <file|topic|diagnostic-code>` | compiler analysis and stable diagnostic catalog | package binary | Yes |

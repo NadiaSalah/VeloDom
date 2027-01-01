@@ -14,10 +14,12 @@ VeloDom discovers a nested default export in `src/api` as a named route. Root AP
 
 <!-- code-meta: {"title":"src/api/posts/get-one.js","label":"simple file route"} -->
 ```js
-import { requestJson } from "velodom";
+import { createHttpClient } from "velodom";
+
+const api = createHttpClient({ baseUrl: "/api" });
 
 export default function getOne({ id }, { signal } = {}) {
-  return requestJson(`/api/posts/${id}`, { signal });
+  return api.request(`posts/${encodeURIComponent(String(id))}`, { signal });
 }
 
 // The file path becomes: posts.get-one
@@ -43,7 +45,7 @@ export default {
 <!-- /vd-html -->
 
 
-Choose `vd-request` for a named browser route and automatic loading/error state. Use `requestJson` in a script for explicit sequencing, or `createHttpClient` to share a backend base URL. Network failures have status 0; handle 401/403 and 422 separately. Cancellation does not undo a write already accepted by the server.
+Use `vd-request` for named routes and `createHttpClient` for a fixed backend base. Validate and encode route inputs; the client rejects traversal and encoded separators, and does not follow HTTP redirects. `requestJson` accepts explicit HTTP(S) or safe relative URLs, not credential-bearing or ambiguous targets. Handle 401/403 and 422 separately; cancellation cannot undo a server write.
 
 
 For any HTTP backend, optionally configure one client in the application. Set the public `VITE_API_BASE_URL` in your environment; never put secrets in Vite variables. A generated development proxy can forward `/api` using `VELODOM_API_PROXY_TARGET`. Production proxy/CORS and CSRF enforcement belong to your server.

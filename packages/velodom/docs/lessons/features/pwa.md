@@ -35,5 +35,5 @@ export const pwaServiceWorker = {
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Opt-in means opt-in:</strong> a manifest-only configuration emits no registration module. Authentication and API caching remain application policy, never a hidden framework default.</div>
+<div class="callout"><strong>Opt-in means opt-in:</strong> a manifest-only configuration emits no registration module. Navigation is network-only by default. Runtime caching requires anonymous requests or explicit public responses; authorization, no-store/private/no-cache and sensitive Vary prevent caching. Precache is anonymous; older unsafe caches are rotated. Never cache private API paths.</div>
 <!-- /vd-html -->

@@ -66,3 +66,36 @@ test("lesson text preserves quotes while attribute quotes remain escaped", async
     await window.happyDOM.close();
   }
 });
+
+test("generated educational pages expose the current security authoring contracts", async () => {
+  const lessons = await readLessons();
+  const window = new Window();
+  try {
+    for (const [page, sectionContracts] of Object.entries({
+      features: {
+        api: ["createHttpClient", "encodeURIComponent", "redirects"],
+        requests: ["vd-request", "allowedActionOrigins", "allowedRedirectOrigins", "followHttpRedirects"],
+        auth: ["no-store", "app-relative"],
+        cache: ["no-store/no-cache", "Vary:*", "HttpOnly"],
+        pwa: ["public responses", "Precache is anonymous"],
+        directives: ["not a security sandbox", "protected keys"]
+      },
+      reference: {
+        runtime: ["allowedActionOrigins", "allowedRedirectOrigins"],
+        compiler: ["VD_SECURITY_REQUEST_ROUTE_URL", "VD_SECURITY_JAVASCRIPT_URL"],
+        requests: ["createLocalStorageAuthProvider", "createHttpClient", "no-store"]
+      }
+    })) {
+      const html = await renderLessonPage(page, lessons);
+      const document = new window.DOMParser().parseFromString(html, "text/html");
+      for (const [section, contracts] of Object.entries(sectionContracts)) {
+        const text = document.getElementById(section)?.textContent || "";
+        for (const contract of contracts) {
+          assert.ok(text.includes(contract), `${page}#${section} must expose ${contract}`);
+        }
+      }
+    }
+  } finally {
+    await window.happyDOM.close();
+  }
+});

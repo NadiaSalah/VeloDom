@@ -639,6 +639,12 @@ export interface ProgressiveFormResponseContext extends ProgressiveFormRequestCo
 
 /** Application-owned options for the optional progressive native-form bridge. */
 export interface ProgressiveFormsPluginOptions {
+  /** Exact additional HTTP(S) origins allowed to receive form submissions. */
+  allowedActionOrigins?: readonly string[];
+  /** Exact additional HTTP(S) origins allowed as navigation destinations. */
+  allowedRedirectOrigins?: readonly string[];
+  /** Only enable for a backend that guarantees safe HTTP redirect destinations. */
+  followHttpRedirects?: boolean;
   credentials?: RequestCredentials;
   fetch?: typeof fetch;
   headers?: Record<string, string> | ((

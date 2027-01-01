@@ -6,6 +6,10 @@
 - [Architecture](lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
 - [API and middleware](lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.
+- [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
+- [Authentication](lessons/features/auth.md) — Register providers at bootstrap, then declare route policy. The built-in server-session provider validates its HTTP(S) URL, uses no-store and rejects HTTP redirects. The localStorage provider is for demos only.
+- [Cache and resilience](lessons/features/cache.md) — Page data may use a small memory cache for public, repeat-visited routes. Request caching and retries are explicit helpers. Mutations bypass the request cache; the application must keep private session and no-store endpoints outside it.
+- [Optional PWA](lessons/features/pwa.md) — The normal VeloDom runtime never installs a service worker. Projects that need installability can add a static manifest, application-owned offline page, and bounded cache policy through the separate velodom/pwa entry point.
 - [Tooling and testing](lessons/features/tooling.md) — The vd CLI reads the visible project structure and compiler metadata. It can diagnose, describe, graph, and measure an application without adding a telemetry service or a runtime panel to every page.
 <!-- lessons:generated:end -->
 
@@ -212,8 +216,7 @@ data-only feature choices and not general code templates.
 Treat PWA support as an explicit build choice. Import it from `velodom/pwa`,
 keep the manifest, offline page, and cache policy application-owned, and never
 add a service worker to an unrequested project. Prefer network-only navigation
-and same-origin asset caching; do not cache API/auth responses without a
-reviewed application policy. Use `--pwa` or `vd add pwa` for the supported
+and same-origin asset caching; the worker rejects private/no-store/no-cache responses and auth headers, and requires explicit public cache headers for cookie-capable requests. Do not cache private API paths. Use `--pwa` or `vd add pwa` for the supported
 starter shape.
 
 Treat advanced doctor checks as proof-driven. Declare component props through a

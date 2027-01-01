@@ -100,7 +100,8 @@ function validatePathSegments(path: string) {
     try { decoded = decodeURIComponent(segment); } catch {
       throw new TypeError("HTTP client path has invalid encoding");
     }
-    if (decoded === "." || decoded === ".." || /[/\\%]/.test(decoded)) {
+    if (decoded === "." || decoded === ".." || /[/\\%]/.test(decoded)
+      || [...decoded].some(char => char < " " || char === "\u007f")) {
       throw new TypeError("HTTP client path cannot contain traversal or encoded separators");
     }
   }

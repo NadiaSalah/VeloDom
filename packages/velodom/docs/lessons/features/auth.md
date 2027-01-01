@@ -8,7 +8,7 @@ eyebrow: "08 · authentication"
 
 ## Authentication is an optional provider, never a substitute for backend authorization.
 
-Register one or more providers at bootstrap, then declare route policy where it is needed. A server-session provider is the recommended production boundary; the localStorage provider is intentionally for demos and prototypes only.
+Register providers at bootstrap, then declare route policy. The built-in server-session provider validates its HTTP(S) URL, uses no-store and rejects HTTP redirects. The localStorage provider is for demos only.
 
 
 <!-- code-meta: {"title":"src/main.js","label":"server session provider"} -->
@@ -48,7 +48,7 @@ export default {
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Security boundary:</strong> the provider improves client UX and request coordination. The server must still verify the session, role, CSRF policy, and resource ownership.</div>
+<div class="callout"><strong>Security boundary:</strong> auth redirects must be app-relative, and session destinations belong in trusted app configuration. The server still verifies session, role, CSRF and resource ownership.</div>
 <!-- /vd-html -->
 
 

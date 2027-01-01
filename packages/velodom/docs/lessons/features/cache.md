@@ -70,5 +70,5 @@ Both retry forms use abortable waiting and never repeat `AbortError` or a cancel
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Privacy and freshness:</strong> headers and credentials affect request identity, but HttpOnly cookie changes and HTTP cache headers are not inferred. Read session/private endpoints directly with <code>requestJson(url, { cache: "no-store" })</code> and serve backend no-store headers; do not wrap them in the optional request cache. For explicitly permitted private read caching, an app-owned scope must include tenant/user/session identity and be cleared on auth changes. Page-data caching is separate and public-only here. Legacy <code>ttlMs: 0</code> means until clear/eviction; prefer a finite TTL. Never blindly retry checkout/create actions.</div>
+<div class="callout"><strong>Privacy and freshness:</strong> explicit cache/transport policies bypass memory. HTTP no-store/no-cache and Vary:* prevent retention; max-age/Age cap freshness. Unscoped credential-bearing/private reads bypass retention. Use direct no-store requests for sessions; cached hits cannot infer changing HTTP headers or HttpOnly identity. Permitted private caching requires a tenant/user/session scope and clearing on auth changes. Page data is public-only; prefer a finite TTL.</div>
 <!-- /vd-html -->

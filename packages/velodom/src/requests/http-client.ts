@@ -9,6 +9,7 @@
  */
 
 import { isPlainObject } from "../shared/object.ts";
+import { requireRequestUrl } from "../shared/path.ts";
 
 /** Structured fields accepted by ApiError. */
 export interface ApiErrorOptions {
@@ -60,7 +61,16 @@ export async function requestJson(
   url: RequestInfo | URL,
   options: JsonRequestOptions = {}
 ): Promise<unknown> {
+  return (await requestJsonWithResponse(url, options)).value;
+}
+
+/** Internal cache-aware transport retains response headers without changing the public result. */
+export async function requestJsonWithResponse(
+  url: RequestInfo | URL,
+  options: JsonRequestOptions = {}
+): Promise<{ value: unknown; response: Response }> {
   const requestUrl = getRequestUrl(url);
+  requireRequestUrl(requestUrl);
   const {
     body,
     headers: suppliedHeaders,
@@ -75,6 +85,7 @@ export async function requestJson(
   if (!hasHeader("Accept")) headers.Accept = "application/json";
   const requestOptions: RequestInit = {
     ...fetchOptions,
+    redirect: fetchOptions.redirect ?? "error",
     method,
     headers
   };
@@ -108,7 +119,7 @@ export async function requestJson(
   }
 
   if (response.status === 204) {
-    return null;
+    return { value: null, response };
   }
 
   const text = await response.text();
@@ -157,7 +168,7 @@ export async function requestJson(
     });
   }
 
-  return payload;
+  return { value: payload, response };
 }
 
 /** Returns the normalized request URL. */

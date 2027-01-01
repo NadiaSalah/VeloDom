@@ -216,6 +216,8 @@ VeloDom does not ship browser polyfills by default.
 
 ## Current Release Decision
 
+The second security PR head `a233e88` passed 499 regression tests, package and build gates. Its [strict browser run](https://github.com/NadiaSalah/VeloDom/actions/runs/53204984877) passed 8/9 targets: one Firefox iteration timed out in the native form lesson at step 2; cause not confirmed. Add focused input/validity checks and verify the new head without relaxing the gate.
+
 ### Verification of candidate 84b0986
 
 - Local: 468 regression tests, full build and package/consumer checks passed.

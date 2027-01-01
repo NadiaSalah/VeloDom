@@ -3,6 +3,7 @@ import test from "node:test";
 import { compileTemplate } from "../../../packages/velodom/src/compiler/index.ts";
 import { applyDirectives } from "../../../packages/velodom/src/directives.ts";
 import { createPageEventHub } from "../../../packages/velodom/src/events.ts";
+import { getRefs } from "../../../packages/velodom/src/refs.ts";
 import { mount } from "../../../packages/velodom/src/mount.ts";
 import { createPageRouter } from "../../../packages/velodom/src/page-router.ts";
 import { createState } from "../../../packages/velodom/src/reactive.ts";
@@ -83,7 +84,7 @@ test("dynamic URL bindings reject active schemes on initial mount and reactive u
     assert.equal(image.getAttribute("src"), "/asset.png");
     assert.equal(frame.getAttribute("src"), "/asset.png");
 
-    for (const url of [" JaVaScRiPt:void(0)", "java\nscript:void(0)", "\tjavascript:void(0)", "\u0000javascript:void(0)", "vbscript:void(0)", "data:text/html,preview"]) {
+    for (const url of [" JaVaScRiPt:void(0)", "java\nscript:void(0)", "\tjavascript:void(0)", "\u0000javascript:void(0)", "vbscript:void(0)", "data:text/html,preview", "https://user:pass@example.test/page"]) {
       state.url = "/prior";
       state.url = url;
       assert.ok(links.every(link => !link.hasAttribute("href")));
@@ -992,6 +993,67 @@ test("grouped component refs expose all instances and keyed instances", async ()
   assert.equal(state.components.badges, undefined);
 });
 
+test("component ref registries preserve prototype-named data keys without prototype mutation", async () => {
+  const root = document.createElement("div");
+  root.innerHTML = `
+    <vd-component
+      name="badge"
+      data-vd-for="item in items"
+      data-vd-ref="__proto__"
+      data-vd-key="item.id"
+      data-vd-props="{ label: item.id }"
+    ></vd-component>
+  `;
+  document.body.append(root);
+
+  const entries = ["__proto__", "constructor", "prototype", "regular"]
+    .map(id => ({ id }));
+  const state = createState({ components: {}, items: entries });
+  const registry = state.components;
+  const resources = {
+    html: { badge: async () => '<span data-vd-text="label"></span>' },
+    modules: {
+      badge: async () => ({
+        init({ props }) {
+          return { state: { label: props.label }, expose: {
+            read() { return this.label; }
+          } };
+        }
+      })
+    }
+  };
+  const mountComponents = (loopRoot, scopedState) => mount(
+    loopRoot, scopedState, [], null, resources
+  );
+  const cleanup = await applyDirectives(root, state, { mountComponents });
+
+  try {
+    assert.equal(state.components, registry);
+    assert.equal(Object.getPrototypeOf(registry), Object.prototype);
+    assert.equal(Object.hasOwn(registry, "__proto__"), true);
+    const group = registry["__proto__"];
+    assert.equal(group.length, 4);
+    assert.equal(Object.getPrototypeOf(group.byKey), null);
+    assert.deepEqual(Object.keys(group.byKey).sort(), entries.map(item => item.id).sort());
+    for (const { id } of entries) {
+      assert.equal(Object.hasOwn(group.byKey, id), true);
+      assert.equal(group.byKey[id].read(), id);
+    }
+
+    state.items = [entries[3]];
+    await waitFor(() => {
+      assert.deepEqual(Object.keys(group.byKey), ["regular"]);
+      assert.equal(group.byKey["__proto__"], undefined);
+      assert.equal(group.byKey.constructor, undefined);
+      assert.equal(group.byKey.regular.read(), "regular");
+    });
+  } finally {
+    await cleanup();
+  }
+  assert.equal(Object.hasOwn(registry, "__proto__"), false);
+  assert.equal(Object.getPrototypeOf(registry), Object.prototype);
+});
+
 test("page router drives navigation, route context, persistence, and teardown", async () => {
   document.body.innerHTML = '<div id="app"></div>';
   const lifecycle = [];
@@ -1705,4 +1767,14 @@ test("request directives update state, emit success, and abort on cleanup", asyn
   assert.equal(state.result, null);
   disconnectDevtoolsState(state, devtools);
   devtools.destroy();
+});
+
+
+test("native DOM ref names are own values without prototype mutation", () => {
+  const root = document.createElement("div");
+  root.innerHTML = '<span data-vd-ref="__proto__"></span><span data-vd-ref="__proto__"></span><b data-vd-ref="constructor"></b>';
+  const refs = getRefs(root);
+  assert.equal(Object.getPrototypeOf(refs), Object.prototype);
+  assert.deepEqual(refs["__proto__"], [...root.querySelectorAll("span")]);
+  assert.equal(refs.constructor, root.querySelector("b"));
 });

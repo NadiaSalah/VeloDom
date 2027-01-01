@@ -18,6 +18,7 @@
  */
 
 import { VD_FORMS } from "./constants.ts";
+import { requireHttpUrl } from "./shared/path.ts";
 import type {
   ProgressiveFormRequestContext,
   ProgressiveFormResponseContext,
@@ -47,6 +48,10 @@ export function createProgressiveFormsPlugin(
 ): VeloDomPlugin {
   const selector = options.selector || VD_FORMS.FORM_SELECTOR;
   const transport = options.fetch || globalThis.fetch;
+  const origins = {
+    actions: normalizeFormOrigins(options.allowedActionOrigins),
+    redirects: normalizeFormOrigins(options.allowedRedirectOrigins)
+  };
 
   if (typeof transport !== "function") {
     throw new TypeError("Progressive forms require a fetch implementation");
@@ -74,10 +79,18 @@ export function createProgressiveFormsPlugin(
 
         if (!form || activeRequests.has(form)) return;
 
-        if (!isSupportedMethod(form)) return;
+        const submitter = (event as SubmitEvent).submitter;
+        const control = submitter instanceof HTMLElement && ("form" in submitter) && submitter.form === form
+          ? submitter : null;
+        if (getFormMethod(form, control) === "DIALOG") return;
 
         event.preventDefault();
         event.stopImmediatePropagation();
+
+        if (!isSupportedMethod(form, control)) {
+          setFormState(form, "error", "Enhanced forms must use GET or POST.");
+          return;
+        }
 
         if (!isFormValid(form)) {
           setFormState(form, "error", "Please correct the highlighted fields.");
@@ -95,7 +108,7 @@ export function createProgressiveFormsPlugin(
         if (activeRequests.size === 1) {
           observer?.observe(document, { childList: true, subtree: true });
         }
-        void submitForm(form, controller, pluginContext.navigate, transport, options)
+        void submitForm(form, control, controller, pluginContext.navigate, transport, options, origins)
           .finally(() => {
             if (activeRequests.get(form) === controller) {
               activeRequests.delete(form);
@@ -122,19 +135,21 @@ export function createProgressiveFormsPlugin(
 /** Submits the form. */
 async function submitForm(
   form: HTMLFormElement,
+  submitter: HTMLElement | null,
   controller: AbortController,
   navigate: (path: string, pagePath?: string) => Promise<unknown>,
   transport: typeof fetch,
-  options: ProgressiveFormsPluginOptions
+  options: ProgressiveFormsPluginOptions,
+  origins: { actions: ReadonlySet<string>; redirects: ReadonlySet<string> }
 ) {
   clearFieldErrors(form);
   setFormState(form, "loading", "Sending…");
 
   try {
-    const request = createRequestContext(form);
+    const request = createRequestContext(form, submitter, origins.actions);
     const response = await transport(
       requestUrl(request).toString(),
-      createFetchOptions(request, controller, options)
+      createFetchOptions(request, controller, options, submitter)
     );
     if (!canCommitForm(form, controller)) return;
     const data = await readResponseData(response);
@@ -149,21 +164,20 @@ async function submitForm(
       data,
       response
     };
-    const redirect = resolveRedirect(response, data);
-
     setFormState(form, "success", getSuccessMessage(data));
     form.dispatchEvent(new CustomEvent(VD_FORMS.SUCCESS_EVENT, {
       detail: context
     }));
 
-    if (redirect) {
-      try {
+    try {
+      const redirect = resolveRedirect(response, data, origins.redirects);
+      if (redirect && canCommitForm(form, controller)) {
         await followRedirect(redirect, context, navigate, options);
-      } catch {
-        // A failed redirect is not a failed server write; keep success visible.
-        if (canCommitForm(form, controller)) {
-          setFormState(form, "success", "Submitted, but navigation could not be completed.");
-        }
+      }
+    } catch {
+      // A blocked or failed redirect is not a failed server write.
+      if (canCommitForm(form, controller)) {
+        setFormState(form, "success", "Submitted, but navigation could not be completed.");
       }
     }
   } catch (error) {
@@ -209,8 +223,8 @@ function getProgressiveForm(target: EventTarget | null, selector: string) {
 }
 
 /** Evaluates the `isSupportedMethod()` condition for the supplied input. */
-function isSupportedMethod(form: HTMLFormElement) {
-  const method = (form.getAttribute("method") || "get").toUpperCase();
+function isSupportedMethod(form: HTMLFormElement, submitter: HTMLElement | null) {
+  const method = getFormMethod(form, submitter);
 
   return method === "GET" || method === "POST";
 }
@@ -221,19 +235,51 @@ function isFormValid(form: HTMLFormElement) {
 }
 
 /** Creates the request context. */
-function createRequestContext(form: HTMLFormElement): ProgressiveFormRequestContext {
-  const method = (form.getAttribute("method") || "get").toUpperCase() as "GET" | "POST";
-  const action = new URL(
-    form.getAttribute("action") || window.location.href,
-    window.location.href
+function createRequestContext(
+  form: HTMLFormElement, submitter: HTMLElement | null, allowedOrigins: ReadonlySet<string>
+): ProgressiveFormRequestContext {
+  const method = getFormMethod(form, submitter) as "GET" | "POST";
+  const action = requireAllowedFormUrl(
+    (submitter?.getAttribute("formaction") ?? form.getAttribute("action")) || window.location.href,
+    allowedOrigins,
+    document.baseURI
   );
+  if (method === "GET" && Array.from(form.elements).some(control => control instanceof HTMLInputElement && control.type === "password")) {
+    throw new TypeError("Forms containing passwords must use POST");
+  }
 
   return {
     action,
     form,
-    formData: new FormData(form),
+    formData: submitter ? new FormData(form, submitter) : new FormData(form),
     method
   };
+}
+
+/** Resolves the effective native submit method, including submitter override. */
+function getFormMethod(form: HTMLFormElement, submitter: HTMLElement | null) {
+  return (submitter?.getAttribute("formmethod") ?? form.getAttribute("method") ?? "get").toUpperCase();
+}
+
+/** Validates exact developer-approved HTTP(S) origin entries. */
+function normalizeFormOrigins(values: readonly string[] = []) {
+  return new Set(values.map(value => {
+    if (!/^https?:\/\//i.test(value)) throw new TypeError("Form origin allowlists require exact HTTP(S) origins");
+    const url = requireHttpUrl(value);
+    if (url.pathname !== "/" || url.search || url.hash) {
+      throw new TypeError("Form origin allowlists require exact HTTP(S) origins");
+    }
+    return url.origin;
+  }));
+}
+
+/** Rejects unsafe or unexpected form action and navigation destinations. */
+function requireAllowedFormUrl(value: string, allowedOrigins: ReadonlySet<string>, base = window.location.href): URL {
+  const url = requireHttpUrl(value, base);
+  if (url.origin !== window.location.origin && !allowedOrigins.has(url.origin)) {
+    throw new TypeError("Form destination must be same-origin or explicitly allowed");
+  }
+  return url;
 }
 
 /** Performs the internal `requestUrl()` operation. */
@@ -253,7 +299,8 @@ function requestUrl(context: ProgressiveFormRequestContext) {
 function createFetchOptions(
   context: ProgressiveFormRequestContext,
   controller: AbortController,
-  options: ProgressiveFormsPluginOptions
+  options: ProgressiveFormsPluginOptions,
+  submitter: HTMLElement | null
 ) {
   const headers = typeof options.headers === "function"
     ? options.headers(context)
@@ -263,17 +310,17 @@ function createFetchOptions(
     method: context.method,
     headers,
     body: context.method === "POST"
-      ? createFormBody(context.form, context.formData)
+      ? createFormBody(context.form, context.formData, submitter)
       : undefined,
     credentials: options.credentials || "same-origin",
-    redirect: "follow" as const,
+    redirect: options.followHttpRedirects ? "follow" as const : "error" as const,
     signal: controller.signal
   };
 }
 
 /** Creates the form body. */
-function createFormBody(form: HTMLFormElement, formData: FormData) {
-  const enctype = (form.getAttribute("enctype") || "application/x-www-form-urlencoded")
+function createFormBody(form: HTMLFormElement, formData: FormData, submitter: HTMLElement | null) {
+  const enctype = (submitter?.getAttribute("formenctype") ?? form.getAttribute("enctype") ?? "application/x-www-form-urlencoded")
     .toLowerCase()
     .split(";", 1)[0]?.trim()
     || "application/x-www-form-urlencoded";
@@ -316,13 +363,13 @@ function createResponseError(response: Response, data: unknown): FormResponseErr
 }
 
 /** Resolves the redirect. */
-function resolveRedirect(response: Response, data: unknown) {
+function resolveRedirect(response: Response, data: unknown, allowedOrigins: ReadonlySet<string>) {
   if (response.redirected && response.url) {
-    return new URL(response.url, window.location.href);
+    return requireAllowedFormUrl(response.url, allowedOrigins);
   }
 
   if (isRecord(data) && typeof data.redirect === "string" && data.redirect) {
-    return new URL(data.redirect, window.location.href);
+    return requireAllowedFormUrl(data.redirect, allowedOrigins);
   }
 
   return null;

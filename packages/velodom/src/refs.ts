@@ -22,16 +22,17 @@ export function getRefs(
 
       if (!key) return;
 
-      const current = refs[key];
+      const current = Object.hasOwn(refs, key) ? refs[key] : undefined;
 
       if (Array.isArray(current)) {
         current.push(node);
         return;
       }
 
-      refs[key] = current
-        ? [current, node]
-        : node;
+      Object.defineProperty(refs, key, {
+        value: current ? [current, node] : node,
+        enumerable: true, configurable: true, writable: true
+      });
     });
 
   return refs;

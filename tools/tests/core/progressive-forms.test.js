@@ -281,3 +281,91 @@ function createResponse(status, data) {
     }
   };
 }
+
+test("enhanced forms block unsafe destinations and submitter overrides before sending data", async () => {
+  document.body.innerHTML = `
+    <form data-vd-form method="post" action="/safe">
+      <input name="message" value="private">
+      <button formaction="https://unexpected.example/submit" type="submit">Send</button>
+      <p data-vd-form-status></p>
+    </form>`;
+  const form = document.querySelector("form");
+  const button = form.querySelector("button");
+  const calls = [];
+  const manager = createPluginManager([createProgressiveFormsPlugin({
+    fetch: async (url, options) => {
+      calls.push({ url, options });
+      return createResponse(200, { message: "Saved" });
+    }
+  })]);
+  await manager.setup();
+  try {
+    for (const value of ["javascript:void(0)", "//unexpected.example/submit", "https://unexpected.example/submit", "https://user:pass@velodom.test/submit"]) {
+      form.setAttribute("action", value);
+      submit(form);
+      await waitFor(() => assert.equal(form.getAttribute("data-vd-form-state"), "error"));
+    }
+    form.setAttribute("action", "/safe");
+    form.dispatchEvent(new window.SubmitEvent("submit", { cancelable: true, bubbles: true, submitter: button }));
+    await waitFor(() => assert.equal(form.getAttribute("data-vd-form-state"), "error"));
+    assert.equal(calls.length, 0);
+    button.setAttribute("formaction", "/actual");
+    form.dispatchEvent(new window.SubmitEvent("submit", { cancelable: true, bubbles: true, submitter: button }));
+    await waitFor(() => assert.equal(form.getAttribute("data-vd-form-state"), "success"));
+    assert.equal(calls[0].url, "http://velodom.test/actual");
+    assert.equal(calls[0].options.redirect, "error");
+  } finally { await manager.destroy(); }
+});
+
+test("unsafe response redirects cannot navigate or reach application callbacks after a successful write", async () => {
+  document.body.innerHTML = '<form data-vd-form action="/save" method="post"><p data-vd-form-status></p></form>';
+  const form = document.querySelector("form");
+  const status = form.querySelector("p");
+  let destination = "";
+  const redirects = [];
+  const manager = createPluginManager([createProgressiveFormsPlugin({
+    allowedRedirectOrigins: ["https://trusted.example"],
+    fetch: async () => createResponse(200, { redirect: destination }),
+    onRedirect(url) { redirects.push(url.href); }
+  })]);
+  await manager.setup();
+  try {
+    for (const value of ["javascript:void(0)", "data:text/html,blank", "//unexpected.example", "https://unexpected.example", "/\t/unexpected.example"]) {
+      destination = value;
+      submit(form);
+      await waitFor(() => assert.match(status.textContent, /Submitted, but navigation/));
+      assert.equal(form.getAttribute("data-vd-form-state"), "success");
+    }
+    assert.deepEqual(redirects, []);
+    for (const value of ["/done", "https://trusted.example/done"]) {
+      destination = value;
+      submit(form);
+      await waitFor(() => assert.ok(redirects.includes(new URL(value, window.location.href).href)));
+    }
+  } finally { await manager.destroy(); }
+});
+
+test("external form transport is explicit and GET password submission is blocked", async () => {
+  document.body.innerHTML = '<form data-vd-form action="https://api.example/submit" method="get"><input name="password" type="password" value="secret"></form>';
+  const form = document.querySelector("form");
+  const requests = [];
+  const manager = createPluginManager([createProgressiveFormsPlugin({
+    allowedActionOrigins: ["https://api.example"],
+    fetch: async (url, options) => {
+      requests.push({ url, options });
+      return createResponse(200, { message: "Saved" });
+    }
+  })]);
+  await manager.setup();
+  try {
+    submit(form);
+    await waitFor(() => assert.equal(form.getAttribute("data-vd-form-state"), "error"));
+    assert.equal(requests.length, 0);
+    form.method = "post";
+    submit(form);
+    await waitFor(() => assert.equal(form.getAttribute("data-vd-form-state"), "success"));
+    assert.equal(requests[0].url, "https://api.example/submit");
+    assert.equal(requests[0].options.method, "POST");
+    assert.equal(requests[0].options.redirect, "error");
+  } finally { await manager.destroy(); }
+});

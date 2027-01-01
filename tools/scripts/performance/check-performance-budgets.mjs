@@ -28,12 +28,13 @@ const packageLibRoot = path.join(
   "lib"
 );
 const budgets = Object.freeze({
-  distInitialJsBytes: 130 * 1024,
-  // The optional forms lesson adds one lazy page; entry stays at 130 KiB.
-  distTotalJsBytes: 264 * 1024,
+  // The second security pass adds shared URL/state guards and cache checks.
+  // Measured before/after and the narrowly revised ceilings are in docs/NOTES.md.
+  distInitialJsBytes: 133 * 1024,
+  distTotalJsBytes: 267 * 1024,
   distLargestJsChunkBytes: 120 * 1024,
   distLargestJsChunkGzipBytes: 45 * 1024,
-  packageTotalJsBytes: 380 * 1024,
+  packageTotalJsBytes: 389 * 1024,
   packageLargestJsModuleBytes: 40 * 1024,
   optionalDistTotalCssBytes: readOptionalKilobyteBudget(
     "VELODOM_CSS_BUDGET_KB"
