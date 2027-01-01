@@ -4238,7 +4238,9 @@ When hosting under a subpath, set both Vite's `base` and the router's
 `basePath`, for example `mountVeloDom({ router: { basePath: import.meta.env.BASE_URL } })`.
 Native links must also include the deployment prefix so opening them in a new
 tab works. The learning site installs a small link adapter for this purpose.
-Its GitHub Pages workflow uploads the build and supplies a `404.html` fallback
+The Vite plugin uses the configured SEO `siteUrl`, including its deployment
+prefix, for generated canonical URLs and sitemap entries. The learning site's
+GitHub Pages workflow uploads that build and supplies a `404.html` fallback
 for client routes without a generated document. GitHub Pages returns HTTP 404
 for those fallback URLs even when the client renders them successfully.
 

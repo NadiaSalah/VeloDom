@@ -55,9 +55,26 @@ test("static fixture can switch releases on one origin without stale route HTML"
   } finally { await server.close(); }
 });
 
+test("Pages fixture serves its project directory and returns real 404 responses", async t => {
+  const root = join(await fixture(t), "a");
+  await writeFile(join(root, "404.html"), "<title>Unavailable</title>");
+  const server = await createStaticServer(root, { mountPath: "/project/", notFoundPage: "404.html" });
+  try {
+    const route = await fetch(server.origin + "/project/posts/welcome/");
+    assert.equal(route.status, 200);
+    assert.match(await route.text(), /Article a/);
+    const missing = await fetch(server.origin + "/project/missing");
+    assert.equal(missing.status, 404);
+    assert.match(await missing.text(), /Unavailable/);
+    const outside = await fetch(server.origin + "/other/");
+    assert.equal(outside.status, 404);
+    assert.equal(await outside.text(), "Not found");
+  } finally { await server.close(); }
+});
+
 test("rollout retention preserves old assets without serving old route HTML", async t => {
   const root = await fixture(t);
-  const server = await createStaticServer(join(root, "b"), null, () => join(root, "a"));
+  const server = await createStaticServer(join(root, "b"), { previousAssetsRoot: () => join(root, "a") });
   try {
     const old = await fetch(server.origin + "/assets/a.js");
     assert.equal(old.status, 200);
@@ -74,12 +91,12 @@ test("rollout retention preserves old assets without serving old route HTML", as
 test("static fixture preserves backend handlers and rejects encoded traversal", async t => {
   const root = await fixture(t);
   await assert.rejects(resolveStaticFile(join(root, "a"), "/%2e%2e%2fb/index.html"), /Unsafe static path/);
-  const server = await createStaticServer(join(root, "a"), (request, response) => {
+  const server = await createStaticServer(join(root, "a"), { requestHandler(request, response) {
     if (request.url !== "/api/status") return false;
     response.writeHead(202, { "content-type": "application/json", "cache-control": "no-store" });
     response.end('{"accepted":true}');
     return true;
-  });
+  } });
   try {
     const response = await fetch(`${server.origin}/api/status`);
     assert.equal(response.status, 202);

@@ -55,11 +55,11 @@ const server = await createStaticServer(distRoot);
 const storeBackend = createStoreBackendFixture();
 const storeServer = await createStaticServer(
   storeDistRoot,
-  (request, response) => handleStoreBackendNodeRequest(
+  { requestHandler: (request, response) => handleStoreBackendNodeRequest(
     request,
     response,
     storeBackend
-  )
+  ) }
 );
 const results = [];
 

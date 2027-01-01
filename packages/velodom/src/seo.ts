@@ -110,19 +110,13 @@ export function applyPageSeo(
     seo.keywords?.join(", ")
   );
 
-  const canonicalPath = seo.canonical?.startsWith("/") && !seo.canonical.startsWith("//")
-    ? addBasePath(seo.canonical, basePath)
-    : seo.canonical;
-  const canonical = resolveCanonicalUrl(
-    canonicalPath,
-    doc.baseURI
-  );
+  const canonical = resolveLinkUrl(seo.canonical, doc.baseURI, basePath);
 
   if (canonical) {
     appendLink(doc, "canonical", canonical);
   }
 
-  applyAlternateLinks(doc, seo.alternates);
+  applyAlternateLinks(doc, seo.alternates, basePath);
 
   applyOpenGraph(doc, seo, canonical);
   applyTwitterCard(doc, seo);
@@ -422,12 +416,13 @@ function appendLink(doc: Document, rel: string, href: string) {
 /** Applies the alternate links. */
 function applyAlternateLinks(
   doc: Document,
-  alternates: Record<string, string> | undefined
+  alternates: Record<string, string> | undefined,
+  basePath: string
 ) {
   if (!alternates) return;
 
   for (const [lang, href] of Object.entries(alternates)) {
-    const resolvedHref = resolveCanonicalUrl(href, doc.baseURI);
+    const resolvedHref = resolveLinkUrl(href, doc.baseURI, basePath);
 
     if (!resolvedHref) continue;
 
@@ -518,15 +513,17 @@ function appendJsonLd(
   doc.head.append(script);
 }
 
-/** Resolves the canonical URL. */
-function resolveCanonicalUrl(
+/** Keeps local SEO links on the app mount and external destinations intact. */
+function resolveLinkUrl(
   value: string | undefined,
-  baseUrl: string
+  baseUrl: string,
+  basePath: string
 ) {
   if (!value) return "";
 
   try {
-    return new URL(value, baseUrl).href;
+    const href = value.startsWith("/") && !value.startsWith("//") ? addBasePath(value, basePath) : value;
+    return new URL(href, baseUrl).href;
   } catch {
     return value;
   }

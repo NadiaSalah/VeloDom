@@ -35,6 +35,8 @@ The `Deploy learning site to GitHub Pages` workflow builds and deploys the blog
 from `main`. In repository **Settings → Pages → Build and deployment**, select
 **GitHub Actions**. Check **Actions** for deployment status and the published URL.
 The generated site is uploaded as an Actions artifact, not committed to Git.
+VeloDom's SEO build writes canonical URLs and the sitemap for the deployment
+prefix; the blog does not maintain a second generator.
 The deployment uses a repository subpath; see the deployment section of the
 handbook for router base-path configuration.
 
@@ -122,6 +124,13 @@ Browser auth helpers do not replace server authorization. The Store does not
 process real payments. Lab is optional and development-only.
 
 ## Status and handoff
+
+- Subpath hosting: `page-router.ts` now saves and restores scroll positions
+  using the same browser URL. Static and client SEO keep local links under
+  the configured mount; the blog reuses the framework's build output.
+- Maintenance: `cli/application-declarations.ts` owns the formatter used by
+  both `vd types` and `vd check`. Browser checks share one static server, and
+  lesson markup uses shared CSS instead of repeating presentational classes.
 
 - The source candidate is `1.0.1`; local checks do not establish npm publication
   or a release approval. See [release gates](docs/RELEASING.md).

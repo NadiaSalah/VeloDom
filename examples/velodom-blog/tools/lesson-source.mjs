@@ -94,7 +94,7 @@ export function renderBody(body) {
       const end = lines.findIndex((value, index) => index > i && value.trim() === fence[1]);
       if (end < 0) throw new Error("Unclosed code fence");
       const recipe = meta.recipe ? ` data-recipe="${escapeHtml(meta.recipe)}"` : "";
-      output.push(`<div class="code-window"><div class="code-toolbar"><span>${escapeHtml(meta.title || "Example")}</span><span>${escapeHtml(meta.label || fence[2] || "Code")}</span></div><pre class="code-example"${recipe} vd-pre><code>${escapeHtml(lines.slice(i + 1, end).join("\n"))}</code></pre></div>`);
+      output.push(`<div class="code-window"><header><span>${escapeHtml(meta.title || "Example")}</span><span>${escapeHtml(meta.label || fence[2] || "Code")}</span></header><pre class="code-example"${recipe} vd-pre><code>${escapeHtml(lines.slice(i + 1, end).join("\n"))}</code></pre></div>`);
       meta = {};
       i = end;
       continue;
@@ -110,7 +110,7 @@ export function renderBody(body) {
       !/^(?:#{2,3}\s|<!-- |`{3,})/.test(lines[i + 1])) {
       paragraph.push(lines[++i].trim());
     }
-    output.push(`<p class="mt-3">${inline(paragraph.join(" "))}</p>`);
+    output.push(`<p>${inline(paragraph.join(" "))}</p>`);
   }
   return output.join("\n");
 }
@@ -125,7 +125,7 @@ function escapeHtml(value) {
 function inline(value) {
   return value.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map(part => {
     if (part.startsWith("`") && part.endsWith("`")) {
-      return `<code class="inline-code" vd-pre>${escapeHtml(part.slice(1, -1))}</code>`;
+      return `<code vd-pre>${escapeHtml(part.slice(1, -1))}</code>`;
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return `<strong>${escapeHtml(part.slice(2, -2))}</strong>`;

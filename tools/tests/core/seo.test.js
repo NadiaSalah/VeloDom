@@ -93,6 +93,16 @@ test("runtime SEO replaces managed metadata during navigation", () => {
   );
 });
 
+test("SEO takeover keeps local language links on the deployment mount", () => {
+  applyPageSeo({
+    title: "Guide", description: "Guide", canonical: "/guide",
+    alternates: { ar: "/ar/guide", fr: "https://example.fr/guide" }
+  }, "/guide", document, "/project");
+  assert.equal(new URL(document.querySelector('link[rel="canonical"]').href).pathname, "/project/guide");
+  assert.equal(new URL(document.querySelector('link[hreflang="ar"]').href).pathname, "/project/ar/guide");
+  assert.equal(document.querySelector('link[hreflang="fr"]').href, "https://example.fr/guide");
+});
+
 test("SEO config accepts common structured-data fixtures", () => {
   for (const fixture of structuredDataFixtures) {
     const config = normalizeSeoConfig({

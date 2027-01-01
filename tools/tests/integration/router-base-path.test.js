@@ -10,7 +10,33 @@ import test from "node:test";
 import { createPageRouter } from "../../../packages/velodom/src/page-router.ts";
 import { normalizeBasePath, stripBasePath } from "../../../packages/velodom/src/shared/path.ts";
 import { installDeploymentLinks } from "../../../examples/velodom-blog/src/deployment-links.js";
-import { installDom } from "../../test-support/dom.js";
+import { installDom, waitFor } from "../../test-support/dom.js";
+
+test("history restores the departing page's saved position under a deployment prefix", async () => {
+  const removeDom = installDom("http://velodom.test/project/?view=all");
+  document.body.innerHTML = '<main id="app"></main>';
+  let y = 0;
+  Object.defineProperty(window, "scrollY", { configurable: true, get: () => y });
+  window.scrollTo = (_, next) => { y = next; };
+  const router = createPageRouter({ pages: { html: {
+    home: async () => "<h1>Home</h1>", about: async () => "<h1>About</h1>"
+  } } }, { basePath: "/project/" });
+  try {
+    await router.init();
+    y = 145;
+    await router.navigate("/about");
+    y = 32;
+    history.replaceState({}, "", "/project/?view=all");
+    window.dispatchEvent(new Event("popstate"));
+    await waitFor(() => {
+      assert.equal(document.querySelector("h1")?.textContent, "Home");
+      assert.equal(y, 145);
+    });
+  } finally {
+    await router.destroy();
+    removeDom();
+  }
+});
 
 test("router resolves and writes logical routes under a deployment prefix", async () => {
   const removeDom = installDom("http://velodom.test/VeloDom/about?lang=en#intro");

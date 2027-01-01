@@ -151,7 +151,8 @@ test("static SEO renderer resolves async page entry hooks", async () => {
 
     const result = await generateStaticSeoPages({
       root,
-      outDir: "dist"
+      outDir: "dist",
+      siteUrl: "https://example.org/project/"
     });
     const html = await readFile(
       join(root, "dist", "blog", "posts", "7", "index.html"),
@@ -163,6 +164,9 @@ test("static SEO renderer resolves async page entry hooks", async () => {
     ]);
     assert.match(html, /<title>CMS post<\/title>/);
     assert.match(html, /Loaded from a hook/);
+    const publicUrl = "https://example.org/project/blog/posts/7";
+    assert.ok(html.includes(`rel="canonical" href="${publicUrl}"`));
+    assert.ok((await readFile(join(root, "dist/sitemap.xml"), "utf8")).includes(`<loc>${publicUrl}</loc>`));
   } finally {
     await rm(root, {
       recursive: true,

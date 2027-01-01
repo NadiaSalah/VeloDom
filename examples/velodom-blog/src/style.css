@@ -139,6 +139,10 @@ pre {
   @apply leading-7 text-slate-600;
 }
 
+.doc-section > p:not([class]) {
+  @apply mt-3;
+}
+
 .doc-section ul {
   @apply mt-4 list-disc space-y-2 pl-5;
 }
@@ -155,6 +159,7 @@ pre {
   @apply mt-6 overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-xl shadow-slate-300/40;
 }
 
+.code-window > header,
 .code-toolbar {
   @apply flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-slate-900 px-4 py-3 text-xs text-slate-300;
 }
@@ -168,6 +173,7 @@ pre.code-example code {
   @apply whitespace-pre;
 }
 
+.doc-section :not(pre) > code,
 .inline-code {
   @apply rounded-md bg-slate-100 px-1.5 py-0.5 text-[0.9em] font-medium text-indigo-700;
 }

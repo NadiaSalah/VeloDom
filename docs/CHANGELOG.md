@@ -8,6 +8,14 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Fixed back-navigation scroll restoration under deployment prefixes and
+  static SEO URLs for sites mounted below the origin root. The learning site
+  now uses the framework's sitemap and robots output directly.
+- Extracted the shared declaration formatter from the CLI without changing
+  commands or generated project types.
+- Consolidated the Pages and browser-test servers and reduced repeated lesson
+  markup to stay within the existing site JavaScript budget.
+
 - Added GitHub Pages deployment for the learning site, with an optional router
   base path and static-hosting link handling. The workflow builds from `main`.
 

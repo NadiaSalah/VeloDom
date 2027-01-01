@@ -37,7 +37,9 @@ export async function withDeploymentBuilds(projectRoot, run) {
 export async function assertDeploymentRollout(browser, contextOptions, releases) {
   let release = "A";
   let retain = false;
-  const server = await createStaticServer(() => releases[release], null, () => retain ? releases.A : null);
+  const server = await createStaticServer(() => releases[release], {
+    previousAssetsRoot: () => retain ? releases.A : null
+  });
   const { origin } = server;
   async function scenario(name, action) {
     release = "A";

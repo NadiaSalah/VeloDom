@@ -199,7 +199,7 @@ export function renderSeoDocument(
     seo.canonical || options.route,
     options.siteUrl
   );
-  const metadata = renderHeadMetadata(seo, canonical);
+  const metadata = renderHeadMetadata(seo, canonical, options.siteUrl);
   const summary = seo.summary || {
     heading: seo.title,
     text: seo.description
@@ -799,7 +799,8 @@ function replaceDocumentTitle(source: string, title: string) {
 /** Renders the head metadata. */
 function renderHeadMetadata(
   seo: SeoMetadata,
-  canonical: string
+  canonical: string,
+  siteUrl?: string
 ) {
   const tags = [
     renderMeta("name", "description", seo.description),
@@ -814,7 +815,7 @@ function renderHeadMetadata(
     );
   }
 
-  tags.push(...renderAlternateLinks(seo.alternates, canonical));
+  tags.push(...renderAlternateLinks(seo.alternates, canonical, siteUrl));
 
   tags.push(
     renderMeta("property", "og:title", graph.title || seo.title),
@@ -876,12 +877,15 @@ function renderMeta(
 /** Renders the alternate links. */
 function renderAlternateLinks(
   alternates: Record<string, string> | undefined,
-  canonical: string
+  canonical: string,
+  siteUrl?: string
 ) {
   if (!alternates) return [];
 
   return Object.entries(alternates).map(([lang, href]) => {
-    const localizedHref = resolveAlternateHref(href, canonical);
+    const localizedHref = href.startsWith("/") && siteUrl
+      ? resolveCanonical(href, siteUrl)
+      : resolveAlternateHref(href, canonical);
 
     return `<link rel="alternate" hreflang="${escapeAttribute(lang)}" href="${escapeAttribute(localizedHref)}" ${VD_SEO.MANAGED_ATTRIBUTE}>`;
   });
@@ -972,7 +976,10 @@ function resolveCanonical(
   if (!base) return value;
 
   try {
-    return new URL(value, `${base}/`).href;
+    // A logical route starts at the application's mount, not the host root.
+    // Leave absolute URLs and protocol-relative URLs under normal URL rules.
+    const reference = value.startsWith("/") && !value.startsWith("//") ? `.${value}` : value;
+    return new URL(reference, `${base}/`).href;
   } catch {
     return value;
   }
@@ -997,7 +1004,7 @@ function normalizeSiteUrl(value: string | undefined) {
 function createSitemap(siteUrl: string, routes: string[]) {
   const urls = routes
     .map(route => (
-      `  <url><loc>${escapeText(new URL(route, `${siteUrl}/`).href)}</loc></url>`
+      `  <url><loc>${escapeText(resolveCanonical(route, siteUrl))}</loc></url>`
     ))
     .join("\n");
 

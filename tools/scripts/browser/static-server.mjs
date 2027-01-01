@@ -4,23 +4,32 @@ import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
 /** Serves a release, optionally retaining hashed assets from the previous build. */
-export async function createStaticServer(root, requestHandler = null, previousAssetsRoot = () => null) {
+export async function createStaticServer(root, {
+  requestHandler, previousAssetsRoot, mountPath = "/", notFoundPage
+} = {}) {
   const server = createServer(async (request, response) => {
     try {
       if (requestHandler && await requestHandler(request, response)) return;
 
       const url = new URL(request.url || "/", "http://127.0.0.1");
+      if (!url.pathname.startsWith(mountPath)) throw new Error("Outside fixture mount");
+      const pathname = "/" + url.pathname.slice(mountPath.length);
       const directory = typeof root === "function" ? root() : root;
       let servedFrom = directory;
       let file;
       try {
-        file = await resolveStaticFile(directory, url.pathname);
+        file = await resolveStaticFile(directory, pathname, !notFoundPage);
       } catch (error) {
-        if (!url.pathname.startsWith("/assets/")) throw error;
-        servedFrom = previousAssetsRoot();
-        if (!servedFrom) throw error;
-        file = await resolveStaticFile(servedFrom, url.pathname);
-        if (!file.startsWith(`${resolve(servedFrom, "assets")}${sep}`)) throw error;
+        const retained = pathname.startsWith("/assets/") && previousAssetsRoot?.();
+        if (retained) {
+          servedFrom = retained;
+          file = await resolveStaticFile(retained, pathname);
+          if (!file.startsWith(`${resolve(retained, "assets")}${sep}`)) throw error;
+        } else if (notFoundPage) {
+          const body = await readFile(join(directory, notFoundPage));
+          response.writeHead(404, { "content-type": "text/html; charset=utf-8" }).end(body);
+          return;
+        } else throw error;
       }
       const source = await readFile(file);
 
@@ -67,7 +76,7 @@ export async function createStaticServer(root, requestHandler = null, previousAs
 }
 
 /** Resolves route HTML without using the SPA shell for absent static assets. */
-export async function resolveStaticFile(root, pathname) {
+export async function resolveStaticFile(root, pathname, spaFallback = true) {
   const safePath = decodeURIComponent(pathname)
     .replaceAll("\\", "/")
     .replace(/^\/+/, "");
@@ -88,7 +97,7 @@ export async function resolveStaticFile(root, pathname) {
     ];
 
   // A missing asset must fail as an asset, never masquerade as successful HTML.
-  if (!extname(safePath) && !safePath.startsWith("assets/")) {
+  if (spaFallback && !extname(safePath) && !safePath.startsWith("assets/")) {
     files.push(join(root, "index.html"));
   }
 

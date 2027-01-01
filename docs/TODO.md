@@ -265,6 +265,9 @@ tests and no public API changes:
   Ownership and cancellation boundaries are recorded in [NOTES](NOTES.md#runtime-consolidation-review).
   No speculative runtime split was made; revisit only with a concrete defect
   or measured benefit.
+- [x] **Deployment and CLI cleanup:** remove duplicate blog SEO generation,
+  verify subpath history restoration, and isolate the declaration formatter.
+
 **CLEAN4** is tracked under P2, not as a separate task. Preserve anchors and
 literal code when learner evidence justifies changing the long features page.
 

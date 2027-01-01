@@ -30,7 +30,11 @@ jobs:
         run: npm run build --workspace @velodom/velodom-blog
         env:
           VELODOM_PAGES: "1"
-      - run: node examples/velodom-blog/tools/prepare-pages.mjs
+      - name: Provide the generated not-found page to GitHub Pages
+        working-directory: examples/velodom-blog/dist
+        run: |
+          cp 404/index.html 404.html
+          touch .nojekyll
       - run: node tools/scripts/quality/check-pages-build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

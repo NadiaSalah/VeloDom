@@ -10,6 +10,12 @@ eyebrow: "12 · production"
 
 Page config owns SEO metadata. Static route HTML, prerender entries, JSON-LD, sitemap and robots records are build output. Content, localization, and image helpers live in explicit Node/build subpaths so ordinary browser pages do not pay for them.
 
+When the site lives under a project path, include it in the Vite plugin's
+`seo.siteUrl`. For example, with `https://example.com/learn/` a page at
+`/articles` gets a generated canonical URL and sitemap entry under
+`https://example.com/learn/articles`. Keep route paths app-relative; configure
+Vite's asset base and the client router's base path separately.
+
 
 <!-- code-meta: {"title":"config.js","label":"route policy + SEO"} -->
 ```js

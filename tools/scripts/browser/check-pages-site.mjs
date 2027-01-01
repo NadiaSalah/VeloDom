@@ -7,31 +7,12 @@
  * ----------------------------------------
  */
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
-import { extname, join, resolve, sep } from "node:path";
+import { createStaticServer } from "./static-server.mjs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
 const root = fileURLToPath(new URL("../../../examples/velodom-blog/dist/", import.meta.url));
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json" };
-const server = createServer(async (request, response) => {
-  const pathname = new URL(request.url || "/", "http://localhost").pathname;
-  if (!pathname.startsWith("/VeloDom/")) { response.writeHead(404).end(); return; }
-  const file = resolve(root, `.${decodeURIComponent(pathname.slice("/VeloDom".length))}`);
-  if (file !== resolve(root) && !file.startsWith(`${resolve(root)}${sep}`)) {
-    response.writeHead(404).end(); return;
-  }
-  try {
-    const target = (await stat(file)).isDirectory() ? join(file, "index.html") : file;
-    response.writeHead(200, { "content-type": types[extname(target)] || "application/octet-stream" });
-    response.end(await readFile(target));
-  } catch {
-    response.writeHead(404, { "content-type": "text/html" });
-    response.end(await readFile(join(root, "404.html")));
-  }
-});
-await new Promise(resolveListen => server.listen(0, "127.0.0.1", resolveListen));
+const server = await createStaticServer(root, { mountPath: "/VeloDom/", notFoundPage: "404.html" });
 let browser;
 try {
   browser = await chromium.launch(process.env.VELODOM_CHROME_PATH
@@ -39,7 +20,7 @@ try {
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  const { origin } = server;
   await page.goto(`${origin}/VeloDom/features/`);
   await page.getByRole("heading", { name: /Pages stay visible/i }).waitFor();
   await page.locator("nav a").filter({ hasText: "API" }).first().click();
@@ -53,5 +34,5 @@ try {
   console.log("GitHub Pages browser smoke test passed.");
 } finally {
   await browser?.close();
-  server.close();
+  await server.close();
 }

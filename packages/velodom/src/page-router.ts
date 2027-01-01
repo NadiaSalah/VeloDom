@@ -134,7 +134,6 @@ export function createPageRouter(
 ): PageRouter {
   const resources = validateResourceAdapter(adapter);
   const basePath = normalizeBasePath(options.basePath);
-  const currentRoutePath = getCurrentLocationPath;
   const writeHistory = (mode: string, path: string) => (
     applyHistoryMode(mode, addBasePath(path, basePath))
   );
@@ -222,7 +221,9 @@ export function createPageRouter(
     // the session lazily so an opt-in devtools plugin can observe first mount.
     const devtools = getDevtoolsRuntimeSession(appContext);
     const navigationStartedAt = readPerformanceTime();
-    const previousScrollKey = getCurrentScrollKey();
+    // On popstate the address bar already points to the destination, while
+    // the visible document and scroll position still belong to the old page.
+    const previousScrollKey = activeLocationPath || getCurrentLocationPath();
     const targetUrl = createRouterUrl(path);
     const route = pagePath
       ? createLegacyRoute(path, pagePath)
@@ -724,8 +725,7 @@ export function createPageRouter(
     };
 
     const onPopState = (): void => {
-      saveScrollPosition(scrollPositions, getCurrentScrollKey());
-      load(currentRoutePath(), "", VD_ROUTER.HISTORY_POP);
+      load(getCurrentLocationPath(), "", VD_ROUTER.HISTORY_POP);
     };
 
     const onPrefetchIntent = (e: Event) => {
@@ -754,7 +754,7 @@ export function createPageRouter(
       }
     };
 
-    return load(currentRoutePath());
+    return load(getCurrentLocationPath());
   }
 
   /** Prefetches the route. */
@@ -1210,11 +1210,6 @@ function getCurrentLocationPath(): string {
   return `${location.pathname}${location.search}${location.hash}`;
 }
 
-/** Returns the current scroll key. */
-function getCurrentScrollKey(): string {
-  return `${location.pathname}${location.search}${location.hash}`;
-}
-
 /** Saves the scroll position. */
 function saveScrollPosition(
   positions: Map<string, ScrollPosition>,
@@ -1240,9 +1235,8 @@ function restoreScrollPosition(
     return;
   }
 
-  const key = `${route.path}${location.search}${route.hash ? `#${route.hash}` : ""}`;
   const saved = historyMode === VD_ROUTER.HISTORY_POP
-    ? positions.get(key)
+    ? positions.get(getCurrentLocationPath())
     : null;
 
   scrollToPosition(saved || {

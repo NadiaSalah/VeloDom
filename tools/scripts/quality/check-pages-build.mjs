@@ -17,6 +17,7 @@ for (const route of ["", "features", "reference", "playground"]) {
   assert.doesNotMatch(html, /(?:src|href)="\/assets\//, `${route}: root assets`);
 }
 await access(join(output, "404.html"));
+assert.match(await readFile(join(output, "404.html"), "utf8"), /noindex/);
 await access(join(output, ".nojekyll"));
 assert.match(await readFile(join(output, "sitemap.xml"), "utf8"),
   /https:\/\/nadiasalah\.github\.io\/VeloDom\/features/);

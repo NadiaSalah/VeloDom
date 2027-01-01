@@ -4,9 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 import { velodom } from "velodom/vite-plugin";
 import { viteLessons } from "./tools/vite-lessons.mjs";
 
+const pagesSite = process.env.VELODOM_PAGES === "1"
+  ? new URL("https://nadiasalah.github.io/VeloDom/") : null;
+
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
-  base: process.env.VELODOM_PAGES === "1" ? "/VeloDom/" : "/",
+  base: pagesSite?.pathname ?? "/",
   resolve: {
     alias: [
       {
@@ -17,12 +20,9 @@ export default defineConfig({
       }
     ]
   },
-  server: {
-    historyApiFallback: true
-  },
   plugins: [
     viteLessons(),
-    velodom(),
+    velodom({ seo: { siteUrl: pagesSite?.href } }),
     tailwindcss()
   ]
 });
