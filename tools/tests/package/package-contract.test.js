@@ -79,9 +79,9 @@ test("published package boundaries use built allowlisted artifacts", () => {
   assert.equal(manifest.peerDependencies.vite, ">=6 <9");
   assert.equal(manifest.peerDependenciesMeta.vite.optional, true);
   assert.deepEqual(manifest.bin, {
-    "vd": "./bin/vd.js",
-    "create-velodom": "./bin/create-velodom.js",
-    "velodom": "./bin/velodom.js"
+    "vd": "bin/vd.js",
+    "create-velodom": "bin/create-velodom.js",
+    "velodom": "bin/velodom.js"
   });
   assert.deepEqual(manifest.files, [
     "AI_CONTEXT.md",
@@ -109,7 +109,7 @@ test("npm-create wrapper delegates to the shared Node-only CLI", () => {
   assert.equal(createManifest.name, "create-velodom");
   assert.equal(createManifest.private ?? false, false);
   assert.deepEqual(createManifest.bin, {
-    "create-velodom": "./bin/create-velodom.js"
+    "create-velodom": "bin/create-velodom.js"
   });
   assert.equal(createManifest.dependencies.velodom, `^${manifest.version}`);
   assert.match(createBinary, /from "velodom\/cli"/);

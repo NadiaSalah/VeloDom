@@ -235,13 +235,13 @@ for (const entry of packageFiles) {
 }
 
 for (const [name, target] of Object.entries(manifest.bin || {})) {
-  if (typeof target !== "string" || !target.startsWith("./bin/")) {
-    violations.push(`bin "${name}" must point at ./bin/*.js`);
+  if (typeof target !== "string" || !target.startsWith("bin/")) {
+    violations.push(`bin "${name}" must point at bin/*.js`);
     continue;
   }
 
   try {
-    await access(join(packageRoot, target.slice(2)));
+    await access(join(packageRoot, target));
   } catch {
     violations.push(`bin "${name}" target is missing: ${target}`);
   }

@@ -137,6 +137,9 @@ process real payments. Lab is optional and development-only.
 
 ## Status and handoff
 
+- npm binary paths use `bin/` without a leading `./`, which npm's publish
+  validation otherwise removes from the published manifest.
+
 - Browser verification waits for the Store reload focus handoff before editing;
   this prevents a test interaction from racing the application's focus callback.
 

@@ -21,7 +21,7 @@
   },
   "type": "module",
   "bin": {
-    "create-velodom": "./bin/create-velodom.js"
+    "create-velodom": "bin/create-velodom.js"
   },
   "files": [
     "bin",

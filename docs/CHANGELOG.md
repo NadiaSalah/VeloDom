@@ -8,6 +8,9 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Normalize npm binary paths so publishing preserves the CLI entries instead of
+  silently removing them from package metadata.
+
 - The Store browser regression now waits for the documented reload focus handoff
   before editing a draft, avoiding a race between focus restoration and input.
 
