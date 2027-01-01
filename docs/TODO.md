@@ -48,9 +48,11 @@ These runs are not human pilot results or a release authorization.
 
 - [x] Correct the page-init route-context documentation and deduplicate matching
   route-owned head metadata; cover static generation and runtime navigation.
-- [ ] Benchmark follow-up: investigate app loading/layout stability, initial
-  catalog-ready latency and request/render cost using the same seeded workload;
-  retain equivalent behavior and rerun every framework on a quiet machine.
+- [x] Trace startup bottleneck and demonstrate isolated chunking/layout experiments;
+  prepare selected runtime features before DOM insertion. Evidence: [performance diagnosis](PERFORMANCE_DIAGNOSIS.md).
+- [ ] Eliminate remaining initial route discovery waves with a route-aware preload
+  strategy while keeping lazy feature isolation; re-run all five frameworks under
+  identical stable loading layouts and production-like transport.
 - [ ] Improve programmatically invoked request/handler diagnostics, JS/MJS
   tooling and beginner recipes, and test docs examples as installed consumers.
 - [ ] Verify public npm onboarding (both packages) only after an explicitly

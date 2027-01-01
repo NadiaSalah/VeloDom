@@ -10,7 +10,7 @@ eyebrow: "12 · production"
 
 Page config owns SEO: static route HTML, prerender entries, JSON-LD, sitemap and robots are build output. Content, localization and image helpers use explicit build/Node subpaths without browser cost.
 
-Page SEO replaces matching shell meta/canonical/locale keys without duplicates; unrelated viewport and RSS tags remain.
+Page SEO replaces matching shell meta/canonical/locale keys; viewport/RSS remain. Selected directive chunks prepare before route HTML is inserted. Reserve loading space to avoid layout jumps.
 
 For a project mount, set Vite plugin `seo.siteUrl` to e.g. `https://example.com/learn/`; `/articles` then gets canonical/sitemap URL `https://example.com/learn/articles`. Keep routes app-relative; configure asset base and router base separately.
 

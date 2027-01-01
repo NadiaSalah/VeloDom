@@ -412,6 +412,37 @@ test("repeated navigation releases each page listener and aborts its scope", asy
   assert.equal(delivered, 25);
 });
 
+test("page data precedes module load and the old page remains until preparation completes", async () => {
+  const data = deferred();
+  const started = deferred();
+  const steps = [];
+  const router = createPageRouter(adapter({
+    data: { slow: async () => ({ load() {
+      steps.push("data");
+      started.resolve();
+      return data.promise;
+    } }) },
+    modules: { slow: async () => {
+      steps.push("module");
+      return { mounted() { steps.push("mounted"); } };
+    } }
+  }));
+  try {
+    await router.init();
+    const pending = router.navigate("/slow");
+    await started.promise;
+    assert.deepEqual(steps, ["data"]);
+    assert.equal(document.querySelector("h1")?.textContent, "Home");
+    data.resolve({ title: "Ready" });
+    assert.equal(await pending, true);
+    assert.deepEqual(steps, ["data", "module", "mounted"]);
+    assert.equal(document.querySelector("h1")?.textContent, "Ready");
+  } finally {
+    data.resolve({ title: "Ready" });
+    await router.destroy();
+  }
+});
+
 function adapter(overrides = {}) {
   return { pages: {
     ...overrides,

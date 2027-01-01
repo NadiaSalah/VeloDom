@@ -1,0 +1,325 @@
+{
+  "generatedAt": "2027-01-01T23:07:24.388Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuThrottle": 4,
+    "network": {
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750
+    },
+    "viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "samples": 0,
+    "chromium": "158.0.8127.0"
+  },
+  "backend": {
+    "load": {
+      "requests": 100,
+      "concurrency": 20,
+      "success": 100,
+      "errors": [],
+      "elapsedMs": 688.44,
+      "requestsPerSecond": 145.26,
+      "p50Ms": 91.54,
+      "p95Ms": 202.09,
+      "rawMs": [
+        59.15,
+        57.61,
+        63.74,
+        70.11,
+        76.06,
+        100.56,
+        155.77,
+        162.46,
+        168,
+        171.62,
+        174.99,
+        181.61,
+        188.31,
+        192.42,
+        202.09,
+        210.95,
+        222.69,
+        231.36,
+        237.79,
+        242.02,
+        84.7,
+        84.94,
+        85.63,
+        86.4,
+        87.17,
+        87.97,
+        88.57,
+        89.38,
+        90.47,
+        91.2,
+        91.91,
+        92.76,
+        93.61,
+        94.13,
+        94.84,
+        95.62,
+        96.43,
+        100.27,
+        101.16,
+        103.77,
+        78.41,
+        79.32,
+        80.5,
+        87.25,
+        88.12,
+        89.51,
+        90.93,
+        91.88,
+        92.84,
+        93.69,
+        95.66,
+        96.69,
+        97.83,
+        98.86,
+        99.7,
+        100.57,
+        101.65,
+        102.48,
+        103.44,
+        106.07,
+        34.04,
+        37.32,
+        39.54,
+        51.97,
+        61.39,
+        71.04,
+        79.81,
+        87.42,
+        94.43,
+        97.94,
+        101.16,
+        105.68,
+        109.04,
+        112.1,
+        115.26,
+        118.66,
+        122.32,
+        126.26,
+        129.66,
+        130.96,
+        58.38,
+        60.3,
+        61.87,
+        63,
+        64.13,
+        65.46,
+        66.42,
+        67.88,
+        68.8,
+        74.05,
+        75,
+        75.79,
+        76.46,
+        77.28,
+        78.23,
+        79.17,
+        79.96,
+        80.68,
+        81.32,
+        82.14
+      ]
+    }
+  },
+  "apps": {
+    "velodom-stable": {
+      "status": "complete",
+      "packageVersions": {
+        "velodom": "file:../artifacts/profile-runtime/velodom-1.0.1.tgz",
+        "vite": "8.4.6"
+      },
+      "source": {
+        "physical": 127,
+        "nonblank": 126,
+        "files": [
+          "src/api/catalog/list.js",
+          "src/api/client.js",
+          "src/api/orders/create.js",
+          "src/api/orders/list.js",
+          "src/main.js",
+          "src/pages/home/config.js",
+          "src/pages/home/index.html",
+          "src/pages/home/script.js",
+          "src/style.css"
+        ],
+        "definition": "src source files JS/TS/JSX/TSX/Vue/Svelte/VD/HTML/CSS; exact whitespace-normalized common CSS & tests excluded; comments included"
+      },
+      "build": {
+        "status": "skipped by BENCH_SKIP_BUILD"
+      },
+      "dist": "velodom-stable/dist-profile-single",
+      "bundle": {
+        "allBytes": 165646,
+        "jsBytes": 153405,
+        "jsGzipBytes": 48990,
+        "jsBrotliBytes": 42163,
+        "cssBytes": 3096,
+        "cssGzipBytes": 1174,
+        "sourceMapBytes": 0,
+        "fileCount": 4
+      },
+      "functional": {
+        "desktop": {
+          "cases": [
+            {
+              "name": "catalog loaded 24 rows, all count, layout",
+              "status": "pass",
+              "evidence": {
+                "width": 1440,
+                "scroll": 1440
+              }
+            },
+            {
+              "name": "search, category and sort",
+              "status": "pass",
+              "evidence": {
+                "search": "Amber",
+                "category": "Home",
+                "matches": 20
+              }
+            },
+            {
+              "name": "reset filters and paginate next/previous",
+              "status": "pass",
+              "evidence": "page 2 then 1"
+            },
+            {
+              "name": "detail via keyed card, add and return",
+              "status": "pass",
+              "evidence": "items 1 and 2"
+            },
+            {
+              "name": "cart quantity, subtotal, reload and remove",
+              "status": "pass",
+              "evidence": {
+                "subtotal": 22.09,
+                "remaining": 3
+              }
+            },
+            {
+              "name": "checkout server total, receipt, orders view",
+              "status": "pass",
+              "evidence": {
+                "id": "9bfb43b1-839e-4f2c-8559-b46bdc4ff7f0",
+                "total": 1554,
+                "items": [
+                  {
+                    "id": 1,
+                    "quantity": 3
+                  }
+                ],
+                "createdAt": "2027-01-01T23:07:27.172Z"
+              }
+            },
+            {
+              "name": "dashboard and navigation",
+              "status": "pass",
+              "evidence": "dashboard count 1200"
+            },
+            {
+              "name": "no browser runtime errors",
+              "status": "pass",
+              "evidence": "ok"
+            }
+          ],
+          "errors": []
+        },
+        "mobile": {
+          "cases": [
+            {
+              "name": "catalog loaded 24 rows, all count, layout",
+              "status": "pass",
+              "evidence": {
+                "width": 390,
+                "scroll": 390
+              }
+            },
+            {
+              "name": "search, category and sort",
+              "status": "pass",
+              "evidence": {
+                "search": "Amber",
+                "category": "Home",
+                "matches": 20
+              }
+            },
+            {
+              "name": "reset filters and paginate next/previous",
+              "status": "pass",
+              "evidence": "page 2 then 1"
+            },
+            {
+              "name": "detail via keyed card, add and return",
+              "status": "pass",
+              "evidence": "items 1 and 2"
+            },
+            {
+              "name": "cart quantity, subtotal, reload and remove",
+              "status": "pass",
+              "evidence": {
+                "subtotal": 22.09,
+                "remaining": 3
+              }
+            },
+            {
+              "name": "checkout server total, receipt, orders view",
+              "status": "pass",
+              "evidence": {
+                "id": "42122072-7958-432b-8184-3289af2b5f2b",
+                "total": 1554,
+                "items": [
+                  {
+                    "id": 1,
+                    "quantity": 3
+                  }
+                ],
+                "createdAt": "2027-01-01T23:07:28.466Z"
+              }
+            },
+            {
+              "name": "dashboard and navigation",
+              "status": "pass",
+              "evidence": "dashboard count 1200"
+            },
+            {
+              "name": "no browser runtime errors",
+              "status": "pass",
+              "evidence": "ok"
+            }
+          ],
+          "errors": []
+        }
+      },
+      "performance": {
+        "desktop": {
+          "raw": []
+        },
+        "throttled-mobile": {
+          "raw": []
+        }
+      }
+    }
+  },
+  "performanceRunOrder": [],
+  "functionalTotals": {
+    "pass": 16,
+    "fail": 0,
+    "skip": 0
+  }
+}

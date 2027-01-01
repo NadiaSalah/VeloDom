@@ -1,5 +1,7 @@
 # Application benchmark evidence (VeloDom 1.0.1)
 
+Follow-up: [root-cause startup and layout diagnosis](PERFORMANCE_DIAGNOSIS.md).
+
 This is a dated laboratory record, not a universal performance ranking, a
 human-participant study, or a release certification. No npm publication or
 external production deployment was performed. The developers and independent

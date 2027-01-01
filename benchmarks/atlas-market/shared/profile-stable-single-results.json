@@ -1,0 +1,348 @@
+{
+  "startedAt": "2027-01-01T23:06:36.221Z",
+  "method": "Cold mobile: same local uncompressed API/static server, CPU 4x, 150ms latency, 200000 B/s download, 93750 B/s upload, viewport 390x844. Rotated order; same app source for both VeloDom builds, only code splitting differs. Browser MutationObserver and CDP network tracing; wrapper timestamps fetch and JSON completion. Lookup requires all exact 24 product cards.",
+  "samples": 3,
+  "variants": {
+    "velodom-stable-single": {
+      "raw": [
+        {
+          "status": "pass",
+          "iteration": 0,
+          "readyMs": 2619.79999999993,
+          "firstShellMs": 1245.2999999999302,
+          "apiCallMs": 1300,
+          "apiHeadersMs": 1607.6999999999534,
+          "apiJsonEndMs": null,
+          "apiBodyReadEndMs": 2553.29999999993,
+          "afterBodyReadReadyMs": 66.5,
+          "apiNetworkEndMs": 2548.542999999995,
+          "afterJsonReadyMs": null,
+          "scriptCount": 1,
+          "layoutShift": 0.001167871379409544,
+          "layoutSources": [
+            {
+              "time": 2663.1999999999534,
+              "value": 0.001167871379409544,
+              "sources": [
+                {
+                  "node": "#text",
+                  "cls": "",
+                  "previous": {
+                    "x": 12,
+                    "y": 546.78125,
+                    "w": 366,
+                    "h": 19
+                  },
+                  "current": {
+                    "x": 12,
+                    "y": 546.78125,
+                    "w": 366,
+                    "h": 19
+                  }
+                }
+              ]
+            }
+          ],
+          "network": [
+            {
+              "path": "/",
+              "type": "Document",
+              "startedMs": 0,
+              "initiator": "other",
+              "scriptInitiator": [],
+              "headersMs": 156.97199999999611,
+              "status": 200,
+              "contentLength": 356,
+              "endedMs": 155.68600000005972,
+              "encodedDataLength": 545
+            },
+            {
+              "path": "/assets/index-DQBlH1io.js",
+              "type": "Script",
+              "startedMs": 183.40499999999338,
+              "initiator": "parser",
+              "scriptInitiator": [],
+              "headersMs": 1136.726000000067,
+              "status": 200,
+              "contentLength": 153405,
+              "endedMs": 1130.7470000000421,
+              "encodedDataLength": 153603
+            },
+            {
+              "path": "/assets/index-DyabOxE5.css",
+              "type": "Stylesheet",
+              "startedMs": 184.34799999999996,
+              "initiator": "parser",
+              "scriptInitiator": [],
+              "headersMs": 351.73299999996743,
+              "status": 200,
+              "contentLength": 3096,
+              "endedMs": 380.69500000005974,
+              "encodedDataLength": 3285
+            },
+            {
+              "path": "/api/products",
+              "type": "Fetch",
+              "startedMs": 1301.3140000000476,
+              "initiator": "script",
+              "scriptInitiator": [
+                {
+                  "functionName": "window.fetch",
+                  "url": ""
+                },
+                {
+                  "functionName": "a_",
+                  "url": "/assets/index-DQBlH1io.js"
+                },
+                {
+                  "functionName": "i_",
+                  "url": "/assets/index-DQBlH1io.js"
+                }
+              ],
+              "headersMs": 1606.1190000000352,
+              "status": 200,
+              "contentLength": 217371,
+              "endedMs": 2548.542999999995,
+              "encodedDataLength": 217570
+            }
+          ],
+          "errors": []
+        },
+        {
+          "status": "pass",
+          "iteration": 1,
+          "readyMs": 2570.8000000000466,
+          "firstShellMs": 1210.7000000000698,
+          "apiCallMs": 1256.7000000000698,
+          "apiHeadersMs": 1420.8000000000466,
+          "apiJsonEndMs": null,
+          "apiBodyReadEndMs": 2511.100000000093,
+          "afterBodyReadReadyMs": 59.699999999953434,
+          "apiNetworkEndMs": 2506.7260000000715,
+          "afterJsonReadyMs": null,
+          "scriptCount": 1,
+          "layoutShift": 0.001167871379409544,
+          "layoutSources": [
+            {
+              "time": 2605.100000000093,
+              "value": 0.001167871379409544,
+              "sources": [
+                {
+                  "node": "#text",
+                  "cls": "",
+                  "previous": {
+                    "x": 12,
+                    "y": 546.78125,
+                    "w": 366,
+                    "h": 19
+                  },
+                  "current": {
+                    "x": 12,
+                    "y": 546.78125,
+                    "w": 366,
+                    "h": 19
+                  }
+                }
+              ]
+            }
+          ],
+          "network": [
+            {
+              "path": "/",
+              "type": "Document",
+              "startedMs": 0,
+              "initiator": "other",
+              "scriptInitiator": [],
+              "headersMs": 159.49700000010125,
+              "status": 200,
+              "contentLength": 356,
+              "endedMs": 159.1319999999996,
+              "encodedDataLength": 545
+            },
+            {
+              "path": "/assets/index-DQBlH1io.js",
+              "type": "Script",
+              "startedMs": 199.45100000006732,
+              "initiator": "parser",
+              "scriptInitiator": [],
+              "headersMs": 1143.1940000001077,
+              "status": 200,
+              "contentLength": 153405,
+              "endedMs": 1140.993000000094,
+              "encodedDataLength": 153603
+            },
+            {
+              "path": "/assets/index-DyabOxE5.css",
+              "type": "Stylesheet",
+              "startedMs": 200.70200000009208,
+              "initiator": "parser",
+              "scriptInitiator": [],
+              "headersMs": 362.3560000000907,
+              "status": 200,
+              "contentLength": 3096,
+              "endedMs": 391.64800000003197,
+              "encodedDataLength": 3285
+            },
+            {
+              "path": "/api/products",
+              "type": "Fetch",
+              "startedMs": 1258.1310000000485,
+              "initiator": "script",
+              "scriptInitiator": [
+                {
+                  "functionName": "window.fetch",
+                  "url": ""
+                },
+                {
+                  "functionName": "a_",
+                  "url": "/assets/index-DQBlH1io.js"
+                },
+                {
+                  "functionName": "i_",
+                  "url": "/assets/index-DQBlH1io.js"
+                }
+              ],
+              "headersMs": 1419.9460000000954,
+              "status": 200,
+              "contentLength": 217371,
+              "endedMs": 2506.7260000000715,
+              "encodedDataLength": 217570
+            }
+          ],
+          "errors": []
+        },
+        {
+          "status": "pass",
+          "iteration": 2,
+          "readyMs": 2525.5999999999767,
+          "firstShellMs": 1176,
+          "apiCallMs": 1214,
+          "apiHeadersMs": 1380.6999999999534,
+          "apiJsonEndMs": null,
+          "apiBodyReadEndMs": 2471,
+          "afterBodyReadReadyMs": 54.59999999997672,
+          "apiNetworkEndMs": 2463.308999999981,
+          "afterJsonReadyMs": null,
+          "scriptCount": 1,
+          "layoutShift": 0.001167871379409544,
+          "layoutSources": [
+            {
+              "time": 2573.399999999907,
+              "value": 0.001167871379409544,
+              "sources": [
+                {
+                  "node": "#text",
+                  "cls": "",
+                  "previous": {
+                    "x": 12,
+                    "y": 546.78125,
+                    "w": 366,
+                    "h": 19
+                  },
+                  "current": {
+                    "x": 12,
+                    "y": 546.78125,
+                    "w": 366,
+                    "h": 19
+                  }
+                }
+              ]
+            }
+          ],
+          "network": [
+            {
+              "path": "/",
+              "type": "Document",
+              "startedMs": 0,
+              "initiator": "other",
+              "scriptInitiator": [],
+              "headersMs": 154.1419999999789,
+              "status": 200,
+              "contentLength": 356,
+              "endedMs": 153.47600000006878,
+              "encodedDataLength": 545
+            },
+            {
+              "path": "/assets/index-DQBlH1io.js",
+              "type": "Script",
+              "startedMs": 167.01799999998457,
+              "initiator": "parser",
+              "scriptInitiator": [],
+              "headersMs": 1115.4109999999946,
+              "status": 200,
+              "contentLength": 153405,
+              "endedMs": 1113.1540000000086,
+              "encodedDataLength": 153603
+            },
+            {
+              "path": "/assets/index-DyabOxE5.css",
+              "type": "Stylesheet",
+              "startedMs": 167.22600000002785,
+              "initiator": "parser",
+              "scriptInitiator": [],
+              "headersMs": 342.38200000004326,
+              "status": 200,
+              "contentLength": 3096,
+              "endedMs": 363.18100000005415,
+              "encodedDataLength": 3285
+            },
+            {
+              "path": "/api/products",
+              "type": "Fetch",
+              "startedMs": 1214.6730000000616,
+              "initiator": "script",
+              "scriptInitiator": [
+                {
+                  "functionName": "window.fetch",
+                  "url": ""
+                },
+                {
+                  "functionName": "a_",
+                  "url": "/assets/index-DQBlH1io.js"
+                },
+                {
+                  "functionName": "i_",
+                  "url": "/assets/index-DQBlH1io.js"
+                }
+              ],
+              "headersMs": 1380.0630000000638,
+              "status": 200,
+              "contentLength": 217371,
+              "endedMs": 2463.308999999981,
+              "encodedDataLength": 217570
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "medians": {
+        "readyMs": 2570.8000000000466,
+        "firstShellMs": 1210.7000000000698,
+        "apiCallMs": 1256.7000000000698,
+        "apiHeadersMs": 1420.8000000000466,
+        "apiJsonEndMs": null,
+        "apiNetworkEndMs": 2506.7260000000715,
+        "apiBodyReadEndMs": 2511.100000000093,
+        "afterBodyReadReadyMs": 59.699999999953434,
+        "afterJsonReadyMs": null,
+        "scriptCount": 1,
+        "layoutShift": 0.001167871379409544
+      }
+    }
+  },
+  "order": [
+    [
+      0,
+      "velodom-stable-single"
+    ],
+    [
+      1,
+      "velodom-stable-single"
+    ],
+    [
+      2,
+      "velodom-stable-single"
+    ]
+  ],
+  "completedAt": "2027-01-01T23:06:46.300Z"
+}

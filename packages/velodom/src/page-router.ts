@@ -9,7 +9,7 @@
  */
 
 import { disposeTree, mount } from "./mount.ts";
-import { applyDirectives } from "./directives.ts";
+import { applyDirectives, prepareDirectiveFeatures } from "./directives.ts";
 import { getRefs } from "./refs.ts";
 import { createState, mergeState } from "./reactive.ts";
 import { applyScopedFolderStyles } from "./styles.ts";
@@ -412,14 +412,25 @@ export function createPageRouter(
         page,
         route
       );
-      const data = initialPageData.found
-        ? initialPageData.data
-        : await pageDataRuntime.load({
-          page, route, params: route.params, query: route.query,
-          meta: route.meta, signal
-        });
-      const loadModule = pageModules[page];
-      pageModule = loadModule ? await awaitWithAbort(loadModule(), signal) : null;
+      // Begin selected directive imports as soon as the manifest is known.
+      // Keep data before page-module evaluation, but overlap both with feature
+      // loading and complete preparation before inserting unbound markup.
+      const [[data, loadedModule]] = await awaitWithAbort(Promise.all([
+        (async () => {
+          const value = initialPageData.found
+            ? initialPageData.data
+            : await pageDataRuntime.load({
+              page, route, params: route.params, query: route.query,
+              meta: route.meta, signal
+            });
+          assertRequestActive(signal);
+          const loadModule = pageModules[page];
+          const module = loadModule ? await awaitWithAbort(loadModule(), signal) : null;
+          return [value, module] as const;
+        })(),
+        prepareDirectiveFeatures(activeManifest?.features, signal)
+      ]), signal);
+      pageModule = loadedModule;
       assertRequestActive(signal);
       // An explicit successful-write invalidation can race initial preparation.
       // Retry the accepted location; never commit a detached pre-write value.

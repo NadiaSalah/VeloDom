@@ -8,6 +8,8 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Prepare manifest-selected directive features during route resource preparation, before inserting the page template; preserve data-before-module ordering, cancellation and lazy feature boundaries. Record browser startup traces and controlled chunking/layout experiments in benchmark documentation.
+
 - Clarified page lifecycle route access through `ctx.params` and `ctx.query`; deduplicated conflicting route-owned SEO meta/link keys during static output and browser navigation. Added focused regression tests and synchronized packaged lessons.
 
 - Synchronized security examples in the educational API/auth/compiler/runtime
