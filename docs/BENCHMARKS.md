@@ -184,3 +184,19 @@ VeloDom 609.97 ms; React 546.77 ms; Vue 535.47 ms; Svelte 1708.3 ms; Angular 304
 Rerun the full harness after targeted fixes, record the new commit/artifact
 digest, preserve raw evidence and compare under the same setup. Never claim
 real-world Core Web Vitals compliance based on this small local lab.
+
+### Post-change framework build and budget verification
+
+The workspace check, package consumer audit, generated starters, learning-site
+and Store production builds passed. The pre-existing happy-dom rendering
+microbenchmark initially exhausted Node's default ~2 GB heap on the shared
+lab host. Re-running that benchmark with `NODE_OPTIONS=--max-old-space-size=4096`
+passed, as did the large-project compiler benchmark. This is not a browser
+memory metric; profile the microbenchmark separately before treating it as a
+runtime leak. An initial learning-site total-JS budget overage (267.4 KiB against
+267.0 KiB) was corrected by tightening repetitive lesson prose while preserving
+the examples, route/SEO contract and all existing budget ceilings. The final
+rebuilt learning site passed: initial JS 132.0/133.0 KiB, total JS 266.7/267.0 KiB;
+all other existing ceilings passed as well. Documentation sync/link checks passed
+again. The tested Atlas runtime/compiler did not change in this prose-only
+follow-up. GitHub Actions remains the independent PR gate.
