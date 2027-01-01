@@ -251,7 +251,10 @@ Supported page/component lifecycle exports are `init`, `mounted`, and
 Use `\{{ title }}` for one literal interpolation or put `vd-pre` on a
 container of literal examples. Expressions are intentionally smaller than
 JavaScript; move statements, declarations, arrow functions, and complex logic
-into a script module.
+into a script module. The evaluator is not a security sandbox: only compile
+developer-authored templates, never untrusted expression or template source.
+The [directives lesson](docs/lessons/features/directives.md) is the reference
+for dynamic attribute protection and the expression trust boundary.
 
 For `vd-attr`, ARIA booleans become `"true"`/`"false"`; `null`/`undefined`
 remove them. Other generic booleans retain presence/removal semantics.

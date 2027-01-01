@@ -346,7 +346,11 @@ compatibility input. Prefer the `vd-*` form in new application code. Expressions
 are deliberately smaller than JavaScript: state, props, route values, event,
 element, literals, operators, optional access, arrays, objects, and approved
 calls are supported. `eval`, `new Function`, arbitrary globals, and unsafe
-members are not used.
+members are blocked by the expression engine's restricted syntax and member
+checks. This is not a security sandbox: expressions can access
+developer-provided objects, methods and real DOM elements. Only compile and
+evaluate developer-authored templates and never interpret untrusted data as
+template or expression source.
 
 ### Small state versus lifecycle code
 
@@ -1855,6 +1859,19 @@ or `undefined` remove the attribute; `true` creates an empty presence attribute.
 ARIA attributes are different: `vd-attr="{ 'aria-busy': loading }"` writes the
 literal tokens `"true"` and `"false"`. Use `null` or `undefined` to remove an ARIA
 attribute. No extra application helper or compiler option is required.
+
+Dedicated and generic URL bindings use the same runtime protection. Relative
+and HTTP(S) URLs remain supported; anchor and area links support mailto, tel
+and sms. Data image URLs remain supported only in image-rendering contexts
+(such as Vite-inlined logos); blob URLs are limited to image/media sources
+or download links. Unsafe URL updates remove the attribute rather than
+leaving a previous value. Dynamic URLs on script, object, embed and base
+elements are blocked. Generic maps reject inline event attributes and
+`srcdoc`, and ignore framework directive names. Use `vd-on:*` for trusted
+event handlers. These checks do not sanitize arbitrary HTML or CSS. Use
+developer-defined map keys, and validate data-derived URLs against the
+application's allowed destinations. See the packaged
+[directives lesson](../packages/velodom/docs/lessons/features/directives.md).
 
 ### Event Directives
 

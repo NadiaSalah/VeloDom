@@ -42,3 +42,27 @@ test("lesson rendering escapes code and rejects incomplete blocks", () => {
   assert.throws(() => renderBody("```js\nunfinished"), /Unclosed code fence/);
   assert.throws(() => renderBody("<!-- vd-html -->\n<p>unfinished</p>"), /Unclosed vd-html/);
 });
+
+test("lesson text preserves quotes while attribute quotes remain escaped", async () => {
+  const code = `const html = '<a title="hello">&</a>';`;
+  const recipe = 'copy" data-unexpected="value';
+  const html = renderBody([
+    '<!-- code-meta: ' + JSON.stringify({ recipe }) + ' -->',
+    '```js', code, '```',
+    '', "Text with 'quotes' and **\"double quotes\"**."
+  ].join("\n"));
+  assert.match(html, /title="hello"/);
+  assert.match(html, /data-recipe="copy&quot; data-unexpected=&quot;value"/);
+  const window = new Window();
+  try {
+    const document = new window.DOMParser().parseFromString(html, "text/html");
+    const pre = document.querySelector("pre");
+    assert.equal(pre.getAttribute("data-recipe"), recipe);
+    assert.equal(pre.hasAttribute("data-unexpected"), false);
+    assert.equal(pre.querySelector("code").textContent, code);
+    assert.equal(pre.querySelector("a"), null);
+    assert.equal(document.querySelector("p").textContent, "Text with 'quotes' and \"double quotes\".");
+  } finally {
+    await window.happyDOM.close();
+  }
+});

@@ -50,7 +50,10 @@ and schema numbers are not framework release versions.
 For accessible bindings, use `vd-attr="{ 'aria-busy': loading }"` directly:
 booleans serialize as ARIA tokens. Preserve CSS variable casing in `vd-style`
 maps. Static CLI navigation diagnostics inspect literal `href` attributes;
-dynamic binding results still need runtime tests. Inspect CLI options safely
+dynamic binding results still need runtime tests. See the
+[directives lesson](lessons/features/directives.md) for the runtime URL and
+attribute safeguards. They are not a sanitizer or an expression sandbox;
+keep template source, attribute names and executable code developer-owned. Inspect CLI options safely
 with `vd <command> --help` or `-h` before invoking a mutating command.
 
 ## Create VeloDom Code

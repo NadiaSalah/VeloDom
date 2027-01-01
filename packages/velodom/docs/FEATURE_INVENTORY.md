@@ -111,6 +111,7 @@ These are not VeloDom 1.0.1 features:
 - Vue/Svelte/Alpine directive syntax
 - universal server components
 - automatic server authorization
+- a security sandbox for untrusted templates or a general HTML/CSS sanitizer
 - mandatory AI services
 - automatic migration from other frameworks
 - invisible business logic inside Core

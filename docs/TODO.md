@@ -26,7 +26,10 @@ Backend contract checks can run locally; do not wait for external pilots.
 Independent developer studies (P1, APP1, DX6) and release gates R1–R4 are
 separate tracks, not blockers for continued local development. Run release
 gates only for an explicitly selected release candidate.
-Do not carry an old R1 result across later implementation changes.
+Do not carry an old R1 result across later implementation changes. Include
+the reactive URL/attribute security regressions and the expression trust
+boundary in the next release review; the [directives lesson](../packages/velodom/docs/lessons/features/directives.md)
+describes the supported policy.
 
 When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,

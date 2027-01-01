@@ -51,6 +51,123 @@ test("compiled bindings serialize ARIA booleans without changing HTML presence f
   } finally { cleanup(); }
 });
 
+test("dynamic URL bindings reject active schemes on initial mount and reactive updates", async () => {
+  const root = document.createElement("main");
+  root.innerHTML = compileTemplate(`
+    <a id="preferred" vd-bind:href="url">Link</a>
+    <a id="shorthand" vd-href="url">Link</a>
+    <a id="legacy" data-vd-href="url">Link</a>
+    <a id="map" vd-attr="{ href: url }">Link</a>
+    <img vd-src="imageUrl" alt="Preview">
+    <iframe vd-attr="{ src: imageUrl }" title="Preview"></iframe>
+  `).html;
+  const state = createState({ url: "javascript:void(0)", imageUrl: "data:text/html,preview" });
+  const cleanup = await applyDirectives(root, state);
+  const links = [...root.querySelectorAll("a")];
+  const image = root.querySelector("img");
+  const frame = root.querySelector("iframe");
+  try {
+    assert.ok(links.every(link => !link.hasAttribute("href")));
+    assert.equal(image.hasAttribute("src"), false);
+    assert.equal(frame.hasAttribute("src"), false);
+
+    for (const url of ["/docs", "#section", "../page", "//example.test/page", "https://example.test/page", "mailto:user@example.test", "tel:123", "sms:123"]) {
+      state.url = url;
+      assert.ok(links.every(link => link.getAttribute("href") === url));
+    }
+
+    state.imageUrl = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E";
+    assert.equal(image.getAttribute("src"), state.imageUrl);
+    assert.equal(frame.hasAttribute("src"), false);
+    state.imageUrl = "/asset.png";
+    assert.equal(image.getAttribute("src"), "/asset.png");
+    assert.equal(frame.getAttribute("src"), "/asset.png");
+
+    for (const url of [" JaVaScRiPt:void(0)", "java\nscript:void(0)", "\tjavascript:void(0)", "\u0000javascript:void(0)", "vbscript:void(0)", "data:text/html,preview"]) {
+      state.url = "/prior";
+      state.url = url;
+      assert.ok(links.every(link => !link.hasAttribute("href")));
+    }
+    state.imageUrl = "javascript:void(0)";
+    assert.equal(image.hasAttribute("src"), false);
+    assert.equal(frame.hasAttribute("src"), false);
+  } finally { cleanup(); }
+});
+
+test("generic attributes reject executable attributes and keep normal binding semantics", async () => {
+  const root = document.createElement("main");
+  root.innerHTML = compileTemplate(`
+    <button vd-attr="attributes">Save</button>
+    <iframe vd-attr="frameAttributes" title="Preview"></iframe>
+    <form vd-attr="formAttributes"></form>
+    <svg><a vd-attr="svgAttributes">Link</a></svg>
+  `).html;
+  const state = createState({
+    attributes: { OnClIcK: "void(0)", onfocus: "void(0)", title: "Save", "aria-busy": false, disabled: true, "data-test": "ok" },
+    frameAttributes: { srcdoc: "<p>Preview</p>" },
+    formAttributes: { action: "/submit" },
+    svgAttributes: { "xlink:href": "javascript:void(0)" }
+  });
+  const cleanup = await applyDirectives(root, state);
+  const button = root.querySelector("button");
+  const frame = root.querySelector("iframe");
+  const form = root.querySelector("form");
+  const svg = root.querySelector("svg a");
+  try {
+    assert.equal(button.hasAttribute("onclick"), false);
+    assert.equal(button.hasAttribute("onfocus"), false);
+    assert.equal(frame.hasAttribute("srcdoc"), false);
+    assert.equal(svg.hasAttribute("xlink:href"), false);
+    assert.equal(button.getAttribute("title"), "Save");
+    assert.equal(button.getAttribute("aria-busy"), "false");
+    assert.equal(button.hasAttribute("disabled"), true);
+    assert.equal(button.getAttribute("data-test"), "ok");
+    assert.equal(form.getAttribute("action"), "/submit");
+    state.formAttributes = { action: "javascript:void(0)" };
+    assert.equal(form.hasAttribute("action"), false);
+    state.attributes = { title: "Updated", disabled: false, "data-vd-attr": "ignored" };
+    assert.equal(button.getAttribute("data-vd-attr"), "attributes");
+    assert.equal(button.getAttribute("title"), "Updated");
+    assert.equal(button.hasAttribute("disabled"), false);
+    assert.equal(button.hasAttribute("data-test"), false);
+    state.attributes = {};
+    assert.equal(button.getAttribute("data-vd-attr"), "attributes");
+  } finally { cleanup(); }
+});
+
+test("bound URLs preserve image and download blobs without loading executable elements", async () => {
+  const root = document.createElement("main");
+  root.innerHTML = `
+    <img data-vd-src="url" alt="Preview">
+    <a download data-vd-href="url">Download</a>
+    <a id="navigation" data-vd-href="url">Navigate</a>
+    <script data-vd-src="url"></script>
+    <object data-vd-attr="{ data: url }"></object>
+    <embed data-vd-src="url">
+    <base data-vd-href="url">
+  `;
+  const state = createState({ url: "blob:https://example.test/preview" });
+  const cleanup = await applyDirectives(root, state);
+  const image = root.querySelector("img");
+  const download = root.querySelector("a[download]");
+  const navigation = root.querySelector("#navigation");
+  const blocked = [["script", "src"], ["object", "data"], ["embed", "src"], ["base", "href"]];
+  const assertBlocked = () => {
+    for (const [tag, attribute] of blocked) {
+      assert.equal(root.querySelector(tag).hasAttribute(attribute), false);
+    }
+  };
+  try {
+    assert.equal(image.getAttribute("src"), state.url);
+    assert.equal(download.getAttribute("href"), state.url);
+    assert.equal(navigation.hasAttribute("href"), false);
+    assertBlocked();
+    state.url = "/preview";
+    assert.equal(navigation.getAttribute("href"), "/preview");
+    assertBlocked();
+  } finally { cleanup(); }
+});
+
 test("style bindings remove stale strings and preserve case-sensitive CSS variables", async () => {
   const root = document.createElement("main");
   root.innerHTML = compileTemplate(`<p vd-style="styles">Preview</p>`).html;
