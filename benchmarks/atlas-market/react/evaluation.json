@@ -1,0 +1,27 @@
+{
+  "application": "Atlas Market",
+  "framework": "React",
+  "frameworkVersion": "19.3.1",
+  "reactDomVersion": "19.3.1",
+  "viteVersion": "8.4.6",
+  "nodeVersion": "24.24.0",
+  "npmVersion": "11.21.3",
+  "evaluator": "AI software developer simulation, not a human evaluator",
+  "commands": ["npm_config_cache=/tmp/vd-company-cache npm install --no-audit --no-fund", "npm_config_cache=/tmp/vd-company-cache npm install --package-lock-only --no-audit --no-fund", "npm run build", "npm run test:smoke"],
+  "productionOutput": "dist",
+  "sourceLoc": {"src/main.jsx":155,"index.html":3,"total":158,"method":"wc -l physical lines, excludes CSS, tests, metadata, dependencies, output and shared server"},
+  "sourceBytes": {"main.jsx":10606,"index.html":264,"total":10870},
+  "sharedCssSha256":"5f6a10cfc6f4039ecef39b4068593a89f73824b6e7cd52fb78beef5e49583aa7",
+  "observedBuild": {"status":"pass","viteReportedMs":224,"modules":15,"javascriptBytes":227158,"javascriptGzipReportedKB":71.19,"cssBytes":2927,"cssGzipReportedKB":1.11,"timingCaveat":"Concurrent development environment, not valid for cross-framework comparative timing; independent harness measures under common conditions."},
+  "developerBrowserSmoke": {
+    "status":"pass",
+    "browser":"shared Playwright + Chromium on same compiled production app and SQLite backend",
+    "checks":["initial 1200, 24 rendered","pagination next/previous","search and category","price descending order","empty result","product details","add to cart","quantity editing","subtotal","persistence after reload","remove","checkout HTTP 201","receipt","orders list","dashboard count","desktop and mobile without horizontal overflow","no uncaught page errors"],
+    "script":"test/smoke.mjs"
+  },
+  "developerNotes": {
+    "strengths":["React JSX and hooks handled all flows using only react/react-dom, standard fetch and localStorage.","useMemo isolates filtering, stable sorting, product ID indexing and metrics.","Stable keyed rendering of list and cart rows. Hash effect explicitly cleans up listener.","Vite production build needed no framework-specific plugin or hack in this simple JS-only app."],
+    "friction":["Initial npm cache location required explicit writable npm_config_cache; environment issue, not React.","Hash router behavior and fetch/error/persistence lifecycles are application code; React provides no built-in router.","JSX event handler/state wiring explicit; no framework-managed request directive.","Framework runtime contributes bundle size; do not infer runtime latency from byte count alone."],
+    "limits":["No new backend per implementation; common backend required.","SPA only, no SSR, real payment, auth, router library, or extra UI library.","Local developer smoke passed, independent comparator responsible for common browser timings and conclusions."]
+  }
+}

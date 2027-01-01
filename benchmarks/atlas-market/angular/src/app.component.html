@@ -1,0 +1,132 @@
+<header>
+  <strong>Atlas Market</strong>
+  <nav aria-label="Main navigation">
+    <a href="#catalog" data-testid="nav-catalog">Catalog</a>
+    <a href="#cart" data-testid="nav-cart">Cart (<span data-testid="cart-count">{{ cartCount() }}</span>)</a>
+    <a href="#orders" data-testid="nav-orders">Orders</a>
+    <a href="#dashboard" data-testid="nav-dashboard">Dashboard</a>
+  </nav>
+</header>
+<main>
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @switch (view()) {
+    @case ('catalog') {
+      <section data-testid="catalog">
+        <div class="hero">
+          <h1>Atlas Market</h1>
+          <p>Discover your next favorite product.</p>
+        </div>
+        <h2>Product Catalog</h2>
+        <div class="controls">
+          <label>Search
+            <input #searchBox type="search" data-testid="search" placeholder="Search products" [value]="search()" (input)="setSearch(searchBox.value)">
+          </label>
+          <label>Category
+            <select #categoryBox data-testid="category" [value]="category()" (change)="setCategory(categoryBox.value)">
+              <option value="all">All</option>
+              @for (categoryName of categories(); track categoryName) {
+                <option [value]="categoryName">{{ categoryName }}</option>
+              }
+            </select>
+          </label>
+          <label>Sort
+            <select #sortBox data-testid="sort" [value]="sort()" (change)="setSort(sortBox.value)">
+              <option value="id">Default</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+        <p data-testid="result-count">{{ filtered().length }} results of {{ products().length }} products</p>
+        @if (loading()) {
+          <p role="status">Loading products…</p>
+        }
+        <div class="grid">
+          @for (product of visible(); track product.id) {
+            <article class="card" data-testid="product-card" [attr.data-id]="product.id">
+              <div class="art" aria-hidden="true">{{ product.category.slice(0, 2).toUpperCase() }}</div>
+              <a data-testid="product-name" [href]="'#product/' + product.id">{{ product.name }}</a>
+              <span class="muted">{{ product.category }} · ★ {{ product.rating }}</span>
+              <span class="muted">{{ product.stock }} in stock</span>
+              <span class="price">{{ money(product.price) }}</span>
+              <button data-testid="add" type="button" [disabled]="(cart()[product.id] || 0) >= product.stock" (click)="add(product)">Add</button>
+            </article>
+          } @empty {
+            @if (!loading()) { <p>No matching products.</p> }
+          }
+        </div>
+        <div class="paging">
+          <button data-testid="prev-page" type="button" (click)="changePage(-1)" [disabled]="page() === 1">Previous</button>
+          <span data-testid="page-number">Page {{ page() }} of {{ pageCount() }}</span>
+          <button data-testid="next-page" type="button" (click)="changePage(1)" [disabled]="page() === pageCount()">Next</button>
+        </div>
+      </section>
+    }
+    @case ('product') {
+      <section data-testid="detail" class="detail">
+        <a href="#catalog">Back to catalog</a>
+        @if (detail(); as product) {
+          <div class="art" aria-hidden="true">{{ product.category.slice(0, 2).toUpperCase() }}</div>
+          <h1>{{ product.name }}</h1>
+          <p class="muted">{{ product.category }} · ★ {{ product.rating }}</p>
+          <p>{{ product.description }}</p>
+          <p>{{ product.stock }} in stock</p>
+          <p class="price">{{ money(product.price) }}</p>
+          <button data-testid="add" type="button" [disabled]="(cart()[product.id] || 0) >= product.stock" (click)="add(product)">Add</button>
+        } @else {
+          <p>{{ loading() ? 'Loading product…' : 'Product not found.' }}</p>
+        }
+      </section>
+    }
+    @case ('cart') {
+      <section data-testid="cart">
+        <h1>Your Cart</h1>
+        @if (receipt()) {
+          <p data-testid="receipt" role="status" class="notice">Order received: {{ receipt() }}</p>
+        }
+        @for (row of cartRows(); track row.product.id) {
+          <article class="row" data-testid="cart-row" [attr.data-id]="row.product.id">
+            <strong>{{ row.product.name }}</strong>
+            <span>{{ money(row.product.price) }}</span>
+            <label>Quantity
+              <input #quantityBox data-testid="quantity" type="number" min="1" [max]="row.product.stock" [value]="row.quantity" (input)="updateQuantity(row.product, quantityBox.valueAsNumber)" (change)="updateQuantity(row.product, quantityBox.valueAsNumber)">
+            </label>
+            <span>{{ money(row.product.price * row.quantity) }}</span>
+            <button type="button" data-testid="remove" (click)="remove(row.product.id)">Remove</button>
+          </article>
+        } @empty {
+          <p>Your cart is empty.</p>
+        }
+        <h2>Subtotal: <span data-testid="subtotal">{{ money(subtotal()) }}</span></h2>
+        <button data-testid="checkout" type="button" [disabled]="ordering() || !cartRows().length" (click)="checkout()">{{ ordering() ? 'Submitting…' : 'Checkout' }}</button>
+      </section>
+    }
+    @case ('orders') {
+      <section data-testid="orders">
+        <h1>Orders</h1>
+        @for (order of orders(); track order.id) {
+          <article class="row" data-testid="order-row">
+            <strong>{{ order.id }}</strong>
+            <span>{{ money(order.total) }}</span>
+            <span>{{ order.createdAt }}</span>
+          </article>
+        } @empty {
+          <p>No orders yet.</p>
+        }
+      </section>
+    }
+    @case ('dashboard') {
+      <section data-testid="dashboard">
+        <h1>Dashboard</h1>
+        <div class="metrics">
+          <article class="metric"><h2>Total products</h2><strong>{{ products().length }}</strong></article>
+          <article class="metric"><h2>Units in stock</h2><strong>{{ totalStock() }}</strong></article>
+          <article class="metric"><h2>Average price</h2><strong>{{ money(averagePrice()) }}</strong></article>
+        </div>
+      </section>
+    }
+  }
+</main>
+<footer>Atlas Market · Demo store</footer>

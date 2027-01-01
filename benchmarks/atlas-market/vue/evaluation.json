@@ -1,0 +1,77 @@
+{
+  "app": "Atlas Market",
+  "framework": "Vue",
+  "version": "3.5.49",
+  "vite": "8.4.6",
+  "pluginVue": "6.1.2",
+  "node": "24.24.0",
+  "npm": "11.21.3",
+  "output": "dist",
+  "sourceLoc": {
+    "App.vue": 220,
+    "main.js": 5,
+    "vite.config.js": 6,
+    "index.html": 12,
+    "total": 243
+  },
+  "commands": [
+    {
+      "command": "npm install --save-exact vue",
+      "result": "passed"
+    },
+    {
+      "command": "npm install --save-dev --save-exact vite @vitejs/plugin-vue",
+      "result": "passed"
+    },
+    {
+      "command": "npm run build",
+      "result": "passed, 11 transformed modules, 207ms Vite initial build"
+    },
+    {
+      "command": "node --input-type=module (inline developer smoke using shared createAtlasServer, Playwright chromium.launch with /tmp/chromium)",
+      "result": "passed all listed browser checks"
+    }
+  ],
+  "initialBuild": {
+    "viteMs": 207,
+    "jsKB": 76.65,
+    "jsGzipKB": 29.43,
+    "cssKB": 2.92,
+    "cssGzipKB": 1.11,
+    "warning": "Builds concurrent; common harness should collect comparable timing separately."
+  },
+  "implementation": [
+    "Composition API reactive state and computed values",
+    "Keyed and declarative Vue templates",
+    "Browser hash routes with no extra dependency",
+    "LocalStorage cart synchronization",
+    "Same-origin shared API calls",
+    "Verbatim shared CSS"
+  ],
+  "developerNotes": [
+    "Computed state naturally expresses independent product filtering, sort, pagination and totals with dependency tracking.",
+    "Vue SFC keeps behavior and HTML in one file. v-model simplifies input and select binding; watch resets page when filters change.",
+    "The Vite Vue compiler requires the plugin configuration but no framework-specific CLI or additional tooling is necessary.",
+    "Vue is not supplying the API, persistence, checkout business validation or browser test runner; these remain application/common harness responsibilities.",
+    "No framework-specific blocker encountered during scaffold or build."
+  ],
+  "browserQA": {
+    "developmentSmoke": "passed",
+    "browser": "Chromium 158.0.0 through Playwright 1.61.1",
+    "backend": "shared createAtlasServer({dist:\"./dist\"}), fresh SQLite memory DB",
+    "checks": [
+      "24 initial cards",
+      "1200 total",
+      "next page",
+      "search/category/sort",
+      "product detail and add",
+      "quantity and reload persistence",
+      "checkout and cart clear",
+      "receipt order ID matches order row",
+      "dashboard count",
+      "390px viewport horizontal overflow absent",
+      "no browser page errors"
+    ],
+    "independentHarness": "pending"
+  }
+}

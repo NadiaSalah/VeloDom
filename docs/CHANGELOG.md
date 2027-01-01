@@ -8,6 +8,8 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Clarified page lifecycle route access through `ctx.params` and `ctx.query`; deduplicated conflicting route-owned SEO meta/link keys during static output and browser navigation. Added focused regression tests and synchronized packaged lessons.
+
 - Synchronized security examples in the educational API/auth/compiler/runtime
   lessons and generated AI lesson links; added precise Firefox form-input
   assertions for the intermittent step-2 regression.

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+artifacts/
+screenshots/
+*.sqlite*
+*.db
+*.log

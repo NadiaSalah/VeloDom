@@ -1,0 +1,336 @@
+{
+  "generatedAt": "2027-01-01T22:52:50.922Z",
+  "definition": "HTTP response Content-Length (uncompressed body bytes, not header/network wire bytes), cold browser context, all initial loaded resources after actual 24-card catalog. Same local HTTP static server and API. LOC excludes shared CSS and tests; source bytes include authored source and entry HTML shell.",
+  "apps": {
+    "velodom": {
+      "status": "pass",
+      "bodyBytes": 373094,
+      "jsBodyBytes": 152058,
+      "cssBodyBytes": 2927,
+      "apiBodyBytes": 217371,
+      "resources": [
+        {
+          "path": "/",
+          "status": 200,
+          "type": "document",
+          "contentLength": 738
+        },
+        {
+          "path": "/assets/index-y4KV3zcp.css",
+          "status": 200,
+          "type": "stylesheet",
+          "contentLength": 2927
+        },
+        {
+          "path": "/assets/list-BOouC1Rk.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 3400
+        },
+        {
+          "path": "/assets/path-D9tjGPG7.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 13998
+        },
+        {
+          "path": "/assets/object-CvROpWFj.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 168
+        },
+        {
+          "path": "/assets/evaluator-A5HdS_do.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 17399
+        },
+        {
+          "path": "/assets/request-router-c6aCmndV.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 29214
+        },
+        {
+          "path": "/assets/index-CDOxDRvM.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 62010
+        },
+        {
+          "path": "/assets/home-DbC5cAMp.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 6370
+        },
+        {
+          "path": "/assets/script-BZCNoKKS.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 3434
+        },
+        {
+          "path": "/assets/conditionals-DkvDs3xL.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 1983
+        },
+        {
+          "path": "/assets/runtime-DHK3WtXR.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 2673
+        },
+        {
+          "path": "/assets/text-CMIC5Cao.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 375
+        },
+        {
+          "path": "/assets/bindings-DvvIVsx1.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 4026
+        },
+        {
+          "path": "/assets/events-DuaPiQnP.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 1733
+        },
+        {
+          "path": "/assets/loops-DiADKQlI.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 5275
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "type": "fetch",
+          "contentLength": 217371
+        }
+      ],
+      "source": {
+        "physical": 129,
+        "nonblank": 129,
+        "sourceBytes": 10970,
+        "sourceFiles": [
+          "src/api/catalog/list.js",
+          "src/api/client.js",
+          "src/api/orders/create.js",
+          "src/api/orders/list.js",
+          "src/main.js",
+          "src/pages/home/config.js",
+          "src/pages/home/index.html",
+          "src/pages/home/script.js",
+          "index.html"
+        ]
+      },
+      "actualVersions": {
+        "velodom": "1.0.1",
+        "vite": "8.4.6"
+      }
+    },
+    "react": {
+      "status": "pass",
+      "bodyBytes": 447819,
+      "jsBodyBytes": 227158,
+      "cssBodyBytes": 2927,
+      "apiBodyBytes": 217371,
+      "resources": [
+        {
+          "path": "/",
+          "status": 200,
+          "type": "document",
+          "contentLength": 363
+        },
+        {
+          "path": "/assets/index-y4KV3zcp.css",
+          "status": 200,
+          "type": "stylesheet",
+          "contentLength": 2927
+        },
+        {
+          "path": "/assets/index-LhRqBCoT.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 227158
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "type": "fetch",
+          "contentLength": 217371
+        }
+      ],
+      "source": {
+        "physical": 158,
+        "nonblank": 157,
+        "sourceBytes": 10870,
+        "sourceFiles": [
+          "src/main.jsx",
+          "index.html"
+        ]
+      },
+      "actualVersions": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.4.6"
+      }
+    },
+    "vue": {
+      "status": "pass",
+      "bodyBytes": 297348,
+      "jsBodyBytes": 76658,
+      "cssBodyBytes": 2927,
+      "apiBodyBytes": 217371,
+      "resources": [
+        {
+          "path": "/",
+          "status": 200,
+          "type": "document",
+          "contentLength": 392
+        },
+        {
+          "path": "/assets/index-y4KV3zcp.css",
+          "status": 200,
+          "type": "stylesheet",
+          "contentLength": 2927
+        },
+        {
+          "path": "/assets/index-DKl8D0Ue.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 76658
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "type": "fetch",
+          "contentLength": 217371
+        }
+      ],
+      "source": {
+        "physical": 237,
+        "nonblank": 231,
+        "sourceBytes": 10947,
+        "sourceFiles": [
+          "src/App.vue",
+          "src/main.js",
+          "index.html"
+        ]
+      },
+      "actualVersions": {
+        "vue": "3.5.49",
+        "@vitejs/plugin-vue": "6.1.2",
+        "vite": "8.4.6"
+      }
+    },
+    "svelte": {
+      "status": "pass",
+      "bodyBytes": 273600,
+      "jsBodyBytes": 52944,
+      "cssBodyBytes": 2927,
+      "apiBodyBytes": 217371,
+      "resources": [
+        {
+          "path": "/",
+          "status": 200,
+          "type": "document",
+          "contentLength": 358
+        },
+        {
+          "path": "/assets/index-y4KV3zcp.css",
+          "status": 200,
+          "type": "stylesheet",
+          "contentLength": 2927
+        },
+        {
+          "path": "/assets/index-A12TnQFQ.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 52944
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "type": "fetch",
+          "contentLength": 217371
+        }
+      ],
+      "source": {
+        "physical": 254,
+        "nonblank": 237,
+        "sourceBytes": 10467,
+        "sourceFiles": [
+          "src/App.svelte",
+          "src/main.js",
+          "index.html"
+        ]
+      },
+      "actualVersions": {
+        "svelte": "5.64.0",
+        "@sveltejs/vite-plugin-svelte": "7.4.0",
+        "vite": "8.4.6"
+      }
+    },
+    "angular": {
+      "status": "pass",
+      "bodyBytes": 341934,
+      "jsBodyBytes": 120771,
+      "cssBodyBytes": 2945,
+      "apiBodyBytes": 217371,
+      "resources": [
+        {
+          "path": "/",
+          "status": 200,
+          "type": "document",
+          "contentLength": 847
+        },
+        {
+          "path": "/styles-SSXM7GFG.css",
+          "status": 200,
+          "type": "stylesheet",
+          "contentLength": 2945
+        },
+        {
+          "path": "/main-IKTQA63C.js",
+          "status": 200,
+          "type": "script",
+          "contentLength": 120771
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "type": "fetch",
+          "contentLength": 217371
+        }
+      ],
+      "source": {
+        "physical": 363,
+        "nonblank": 341,
+        "sourceBytes": 14118,
+        "sourceFiles": [
+          "src/app.component.html",
+          "src/app.component.ts",
+          "src/index.html",
+          "src/main.ts"
+        ]
+      },
+      "actualVersions": {
+        "@angular/common": "22.3.4",
+        "@angular/compiler": "22.3.4",
+        "@angular/core": "22.3.4",
+        "@angular/platform-browser": "22.3.4",
+        "rxjs": "7.8.2",
+        "tslib": "2.8.1",
+        "@angular/build": "22.3.2",
+        "@angular/cli": "22.3.2",
+        "@angular/compiler-cli": "22.3.4",
+        "typescript": "6.0.3"
+      }
+    }
+  }
+}

@@ -364,7 +364,7 @@ export const state = {
 };
 ```
 
-Use `init({ state, ctx, data, params, query, props })` when behavior is needed:
+Use `init({ state, ctx, data, props })` when behavior is needed:
 
 ```js
 export function init({ state, ctx }) {
@@ -377,6 +377,8 @@ export function init({ state, ctx }) {
   });
 }
 ```
+
+Page hooks expose route parameters and query values through `ctx.params` and `ctx.query`, not top-level hook arguments.
 
 The state seed is merged before `init()`. This is why `vd-on:click="count++"`
 works for simple counters while async work, cleanup, and complex logic remain
@@ -3810,6 +3812,8 @@ policy is recorded in the [Rendering, Localization and Server Boundaries](#rende
 section below.
 
 ## SEO and Static Route HTML
+
+Page-owned metadata overrides matching shell keys (including description, canonical and language-specific alternates); unrelated head tags are preserved.
 
 SEO is declared in each page's `config.js` or optional `config.ts`:
 

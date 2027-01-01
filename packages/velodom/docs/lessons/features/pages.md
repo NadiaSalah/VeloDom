@@ -25,7 +25,7 @@ src/pages/about/
 ### Shallow state is the shortest path to interaction.
 
 
-Export plain defaults for simple behavior. Move multi-step work, async logic, event subscriptions, and cleanup into `init()`.
+Export plain defaults for simple behavior. Move multi-step work, async logic, event subscriptions, and cleanup into `init()`. Page hooks read route parameters and query values through `ctx.params` and `ctx.query`, not top-level hook arguments.
 
 
 <!-- code-meta: {"title":"src/pages/counter/","label":"state + event"} -->

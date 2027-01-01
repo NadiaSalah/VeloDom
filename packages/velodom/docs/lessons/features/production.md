@@ -10,6 +10,8 @@ eyebrow: "12 · production"
 
 Page config owns SEO metadata. Static route HTML, prerender entries, JSON-LD, sitemap and robots records are build output. Content, localization, and image helpers live in explicit Node/build subpaths so ordinary browser pages do not pay for them.
 
+When page SEO defines a head metadata key, it replaces a matching shell meta tag or canonical/locale link rather than appending a duplicate. Unrelated tags, such as the viewport or RSS feed link, remain untouched.
+
 When the site lives under a project path, include it in the Vite plugin's
 `seo.siteUrl`. For example, with `https://example.com/learn/` a page at
 `/articles` gets a generated canonical URL and sitemap entry under

@@ -1,0 +1,68 @@
+{
+  "framework": "Svelte",
+  "framework_version": "5.64.0",
+  "build_tool": "Vite",
+  "build_tool_version": "8.4.6",
+  "plugin_version": "7.4.0",
+  "node": "24.24.0",
+  "npm": "11.21.3",
+  "language": "JavaScript with Svelte components",
+  "architecture": "Client-rendered SPA; Svelte 5 runes, keyed each blocks, hash-based views",
+  "build_command": "npm run build",
+  "install_command": "npm ci",
+  "dist_path": "dist",
+  "source_loc": {
+    "method": "Physical lines including blank lines; excludes shared CSS, manifests/lock, test code, dependencies, dist.",
+    "files": {
+      "src/App.svelte": 244,
+      "src/main.js": 5,
+      "index.html": 5,
+      "vite.config.js": 7
+    },
+    "total": 261
+  },
+  "app_source_loc": 254,
+  "test_loc": 51,
+  "local_build_seconds": {
+    "wall": 1.134,
+    "vite_reported": 0.267,
+    "qualification": "Concurrent workspace development; diagnostic only; do not use as comparative timing."
+  },
+  "assets": {
+    "dist/index.html": {
+      "bytes": 358,
+      "gzip_bytes": 263
+    },
+    "dist/assets/index-y4KV3zcp.css": {
+      "bytes": 2927,
+      "gzip_bytes": 1109
+    },
+    "dist/assets/index-A12TnQFQ.js": {
+      "bytes": 52944,
+      "gzip_bytes": 20166
+    }
+  },
+  "notes": [
+    "No UI or router libraries; native hashchange and localStorage, Svelte runes for app state and derived values.",
+    "No external images/fonts; byte-identical common CSS copied into src/style.css.",
+    "Browser smoke against isolated shared SQLite backend passed. QA harness owns comparable metrics."
+  ],
+  "functional_verification": {
+    "local_smoke": "passed",
+    "command": "node test/smoke.mjs",
+    "checks": [
+      "1200 products and 24 per page",
+      "Pagination",
+      "Search/category/sort",
+      "Detail route",
+      "Add and edit quantity",
+      "Reload persists cart",
+      "Checkout via real POST and cleared cart",
+      "Orders reflect receipt ID",
+      "Dashboard count",
+      "390px width no overflow",
+      "No browser page errors"
+    ],
+    "limitations": "One local Chromium smoke; common QA suite will provide cross-variant evidence. Build timing measured informally during parallel work."
+  }
+}
