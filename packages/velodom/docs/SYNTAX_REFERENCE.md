@@ -5,7 +5,7 @@
 
 - [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
 - [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
-- [Routing](lessons/features/routing.md) — Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
+- [Routing](lessons/features/routing.md) — Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
 - [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
 
@@ -326,7 +326,7 @@ for older split component/request paths; prefer a complete slash/dot name.
 Only app-relative paths are router targets. Same-path hash navigation updates
 history and scrolls without remounting. Initial mounting without a hash preserves
 existing scroll, including scrolling before async mounting finishes. Subsequent
-route changes reset to the top; Back/Forward restores saved positions. Initial
+route changes reset to the top; Back/Forward restores saved positions unless a matching anchor takes priority. Initial
 hash URLs still scroll to their target. Route context exposes:
 
 Core fences late results from cancelled resource/data/style/init/mounted/error
