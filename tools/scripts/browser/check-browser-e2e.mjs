@@ -708,6 +708,9 @@ async function assertStorefrontSmoke(browser, target, origin) {
 
         await page.locator('button:has-text("Reload server version")').click();
         await waitForPageText(page, "Reloaded revision 2");
+        // Reload schedules focus after rendering. Wait for that interaction to
+        // finish before editing, otherwise it can steal focus during fill.
+        await page.waitForFunction(() => document.activeElement?.id === "save-status");
         if (await nameInput.inputValue() !== "Focus dial timer") {
           throw new Error("Reload did not restore the authoritative server value.");
         }

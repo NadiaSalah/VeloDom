@@ -137,6 +137,9 @@ process real payments. Lab is optional and development-only.
 
 ## Status and handoff
 
+- Browser verification waits for the Store reload focus handoff before editing;
+  this prevents a test interaction from racing the application's focus callback.
+
 - Subpath hosting: `page-router.ts` now saves and restores scroll positions
   using the same browser URL. Static and client SEO keep local links under
   the configured mount; the blog reuses the framework's build output.

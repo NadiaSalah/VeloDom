@@ -8,6 +8,9 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- The Store browser regression now waits for the documented reload focus handoff
+  before editing a draft, avoiding a race between focus restoration and input.
+
 - Clarified the HTML-first application-framework identity across the handbook,
   package introduction and learning site, including backend and SSR boundaries.
 
