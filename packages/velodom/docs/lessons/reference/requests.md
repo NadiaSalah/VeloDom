@@ -29,4 +29,4 @@ const post = await requestJson("/api/posts/1");
 ```
 
 
-`createLocalStorageAuthProvider` is a demonstration/client-only provider. Prefer `createServerSessionAuthProvider` for production session authority. Constants centralize framework-owned request defaults; application routes and middleware remain under `src/api`.
+Prefer the HTTP(S), no-store server-session provider over demo-only `createLocalStorageAuthProvider`. Named routes own transport; `requestJson` rejects unsafe URLs and automatic redirects by default, and `createHttpClient` restricts endpoints to a configured base. See [API and middleware](/features#api) for validated inputs.

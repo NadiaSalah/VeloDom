@@ -70,5 +70,5 @@ Both retry forms use abortable waiting and never repeat `AbortError` or a cancel
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Privacy and freshness:</strong> explicit cache/transport policies bypass memory. HTTP no-store/no-cache and Vary:* prevent retention; max-age/Age cap freshness. Unscoped credential-bearing/private reads bypass retention. Use direct no-store requests for sessions; HttpOnly cookie identity is not visible. Permitted private caching requires a tenant/user/session scope and clearing on auth changes. Page data is public-only; prefer a finite TTL.</div>
+<div class="callout"><strong>Privacy and freshness:</strong> explicit cache/transport policies bypass memory. HTTP no-store/no-cache and Vary:* prevent retention; max-age/Age cap freshness. Unscoped credential-bearing/private reads bypass retention. Use direct no-store requests for sessions; cached hits cannot infer changing HTTP headers or HttpOnly identity. Permitted private caching requires a tenant/user/session scope and clearing on auth changes. Page data is public-only; prefer a finite TTL.</div>
 <!-- /vd-html -->

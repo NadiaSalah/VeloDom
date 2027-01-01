@@ -8,6 +8,10 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Synchronized security examples in the educational API/auth/compiler/runtime
+  lessons and generated AI lesson links; added precise Firefox form-input
+  assertions for the intermittent step-2 regression.
+
 - Hardened request and form URL boundaries: named-only HTML requests, no
   transport overrides from directive config, strict relative/HTTP(S) API
   targets, same-origin form actions/redirects with separate opt-in origin

@@ -4,7 +4,7 @@
 ## Related educational lessons
 
 - [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
-- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
+- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
 - [Routing](lessons/features/routing.md) — Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
 - [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
@@ -460,7 +460,7 @@ Request directives:
 | `vd-debounce="delay"` | Delay rapidly repeated triggers |
 | `vd-throttle="delay"` | Limit trigger frequency |
 
-URL-shaped `vd-request` names and transport overrides in `vd-request-config` are rejected; choose network destinations, methods and headers in registered API handlers. Prototype-sensitive top-level form/params keys are rejected. `requestJson` accepts unambiguous relative or HTTP(S) URLs without embedded credentials; redirects default to error. Use `createHttpClient` for scoped API endpoints.
+URL-shaped `vd-request` names and transport overrides in `vd-request-config` are rejected (see [requests](lessons/features/requests.md) and [API](lessons/features/api.md)); choose network destinations, methods and headers in registered API handlers. Prototype-sensitive top-level form/params keys are rejected. `requestJson` accepts unambiguous relative or HTTP(S) URLs without embedded credentials; redirects default to error. Use `createHttpClient` for scoped API endpoints.
 
 Cross-page writes must be explicitly allowed by page config. Request routes may
 declare auth, roles, named/custom middleware, and auth-failure redirects.

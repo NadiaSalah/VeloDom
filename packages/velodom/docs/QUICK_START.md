@@ -5,7 +5,7 @@
 
 - [Start here](lessons/features/start.md) — VeloDom builds web applications with HTML, small vd-* directives and optional JavaScript or TypeScript behavior. Start with a page and add routing, requests or shared layouts as your app grows; no backend language or AI service is required.
 - [Pages and state](lessons/features/pages.md) — Folder mode is the default for a growing feature. The optional .vd format co-locates template, script, style, and config without replacing folders. Both use the same compiler and runtime contracts.
-- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
+- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
 <!-- lessons:generated:end -->
 
 ## Recommended Beginner Journey

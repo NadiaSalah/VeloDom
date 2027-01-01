@@ -944,10 +944,28 @@ async function assertNativeFormRecipes(page, origin) {
   await page.locator("#lesson-name-error").waitFor({ state: "hidden" });
   await page.locator('button:has-text("Continue to contacts")').click();
   await waitForFormStep(page, 2);
-  await page.locator('input[type="email"]').first().fill("reader@example.test");
+  const firstEmail = page.locator('input[type="email"]').first();
+  const expectedFirst = "reader@example.test";
+  const expectedSecond = "second@example.test";
+  // One Firefox iteration stayed on step 2; use real pointer focus for both
+  // inputs, as for the name field, and distinguish delivery from submission.
+  await firstEmail.click();
+  await firstEmail.fill(expectedFirst);
+  if (await firstEmail.inputValue() !== expectedFirst) {
+    throw new Error("The first contact input did not receive its test value.");
+  }
   await page.locator('button:has-text("Add another email")').click();
-  await page.locator('input[type="email"]').nth(1).fill("second@example.test");
-  await page.locator('button:has-text("Review draft")').click();
+  const secondEmail = page.locator('input[type="email"]').nth(1);
+  await secondEmail.click();
+  await secondEmail.fill(expectedSecond);
+  if (await firstEmail.inputValue() !== expectedFirst || await secondEmail.inputValue() !== expectedSecond) {
+    throw new Error("The contact inputs did not retain their expected values after the keyed row update.");
+  }
+  const review = page.locator('button:has-text("Review draft")');
+  if (!await review.evaluate(button => button.form.checkValidity())) {
+    throw new Error("Native form validation did not accept both contact emails before submission.");
+  }
+  await review.click();
   await waitForFormStep(page, 3);
   await waitForPageText(page, "second@example.test");
   await page.locator('button:has-text("Start again")').click();

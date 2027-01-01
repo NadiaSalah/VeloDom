@@ -9,7 +9,7 @@ eyebrow: "04 · composition"
 ## Components and layouts are application-owned HTML.
 
 
-Components are discovered from `src/components`. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and `expose` for the child API. Layouts let groups of pages share navigation and footer shells without adding them to Core.
+Components are discovered from `src/components`. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and `expose` for the child API. Layouts share navigation and footer shells. Ref dictionaries preserve literal data keys safely; ordinary named refs are still recommended. Protected state/expose keys are rejected before a merge.
 
 
 <!-- code-meta: {"title":"component use","label":"props + slots + ref"} -->

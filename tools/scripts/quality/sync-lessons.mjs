@@ -59,11 +59,11 @@ const docsRoot = dirname(lessonRoot);
 const packageRoot = dirname(docsRoot);
 const related = {
   "README.md": ["start", "pages", "components", "requests"],
-  "AI_CONTEXT.md": ["architecture", "directives", "routing", "api"],
+  "AI_CONTEXT.md": ["architecture", "directives", "routing", "api", "requests", "auth", "cache", "pwa"],
   "docs/QUICK_START.md": ["start", "pages", "components"],
   "docs/SYNTAX_REFERENCE.md": ["directives", "components", "routing", "requests"],
   "docs/FEATURE_INVENTORY.md": ["architecture", "tooling", "production", "pwa"],
-  "docs/AI_GUIDE.md": ["architecture", "directives", "api", "tooling"]
+  "docs/AI_GUIDE.md": ["architecture", "directives", "api", "requests", "auth", "cache", "pwa", "tooling"]
 };
 let stale = false;
 await synchronize(join(docsRoot, "LESSONS.md"), lines.join("\n"));

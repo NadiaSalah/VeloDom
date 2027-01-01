@@ -26,4 +26,4 @@ console.log(createRuntimeFeatureManifest(result.metadata));
 ```
 
 
-Compiler APIs power Vite, diagnostics, editor completions, project intelligence, and optional optimizers. They do not create a second template language or execute application expressions through `eval`.
+Compiler APIs power Vite and editor diagnostics. Literal executable link/form URLs report `VD_SECURITY_JAVASCRIPT_URL`; direct URLs in named `vd-request` report `VD_SECURITY_REQUEST_ROUTE_URL`. This is not a general sanitizer; use only developer-authored templates.
