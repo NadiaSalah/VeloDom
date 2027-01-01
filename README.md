@@ -31,6 +31,13 @@ are separate operations requiring owner approval.
 
 Repository: [NadiaSalah/VeloDom](https://github.com/NadiaSalah/VeloDom).
 
+## Project credits
+
+Created and led by [Nadia Salah](https://github.com/NadiaSalah), in collaboration
+with OpenAI Codex. VeloDom is a human-led, AI-assisted project: Codex supported
+implementation, review, and documentation under the creator's direction. VeloDom
+is an independent project, not an official OpenAI product.
+
 The `Deploy learning site to GitHub Pages` workflow builds and deploys the blog
 from `main`. In repository **Settings → Pages → Build and deployment**, select
 **GitHub Actions**. Check **Actions** for deployment status and the published URL.
