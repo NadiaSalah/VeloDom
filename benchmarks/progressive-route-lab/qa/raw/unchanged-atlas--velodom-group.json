@@ -1,0 +1,5 @@
+{
+  "path": "lab/velodom-group/dist",
+  "status": "skip",
+  "reason": "Atlas contains no multi-style route, grouping tested only in multipage fixture"
+}

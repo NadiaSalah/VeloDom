@@ -1,0 +1,8 @@
+VeloDom performance budget check failed.
+
+  ok dist initial JavaScript: 132.8 kB / 133.0 kB
+  over dist total JavaScript: 267.8 kB / 267.0 kB
+  ok dist largest JavaScript chunk: 69.5 kB / 120.0 kB
+  ok dist largest gzipped JavaScript chunk: 22.7 kB / 45.0 kB
+  over package runtime JavaScript: 389.6 kB / 389.0 kB
+  over package largest runtime JavaScript module: 40.5 kB / 40.0 kB

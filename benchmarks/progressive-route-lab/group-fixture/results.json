@@ -1,0 +1,174 @@
+{
+  "style-group": {
+    "files": 25,
+    "bytes": 144270,
+    "gzip": 51733,
+    "cold": {
+      "events": [
+        "home-config",
+        "js-config",
+        "ts-config",
+        "home-script"
+      ],
+      "requests": [
+        "index-B7nkIWk7.js",
+        "log-CSq8bxvo.js",
+        "path-CaqLq3Ix.js",
+        "request-router-ZeN5n2JN.js",
+        "home-C_xxWIul.js",
+        "text-CPMPGLnS.js",
+        "runtime-C9cfi1Nw.js",
+        "script-BTJ8tr-A.js",
+        "src_2Fpages_2Fhome-BZzNKe9M.js"
+      ],
+      "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+      "color": "rgb(12, 34, 56)",
+      "url": "http://127.0.0.1:42989/shop/"
+    },
+    "blocked": {
+      "events": [
+        "home-config",
+        "js-config",
+        "ts-config",
+        "home-script"
+      ],
+      "requests": [
+        "index-B7nkIWk7.js",
+        "log-CSq8bxvo.js",
+        "path-CaqLq3Ix.js",
+        "request-router-ZeN5n2JN.js",
+        "home-C_xxWIul.js",
+        "text-CPMPGLnS.js",
+        "runtime-C9cfi1Nw.js",
+        "script-BTJ8tr-A.js",
+        "src_2Fpages_2Fhome-BZzNKe9M.js"
+      ],
+      "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+      "color": "rgb(12, 34, 56)",
+      "url": "http://127.0.0.1:42989/shop/"
+    },
+    "slow": {
+      "events": [
+        "home-config",
+        "js-config",
+        "ts-config",
+        "home-script",
+        "js-data-module",
+        "js-data-start",
+        "js-data-abort",
+        "ts-data-module",
+        "ts-data-start",
+        "ts-data-end",
+        "ts-script",
+        "ts-mounted"
+      ],
+      "requests": [
+        "index-B7nkIWk7.js",
+        "log-CSq8bxvo.js",
+        "path-CaqLq3Ix.js",
+        "request-router-ZeN5n2JN.js",
+        "home-C_xxWIul.js",
+        "text-CPMPGLnS.js",
+        "runtime-C9cfi1Nw.js",
+        "script-BTJ8tr-A.js",
+        "src_2Fpages_2Fhome-BZzNKe9M.js",
+        "js-B7rZYIcj.js",
+        "data-B7xfQMPk.js",
+        "ts-BUK0h_aI.js",
+        "data-DLNNRJOo.js",
+        "script-dd3e9xIv.js",
+        "src_2Fpages_2Fts-BZzNKe9M.js"
+      ],
+      "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+      "color": "rgb(12, 34, 56)",
+      "url": "http://127.0.0.1:42989/shop/ts"
+    },
+    "js": {
+      "events": [
+        "home-config",
+        "js-config",
+        "ts-config",
+        "home-script",
+        "js-data-module",
+        "js-data-start",
+        "js-data-abort",
+        "ts-data-module",
+        "ts-data-start",
+        "ts-data-end",
+        "ts-script",
+        "ts-mounted",
+        "js-data-start",
+        "js-data-end",
+        "js-script",
+        "js-mounted"
+      ],
+      "requests": [
+        "index-B7nkIWk7.js",
+        "log-CSq8bxvo.js",
+        "path-CaqLq3Ix.js",
+        "request-router-ZeN5n2JN.js",
+        "home-C_xxWIul.js",
+        "text-CPMPGLnS.js",
+        "runtime-C9cfi1Nw.js",
+        "script-BTJ8tr-A.js",
+        "src_2Fpages_2Fhome-BZzNKe9M.js",
+        "js-B7rZYIcj.js",
+        "data-B7xfQMPk.js",
+        "ts-BUK0h_aI.js",
+        "data-DLNNRJOo.js",
+        "script-dd3e9xIv.js",
+        "src_2Fpages_2Fts-BZzNKe9M.js",
+        "script-D6PV0z_U.js",
+        "src_2Fpages_2Fjs-BZzNKe9M.js"
+      ],
+      "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+      "color": "rgb(12, 34, 56)",
+      "url": "http://127.0.0.1:42989/shop/js"
+    },
+    "single": {
+      "events": [
+        "home-config",
+        "js-config",
+        "ts-config",
+        "home-script",
+        "js-data-module",
+        "js-data-start",
+        "js-data-abort",
+        "ts-data-module",
+        "ts-data-start",
+        "ts-data-end",
+        "ts-script",
+        "ts-mounted",
+        "js-data-start",
+        "js-data-end",
+        "js-script",
+        "js-mounted",
+        "single-script"
+      ],
+      "requests": [
+        "index-B7nkIWk7.js",
+        "log-CSq8bxvo.js",
+        "path-CaqLq3Ix.js",
+        "request-router-ZeN5n2JN.js",
+        "home-C_xxWIul.js",
+        "text-CPMPGLnS.js",
+        "runtime-C9cfi1Nw.js",
+        "script-BTJ8tr-A.js",
+        "src_2Fpages_2Fhome-BZzNKe9M.js",
+        "js-B7rZYIcj.js",
+        "data-B7xfQMPk.js",
+        "ts-BUK0h_aI.js",
+        "data-DLNNRJOo.js",
+        "script-dd3e9xIv.js",
+        "src_2Fpages_2Fts-BZzNKe9M.js",
+        "script-D6PV0z_U.js",
+        "src_2Fpages_2Fjs-BZzNKe9M.js",
+        "single-BWHcycKe.js"
+      ],
+      "body": "Single file ready\nHomeJavaScript",
+      "color": "rgb(12, 34, 56)",
+      "url": "http://127.0.0.1:42989/shop/single"
+    },
+    "errors": []
+  }
+}

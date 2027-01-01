@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "cohorts": {
+    "unchanged-atlas": {
+      "description": "Identical Atlas source; independently installed baseline/candidate package and explicitly enabled experiment setting only.",
+      "variants": {
+        "velodom-base": "lab/velodom-base/dist",
+        "velodom-preload": "lab/velodom-preload/dist",
+        "velodom-group": {
+          "dist": "lab/velodom-group/dist",
+          "approved": false,
+          "reason": "Atlas contains no multi-style route, grouping tested only in multipage fixture"
+        },
+        "velodom-single": "lab/velodom-single/dist",
+        "velodom-data": {
+          "dist": "lab/velodom-data/dist",
+          "approved": false,
+          "reason": "Atlas has no page data loader; data-hook candidate paired fixture is separate"
+        },
+        "velodom-combined": {
+          "dist": "lab/velodom-combined/dist",
+          "approved": false,
+          "reason": "Only shell + preload combination was produced, in equal-shell cohort"
+        }
+      }
+    },
+    "equal-shell": {
+      "description": "All five frameworks use matching stable shell/layout and backend; do not combine with unchanged Atlas cohort.",
+      "variants": {
+        "velodom": "shell-lab/velodom/dist",
+        "react": "shell-lab/react/dist",
+        "vue": "shell-lab/vue/dist",
+        "svelte": "shell-lab/svelte/dist",
+        "angular": "shell-lab/angular/dist/browser",
+        "velodom-combined": "shell-lab/velodom-combined/dist"
+      }
+    },
+    "data-hook-pair": {
+      "description": "Identical migrated Atlas public page-data loader, comparing serial/default baseline to explicit parallel-public option; app differs from unchanged cohort",
+      "variants": {
+        "data-serial": "data-atlas-serial/dist",
+        "data-parallel": "data-atlas-parallel/dist"
+      }
+    }
+  }
+}

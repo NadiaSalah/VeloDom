@@ -1,0 +1,42 @@
+Only in data-atlas-serial/src/pages/home: data.js
+diff -ru <previous-lab>/velodom/src/pages/home/script.js data-atlas-serial/src/pages/home/script.js
+--- <previous-lab>/velodom/src/pages/home/script.js	2027-01-02 00:49:26.218606659 +0200
++++ data-atlas-serial/src/pages/home/script.js	2027-01-02 01:22:57.238725280 +0200
+@@ -10,7 +10,7 @@
+ export const state={
+   active:'catalog',selected:null,products:[],categories:[],search:'',category:'all',sort:'id',page:1,pageCount:1,resultCount:0,visible:[],cartRows:[],cartCount:0,subtotal:0,orders:[],receipt:null,units:0,average:0,loading:true,busy:false,error:''
+ };
+-export function init({state,ctx}){
++export function init({state,ctx,data}){
+   let productsById=new Map(),cart=readCart();
+   state.money=formatMoney;
+   state.initials=name=>name.split(' ').slice(0,2).map(word=>word[0]).join('');
+@@ -36,12 +36,14 @@
+   state.add=id=>{const product=productsById.get(id);if(!product||state.busy)return;const row=cart.find(r=>r.id===id);if((row?.quantity||0)>=product.stock)return;if(row)cart=cart.map(r=>r.id===id?{...r,quantity:r.quantity+1}:r);else cart=[...cart,{id,quantity:1}];state.receipt=null;saveCart();};
+   state.quantity=(id,value)=>{const p=productsById.get(id);if(!p||state.busy)return;const quantity=Number(value);if(!Number.isInteger(quantity)||quantity<1)return;cart=cart.map(r=>r.id===id?{...r,quantity:Math.min(quantity,p.stock)}:r).filter(r=>r.quantity>0);state.receipt=null;saveCart();};
+   state.remove=id=>{if(state.busy)return;cart=cart.filter(r=>r.id!==id);saveCart();};
+-  async function refreshProducts(){
+-    const result=await loadProducts({}, {signal:ctx.signal});if(ctx.signal.aborted)return;
++  function applyProducts(result){
+     state.products=result.products;productsById=new Map(state.products.map(p=>[p.id,p]));state.categories=[...new Set(state.products.map(p=>p.category))].sort();
+     state.units=state.products.reduce((sum,p)=>sum+p.stock,0);state.average=state.products.length?state.products.reduce((sum,p)=>sum+p.price,0)/state.products.length:0;
+     updateCatalog();updateCart();updateSelected();
+   }
++  async function refreshProducts(){
++    const result=await loadProducts({}, {signal:ctx.signal});if(!ctx.signal.aborted)applyProducts(result);
++  }
+   async function refreshOrders(){try{const result=await loadOrders({}, {signal:ctx.signal});if(!ctx.signal.aborted)state.orders=result.orders;}catch(e){if(!ctx.signal.aborted)state.error=e.message;}}
+   function updateSelected(){state.selected=productsById.get(Number(location.hash.split('/')[1]))||null;}
+   function navigate(){const hash=location.hash.slice(1);state.active=hash.startsWith('product/')?'detail':['catalog','cart','orders','dashboard'].includes(hash)?hash:'catalog';state.error='';updateSelected();if(state.active==='orders')void refreshOrders();}
+@@ -51,7 +53,9 @@
+     catch(e){if(!ctx.signal.aborted)state.error=e.message;}
+     finally{if(!ctx.signal.aborted)state.busy=false;}
+   };
+-  state.load=async()=>{navigate();try{await refreshProducts();}catch(e){if(!ctx.signal.aborted)state.error=e.message;}finally{if(!ctx.signal.aborted)state.loading=false;}};
++  navigate();
++  applyProducts(data);
++  if(data.error)state.error=data.error;
++  state.loading=false;
+   window.addEventListener('hashchange',navigate);ctx.onCleanup(()=>window.removeEventListener('hashchange',navigate));
+ }
+-export function mounted({state}){void state.load();}

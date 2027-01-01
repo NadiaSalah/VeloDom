@@ -1,0 +1,206 @@
+{
+  "startedAt": "2027-01-01T23:23:38.536Z",
+  "variants": {
+    "dist-off": [
+      {
+        "route": "/",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 0
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/home-DA0MYnL6.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": []
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      },
+      {
+        "route": "/catalog",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 1
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/catalog-u7gUmPIk.js",
+          "/assets/default-P4Uq0MNK.js",
+          "/assets/text-CPMPGLnS.js",
+          "/assets/runtime-C9cfi1Nw.js",
+          "/assets/events-BatNYdgF.js",
+          "/assets/script-DbmvCT9i.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": [
+            "/assets/script-DbmvCT9i.js"
+          ]
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      },
+      {
+        "route": "/notes",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 0
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/notes-DYucb1UL.js",
+          "/assets/text-CPMPGLnS.js",
+          "/assets/runtime-C9cfi1Nw.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": []
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      },
+      {
+        "route": "/admin",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 1
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/catalog-u7gUmPIk.js",
+          "/assets/default-P4Uq0MNK.js",
+          "/assets/text-CPMPGLnS.js",
+          "/assets/runtime-C9cfi1Nw.js",
+          "/assets/events-BatNYdgF.js",
+          "/assets/script-DbmvCT9i.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": [
+            "/assets/script-DbmvCT9i.js"
+          ]
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      }
+    ],
+    "dist": [
+      {
+        "route": "/",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 0
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/home-DA0MYnL6.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": []
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      },
+      {
+        "route": "/catalog",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 1
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/catalog-u7gUmPIk.js",
+          "/assets/default-P4Uq0MNK.js",
+          "/assets/events-BatNYdgF.js",
+          "/assets/runtime-C9cfi1Nw.js",
+          "/assets/script-DbmvCT9i.js",
+          "/assets/text-CPMPGLnS.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": [
+            "/assets/script-DbmvCT9i.js"
+          ]
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      },
+      {
+        "route": "/notes",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 0
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/notes-DYucb1UL.js",
+          "/assets/runtime-C9cfi1Nw.js",
+          "/assets/text-CPMPGLnS.js"
+        ],
+        "markers": {
+          "adminBytes": [],
+          "catalogBytes": []
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": false
+      },
+      {
+        "route": "/admin",
+        "status": "pass",
+        "evals": {
+          "admin": 0,
+          "catalog": 1
+        },
+        "requests": [
+          "/assets/index-1luBP_QM.js",
+          "/assets/path-CaqLq3Ix.js",
+          "/assets/request-router-ZeN5n2JN.js",
+          "/assets/admin-DPGL6xBh.js",
+          "/assets/default-P4Uq0MNK.js",
+          "/assets/model-n_Cv6bRK.js",
+          "/assets/runtime-C9cfi1Nw.js",
+          "/assets/script-DvCnJb-b.js",
+          "/assets/catalog-u7gUmPIk.js",
+          "/assets/text-CPMPGLnS.js",
+          "/assets/events-BatNYdgF.js",
+          "/assets/script-DbmvCT9i.js"
+        ],
+        "markers": {
+          "adminBytes": [
+            "/assets/script-DvCnJb-b.js"
+          ],
+          "catalogBytes": [
+            "/assets/script-DbmvCT9i.js"
+          ]
+        },
+        "errors": [],
+        "guardedOwnStaticBytesBeforeGuard": true
+      }
+    ]
+  }
+}

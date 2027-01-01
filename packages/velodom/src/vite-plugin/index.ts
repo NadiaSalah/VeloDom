@@ -42,6 +42,11 @@ import {
   VD_SINGLE_FILE
 } from "../constants.ts";
 import { createVeloDomBuildMetadata } from "../build-metadata.ts";
+import type { VeloDomBuildMetadata } from "../build-metadata.ts";
+import { writeRoutePreloadDocuments } from "./route-preload.ts";
+import type { VeloDomRoutePreloadOptions } from "./route-preload.ts";
+/** Explicit opt-in route document preload configuration types. */
+export type { VeloDomRoutePreloadOptions, VeloDomRoutePreloadEntry } from "./route-preload.ts";
 import { inspectLocalization } from "../localization.ts";
 import type { LocalizationOptions } from "../localization.ts";
 import type {
@@ -70,6 +75,7 @@ export interface VeloDomVitePluginOptions {
   lab?: boolean | VeloDomLabBuildOptions;
   localization?: false | VeloDomLocalizationBuildOptions;
   seo?: false | VeloDomSeoBuildOptions;
+  routePreload?: false | VeloDomRoutePreloadOptions;
 }
 
 /** Optional, development-only VeloDom Lab integration. */
@@ -116,6 +122,7 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
   let resolvedConfig: ResolvedConfig | undefined;
   let developmentServer: ViteDevServer | undefined;
   let shouldGenerateSeo = false;
+  let buildMetadata: VeloDomBuildMetadata | undefined;
   const compilerRecords = new Map<string, DevtoolsCompilerRecord>();
   const compilerCache = createIncrementalCompilerCache<
     ReturnType<typeof createTemplateModule>
@@ -210,6 +217,8 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
         bundle as Record<string, unknown>,
         resolvedConfig?.root || process.cwd()
       );
+
+      buildMetadata = metadata;
 
       this.emitFile({
         type: "asset",
@@ -372,28 +381,40 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
     },
 
     async writeBundle() {
-      if (
-        options.seo === false
-        || !shouldGenerateSeo
-        || !resolvedConfig
-      ) {
-        return;
+      if (!shouldGenerateSeo || !resolvedConfig) return;
+
+      const outDir = resolve(
+        resolvedConfig.root,
+        resolvedConfig.build.outDir
+      );
+
+      if (options.seo !== false) {
+        const seo = options.seo || {};
+        await generateStaticSeoPages({
+          root: resolvedConfig.root,
+          outDir,
+          siteUrl: seo.siteUrl,
+          generateSitemap: seo.generateSitemap,
+          generateRobots: seo.generateRobots,
+          entries: seo.entries,
+          renderPage: seo.renderPage
+        });
       }
 
-      const seo = options.seo || {};
-
-      await generateStaticSeoPages({
-        root: resolvedConfig.root,
-        outDir: resolve(
-          resolvedConfig.root,
-          resolvedConfig.build.outDir
-        ),
-        siteUrl: seo.siteUrl,
-        generateSitemap: seo.generateSitemap,
-        generateRobots: seo.generateRobots,
-        entries: seo.entries,
-        renderPage: seo.renderPage
-      });
+      if (options.routePreload && buildMetadata) {
+        const skipped = await writeRoutePreloadDocuments({
+          outDir,
+          base: resolvedConfig.base,
+          metadata: buildMetadata,
+          routes: options.routePreload.routes,
+          manifests: options.emitManifest === false ? undefined : new Map(
+            [...compilerRecords].map(([file, record]) => [file, record.features])
+          )
+        });
+        for (const route of skipped) {
+          this.warn(`[VD_ROUTE_PRELOAD] Skipped ${route}: no eligible emitted document/chunks or unsupported base.`);
+        }
+      }
     }
   };
 }

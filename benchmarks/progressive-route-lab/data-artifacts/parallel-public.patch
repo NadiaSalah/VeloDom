@@ -1,0 +1,625 @@
+diff --git a/docs/CHANGELOG.md b/docs/CHANGELOG.md
+index e641a2b..12caf4d 100644
+--- a/docs/CHANGELOG.md
++++ b/docs/CHANGELOG.md
+@@ -8,6 +8,8 @@ authoritative local package version is defined in
+ 
+ ## Unreleased
+ 
++- Opt-in accepted-route public page data preparation overlaps templates while preserving guard, static transfer, data-before-module, and cancellation behavior.
++
+ - Prepare manifest-selected directive features during route resource preparation, before inserting the page template; preserve data-before-module ordering, cancellation and lazy feature boundaries. Record browser startup traces and controlled chunking/layout experiments in benchmark documentation.
+ 
+ - Clarified page lifecycle route access through `ctx.params` and `ctx.query`; deduplicated conflicting route-owned SEO meta/link keys during static output and browser navigation. Added focused regression tests and synchronized packaged lessons.
+diff --git a/docs/README.md b/docs/README.md
+index 222fef2..6b6c685 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -1326,6 +1326,16 @@ export async function load({ params, query, mode, signal }) {
+ }
+ ```
+ 
++For public, read-only pages, an independent scheduling opt-in
++`export default { prepareData: "parallel-public" }` in the page's config
++allows its initial client `data.js` import/read to overlap template preparation
++only after navigation guards accept. Omit this property for private/session
++reads or loaders that depend on template readiness. It never prefetches data
++on link intent or starts a read for rejected/redirected guards or unmatched
++routes. Existing static build-data transfers keep their normal late-consumption
++path; data still precedes page-module evaluation on navigation and initialization.
++The same cancellation and invalidation rules apply; do not use loaders for writes.
++
+ For public, repeat-visited content, a page may opt into a small in-memory
+ browser cache. Without this export VeloDom always runs `load()`, exactly as it
+ did before:
+diff --git a/packages/velodom/AI_CONTEXT.md b/packages/velodom/AI_CONTEXT.md
+index 3e5c800..da40e3c 100644
+--- a/packages/velodom/AI_CONTEXT.md
++++ b/packages/velodom/AI_CONTEXT.md
+@@ -144,6 +144,11 @@ an accepted write followed by a failed read; retry only the latter read.
+ Private/session loaders remain uncached. Request-cache clearing does not clear
+ page data, and neither cache infers HttpOnly cookie/tenant changes.
+ 
++Only for public read-only data, page config `prepareData: "parallel-public"`
++allows accepted-route data and template loading to overlap; omit it for private
++or template-dependent loaders. No new request on hover; preserve static transfer
++consumption and data-before-page-module/init ordering.
++
+ Client `data.load()` receives optional `signal`; build/server contexts may omit
+ it. Forward it to I/O. Cached subscribers cancel independently; the final abort
+ cancels/fences shared work. SWR is cache-owned, survives page departure, and
+diff --git a/packages/velodom/docs/AI_GUIDE.md b/packages/velodom/docs/AI_GUIDE.md
+index 92a09c1..f5d9a21 100644
+--- a/packages/velodom/docs/AI_GUIDE.md
++++ b/packages/velodom/docs/AI_GUIDE.md
+@@ -151,6 +151,10 @@ on `app`. Handle an accepted write plus failed refetch as a read error; retry
+ the read, never blindly repeat the mutation. Private/session loaders stay
+ uncached; do not generate private `page-data` imports.
+ 
++For public read-only data only, config `prepareData: "parallel-public"` overlaps
++data and template preparation after guards accept; omit for private/session
++or template-dependent data. It adds no speculative link-intent data request.
++
+ Forward optional `data.load({ signal })` to I/O; build/server contexts can omit
+ it. Shared cached reads use a transport signal, not one subscriber's signal.
+ SWR belongs to the cache and survives departure; tracked reads abort on destroy.
+diff --git a/packages/velodom/docs/FEATURE_INVENTORY.md b/packages/velodom/docs/FEATURE_INVENTORY.md
+index bf2a399..6de574b 100644
+--- a/packages/velodom/docs/FEATURE_INVENTORY.md
++++ b/packages/velodom/docs/FEATURE_INVENTORY.md
+@@ -47,6 +47,7 @@ before use.
+ | Route prefetch | Routing | Supported | `vd-prefetch` | none | router | Yes |
+ | Global/page guards | Routing | Stable | `beforeEach`, `beforeEnter` | async arrays | public guard types | Yes |
+ | Page data loader | Data | Stable | page `data.js|ts`, optional client `signal`; cancelled navigation results fenced | build/server may omit signal | public loader types | Yes |
++| Public page data preparation | Data | Supported | page config `prepareData: "parallel-public"`, accepted routes only | default serial; no private/session or prefetch reads | PageConfig | Yes |
+ | Page data cache policy | Data | Supported | public-only `maxAgeMs`, SWR; bounded LRU/coalescing and background-failure age preserved | none | cache policy type | Yes |
+ | Explicit page data freshness | Data | Supported | `app`/page or component `ctx`: `invalidatePageData(page?)`, `refetchPageData()` | no automatic post-write refetch or private cache | public app/context types | Yes |
+ | File request routes | Requests | Stable | `src/api/**` browser modules | route registry; separate trusted backend | Vite adapter | Yes |
+diff --git a/packages/velodom/docs/SYNTAX_REFERENCE.md b/packages/velodom/docs/SYNTAX_REFERENCE.md
+index 348239a..1923d27 100644
+--- a/packages/velodom/docs/SYNTAX_REFERENCE.md
++++ b/packages/velodom/docs/SYNTAX_REFERENCE.md
+@@ -381,6 +381,13 @@ export async function load({ signal }) {
+ }
+ ```
+ 
++Opt into accepted-route parallel preparation for public read-only loaders via
++`config.js|ts`: `export default { prepareData: "parallel-public" }`.
++This is separate from caching, and private/session loaders must omit it.
++Without the opt-in, or when an initial build-data transfer is present, template
++loading still precedes data. Guards run before reads; link intent does not
++fetch data. Data still precedes page-module evaluation on navigation and init.
++
+ The optional `PageDataContext.signal` exists on client loads; build/server
+ contexts may omit it. Cached loads use a shared transport signal with independent
+ subscriber cancellation; the last cancellation aborts/fences that read. SWR is
+diff --git a/packages/velodom/docs/lessons/features/quality.md b/packages/velodom/docs/lessons/features/quality.md
+index 86dc516..d6b2e88 100644
+--- a/packages/velodom/docs/lessons/features/quality.md
++++ b/packages/velodom/docs/lessons/features/quality.md
+@@ -14,6 +14,8 @@ A page data module owns initial public data before a page initializes. The compi
+ Public page freshness is optional and bounded. A failed background refresh never renews stale data or creates an unhandled promise rejection; once the stale window expires, the next navigation waits for a new load. Request-cache invalidation does not clear page data. The explicit `invalidatePageData(page?)` and `refetchPageData()` controls belong to the app/page context, not the request cache.
+ 
+ 
++Page config `prepareData: "parallel-public"` optionally overlaps public data and template preparation after guards accept. Omit for private/session or template-dependent reads; it never prefetches data on link intent.
++
+ Forward the optional client loader `signal` to I/O, and use `ctx.signal` in async hooks. New accepted navigation cancels the pending replacement and Core fences late results; blocked guards preserve the accepted load. Same-page hash links keep the mounted scope. Cached subscribers cancel independently; SWR survives departure, while tracked reads abort on app destruction. Code ignoring abort can still write directly to state, DOM, or a backend.
+ 
+ 
+diff --git a/packages/velodom/src/page-router.ts b/packages/velodom/src/page-router.ts
+index 5331da9..8320924 100644
+--- a/packages/velodom/src/page-router.ts
++++ b/packages/velodom/src/page-router.ts
+@@ -195,6 +195,7 @@ export function createPageRouter(
+     let localCleanup: PageCleanup | null = null;
+     let retained = false;
+     let historyCommitted = false;
++    let abortPreparedData: (() => void) | undefined;
+     const cleanupFailures = new Set<unknown>();
+     /** Observes cleanup failure without turning cancellation into a crash. */
+     async function release(cleanup: PageCleanup | null, signal: AbortSignal) {
+@@ -387,6 +388,33 @@ export function createPageRouter(
+         );
+       }
+ 
++      // Only a developer-declared public read may start before template
++      // preparation. Preserve the late consumption of existing build data so
++      // cancelled preparation never discards a static transfer marker.
++      const readPageData = (readSignal: AbortSignal) => pageDataRuntime.load({
++        page, route, params: route.params, query: route.query,
++        meta: route.meta, signal: readSignal
++      });
++      const preparedData = route.matched
++        && pageData[page]
++        && pageConfigs[page]?.prepareData === "parallel-public"
++        && !document.querySelector(VD_PAGE_DATA.SCRIPT_SELECTOR)
++        ? (() => {
++          const controller = new AbortController();
++          const abort = () => controller.abort();
++          abortPreparedData = abort;
++          signal.addEventListener("abort", abort, { once: true });
++          if (signal.aborted) abort();
++          return readPageData(controller.signal).then(
++            data => ({ ok: true, data } as const),
++            error => ({ ok: false, error } as const)
++          ).finally(() => {
++            signal.removeEventListener("abort", abort);
++            abortPreparedData = undefined;
++          });
++        })()
++        : null;
++      // Observed outcomes above retain the baseline template-first error order.
+       const loadManifest = pageManifests[page];
+       const loadLayoutManifest = layoutName
+         ? layoutManifests[layoutName]
+@@ -417,12 +445,17 @@ export function createPageRouter(
+       // loading and complete preparation before inserting unbound markup.
+       const [[data, loadedModule]] = await awaitWithAbort(Promise.all([
+         (async () => {
+-          const value = initialPageData.found
+-            ? initialPageData.data
+-            : await pageDataRuntime.load({
+-              page, route, params: route.params, query: route.query,
+-              meta: route.meta, signal
+-            });
++          let value: unknown;
++          if (initialPageData.found) {
++            abortPreparedData?.();
++            value = initialPageData.data;
++          } else if (preparedData) {
++            const prepared = await awaitWithAbort(preparedData, signal);
++            if (prepared.ok === false) throw prepared.error;
++            value = prepared.data;
++          } else {
++            value = await readPageData(signal);
++          }
+           assertRequestActive(signal);
+           const loadModule = pageModules[page];
+           const module = loadModule ? await awaitWithAbort(loadModule(), signal) : null;
+@@ -560,6 +593,9 @@ export function createPageRouter(
+       return true;
+ 
+     } catch (err) {
++      // A template/manifest failure must not leave the optional read running
++      // while an old page's cleanup or the error boundary completes.
++      abortPreparedData?.();
+       const signal = navigation?.signal || guardController.signal;
+       if (signal.aborted) return false;
+       // Preparation can fail before replacement. Release the visible owner too;
+diff --git a/packages/velodom/src/resource-adapter.ts b/packages/velodom/src/resource-adapter.ts
+index cc92027..5f63fb0 100644
+--- a/packages/velodom/src/resource-adapter.ts
++++ b/packages/velodom/src/resource-adapter.ts
+@@ -290,6 +290,12 @@ function normalizePageConfig(
+       label,
+       name
+     );
++    if (config.prepareData !== undefined && config.prepareData !== "parallel-public") {
++      throw createAdapterError(
++        `Adapter config "${label}.${name}".prepareData must be "parallel-public"`,
++        "Opt in only for public, read-only page data that can run alongside template loading."
++      );
++    }
+ 
+     return {
+       ...config,
+diff --git a/packages/velodom/src/types.ts b/packages/velodom/src/types.ts
+index 3b1bee2..72c68b3 100644
+--- a/packages/velodom/src/types.ts
++++ b/packages/velodom/src/types.ts
+@@ -218,6 +218,8 @@ export interface PageConfig {
+   layout?: string | false;
+   meta?: UnknownRecord;
+   beforeEnter?: NavigationGuard;
++  /** Explicitly prepare a public, read-only page loader during accepted template loading. */
++  prepareData?: "parallel-public";
+   allowExternalWrite?: string[];
+   seo?: SeoConfig;
+   /** Optional build-only route generation; never shipped to the browser. */
+diff --git a/tools/tests/integration/page-data-prepare.test.js b/tools/tests/integration/page-data-prepare.test.js
+new file mode 100644
+index 0000000..7d33c39
+--- /dev/null
++++ b/tools/tests/integration/page-data-prepare.test.js
+@@ -0,0 +1,401 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { createPageRouter } from "../../../packages/velodom/src/page-router.ts";
++import { renderPageDataTransfer } from "../../../packages/velodom/src/page-data.ts";
++import { installDom, waitFor } from "../../test-support/dom.js";
++
++const removeDom = installDom();
++const publicConfig = { prepareData: "parallel-public" };
++test.after(removeDom);
++test.beforeEach(() => {
++  document.body.innerHTML = '<div id="app"></div>';
++  history.replaceState({}, "", "/");
++});
++
++test("accepted public preparation overlaps template loading but still precedes page module evaluation", async () => {
++  const html = deferred();
++  const data = deferred();
++  const steps = [];
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow() { steps.push("template"); return html.promise; } },
++    data: { slow: async () => ({ load({ mode }) {
++      assert.equal(mode, "client");
++      steps.push("data");
++      return data.promise;
++    } }) },
++    modules: { slow: async () => {
++      steps.push("module");
++      return { init({ data, state }) {
++        steps.push("init");
++        assert.equal(data.title, "Prepared public data");
++        assert.equal(state.data.title, data.title);
++      } };
++    } }
++  }), { beforeEach({ to }) { if (to.page === "slow") steps.push("guard"); return true; } });
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.deepEqual(steps, ["guard", "template", "data"]));
++    assert.equal(document.querySelector("h1")?.textContent, "Home");
++    data.resolve({ title: "Prepared public data" });
++    await new Promise(resolve => setTimeout(resolve, 0));
++    assert.deepEqual(steps, ["guard", "template", "data"]);
++    html.resolve('<h1 data-vd-text="data.title"></h1>');
++    assert.equal(await pending, true);
++    assert.deepEqual(steps, ["guard", "template", "data", "module", "init"]);
++    assert.equal(document.querySelector("h1")?.textContent, "Prepared public data");
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    data.resolve({ title: "Prepared public data" });
++    await router.destroy();
++  }
++});
++
++test("undeclared/private data preserves template-before-data ordering", async () => {
++  const html = deferred();
++  let templates = 0;
++  let imports = 0;
++  let reads = 0;
++  const router = createPageRouter(adapter({
++    html: { slow() { templates++; return html.promise; } },
++    data: { slow: async () => {
++      imports++;
++      return { load() { reads++; return { title: "Private" }; } };
++    } }
++  }));
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.equal(templates, 1));
++    assert.equal(imports, 0);
++    assert.equal(reads, 0);
++    html.resolve('<h1 data-vd-text="data.title"></h1>');
++    assert.equal(await pending, true);
++    assert.equal(imports, 1);
++    assert.equal(reads, 1);
++    assert.equal(document.querySelector("h1")?.textContent, "Private");
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    await router.destroy();
++  }
++});
++
++test("guards deny public preparation and a blocked later guard preserves an accepted read", async () => {
++  const html = deferred();
++  const data = deferred();
++  let dataSignal;
++  let deniedReads = 0;
++  let deniedTemplates = 0;
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig, blocked: publicConfig },
++    html: {
++      slow: () => html.promise,
++      blocked: async () => { deniedTemplates++; return "<h1>Blocked</h1>"; }
++    },
++    data: {
++      slow: async () => ({ load({ signal }) { dataSignal = signal; return data.promise; } }),
++      blocked: async () => { deniedReads++; return { load: () => ({}) }; }
++    }
++  }), { beforeEach: ({ to }) => to.page !== "blocked" });
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.ok(dataSignal));
++    assert.equal(await router.navigate("/blocked"), false);
++    assert.equal(deniedTemplates, 0);
++    assert.equal(deniedReads, 0);
++    assert.equal(dataSignal.aborted, false);
++    data.resolve({ title: "Accepted" });
++    html.resolve('<h1 data-vd-text="data.title"></h1>');
++    assert.equal(await pending, true);
++    assert.equal(document.querySelector("h1")?.textContent, "Accepted");
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    data.resolve({ title: "Accepted" });
++    await router.destroy();
++  }
++});
++
++test("a superseding accepted route aborts prepared data and observes its ignored-abort failure", async () => {
++  const html = deferred();
++  const data = deferred();
++  let signal;
++  let modules = 0;
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow: () => html.promise },
++    data: { slow: async () => ({ load(context) {
++      signal = context.signal;
++      return data.promise;
++    } }) },
++    modules: { slow: async () => { modules++; return {}; } }
++  }));
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.ok(signal));
++    await router.navigate("/fast");
++    assert.equal(await pending, false);
++    assert.equal(signal.aborted, true);
++    html.resolve("<h1>Old template</h1>");
++    data.reject(new Error("ignored-abort private application failure"));
++    await new Promise(resolve => setTimeout(resolve, 0));
++    assert.equal(modules, 0);
++    assert.equal(document.querySelector("h1")?.textContent, "Fast");
++    assert.equal(location.pathname, "/fast");
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    data.resolve({});
++    await router.destroy();
++  }
++});
++
++test("matching build transfer remains unconsumed until template loading succeeds", async () => {
++  const html = deferred();
++  let templates = 0;
++  let reads = 0;
++  history.replaceState({}, "", "/slow");
++  document.body.insertAdjacentHTML("beforeend", renderPageDataTransfer("slow", "/slow", { title: "Static" }));
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow() { templates++; return html.promise; } },
++    data: { slow: async () => {
++      reads++;
++      return { load: () => ({ title: "Network" }) };
++    } }
++  }));
++  try {
++    const pending = router.init();
++    await waitFor(() => assert.equal(templates, 1));
++    assert.equal(reads, 0);
++    assert.ok(document.querySelector("[data-vd-page-data]"));
++    await router.navigate("/fast");
++    assert.equal(await pending, false);
++    assert.ok(document.querySelector("[data-vd-page-data]"));
++    html.resolve('<h1 data-vd-text="data.title"></h1>');
++    assert.equal(await router.navigate("/slow"), true);
++    assert.equal(reads, 0);
++    assert.equal(document.querySelector("[data-vd-page-data]"), null);
++    assert.equal(document.querySelector("h1")?.textContent, "Static");
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    await router.destroy();
++  }
++});
++
++test("template failure aborts prepared public read and reaches the original error boundary", async t => {
++  t.mock.method(console, "error", () => {});
++  const html = deferred();
++  const data = deferred();
++  const oldCleanup = deferred();
++  let cleanupStarted = false;
++  let signal;
++  let errorMessage;
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow: () => html.promise },
++    modules: { home: async () => ({ destroy() { cleanupStarted = true; return oldCleanup.promise; } }) },
++    data: { slow: async () => ({ load(context) { signal = context.signal; return data.promise; } }) }
++  }), {}, ({ message }) => { errorMessage = message; return "Visible template error"; });
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.ok(signal));
++    html.reject(new Error("Template failure"));
++    await waitFor(() => assert.equal(cleanupStarted, true));
++    assert.equal(signal.aborted, true);
++    assert.equal(errorMessage, undefined);
++    oldCleanup.resolve();
++    await pending;
++    assert.match(errorMessage, /Template failure/);
++    assert.equal(document.querySelector("#app")?.textContent, "Visible template error");
++    data.reject(new Error("late data failure"));
++    await new Promise(resolve => setTimeout(resolve, 0));
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    data.resolve({});
++    oldCleanup.resolve();
++    await router.destroy();
++  }
++});
++
++test("an early data rejection is observed and preserves template-first failure priority", async t => {
++  t.mock.method(console, "error", () => {});
++  const html = deferred();
++  const data = deferred();
++  let dataStarted = false;
++  let message;
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow: () => html.promise },
++    data: { slow: async () => ({ load() { dataStarted = true; return data.promise; } }) }
++  }), {}, ({ message: errorMessage }) => { message = errorMessage; return "Boundary"; });
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.equal(dataStarted, true));
++    data.reject(new Error("Earlier data failure"));
++    await new Promise(resolve => setTimeout(resolve, 0));
++    assert.equal(message, undefined);
++    assert.equal(document.querySelector("h1")?.textContent, "Home");
++    html.reject(new Error("Original template failure"));
++    await pending;
++    assert.match(message, /Original template failure/);
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    data.resolve({});
++    await router.destroy();
++  }
++});
++
++test("early cached data respects invalidation and retries before committing stale results", async () => {
++  const html = deferred();
++  const data = deferred();
++  let calls = 0;
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow: () => html.promise },
++    data: { slow: async () => ({
++      cache: { maxAgeMs: 60_000 },
++      load() { return ++calls === 1 ? data.promise : { title: "Fresh" }; }
++    }) }
++  }));
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await waitFor(() => assert.equal(calls, 1));
++    router.invalidatePageData("slow");
++    data.resolve({ title: "Stale" });
++    html.resolve('<h1 data-vd-text="data.title"></h1>');
++    assert.equal(await pending, true);
++    assert.equal(calls, 2);
++    assert.equal(document.querySelector("h1")?.textContent, "Fresh");
++    await router.navigate("/fast");
++    await router.navigate("/slow");
++    assert.equal(calls, 2);
++    assert.equal(document.querySelector("h1")?.textContent, "Fresh");
++  } finally {
++    html.resolve("<h1>Slow</h1>");
++    data.resolve({});
++    await router.destroy();
++  }
++});
++
++test("redirected, rejected, and superseded pending guards never start public reads", async t => {
++  t.mock.method(console, "error", () => {});
++  let mode = "redirect";
++  let templates = 0;
++  let imports = 0;
++  let pendingGuardStarted = false;
++  const guard = deferred();
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: { slow: async () => { templates++; return "<h1>Slow</h1>"; } },
++    data: { slow: async () => { imports++; return { load: () => ({}) }; } }
++  }), {
++    beforeEach({ to }) {
++      if (to.page !== "slow") return true;
++      if (mode === "redirect") return "/fast";
++      if (mode === "reject") throw new Error("guard rejected");
++      pendingGuardStarted = true;
++      return guard.promise;
++    }
++  }, () => "Guard failure");
++  try {
++    await router.init();
++    await router.navigate("/slow");
++    assert.equal(document.querySelector("h1")?.textContent, "Fast");
++    mode = "reject";
++    await router.navigate("/slow");
++    assert.equal(document.querySelector("#app")?.textContent, "Guard failure");
++    mode = "pending";
++    const delayed = router.navigate("/slow");
++    await waitFor(() => assert.equal(pendingGuardStarted, true));
++    await router.navigate("/fast");
++    guard.resolve(true);
++    assert.equal(await delayed, false);
++    assert.equal(templates, 0);
++    assert.equal(imports, 0);
++    assert.equal(document.querySelector("h1")?.textContent, "Fast");
++  } finally {
++    guard.resolve(false);
++    await router.destroy();
++  }
++});
++
++test("preparing a public route never reads data during link intent", async () => {
++  let templates = 0;
++  let imports = 0;
++  const router = createPageRouter(adapter({
++    configs: { slow: publicConfig },
++    html: {
++      home: async () => '<h1>Home</h1><a href="/slow" data-vd-nav data-vd-prefetch>Slow</a>',
++      slow: async () => { templates++; return '<h1 data-vd-text="data.title"></h1>'; }
++    },
++    data: { slow: async () => {
++      imports++;
++      return { load: () => ({ title: "Read after acceptance" }) };
++    } }
++  }));
++  try {
++    await router.init();
++    document.querySelector("a").dispatchEvent(new Event("mouseover", { bubbles: true }));
++    await waitFor(() => assert.equal(templates, 1));
++    assert.equal(imports, 0);
++    await router.navigate("/slow");
++    assert.equal(imports, 1);
++    assert.equal(document.querySelector("h1")?.textContent, "Read after acceptance");
++  } finally {
++    await router.destroy();
++  }
++});
++
++test("the unmatched 404 path never starts an early public data read", async () => {
++  const html = deferred();
++  let templates = 0;
++  let imports = 0;
++  const router = createPageRouter(adapter({
++    configs: { "404": publicConfig },
++    html: { "404": () => { templates++; return html.promise; } },
++    data: { "404": async () => { imports++; return { load: () => ({ title: "Missing" }) }; } }
++  }));
++  try {
++    await router.init();
++    const pending = router.navigate("/missing");
++    await waitFor(() => assert.equal(templates, 1));
++    assert.equal(imports, 0);
++    html.resolve('<h1 data-vd-text="data.title"></h1>');
++    await pending;
++    assert.equal(imports, 1);
++    assert.equal(document.querySelector("h1")?.textContent, "Missing");
++  } finally {
++    html.resolve("<h1>Missing</h1>");
++    await router.destroy();
++  }
++});
++
++test("page config validation rejects unsupported preparation values", () => {
++  assert.throws(() => createPageRouter(adapter({
++    configs: { slow: { prepareData: true } }
++  })), /prepareData must be "parallel-public"/);
++});
++
++function adapter(overrides = {}) {
++  return { pages: {
++    ...overrides,
++    html: {
++      home: async () => "<h1>Home</h1>",
++      slow: async () => '<h1 data-vd-text="data.title"></h1>',
++      fast: async () => "<h1>Fast</h1>",
++      blocked: async () => "<h1>Blocked</h1>",
++      ...overrides.html
++    }
++  } };
++}
++
++function deferred() {
++  let resolve, reject;
++  const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
++  return { promise, resolve, reject };
++}

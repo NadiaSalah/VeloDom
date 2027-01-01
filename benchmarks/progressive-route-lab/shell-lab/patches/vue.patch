@@ -1,0 +1,112 @@
+--- a/index.html
++++ b/index.html
+@@ -6,7 +6,28 @@
+     <title>Atlas Market</title>
+   </head>
+   <body>
+-    <div id="app"></div>
++    <div id="atlas-shell">
++  <header>
++    <strong>Atlas Market</strong>
++    <nav aria-hidden="true"><span>Catalog</span><span>Cart (0)</span><span>Orders</span><span>Dashboard</span></nav>
++  </header>
++  <main>
++    <section>
++      <div class="hero"><h1>Atlas Market</h1><p>Explore our catalog of thoughtfully selected everyday products.</p></div>
++      <div class="controls" aria-hidden="true">
++        <div class="shell-control">Search<span></span></div>
++        <div class="shell-control">Category<span></span></div>
++        <div class="shell-control">Sort<span></span></div>
++      </div>
++      <p class="atlas-result" aria-hidden="true">Catalog products</p>
++      <p class="catalog-status" role="status">Preparing Atlas Market… If it does not open, reload the page.</p>
++    <noscript><p>This demo requires JavaScript to browse live products, use the cart and place an order. Enable JavaScript and reload to continue.</p></noscript>
++      <div class="grid catalog-loading" aria-hidden="true"></div>
++    </section>
++  </main>
++</div>
++<script src="%BASE_URL%shell-guard.js"></script>
++<div id="app" data-atlas-root hidden></div>
+     <script type="module" src="/src/main.js"></script>
+   </body>
+ </html>
+--- /dev/null
++++ b/public/shell-guard.js
+@@ -0,0 +1,11 @@
++(function () {
++  // Only report failure while the non-interactive shell is still present.
++  function atlasShellFailure() {
++    var status = document.querySelector('#atlas-shell [role="status"]');
++    if (status) status.textContent = 'Atlas Market could not start. Reload the page to try again.';
++  }
++  addEventListener('error', function(event) {
++    if (event.error || event.target instanceof HTMLScriptElement) atlasShellFailure();
++  }, true);
++  addEventListener('unhandledrejection', atlasShellFailure);
++})();
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -144,8 +144,8 @@
+     <p v-if="error" role="alert" class="notice">{{ error }}</p>
+     <section v-if="route === 'catalog'" data-testid="catalog">
+       <div class="hero">
+-        <h1>Explore the market</h1>
+-        <p>Discover {{ products.length }} products across our collection.</p>
++        <h1>Atlas Market</h1>
++        <p>Explore our catalog of thoughtfully selected everyday products.</p>
+       </div>
+       <div class="controls">
+         <label>Search <input v-model="search" type="search" placeholder="Find a product" data-testid="search"></label>
+@@ -154,9 +154,9 @@
+         <label>Sort <select v-model="sort" data-testid="sort"><option value="id">Default</option>
+           <option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
+       </div>
+-      <p data-testid="result-count" aria-live="polite">{{ matching.length }} of {{ products.length }} products</p>
+-      <p v-if="loading">Loading products…</p>
+-      <div v-else class="grid">
++      <p class="atlas-result" data-testid="result-count" aria-live="polite">{{ matching.length }} of {{ products.length }} products</p>
++      <p class="catalog-status" :class="{'is-ready': !loading}" role="status">Loading products…</p>
++      <div class="grid" :class="{'catalog-loading': loading}">
+         <article v-for="p in visible" :key="p.id" :data-id="p.id" data-testid="product-card" class="card">
+           <div class="art" aria-hidden="true">{{ p.category.slice(0, 2).toUpperCase() }}</div>
+           <a :href="'#product/' + p.id" data-testid="product-name">{{ p.name }}</a>
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,5 +1,6 @@
+ import { createApp } from 'vue';
+ import App from './App.vue';
+ import './style.css';
++import { activateShell, failShell } from './shell.js';
+ 
+-createApp(App).mount('#app');
++try { createApp(App).mount('#app'); activateShell(); } catch (error) { failShell(); console.error(error); }
+--- /dev/null
++++ b/src/shell.js
+@@ -0,0 +1,11 @@
++// Application-owned handover: no hydration and no wait for API data.
++export function activateShell() {
++  const root = document.querySelector('[data-atlas-root]');
++  if (!root || !root.querySelector('header')) throw new Error('Atlas Market did not mount');
++  document.getElementById('atlas-shell')?.remove();
++  root.removeAttribute('hidden');
++}
++export function failShell() {
++  const status = document.querySelector('#atlas-shell [role="status"]');
++  if (status) status.textContent = 'Atlas Market could not start. Reload the page to try again.';
++}
+--- a/src/style.css
++++ b/src/style.css
+@@ -1 +1,13 @@
+ :root{font-family:system-ui,sans-serif;color:#1e293b;background:#f5f7fb;--accent:#006a6a;--border:#dce5eb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#153447;color:white;position:sticky;top:0;z-index:2;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header strong{font-size:1.4rem}nav{display:flex;gap:8px;flex-wrap:wrap}nav a,nav button{color:white;background:transparent;text-decoration:none;border:1px solid #8daeb9;padding:8px 12px;border-radius:5px}main{max-width:1360px;margin:0 auto;padding:24px 4% 52px}h1{margin:0 0 5px;font-size:2rem}h2{margin:8px 0}p{line-height:1.6}section{margin-bottom:22px}.hero{background:#dcefed;padding:22px;border-radius:10px;margin-bottom:20px}.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:16px 0}.controls label{display:grid;gap:4px;font-size:14px;flex:1;min-width:120px}input,select,button{font:inherit;padding:9px 11px;border-radius:5px;border:1px solid var(--border);background:white;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button.primary,[data-testid=add],[data-testid=checkout]{background:var(--accent);color:white;border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);border-radius:9px;padding:13px;background:white}.art{height:100px;border-radius:6px;background:linear-gradient(135deg,#cde8e2,#a2bacb);display:grid;place-items:center;color:#204f58;font-size:28px;font-weight:bold}.card a,.card [data-testid=product-name]{font-weight:700;color:#006a6a;text-align:left;text-decoration:none;background:transparent;border:0;padding:0}.price{font-size:1.15rem;font-weight:700}.muted{color:#526676;font-size:.85rem}.paging{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:white;border:1px solid var(--border);border-radius:6px;margin:8px 0;padding:12px;flex-wrap:wrap}.row input{width:80px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{background:white;padding:20px;border:1px solid var(--border);border-radius:8px}.notice{background:#d8f0df;padding:12px;border-radius:6px}.detail{max-width:620px;background:white;padding:24px;border:1px solid var(--border);border-radius:9px}.detail .art{height:170px}footer{text-align:center;color:#526676;padding:24px}body:has(button:focus-visible) button:focus-visible{outline:3px solid #ffb400}@media(max-width:520px){header{position:static;padding:12px}nav{gap:5px}nav a,nav button{padding:6px 8px;font-size:13px}main{padding:15px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:9px;overflow-wrap:anywhere}.art{height:80px}.controls{gap:7px}.controls label{min-width:100%}h1{font-size:1.5rem}}
++
++/* Application-owned shell and catalog slot, identical across frameworks. */
++[data-atlas-root][hidden]{display:none!important}
++#atlas-shell nav span{color:white;border:1px solid #8daeb9;padding:8px 12px;border-radius:5px}
++.shell-control{display:grid;gap:4px;font-size:14px;flex:1;min-width:120px}
++.shell-control span{display:block;height:42px;border:1px solid var(--border);border-radius:5px;background:white}
++.atlas-result{font-size:inherit;margin:1em 0}
++#atlas-shell .atlas-result{visibility:hidden}
++.catalog-status{min-height:1.6em;margin:0 0 6px}
++.catalog-status.is-ready{visibility:hidden}
++.catalog-loading{min-height:65vh;border-radius:9px;background:repeating-linear-gradient(180deg,#e3eaef 0 88px,transparent 88px 102px)}
++@media(max-width:520px){#atlas-shell nav span{padding:6px 8px;font-size:13px}.shell-control{min-width:100%}}

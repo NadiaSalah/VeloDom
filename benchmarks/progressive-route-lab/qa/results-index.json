@@ -1,0 +1,510 @@
+{
+  "startedAt": "2027-01-01T23:20:14.990Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "samples": 3,
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "cpu": 4,
+      "latencyMs": 150,
+      "downBytesPerSecond": 200000,
+      "upBytesPerSecond": 93750
+    },
+    "chromium": "158.0.8127.0"
+  },
+  "manifestPath": "qa/manifest.json",
+  "mode": "functional",
+  "cohorts": {
+    "unchanged-atlas": {
+      "description": "Identical Atlas source; independently installed baseline/candidate package and explicitly enabled experiment setting only.",
+      "variants": {
+        "velodom-base": {
+          "record": "raw/unchanged-atlas--velodom-base.json",
+          "status": "complete",
+          "reason": null
+        },
+        "velodom-preload": {
+          "record": "raw/unchanged-atlas--velodom-preload.json",
+          "status": "complete",
+          "reason": null
+        },
+        "velodom-single": {
+          "record": "raw/unchanged-atlas--velodom-single.json",
+          "status": "complete",
+          "reason": null
+        },
+        "velodom-group": {
+          "record": "raw/unchanged-atlas--velodom-group.json",
+          "status": "skip",
+          "reason": "Atlas contains no multi-style route, grouping tested only in multipage fixture"
+        },
+        "velodom-data": {
+          "record": "raw/unchanged-atlas--velodom-data.json",
+          "status": "skip",
+          "reason": "Atlas has no page data loader; data-hook candidate paired fixture is separate"
+        },
+        "velodom-combined": {
+          "record": "raw/unchanged-atlas--velodom-combined.json",
+          "status": "skip",
+          "reason": "Only shell + preload combination was produced, in equal-shell cohort"
+        }
+      }
+    },
+    "equal-shell": {
+      "description": "All five frameworks use matching stable shell/layout and backend; do not combine with unchanged Atlas cohort.",
+      "variants": {
+        "velodom": {
+          "record": "raw/equal-shell--velodom.json",
+          "status": "complete",
+          "reason": null
+        },
+        "react": {
+          "record": "raw/equal-shell--react.json",
+          "status": "complete",
+          "reason": null
+        },
+        "vue": {
+          "record": "raw/equal-shell--vue.json",
+          "status": "complete",
+          "reason": null
+        },
+        "svelte": {
+          "record": "raw/equal-shell--svelte.json",
+          "status": "complete",
+          "reason": null
+        },
+        "angular": {
+          "record": "raw/equal-shell--angular.json",
+          "status": "complete",
+          "reason": null
+        },
+        "velodom-combined": {
+          "record": "raw/equal-shell--velodom-combined.json",
+          "status": "complete",
+          "reason": null
+        }
+      }
+    },
+    "data-hook-pair": {
+      "description": "Identical migrated Atlas public page-data loader, comparing serial/default baseline to explicit parallel-public option; app differs from unchanged cohort",
+      "variants": {
+        "data-serial": {
+          "record": "raw/data-hook-pair--data-serial.json",
+          "status": "complete",
+          "reason": null
+        },
+        "data-parallel": {
+          "record": "raw/data-hook-pair--data-parallel.json",
+          "status": "complete",
+          "reason": null
+        }
+      }
+    }
+  },
+  "order": [
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-base",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-preload",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-single",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-base",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-preload",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-single",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-preload",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-single",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-base",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-preload",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-single",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-base",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-single",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-base",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-preload",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-single",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-base",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "unchanged-atlas",
+      "variant": "velodom-preload",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "react",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "vue",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "svelte",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "angular",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom-combined",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "react",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "vue",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "svelte",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "angular",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom-combined",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "react",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "vue",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "svelte",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "angular",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom-combined",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "react",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "vue",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "svelte",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "angular",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom-combined",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "vue",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "svelte",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "angular",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom-combined",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "react",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "vue",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "svelte",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "angular",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom-combined",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "velodom",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "equal-shell",
+      "variant": "react",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-serial",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-parallel",
+      "scenario": "desktop",
+      "sample": 1
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-serial",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-parallel",
+      "scenario": "throttled-mobile",
+      "sample": 1
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-parallel",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-serial",
+      "scenario": "throttled-mobile",
+      "sample": 2
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-parallel",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-serial",
+      "scenario": "desktop",
+      "sample": 2
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-serial",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-parallel",
+      "scenario": "desktop",
+      "sample": 3
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-serial",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    },
+    {
+      "cohort": "data-hook-pair",
+      "variant": "data-parallel",
+      "scenario": "throttled-mobile",
+      "sample": 3
+    }
+  ],
+  "completedAt": "2027-01-01T23:31:30.392Z"
+}

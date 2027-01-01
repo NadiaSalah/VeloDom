@@ -1,0 +1,280 @@
+{
+  "startedAt": "2027-01-01T23:19:57.645Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "samples": 3,
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "cpu": 4,
+      "latencyMs": 150,
+      "downBytesPerSecond": 200000,
+      "upBytesPerSecond": 93750
+    },
+    "chromium": "158.0.8127.0"
+  },
+  "manifestPath": "qa/manifest.json",
+  "mode": "functional",
+  "cohorts": {
+    "unchanged-atlas": {
+      "description": "Identical Atlas source; independently installed baseline/candidate package and explicitly enabled experiment setting only.",
+      "variants": {
+        "velodom-base": {
+          "path": "lab/velodom-base/dist",
+          "artifact": {
+            "files": [
+              {
+                "path": "assets/bindings-DvvIVsx1.js",
+                "bytes": 4026,
+                "sha256": "13841a7ce36eebc17f4235c6af99e7e88d4bb238e22c0cf2f4062cafc6e6932d"
+              },
+              {
+                "path": "assets/conditionals-DkvDs3xL.js",
+                "bytes": 1983,
+                "sha256": "c8b8209f28310970cbc8b2d7cc84cbd8315eca8e905b3918bd8d518cfe4e9417"
+              },
+              {
+                "path": "assets/evaluator-A5HdS_do.js",
+                "bytes": 17399,
+                "sha256": "a32172958d99237c47d3c10507178e4c0ee0b4e1301fabe70008adc286a2084d"
+              },
+              {
+                "path": "assets/events-DuaPiQnP.js",
+                "bytes": 1733,
+                "sha256": "d22cc95f3e2afd7c47a592b5ec342add1a93807ba68b5e2e093ad609a0f7c176"
+              },
+              {
+                "path": "assets/home-DbC5cAMp.js",
+                "bytes": 6370,
+                "sha256": "1a1bf3ad607394ca9b67bc7d514955255849fcc5a89619803956f755a3f55b40"
+              },
+              {
+                "path": "assets/index-DgHuaYJ8.js",
+                "bytes": 62135,
+                "sha256": "700a9380eaa398a27e8f4cf6513cf14fc4ddf27e5eeab7b2a160d28fdf6b2727"
+              },
+              {
+                "path": "assets/index-y4KV3zcp.css",
+                "bytes": 2927,
+                "sha256": "416e5d14cd898024f9c82ed53553fd7ff9c61bd001b2cb02fb578c26204b0d60"
+              },
+              {
+                "path": "assets/list-BOouC1Rk.js",
+                "bytes": 3400,
+                "sha256": "653e51a2b5cca7c24b361c6154fb5d568d81ebb2efed7c3ab8a96ce09f219d9a"
+              },
+              {
+                "path": "assets/loops-DiADKQlI.js",
+                "bytes": 5275,
+                "sha256": "449e462967717c4cfd1ec585f01625c2b0494b42a81c4f53eacc05de689d3656"
+              },
+              {
+                "path": "assets/model-BhpY9dBo.js",
+                "bytes": 792,
+                "sha256": "3198edc41c659880dfcfa5a6d4730d56dfeff79a66ba49e2ff21190e2892c4e7"
+              },
+              {
+                "path": "assets/object-CvROpWFj.js",
+                "bytes": 168,
+                "sha256": "99284619bcee01d54824cc1731440e777b8fd83e41538342ce837559b7b79739"
+              },
+              {
+                "path": "assets/path-D9tjGPG7.js",
+                "bytes": 13998,
+                "sha256": "6c023728b4a5b39990680f0c24a304a872a6e80528093363b0b8fb443ffa4c5c"
+              },
+              {
+                "path": "assets/request-router-c6aCmndV.js",
+                "bytes": 29214,
+                "sha256": "32fb50f3153daf0cf03a57e13ebae7c726390454e212e31b5a4ff112a1b444c8"
+              },
+              {
+                "path": "assets/requests-xjM1lETA.js",
+                "bytes": 297,
+                "sha256": "5c6a34e3c61ded8cb41c3c6c39e135d0102d03239e9653b8a0713b36c387e54a"
+              },
+              {
+                "path": "assets/runtime-DHK3WtXR.js",
+                "bytes": 2673,
+                "sha256": "35e9661b168580da8aa30918253e541d449cc716bb9c85a1a603bb1ba4a1b969"
+              },
+              {
+                "path": "assets/script-BZCNoKKS.js",
+                "bytes": 3434,
+                "sha256": "4d3ddddb4c48116096ab9d28545116f6a29a9f3eb24a0c1859a50aec3bbfe045"
+              },
+              {
+                "path": "assets/text-CMIC5Cao.js",
+                "bytes": 375,
+                "sha256": "d7138f7f82630597827120f55d6994107d8cfb94f19cadb4bab6b6197225e253"
+              },
+              {
+                "path": "assets/visibility-Cx5NYPOU.js",
+                "bytes": 405,
+                "sha256": "9fc752035106267b6c35d1deced4e2cff8109e989c7c169b9b92212ae3780c86"
+              },
+              {
+                "path": "index.html",
+                "bytes": 738,
+                "sha256": "c2fdd5bf8cc1e709fa9df422dd34fe2a5c4c9a1d5204a68ec9bdfe6db4651c1d"
+              },
+              {
+                "path": "velodom-build-meta.json",
+                "bytes": 13542,
+                "sha256": "58efe82952ab594ff044d3fdbab9579b5f30974f0ffcc526994d81d7dc6bb0a9"
+              }
+            ],
+            "jsBytes": 153677,
+            "jsGzipBytes": 54588,
+            "jsBrotliBytes": 48089,
+            "cssBytes": 2927,
+            "allBytes": 170884,
+            "sha256Manifest": "64924fcf33f0ba0f169752fd1ebcbb3f9dde16a04c1549b39718b7c59116b933",
+            "dependencies": {
+              "velodom": "file:../../artifacts/base/velodom-1.0.1.tgz"
+            },
+            "resolvedVersions": {
+              "velodom": "1.0.1",
+              "vite": "8.4.6"
+            },
+            "lockfileSHA256": "003b869871f656870d58444bbde33cec5655c7f4eb8b78d35b97520a5a5dea59"
+          },
+          "functional": {
+            "desktop": {
+              "cases": [
+                {
+                  "name": "catalog loaded 24 rows, all count, layout",
+                  "status": "pass",
+                  "evidence": {
+                    "width": 1440,
+                    "scroll": 1440
+                  }
+                },
+                {
+                  "name": "search, category and sort",
+                  "status": "pass",
+                  "evidence": {
+                    "search": "Amber",
+                    "category": "Home",
+                    "matches": 20
+                  }
+                },
+                {
+                  "name": "reset filters and paginate next/previous",
+                  "status": "pass",
+                  "evidence": "page 2 then 1"
+                },
+                {
+                  "name": "detail via keyed card, add and return",
+                  "status": "fail",
+                  "evidence": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Amber Lamp 0001/. Input:\n\n'← Back to catalog'\n\n    at file://<experiment-root>/qa/functional.mjs:25:320\n    at async checkCase (file://<experiment-root>/qa/functional.mjs:16:57)\n    at async functional (file://<experiment-root>/qa/functional.mjs:25:15)\n    at async file://<experiment-root>/qa/compare.mjs:94:26"
+                },
+                {
+                  "name": "cart quantity, subtotal, reload and remove",
+                  "status": "skip",
+                  "evidence": "detail/add prerequisite failed"
+                },
+                {
+                  "name": "checkout server total, receipt, orders view",
+                  "status": "skip",
+                  "evidence": "detail/add prerequisite failed"
+                },
+                {
+                  "name": "dashboard and navigation",
+                  "status": "pass",
+                  "evidence": "dashboard count 1200"
+                },
+                {
+                  "name": "no browser runtime errors",
+                  "status": "pass",
+                  "evidence": "ok"
+                }
+              ],
+              "errors": []
+            },
+            "mobile": {
+              "cases": [
+                {
+                  "name": "catalog loaded 24 rows, all count, layout",
+                  "status": "pass",
+                  "evidence": {
+                    "width": 390,
+                    "scroll": 390
+                  }
+                },
+                {
+                  "name": "search, category and sort",
+                  "status": "pass",
+                  "evidence": {
+                    "search": "Amber",
+                    "category": "Home",
+                    "matches": 20
+                  }
+                },
+                {
+                  "name": "reset filters and paginate next/previous",
+                  "status": "pass",
+                  "evidence": "page 2 then 1"
+                },
+                {
+                  "name": "detail via keyed card, add and return",
+                  "status": "pass",
+                  "evidence": "items 1 and 2"
+                },
+                {
+                  "name": "cart quantity, subtotal, reload and remove",
+                  "status": "pass",
+                  "evidence": {
+                    "subtotal": 22.09,
+                    "remaining": 3
+                  }
+                },
+                {
+                  "name": "checkout server total, receipt, orders view",
+                  "status": "pass",
+                  "evidence": {
+                    "id": "284c36e5-8823-47a2-b235-4463526f1720",
+                    "total": 1554,
+                    "items": [
+                      {
+                        "id": 1,
+                        "quantity": 3
+                      }
+                    ],
+                    "createdAt": "2027-01-01T23:20:06.309Z"
+                  }
+                },
+                {
+                  "name": "dashboard and navigation",
+                  "status": "pass",
+                  "evidence": "dashboard count 1200"
+                },
+                {
+                  "name": "no browser runtime errors",
+                  "status": "pass",
+                  "evidence": "ok"
+                }
+              ],
+              "errors": []
+            }
+          },
+          "functionalTotals": {
+            "pass": 13,
+            "fail": 1,
+            "skip": 2
+          },
+          "status": "blocked",
+          "reason": "functional suite did not pass all 16 exact cases"
+        }
+      }
+    }
+  },
+  "order": [],
+  "completedAt": "2027-01-01T23:20:06.880Z"
+}

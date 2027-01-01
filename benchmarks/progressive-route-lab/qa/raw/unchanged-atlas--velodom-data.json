@@ -1,0 +1,5 @@
+{
+  "path": "lab/velodom-data/dist",
+  "status": "skip",
+  "reason": "Atlas has no page data loader; data-hook candidate paired fixture is separate"
+}

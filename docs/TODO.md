@@ -42,6 +42,17 @@ separately open.
 
 ## AI-assisted application evaluations and maintenance
 
+The separate [progressive route experiment](PROGRESSIVE_ROUTE_EXPERIMENT.md) records
+which proposals passed, failed, or remain opt-in. No default route-loading
+change, blanket grouping, or npm publication follows from this lab.
+
+- [ ] Repair redundant page/catalog reinitialization on native same-page hash
+  and back/forward navigation, with query/true-route, guard, stale-read and
+  scroll/focus regressions. The matched-shell lab observed four additional
+  catalog GETs (869,484 body bytes) across two warm detail/catalog cycles.
+- [ ] Review the explicit public-document preload option independently; retain
+  lazy boundaries and do not promote the over-budget parallel data prototype.
+
 See [benchmark evidence](BENCHMARKS.md) for the three-application lab, the
 five-framework Atlas Market comparison, measured limitations and open follow-up.
 These runs are not human pilot results or a release authorization.

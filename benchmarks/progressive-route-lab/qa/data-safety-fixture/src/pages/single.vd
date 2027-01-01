@@ -1,0 +1,4 @@
+<template><main><h1>{{ label }}</h1><a href="/" vd-nav>Home</a><a href="/js" vd-nav>JavaScript</a></main></template>
+<script>import {log} from '../shared/log.js';log('single-script');export const state={label:'Single file ready'};</script>
+<style>main {color: rgb(12, 34, 56);}</style>
+<config>export default {path:'/single'};</config>

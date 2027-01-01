@@ -1,0 +1,82 @@
+{
+  "standard": {
+    "states": [
+      {
+        "texts": [
+          "[data-vd-scope=\"SCOPE\"] main {color:#c80000;background-image:url(/shop/assets/mark-CFnbXAEh.svg);border-top:2px solid #0b1621}[data-vd-scope=\"SCOPE\"] h1 {font-size:22px}\n[data-vd-scope=\"SCOPE\"] main {color:#0c2238}"
+        ],
+        "color": "rgb(12, 34, 56)",
+        "border": "2px solid rgb(11, 22, 33)",
+        "background": "url(\"/shop/assets/mark-CFnbXAEh.svg\")",
+        "fontSize": "22px",
+        "count": 1
+      },
+      {
+        "texts": [
+          "[data-vd-scope=\"SCOPE\"] main {color:#c80000;background-image:url(/shop/assets/mark-CFnbXAEh.svg);border-top:2px solid #0b1621}[data-vd-scope=\"SCOPE\"] h1 {font-size:22px}\n[data-vd-scope=\"SCOPE\"] main {color:#0c2238}"
+        ],
+        "color": "rgb(12, 34, 56)",
+        "border": "2px solid rgb(11, 22, 33)",
+        "background": "url(\"/shop/assets/mark-CFnbXAEh.svg\")",
+        "fontSize": "22px",
+        "count": 1
+      },
+      {
+        "texts": [
+          "[data-vd-scope=\"SCOPE\"] main {color: rgb(12, 34, 56);}"
+        ],
+        "color": "rgb(12, 34, 56)",
+        "border": "0px none rgb(12, 34, 56)",
+        "background": "none",
+        "fontSize": "32px",
+        "count": 1
+      }
+    ],
+    "requests": [
+      {
+        "path": "/shop/assets/mark-CFnbXAEh.svg",
+        "status": 200
+      }
+    ]
+  },
+  "style-group": {
+    "states": [
+      {
+        "texts": [
+          "[data-vd-scope=\"SCOPE\"] main {color:#c80000;background-image:url(/shop/assets/mark-CFnbXAEh.svg);border-top:2px solid #0b1621}[data-vd-scope=\"SCOPE\"] h1 {font-size:22px}\n[data-vd-scope=\"SCOPE\"] main {color:#0c2238}"
+        ],
+        "color": "rgb(12, 34, 56)",
+        "border": "2px solid rgb(11, 22, 33)",
+        "background": "url(\"/shop/assets/mark-CFnbXAEh.svg\")",
+        "fontSize": "22px",
+        "count": 1
+      },
+      {
+        "texts": [
+          "[data-vd-scope=\"SCOPE\"] main {color:#c80000;background-image:url(/shop/assets/mark-CFnbXAEh.svg);border-top:2px solid #0b1621}[data-vd-scope=\"SCOPE\"] h1 {font-size:22px}\n[data-vd-scope=\"SCOPE\"] main {color:#0c2238}"
+        ],
+        "color": "rgb(12, 34, 56)",
+        "border": "2px solid rgb(11, 22, 33)",
+        "background": "url(\"/shop/assets/mark-CFnbXAEh.svg\")",
+        "fontSize": "22px",
+        "count": 1
+      },
+      {
+        "texts": [
+          "[data-vd-scope=\"SCOPE\"] main {color: rgb(12, 34, 56);}"
+        ],
+        "color": "rgb(12, 34, 56)",
+        "border": "0px none rgb(12, 34, 56)",
+        "background": "none",
+        "fontSize": "32px",
+        "count": 1
+      }
+    ],
+    "requests": [
+      {
+        "path": "/shop/assets/mark-CFnbXAEh.svg",
+        "status": 200
+      }
+    ]
+  }
+}
