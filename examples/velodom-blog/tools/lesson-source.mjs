@@ -59,10 +59,10 @@ export async function renderLessonPage(page, lessons) {
     throw new Error(`Missing lesson shell markers: ${page}`);
   }
   const sidebar = items.map(item =>
-    `<a class="docs-sidebar-link" href="/${page}#${item.id}" vd-nav>${escapeHtml(item.label)}</a>`
+    `<a class="docs-sidebar-link" href="/${page}#${item.id}" vd-nav>${escapeText(item.label)}</a>`
   ).join("\n    ");
   const sections = items.map(item =>
-    `<section id="${item.id}" class="doc-section">\n<p class="eyebrow">${escapeHtml(item.eyebrow)}</p>\n${renderBody(item.body)}\n</section>`
+    `<section id="${item.id}" class="doc-section">\n<p class="eyebrow">${escapeText(item.eyebrow)}</p>\n${renderBody(item.body)}\n</section>`
   ).join("\n");
   return shell.replace("<!-- vd-sidebar -->", () => sidebar)
     .replace("<!-- vd-lessons -->", () => sections);
@@ -93,8 +93,8 @@ export function renderBody(body) {
     if (fence) {
       const end = lines.findIndex((value, index) => index > i && value.trim() === fence[1]);
       if (end < 0) throw new Error("Unclosed code fence");
-      const recipe = meta.recipe ? ` data-recipe="${escapeHtml(meta.recipe)}"` : "";
-      output.push(`<div class="code-window"><header><span>${escapeHtml(meta.title || "Example")}</span><span>${escapeHtml(meta.label || fence[2] || "Code")}</span></header><pre class="code-example"${recipe} vd-pre><code>${escapeHtml(lines.slice(i + 1, end).join("\n"))}</code></pre></div>`);
+      const recipe = meta.recipe ? ` data-recipe="${escapeAttribute(meta.recipe)}"` : "";
+      output.push(`<div class="code-window"><header><span>${escapeText(meta.title || "Example")}</span><span>${escapeText(meta.label || fence[2] || "Code")}</span></header><pre class="code-example"${recipe} vd-pre><code>${escapeText(lines.slice(i + 1, end).join("\n"))}</code></pre></div>`);
       meta = {};
       i = end;
       continue;
@@ -115,26 +115,31 @@ export function renderBody(body) {
   return output.join("\n");
 }
 
-/** Escapes text before inserting it into HTML or attributes. */
-function escapeHtml(value) {
+/** Text nodes do not need quote entities; preserve copyable code without extra bytes. */
+function escapeText(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    .replaceAll(">", "&gt;");
+}
+
+/** Attribute values still require quote escaping. */
+function escapeAttribute(value) {
+  return escapeText(value).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
 /** Supports inline code and app-relative or HTTPS links without interpreting HTML. */
 function inline(value) {
   return value.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map(part => {
     if (part.startsWith("`") && part.endsWith("`")) {
-      return `<code vd-pre>${escapeHtml(part.slice(1, -1))}</code>`;
+      return `<code vd-pre>${escapeText(part.slice(1, -1))}</code>`;
     }
     if (part.startsWith("**") && part.endsWith("**")) {
-      return `<strong>${escapeHtml(part.slice(2, -2))}</strong>`;
+      return `<strong>${escapeText(part.slice(2, -2))}</strong>`;
     }
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link && /^(?:\/(?!\/)|https:\/\/)/.test(link[2])) {
       const nav = link[2].startsWith("/") ? " vd-nav" : ' rel="noopener noreferrer"';
-      return `<a href="${escapeHtml(link[2])}"${nav}>${escapeHtml(link[1])}</a>`;
+      return `<a href="${escapeAttribute(link[2])}"${nav}>${escapeText(link[1])}</a>`;
     }
-    return escapeHtml(part);
+    return escapeText(part);
   }).join("");
 }

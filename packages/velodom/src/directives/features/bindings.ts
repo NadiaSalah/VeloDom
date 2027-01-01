@@ -292,11 +292,16 @@ function applyAttrBinding(runtime: DirectiveFeatureRuntime) {
         }
       });
 
-      Object.entries(attributes).forEach(([key, attrValue]) => {
+      // Framework directives are authored by the developer, not created or
+      // removed by data-driven attribute maps.
+      const entries = Object.entries(attributes).filter(([key]) => (
+        !/^(?:data-)?vd-/i.test(key)
+      ));
+      entries.forEach(([key, attrValue]) => {
         setAttributeValue(el, key, attrValue);
       });
 
-      appliedKeys = Object.keys(attributes);
+      appliedKeys = entries.map(([key]) => key);
     };
 
     update();
@@ -368,12 +373,61 @@ function toCssProperty(key: string) {
     : key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
 }
 
-/** Sets the attribute if changed. */
+/** Applies the same protection to dedicated and generic attribute bindings. */
+function isSafeBoundAttribute(el: Element, name: string, value: string): boolean {
+  const attribute = name.toLowerCase();
+  if (attribute.startsWith("on") || attribute === "srcdoc") return false;
+
+  // Only check URL-valued attributes. Ordinary text/ARIA/data attributes
+  // must keep their original values, including any colons or whitespace.
+  if (!/^(?:href|xlink:href|src|action|formaction|poster|data|background|cite|longdesc|manifest|codebase)$/.test(attribute)) {
+    return true;
+  }
+
+  const tag = el.localName?.toLowerCase();
+  if (
+    tag === "script" || tag === "object" || tag === "embed"
+    || tag === "base"
+  ) return false;
+
+  // Match browser URL parsing, including leading controls/whitespace and
+  // embedded ASCII tabs or newlines in schemes. Never rewrite the value.
+  let url: URL;
+  try {
+    url = new URL(value, "https://velodom.invalid/");
+  } catch {
+    return false;
+  }
+  if (url.protocol === "http:" || url.protocol === "https:") return true;
+
+  const link = attribute === "href" && (tag === "a" || tag === "area");
+  if (link && /^(?:mailto|tel|sms):$/.test(url.protocol)) return true;
+
+  const image = (
+    (tag === "img" && attribute === "src")
+    || (tag === "image" && /^(?:href|xlink:href)$/.test(attribute))
+    || (tag === "video" && attribute === "poster")
+  );
+  // Vite can inline image assets, including SVG, as data URLs. Keep these
+  // only in image-rendering contexts, never navigable or executable ones.
+  if (url.protocol === "data:") return image && /^image\//i.test(url.pathname);
+  if (url.protocol === "blob:") return image
+    || (attribute === "src" && /^(?:audio|video|source)$/.test(tag || ""))
+    || (link && el.hasAttribute("download"));
+
+  return false;
+}
+
+/** Sets the attribute if changed; unsafe updates remove stale values. */
 function setAttributeIfChanged(
   el: Element,
   name: string,
   value: string
 ) {
+  if (!isSafeBoundAttribute(el, name, value)) {
+    removeAttributeIfPresent(el, name);
+    return;
+  }
   if (el.getAttribute(name) !== value) {
     el.setAttribute(name, value);
   }

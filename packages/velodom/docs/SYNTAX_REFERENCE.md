@@ -222,6 +222,17 @@ For class, style, and arbitrary attribute maps:
 empty presence attribute. For `aria-*`, booleans serialize as `"true"`/`"false"`;
 only `null`/`undefined` remove the attribute. This preserves accessible state.
 
+Dedicated and generic URL bindings share a runtime policy: relative and HTTP(S)
+URLs are allowed; anchor/area links also allow mailto, tel and sms. Data image
+URLs are allowed in image-rendering contexts only; blob URLs are limited to
+image/media sources or download links. Unsafe URL values remove stale
+attributes. Dynamic URLs on script, object, embed and base elements are
+blocked. `vd-attr` ignores framework directive names and rejects inline event
+handler attributes and `srcdoc`. Use developer-authored `vd-on:*` handlers.
+This policy is defense in depth, not general HTML or CSS sanitization. Use
+developer-defined attribute names and validate untrusted URL destinations.
+See the [directives lesson](lessons/features/directives.md) for the trust boundary.
+
 Styles accept strings or objects. Switching formats removes prior bound
 declarations. CSS variables preserve their spelling:
 `vd-style="{ '--BrandColor': accent, fontSize: size }"`.

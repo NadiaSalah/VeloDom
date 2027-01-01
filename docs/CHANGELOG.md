@@ -8,6 +8,13 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Hardened dedicated and generic reactive URL/attribute bindings: reject
+  executable URL schemes, unsafe active-element targets, inline event
+  attributes and `srcdoc`, and preserve normal links, image assets and ARIA
+  semantics. Documented the developer-authored expression trust boundary.
+- Reduced generated learning-page size by escaping quotes only in HTML
+  attributes, not text nodes, preserving the existing JavaScript budget.
+
 - Normalize npm binary paths so publishing preserves the CLI entries instead of
   silently removing them from package metadata.
 
