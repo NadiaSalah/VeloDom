@@ -5,11 +5,11 @@
 
 - [Architecture](docs/lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Directives](docs/lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
-- [Routing](docs/lessons/features/routing.md) — Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
+- [Routing](docs/lessons/features/routing.md) — Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
 - [API and middleware](docs/lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.
 - [Requests and forms](docs/lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 - [Authentication](docs/lessons/features/auth.md) — Register providers at bootstrap, then declare route policy. The built-in server-session provider validates its HTTP(S) URL, uses no-store and rejects HTTP redirects. The localStorage provider is for demos only.
-- [Cache and resilience](docs/lessons/features/cache.md) — Page data may use a small memory cache for public, repeat-visited routes. Request caching and retries are explicit helpers. Mutations bypass the request cache; the application must keep private session and no-store endpoints outside it.
+- [Cache and resilience](docs/lessons/features/cache.md) — Public page data may use memory cache. Request cache/retry are explicit; mutations bypass it. Keep sessions/private/no-store reads uncached.
 - [Optional PWA](docs/lessons/features/pwa.md) — The normal VeloDom runtime never installs a service worker. Projects that need installability can add a static manifest, application-owned offline page, and bounded cache policy through the separate velodom/pwa entry point.
 <!-- lessons:generated:end -->
 
@@ -307,8 +307,8 @@ conservatively; do not rely on positional instance reuse.
 ```
 
 Use app-relative paths. Dynamic folders use `[id]`. Route context exposes
-`ctx.params`, `ctx.query`, `ctx.meta`, and `ctx.route`. Same-route hash changes
-scroll without remounting. Guards return `true`/`undefined`, `false`, or an
+`ctx.params`, `ctx.query`, `ctx.meta`, and `ctx.route`. Native and programmatic same-path/query fragment changes (including clearing)
+retain a committed matched page and its data; guards still run for true path/query changes. Guards return `true`/`undefined`, `false`, or an
 absolute app path redirect.
 
 ## Requests and Auth

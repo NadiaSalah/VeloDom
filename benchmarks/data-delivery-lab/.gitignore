@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-*/
+screenshots/
+*.sqlite*
+*.db
+*.tgz
+*.log
+lab/
+artifacts/

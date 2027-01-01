@@ -1,0 +1,55 @@
+<header>
+  <strong>Atlas Market</strong>
+  <nav aria-label="Main navigation">
+    <a href="#catalog" data-testid="nav-catalog">Catalog</a>
+    <a href="#cart" data-testid="nav-cart">Cart (<span data-testid="cart-count">{{ cartCount }}</span>)</a>
+    <a href="#orders" data-testid="nav-orders">Orders</a>
+    <a href="#dashboard" data-testid="nav-dashboard">Dashboard</a>
+  </nav>
+</header>
+<main>
+  <p vd-if="error !== ''" role="alert">{{ error }}</p>
+  <p vd-if="loading" role="status">Loading products…</p>
+  <section vd-if="active === 'catalog'" data-testid="catalog">
+    <div class="hero"><h1>Atlas Market</h1><p>Explore our catalog of thoughtfully selected everyday products.</p></div>
+    <div class="controls">
+      <label>Search<input type="search" aria-label="Search" placeholder="Search products…" data-testid="search" vd-bind:value="search" vd-on:input="setSearch($event.target.value)"></label>
+      <label>Category<select aria-label="Category" data-testid="category" vd-bind:value="category" vd-on:change="setCategory($event.target.value)"><option value="all">All</option><option vd-for="c in categories" vd-key="c" vd-bind:value="c">{{ c }}</option></select></label>
+      <label>Sort<select aria-label="Sort" data-testid="sort" vd-bind:value="sort" vd-on:change="setSort($event.target.value)"><option value="id">Default</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
+    </div>
+    <p class="muted"><span data-testid="result-count">{{ resultCount }}</span> of {{ total }} products</p>
+    <div class="grid">
+      <article class="card" data-testid="product-card" vd-for="p in visible" vd-key="p.id" vd-attr="{'data-id':p.id}">
+        <div class="art" aria-hidden="true">{{ initials(p.name) }}</div><a data-testid="product-name" vd-bind:href="'#product/'+p.id">{{ p.name }}</a>
+        <span class="muted">{{ p.category }} · ★ {{ p.rating }} · {{ p.stock }} in stock</span><span class="price">{{ money(p.price) }}</span>
+        <button data-testid="add" vd-bind:disabled="p.stock === 0 || busy" vd-on:click="add(p.id)">Add</button>
+      </article>
+    </div>
+    <p vd-if="!loading && resultCount === 0">No products match your search.</p>
+    <div class="paging"><button data-testid="prev-page" vd-bind:disabled="page === 1" vd-on:click="changePage(-1)">Previous</button><span data-testid="page-number">{{ page }}</span><span>of {{ pageCount }}</span><button data-testid="next-page" vd-bind:disabled="page === pageCount" vd-on:click="changePage(1)">Next</button></div>
+  </section>
+  <section vd-if="active === 'detail'" data-testid="detail">
+    <a href="#catalog">← Back to catalog</a>
+    <article vd-if="selected !== null" class="detail">
+      <div class="art" aria-hidden="true">{{ initials(selected?.name || '') }}</div><h1>{{ selected?.name }}</h1><p class="muted">{{ selected?.category }} · ★ {{ selected?.rating }} · {{ selected?.stock }} in stock</p>
+      <p>{{ selected?.description }}</p><p class="price">{{ money(selected?.price || 0) }}</p><button data-testid="add" vd-bind:disabled="!selected || selected?.stock === 0 || busy" vd-on:click="add(selected?.id)">Add</button>
+    </article>
+    <p vd-if="!loading && selected === null">Product not found.</p>
+  </section>
+  <section vd-if="active === 'cart'" data-testid="cart">
+    <h1>Cart</h1><p vd-if="cartRows.length === 0">Your cart is empty.</p>
+    <article class="row" data-testid="cart-row" vd-for="p in cartRows" vd-key="p.id" vd-attr="{'data-id':p.id}">
+      <div><strong>{{ p.name }}</strong><p class="muted">{{ money(p.price) }} each</p></div>
+      <label>Quantity <input type="number" min="1" aria-label="Quantity" data-testid="quantity" vd-attr="{max:p.stock}" vd-bind:value="p.quantity" vd-bind:disabled="busy" vd-on:change="quantity(p.id,$event.target.value)"></label><span>{{ money(p.price*p.quantity) }}</span><button data-testid="remove" vd-bind:disabled="busy" vd-on:click="remove(p.id)">Remove</button>
+    </article>
+    <p>Subtotal: <strong data-testid="subtotal">{{ money(subtotal) }}</strong></p><button data-testid="checkout" vd-bind:disabled="cartRows.length === 0 || busy || loading" vd-on:click="checkout()">{{ busy ? 'Checking out…' : 'Checkout' }}</button>
+    <p class="notice" data-testid="receipt" vd-if="receipt !== null" role="status">Order confirmed: {{ receipt }}</p>
+  </section>
+  <section vd-if="active === 'orders'" data-testid="orders">
+    <h1>Orders</h1><p vd-if="orders.length === 0">No orders yet.</p><article class="row" data-testid="order-row" vd-for="o in orders" vd-key="o.id"><strong>{{ o.id }}</strong><span>{{ money(o.total) }}</span><span>{{ o.createdAt }}</span></article>
+  </section>
+  <section vd-if="active === 'dashboard'" data-testid="dashboard">
+    <h1>Dashboard</h1><div class="metrics"><article class="metric"><h2>{{ total }}</h2><p>Product count</p></article><article class="metric"><h2>{{ units }}</h2><p>Units in stock</p></article><article class="metric"><h2>{{ money(average) }}</h2><p>Average price</p></article></div>
+  </section>
+</main>
+<footer>Atlas Market · Demo storefront</footer>

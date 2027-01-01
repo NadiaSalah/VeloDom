@@ -1,0 +1,9 @@
+lean PASS nonzero scroll and direct anchors focus actual targets
+lean FAIL native history restores saved nonzero positions AssertionError [ERR_ASSERTION]: {"expected":1090,"actual":970}
+lean PASS same-document scope and data/guard counts survive hash and clearing
+lean PASS one hashchange per native fragment transition
+lean PASS native fragment cancels pending route read and keeps mounted scope
+lean PASS rejected true query change preserves current route and suppresses data
+lean PASS accepted real query change runs guard/data and remounts
+lean PASS superseded real route aborts pending load and commits newer route
+lean PASS no runtime errors

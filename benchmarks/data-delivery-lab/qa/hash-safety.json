@@ -1,0 +1,212 @@
+{
+  "startedAt": "2027-01-01T23:41:34.648Z",
+  "variants": {
+    "hash-baseline": {
+      "cases": [
+        {
+          "name": "fresh catalog request and true native anchors",
+          "status": "pass",
+          "evidence": {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          }
+        },
+        {
+          "name": "native anchor + back/forward navigation retains cart and correct view",
+          "status": "pass",
+          "evidence": {
+            "cartCount": 1,
+            "url": "http://127.0.0.1:42075/"
+          }
+        },
+        {
+          "name": "same-page scope preserved, no redundant catalog GETs",
+          "status": "fail",
+          "error": "AssertionError [ERR_ASSERTION]: persistent DOM header was remounted\n\nfalse !== true\n\n    at file://<data-lab-root>/qa/hash-safety.mjs:31:87\n    at check (file://<data-lab-root>/qa/hash-safety.mjs:13:87)\n    at file://<data-lab-root>/qa/hash-safety.mjs:31:8"
+        },
+        {
+          "name": "fresh query document reload still fetches catalog once",
+          "status": "pass",
+          "evidence": {
+            "newRequests": [
+              {
+                "path": "/api/products",
+                "status": 200,
+                "bytes": 217371
+              }
+            ]
+          }
+        },
+        {
+          "name": "no browser runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "nativeHistory": {
+        "url": "http://127.0.0.1:42075/",
+        "requests": [
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          },
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          },
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          },
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          },
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          },
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          },
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          }
+        ],
+        "sameHeader": false
+      },
+      "requests": [
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        }
+      ],
+      "errors": [],
+      "status": "fail"
+    },
+    "hash-candidate": {
+      "cases": [
+        {
+          "name": "fresh catalog request and true native anchors",
+          "status": "pass",
+          "evidence": {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          }
+        },
+        {
+          "name": "native anchor + back/forward navigation retains cart and correct view",
+          "status": "pass",
+          "evidence": {
+            "cartCount": 1,
+            "url": "http://127.0.0.1:41207/"
+          }
+        },
+        {
+          "name": "same-page scope preserved, no redundant catalog GETs",
+          "status": "pass",
+          "evidence": {
+            "sameHeader": true,
+            "requests": [
+              {
+                "path": "/api/products",
+                "status": 200,
+                "bytes": 217371
+              }
+            ]
+          }
+        },
+        {
+          "name": "fresh query document reload still fetches catalog once",
+          "status": "pass",
+          "evidence": {
+            "newRequests": [
+              {
+                "path": "/api/products",
+                "status": 200,
+                "bytes": 217371
+              }
+            ]
+          }
+        },
+        {
+          "name": "no browser runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "nativeHistory": {
+        "url": "http://127.0.0.1:41207/",
+        "requests": [
+          {
+            "path": "/api/products",
+            "status": 200,
+            "bytes": 217371
+          }
+        ],
+        "sameHeader": true
+      },
+      "requests": [
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    }
+  }
+}

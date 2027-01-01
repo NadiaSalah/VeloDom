@@ -1,0 +1,265 @@
+{
+  "baseline": {
+    "api": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      },
+      {
+        "method": "POST",
+        "path": "/api/orders",
+        "status": 201,
+        "bytes": 139
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217370
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders",
+        "status": 200,
+        "bytes": 142
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217370
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217370
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217370
+      }
+    ],
+    "errors": [],
+    "initial": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "bytes": 217371
+      }
+    ],
+    "status": "pass"
+  },
+  "paged": {
+    "api": [
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2256
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/meta",
+        "status": 200,
+        "bytes": 81
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=2&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2275
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2256
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=Home&sort=id&search=",
+        "status": 200,
+        "bytes": 2224
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=Home&sort=price-desc&search=",
+        "status": 200,
+        "bytes": 2263
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=Home&sort=price-desc&search=Amber+Lamp+0001",
+        "status": 200,
+        "bytes": 132
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "status": 200,
+        "bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "status": 200,
+        "bytes": 181
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/by-ids?ids=1",
+        "status": 200,
+        "bytes": 102
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/by-ids?ids=1",
+        "status": 200,
+        "bytes": 102
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2256
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/meta",
+        "status": 200,
+        "bytes": 81
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2256
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/meta",
+        "status": 200,
+        "bytes": 81
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/by-ids?ids=1%2C2",
+        "status": 200,
+        "bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/by-ids?ids=1%2C2",
+        "status": 200,
+        "bytes": 192
+      },
+      {
+        "method": "POST",
+        "path": "/api/orders",
+        "status": 201,
+        "bytes": 139
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders",
+        "status": 200,
+        "bytes": 142
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/metrics",
+        "status": 200,
+        "bytes": 46
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2255
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/meta",
+        "status": 200,
+        "bytes": 81
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=Birch",
+        "status": 200,
+        "bytes": 2285
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2255
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/meta",
+        "status": 200,
+        "bytes": 81
+      }
+    ],
+    "errors": [],
+    "initial": [
+      {
+        "method": "GET",
+        "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+        "status": 200,
+        "bytes": 2256
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalog/meta",
+        "status": 200,
+        "bytes": 81
+      }
+    ],
+    "race": {
+      "observedSlow": true,
+      "staleSuppressed": true,
+      "failedRequests": [
+        "http://127.0.0.1:45121/api/catalog?page=1&limit=24&category=all&sort=id&search=Amber"
+      ]
+    },
+    "status": "pass"
+  }
+}

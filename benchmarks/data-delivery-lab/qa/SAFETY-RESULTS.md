@@ -1,0 +1,25 @@
+# Independent data-lab safety and functional results
+
+## Frozen Atlas variants
+
+Both hash versions and both priority versions independently completed the same 16 functional checks per variant (desktop and mobile). **64/64 pass, 0 fail/skip**. Exact package artifacts/checksums and app dist hashes are recorded in results.json. These acceptance checks are separate from additional strict policy checks below.
+
+### Native hash/history scope
+
+Same exact stable shell + explicit preload Atlas source, independently installed baseline and candidate package. Actual native anchor clicks and browser Back/Forward (including clearing the fragment to the original URL) were used, not just programmatic history. Both variants retained correct catalog/detail and cart state; a full fresh query document reload did request data. Baseline failed strict scope preservation (header DOM identity replaced) and made **7 successful full catalogue reads** (one initial, six native hash transitions). Candidate **passed all 5 strict Atlas checks**, header object preserved and **only the initial GET**, no extra full reads. Thus six redundant 217,371-byte bodies, 1,304,226 bytes, were eliminated in that actual journey. Baseline 4/5, candidate 5/5: expected counterexample is not a pass.
+
+Extra independently built multi-page application fixture (same source + exact baseline/candidate). Native alpha/beta anchor jumps, focus and nonzero scroll, saved Back/Forward positions, scope identity/draft and exact guard/data/init counts across hash/clearing, rejected/allowed real query navigation, superseded accepted route abort and newer route commit, no errors. Baseline **5/7**, candidate **6/7**. Baseline failed scope, and both fail native saved anchor-scroll restoration: manually scrolled 120px beyond alpha (1090px); Back restored anchor top 970px instead of 1090px. Both do focus alpha/beta targets and scroll to anchor, and candidate preserves actual same-page state/DOM/guard/data; do not claim full scroll restoration. This failure pre-exists in baseline but remains unresolved, not silently normalized. Candidate did not change real path/query guards or stale navigation cancellation in the fixture.
+
+### Critical-first public catalog data distribution
+
+Independent shared backend blackbox **6/6 pass**. Same 1200 deterministic products. Initial full endpoint body **217,371 bytes**, targeted metadata 81 + first 24 summary rows 2,256 = **2,337 bytes** (98.925% less). Page search/category/price sort and limits, detail/cart selected IDs, metrics, invalid/oversized/duplicated parameters, server-owned checkout price, stock decrement and order consistency across all API endpoints verified. No private API/cache implication.
+
+Separate actual browser traffic journey: 10 matched actions in both apps all pass. Full catalog baseline 7 API responses / 1,304,361 HTTP body bytes; paged 16 smaller responses / 20,491 bytes (~98.43% less). Search/filter/sort/pagination are now real server requests rather than purely local array filtering, so request count increases even as bandwidth decreases. Product detail/add currently requests detail twice; not ideal, evidence preserved. Paged app never secretly downloaded full /api/products over entire journey. Extra delayed old search/rapid new search test retained Birch result; stale Amber did not overwrite; one additional separate action, not counted in matched traffic total. Actual body bytes are uncompressed HTTP Content-Length, not wire/header/compression totals.
+
+### Public reusable GET cache
+
+Independently reran the exact packed cache lab script against real local HTTP using same installed package, copied into QA with separate output: **19 measured scenarios pass**. Same workload 9 uncached reads => 9 GETs and 37,116 body bytes; 5 concurrent + 4 warm cached reads => 1 GET and 4,124 bytes (88.9% fewer requests/body). TTL expiry performs a new full read. Real Chromium conditional HTTP revalidation: initial 200 full 4,124 bytes then 304 zero body; after mutation changed ETag yields new 200 body, not stale payload. Browser owns HTTP validator storage; raw 304 is intentionally unsupported by normal JSON parser helper outside browser cache integration. Confirmed mutation clear/refetch, failed write no invalidation, stale-safe page refresh preserving draft, coalesced read, one/all subscriber abort and retry, no-store/no-cache/private, credential/authorization scope exclusions and error retry verified. No claim memory TTL implements HTTP stale validation automatically, nor authorization through caching. Backend/cache behavior uses public synthetic data.
+
+## Evidence
+
+results.json (functional metadata/frozen checksums and timing when complete), hash-safety.json, hash-anchor-fixture.json, priority-api-safety.json, priority-traffic.json, cache-repro-results.json and respective logs/runners. Timing cohorts must remain separate; critical-first architecture results are not pure framework speed. No GitHub writes or measured app source modifications.

@@ -1,0 +1,534 @@
+{
+  "runtime": "v24.24.0",
+  "bodyBytesDefinition": "HTTP response body bytes only, uncompressed; excludes headers and connection overhead; aborted request may send zero bytes",
+  "scenarios": {
+    "uncachedFiveReads": {
+      "requests": 5,
+      "bodyBytes": 20620,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "uncachedFourAdditionalReads": {
+      "requests": 4,
+      "bodyBytes": 16496,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "cachedFiveConcurrentFourWarm": {
+      "requests": 1,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "confirmedMutationClearRefetch": {
+      "requests": 2,
+      "bodyBytes": 4137,
+      "events": [
+        {
+          "path": "/admin/mutate",
+          "method": "POST",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 13,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "failedMutationNoClear": {
+      "requests": 1,
+      "bodyBytes": 28,
+      "events": [
+        {
+          "path": "/admin/mutate",
+          "method": "POST",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 500,
+          "bodyBytes": 28,
+          "aborted": false
+        }
+      ]
+    },
+    "memoryExpiryFullResponse": {
+      "requests": 1,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "errorAndRetry": {
+      "requests": 2,
+      "bodyBytes": 4161,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 503,
+          "bodyBytes": 37,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "oneSubscriberAbort": {
+      "requests": 1,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "lastSubscriberAbortAndRetry": {
+      "requests": 2,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": null,
+          "bodyBytes": 0,
+          "aborted": true
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "retentionAndCredentialSafety": {
+      "requests": 13,
+      "bodyBytes": 53612,
+      "events": [
+        {
+          "path": "/no-store",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/no-store",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/no-cache",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/no-cache",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/private",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/private",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": "no-cache",
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "raw304UnsupportedByJsonHelper": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "events": [
+        {
+          "path": "/validated",
+          "method": "GET",
+          "ifNoneMatch": "\"eb08c4d9fcd48c64235e8c953d450e1e6e4b2ea870d29114fadaf8eab6c7f707\"",
+          "requestCacheControl": "no-cache",
+          "status": 304,
+          "bodyBytes": 0,
+          "aborted": false
+        }
+      ]
+    },
+    "pageCacheWarmNavigation": {
+      "requests": 1,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "pageCacheExpiry": {
+      "requests": 1,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "pageInvalidateRefetchCoalescesDraftPreserved": {
+      "requests": 2,
+      "bodyBytes": 4137,
+      "events": [
+        {
+          "path": "/admin/mutate",
+          "method": "POST",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 13,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "pageRefreshErrorAndRetry": {
+      "requests": 2,
+      "bodyBytes": 4161,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 503,
+          "bodyBytes": 37,
+          "aborted": false
+        },
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "pageDepartureAbort": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "events": [
+        {
+          "path": "/catalog",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": null,
+          "bodyBytes": 0,
+          "aborted": true
+        }
+      ]
+    },
+    "browserHTTPUnchangedRevalidation": {
+      "requests": 2,
+      "bodyBytes": 4124,
+      "events": [
+        {
+          "path": "/validated",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": "max-age=0",
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        },
+        {
+          "path": "/validated",
+          "method": "GET",
+          "ifNoneMatch": "\"10a64351cd9d41274469f9a602c29dc36cd4aee6b55845c451d2e5ce4f70999b\"",
+          "requestCacheControl": "max-age=0",
+          "status": 304,
+          "bodyBytes": 0,
+          "aborted": false
+        }
+      ]
+    },
+    "browserHTTPChangedRevalidation": {
+      "requests": 2,
+      "bodyBytes": 4137,
+      "events": [
+        {
+          "path": "/admin/mutate",
+          "method": "POST",
+          "ifNoneMatch": null,
+          "requestCacheControl": null,
+          "status": 200,
+          "bodyBytes": 13,
+          "aborted": false
+        },
+        {
+          "path": "/validated",
+          "method": "GET",
+          "ifNoneMatch": "\"10a64351cd9d41274469f9a602c29dc36cd4aee6b55845c451d2e5ce4f70999b\"",
+          "requestCacheControl": "max-age=0",
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    },
+    "browserHTTPErrorAndRetry": {
+      "requests": 2,
+      "bodyBytes": 4161,
+      "events": [
+        {
+          "path": "/validated",
+          "method": "GET",
+          "ifNoneMatch": "\"a8d79f0ce3f6592a3eb827f41527f580df2200a608b2ac9457440b1ff62a711d\"",
+          "requestCacheControl": "max-age=0",
+          "status": 503,
+          "bodyBytes": 37,
+          "aborted": false
+        },
+        {
+          "path": "/validated",
+          "method": "GET",
+          "ifNoneMatch": null,
+          "requestCacheControl": "max-age=0",
+          "status": 200,
+          "bodyBytes": 4124,
+          "aborted": false
+        }
+      ]
+    }
+  }
+}

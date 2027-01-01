@@ -1,0 +1,24 @@
+sample native-hash-scope hash-baseline throttled-mobile 1
+pass {"ready":3941.6999999997206,"api":2382.9539999996996,"cls":0.0015913878908483984}
+sample native-hash-scope hash-candidate throttled-mobile 1
+pass {"ready":3124.600000000093,"api":1733.8169999998172,"cls":0.0015913878908483984}
+sample native-hash-scope hash-candidate throttled-mobile 2
+pass {"ready":3616.7999999998137,"api":2047.5799999999253,"cls":0.0015913878908483984}
+sample native-hash-scope hash-baseline throttled-mobile 2
+pass {"ready":3095,"api":1555.9620000003633,"cls":0.0015913878908483984}
+sample native-hash-scope hash-baseline throttled-mobile 3
+pass {"ready":3389.600000000093,"api":1901.1909999999261,"cls":0.0015913878908483984}
+sample native-hash-scope hash-candidate throttled-mobile 3
+pass {"ready":3161.4000000003725,"api":1649.014999999963,"cls":0.0015913878908483984}
+sample priority-api priority-baseline throttled-mobile 1
+pass {"ready":3764.399999999907,"api":1965.560000000096,"cls":0.8168064163324826}
+sample priority-api priority-paged throttled-mobile 1
+pass {"ready":2530.399999999907,"api":2052.0329999999376,"cls":0.8173903520221873}
+sample priority-api priority-paged throttled-mobile 2
+pass {"ready":2887.7000000001863,"api":2464.3779999996696,"cls":0.8168064163324826}
+sample priority-api priority-baseline throttled-mobile 2
+pass {"ready":3636.600000000093,"api":2028.5290000001623,"cls":0.8168064163324826}
+sample priority-api priority-baseline throttled-mobile 3
+pass {"ready":3655.8000000002794,"api":2212.3820000001615,"cls":0.8168064163324826}
+sample priority-api priority-paged throttled-mobile 3
+pass {"ready":2781.5,"api":2367.3339999995733,"cls":0.8168064163324826}

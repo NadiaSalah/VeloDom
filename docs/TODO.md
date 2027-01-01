@@ -42,6 +42,14 @@ separately open.
 
 ## AI-assisted application evaluations and maintenance
 
+[Priority and reuse data lab](DATA_DELIVERY_EXPERIMENT.md): public cache and browser
+validation work with current APIs, and critical-first pagination is an app/API recipe.
+- [ ] Review the verified lean native fragment fix (514 Node tests, real-browser
+  one-read proof, unchanged size ceilings); separately address existing anchor
+  priority vs saved-scroll restoration.
+- [ ] Teach bounded public freshness and confirmed-write invalidation; show
+  server pagination/projection without inferring auth or freshness automatically.
+
 The separate [progressive route experiment](PROGRESSIVE_ROUTE_EXPERIMENT.md) records
 which proposals passed, failed, or remain opt-in. No default route-loading
 change, blanket grouping, or npm publication follows from this lab.

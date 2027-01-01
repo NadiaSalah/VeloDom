@@ -1,0 +1,1 @@
+{"name":"hash-browser-qa-fixture","version":"1.0.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"velodom":"file:../../../artifacts/base/velodom-1.0.1.tgz"},"devDependencies":{"vite":"8.4.6"}}

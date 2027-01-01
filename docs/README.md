@@ -1297,7 +1297,7 @@ Forward `ctx.signal` to async I/O in page and component hooks. A newer accepted
 navigation cancels the pending replacement; a rejected newer guard does not.
 Core stops awaiting cancelled imports, data, styles, hooks and error fallbacks,
 observes late rejections, and prevents their late results from committing to a
-newer page. Same-page hash navigation keeps the visible page's lifecycle alive.
+newer page. Genuine same-path/query fragment navigation, including native history and clearing the fragment, keeps the visible matched page lifecycle alive.
 Component cleanup captures its own instances rather than querying the reused
 `#app` after an await. `destroy()` still runs before `ctx.onCleanup()`.
 Application code that ignores its signal can still mutate state, DOM or a backend;
@@ -1551,17 +1551,17 @@ Routes may include hash fragments:
 ```
 
 After navigation, VeloDom scrolls to the matching `id` or named anchor when it
-exists. Browser scroll restoration is managed manually so back/forward
-navigation restores the previous scroll position. `ctx.route.hash` exposes the
+exists. Browser scroll restoration is manual; Back/Forward restores saved
+positions when no matching anchor takes priority. `ctx.route.hash` exposes the
 current fragment without the leading `#`. Initial mounting without a hash
 preserves the current scroll position: finishing an asynchronous component or
 `mounted()` hook must not pull an already interactive page back to the top.
-Later route changes still reset to the top, and Back/Forward restores saved
-positions. When only the hash changes on the
-current path and query, VeloDom updates browser history and scrolls directly
-without remounting the current page or rerunning route guards. Since intercepted
+Later route changes still reset to the top. For a retained matched page,
+native or router-driven fragment-only changes on the exact current path/query,
+including clearing the fragment, keep the page and data without rerunning route
+guards. Real path/query changes still run guards. Since intercepted
 `history.pushState()`
-does not produce a native event itself, VeloDom dispatches `hashchange` after
+does not produce a native event itself, VeloDom dispatches `hashchange` for router-driven changes only after
 scroll and focus restoration with the standard `oldURL` and `newURL` values.
 Route-aware tabs can therefore listen to one browser event:
 
