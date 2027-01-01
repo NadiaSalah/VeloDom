@@ -5,7 +5,7 @@
 
 - [Architecture](lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Tooling and testing](lessons/features/tooling.md) — The vd CLI reads the visible project structure and compiler metadata. It can diagnose, describe, graph, and measure an application without adding a telemetry service or a runtime panel to every page.
-- [SEO and production](lessons/features/production.md) — Page config owns SEO metadata. Static route HTML, prerender entries, JSON-LD, sitemap and robots records are build output. Content, localization, and image helpers live in explicit Node/build subpaths so ordinary browser pages do not…
+- [SEO and production](lessons/features/production.md) — Page config owns SEO: static route HTML, prerender entries, JSON-LD, sitemap and robots are build output. Content, localization and image helpers use explicit build/Node subpaths without browser cost.
 - [Optional PWA](lessons/features/pwa.md) — The normal VeloDom runtime never installs a service worker. Projects that need installability can add a static manifest, application-owned offline page, and bounded cache policy through the separate velodom/pwa entry point.
 <!-- lessons:generated:end -->
 
