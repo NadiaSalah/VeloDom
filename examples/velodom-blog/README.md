@@ -5,6 +5,11 @@ package. It is deliberately a real consumer: the framework lives in
 `packages/velodom`, while branding, content, Tailwind classes, routes, and
 request policy remain here.
 
+The site teaches VeloDom as an HTML-first application framework with a
+compiler-first frontend. Independent HTTP backends are supported; the store
+reference demonstrates application-owned server boundaries. Neither example
+implies automatic SSR, hydration, or built-in server authorization.
+
 It is intentionally richer than the beginner project emitted by
 `create-velodom`. After the first official release, use
 `npm create velodom@latest` for a generated Minimal/Blog/Empty starting point.

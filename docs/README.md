@@ -1,9 +1,11 @@
 # VeloDom
 
-VeloDom is a compiler-first, HTML-first frontend framework for folder-first
-single-page applications with optional `.vd` single-file modules. Pages and
-components use ordinary HTML, reactive state, declarative directives,
-route-aware lifecycle hooks, and an optional request layer without JSX or TSX.
+VeloDom is an HTML-first application framework with a compiler-first frontend
+for folder-first web apps. Pages and components use ordinary HTML, reactive
+state, declarative directives, route-aware lifecycle hooks, and optional `.vd`
+modules without JSX or TSX. It supports independent HTTP backends in any
+language; the application owns server authorization and business rules.
+Build-time static HTML is supported, but automatic SSR and hydration are not.
 
 The framework source is TypeScript. Application authors may choose Vanilla
 JavaScript or TypeScript independently for every page and component.

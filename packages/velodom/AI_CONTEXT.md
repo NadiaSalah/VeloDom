@@ -3,7 +3,7 @@
 <!-- lessons:generated:start -->
 ## Related educational lessons
 
-- [Architecture](docs/lessons/features/architecture.md) — VeloDom Core receives resources from adapters. It does not discover your disk, own your business data, or import a framework-specific server. This boundary keeps an application free to use JavaScript or TypeScript while framework…
+- [Architecture](docs/lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Directives](docs/lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
 - [Routing](docs/lessons/features/routing.md) — Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
 - [API and middleware](docs/lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.

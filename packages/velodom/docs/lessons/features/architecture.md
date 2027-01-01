@@ -8,6 +8,12 @@ eyebrow: "17 · architecture"
 
 ## A small runtime is an architectural decision.
 
+VeloDom is an HTML-first application framework with a compiler-first frontend.
+Use it for a small site or a larger app such as a storefront or admin dashboard.
+The browser can call an independent HTTP backend written in any language; keep
+secrets, validation and authorization on that server. Static HTML can be built
+ahead of time, but VeloDom does not automatically render or hydrate on a server.
+
 VeloDom Core receives resources from adapters. It does not discover your disk, own your business data, or import a framework-specific server. This boundary keeps an application free to use JavaScript or TypeScript while framework complexity stays inside a documented TypeScript package.
 
 

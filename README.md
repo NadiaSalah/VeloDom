@@ -8,10 +8,15 @@
   <a href="https://nadiasalah.github.io/VeloDom/" target="_blank" rel="noopener noreferrer"><strong>Visit VeloDom Learning →</strong></a>
 </p>
 
-VeloDom is an HTML-first, compiler-first frontend framework with folder-based
-pages, optional `.vd` files, and a lightweight reactive runtime. Framework
+VeloDom is an HTML-first application framework for building modern web apps.
+Its compiler-first frontend uses folder-based pages, optional `.vd` files, and
+a lightweight reactive runtime. Framework
 source is TypeScript; application authors choose Vanilla JavaScript or TypeScript.
 No JSX, virtual DOM, required global store, or mandatory backend.
+
+From a small site to a storefront or admin dashboard, connect to an independent
+HTTP backend in any language. VeloDom provides client-side requests and optional
+build-time static HTML; it is not an automatic full-stack SSR framework.
 
 Current source version: `1.0.1`. This is a local release candidate, not proof
 of npm availability. Publication, Git tags, GitHub pushes, and website deployment

@@ -3,16 +3,21 @@
 <!-- lessons:generated:start -->
 ## Related educational lessons
 
-- [Start here](docs/lessons/features/start.md) — New to the framework? Choose Minimal, JavaScript, and ordinary CSS first. Keep the generated bootstrap and layout, then follow the two-file homepage walkthrough. The full site you are reading lives in examples/velodom-blog; the…
+- [Start here](docs/lessons/features/start.md) — VeloDom builds web applications with HTML, small vd-* directives and optional JavaScript or TypeScript behavior. Start with a page and add routing, requests or shared layouts as your app grows; no backend language or AI service is required.
 - [Pages and state](docs/lessons/features/pages.md) — Folder mode is the default for a growing feature. The optional .vd format co-locates template, script, style, and config without replacing folders. Both use the same compiler and runtime contracts.
 - [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
 - [Requests and forms](docs/lessons/features/requests.md) — File route discovery and explicit registries both produce named request handlers. The browser can bind a request to a result destination and derive loading/error state. Middleware, auth providers, retry, cache, debounce, throttle,…
 <!-- lessons:generated:end -->
 
-VeloDom is an HTML-first, compiler-first frontend framework. Pages,
+VeloDom is an HTML-first application framework with a compiler-first frontend.
+Pages,
 components, layouts, APIs, and styles remain visible as ordinary project files;
 the compiler validates small `vd-*` directives and selects the runtime features
 the page actually uses.
+
+Build sites, storefronts and dashboards with an independent HTTP backend in any
+language. Request helpers run on the client; server authorization remains the
+backend's responsibility. Static build output is not automatic SSR or hydration.
 
 It is folder-first, convention-over-configuration, runtime-lightweight, and
 friendly to both Vanilla JavaScript and optional TypeScript. It does not use

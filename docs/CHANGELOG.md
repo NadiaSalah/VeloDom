@@ -8,6 +8,9 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Clarified the HTML-first application-framework identity across the handbook,
+  package introduction and learning site, including backend and SSR boundaries.
+
 - Fixed back-navigation scroll restoration under deployment prefixes and
   static SEO URLs for sites mounted below the origin root. The learning site
   now uses the framework's sitemap and robots output directly.
