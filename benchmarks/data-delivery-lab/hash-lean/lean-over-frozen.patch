@@ -1,0 +1,212 @@
+--- a/packages/velodom/src/page-router.ts
++++ b/packages/velodom/src/page-router.ts
+@@ -164,7 +164,7 @@
+   const notFoundPage = String(options.notFoundPage || "404").trim();
+   let activePageCleanup: PageCleanup | null = null;
+   // The old route can remain recorded while its scope is being torn down.
+-  let committedPageCleanup: PageCleanup | null = null;
++  let hasCommittedScope = false;
+   let activeLocationPath = "";
+   let currentRoute: RouteLocation | null = null;
+   let initialized = false;
+@@ -176,6 +176,14 @@
+   const prefetchedPages = new Set<string>();
+   const prefetchPromises = new Map<string, Promise<void>>();
+ 
++  /** Reuse only a retained table route (not legacy overrides) at the same path/query. */
++  function samePageHash(path: string, allowSameHash = false): RouteLocation | null {
++    return hasCommittedScope && activePageCleanup && currentRoute?.matched && currentRoute.pattern
++      && activeLocationPath.split("#")[0] === path.split("#")[0]
++      && (activeLocationPath !== path || (allowSameHash && path.includes("#")))
++      ? currentRoute : null;
++  }
++
+   /** Prepares an activation and commits only while its navigation still owns it. */
+   async function load(
+     path: string,
+@@ -228,6 +236,7 @@
+     const previousScrollKey = activeLocationPath || getCurrentLocationPath();
+     const targetUrl = createRouterUrl((!historyMode || historyMode === VD_ROUTER.HISTORY_POP)
+       ? getCurrentLocationPath() : addBasePath(path, basePath));
++    const targetPath = `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
+     const route = pagePath
+       ? createLegacyRoute(path, pagePath)
+       : resolveRouteLocation(path, routeTable);
+@@ -250,36 +259,29 @@
+         throw new Error("VeloDom requires an #app mount element");
+       }
+ 
+-      if (
+-        canHandleSamePageHashNavigation(
+-          currentRoute,
+-          route,
+-          targetUrl,
+-          activeLocationPath,
+-          pagePath,
+-          activePageCleanup !== null && activePageCleanup === committedPageCleanup,
+-          historyMode !== VD_ROUTER.HISTORY_POP
+-        )
+-      ) {
++      const hashRoute = !pagePath && targetUrl.origin === "http://velodom.local"
++        && samePageHash(targetPath, historyMode !== VD_ROUTER.HISTORY_POP);
++      if (hashRoute && route.matched && hashRoute.page === route.page
++        && hashRoute.pattern === route.pattern && hashRoute.path === route.path) {
+         // Hash navigation cancels a pending replacement, never the visible page.
+         navigationController?.abort();
+         const previousUrl = window.location.href;
+ 
+         saveScrollPosition(scrollPositions, previousScrollKey);
+         writeHistory(historyMode, path);
+-        currentRoute.hash = route.hash;
+-        devtools?.setRoute(currentRoute);
++        hashRoute.hash = route.hash;
++        devtools?.setRoute(hashRoute);
+         activeLocationPath = getCurrentLocationPath();
+-        restoreScrollPosition(currentRoute, scrollPositions, historyMode);
+-        moveFocusAfterNavigation(currentRoute, historyMode);
++        restoreScrollPosition(hashRoute, scrollPositions, historyMode);
++        moveFocusAfterNavigation(hashRoute, historyMode);
+         // Native fragment navigation already emits hashchange after popstate.
+         if (historyMode !== VD_ROUTER.HISTORY_POP) dispatchRouterHashChange(previousUrl);
+         devtools?.emit("route:navigate:end", {
+           durationMs: readPerformanceTime() - navigationStartedAt,
+           hashOnly: true,
+           navigationId,
+-          page: currentRoute.page,
+-          path: currentRoute.path
++          page: hashRoute.page,
++          path: hashRoute.path
+         });
+         return true;
+       }
+@@ -444,7 +446,7 @@
+ 
+       const previousCleanup = activePageCleanup;
+       activePageCleanup = null;
+-      committedPageCleanup = null;
++      hasCommittedScope = false;
+       if (previousCleanup) await awaitWithAbort(previousCleanup(), signal);
+       else await awaitWithAbort(disposeTree(app), signal);
+       assertRequestActive(signal);
+@@ -550,9 +552,9 @@
+       await awaitWithAbort(runModuleHook(pageModule?.mounted, hookArgs), ctx.signal);
+       assertRequestActive(signal);
+       currentRoute = route;
+-      committedPageCleanup = localCleanup;
++      hasCommittedScope = true;
+       devtools?.setRoute(route);
+-      activeLocationPath = `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
++      activeLocationPath = targetPath;
+       restoreScrollPosition(route, scrollPositions, historyMode);
+       moveFocusAfterNavigation(route, historyMode);
+       devtools?.emit("route:navigate:end", {
+@@ -574,7 +576,7 @@
+       // never discover owners by querying the reusable #app after an await.
+       const previousCleanup = activePageCleanup;
+       activePageCleanup = null;
+-      committedPageCleanup = null;
++      hasCommittedScope = false;
+       await release(previousCleanup, signal);
+       if (previousCleanup !== localCleanup) await release(localCleanup, signal);
+       if (signal.aborted) return false;
+@@ -744,20 +746,13 @@
+ 
+     };
+ 
+-    const onPopState = (): void => {
+-      load(getCurrentLocationPath(), "", VD_ROUTER.HISTORY_POP);
+-    };
+-
+-    // Some fragment changes only deliver hashchange. Popstate handles the
+-    // ordinary browser sequence synchronously; the active URL then matches.
+-    const onHashChange = (): void => {
++    // Browser popstate handles fragments synchronously; a subsequent
++    // hashchange sees the committed path. Handle hashchange-only browsers too.
++    const onBrowserNavigation = (event: Event): void => {
+       const path = getCurrentLocationPath();
+-      const targetUrl = createRouterUrl(path);
+-      const route = resolveRouteLocation(stripBasePath(path, basePath), routeTable);
+-      if (canHandleSamePageHashNavigation(
+-        currentRoute, route, targetUrl, activeLocationPath, "",
+-        activePageCleanup !== null && activePageCleanup === committedPageCleanup, false
+-      )) load(path, "", VD_ROUTER.HISTORY_POP);
++      if (event.type === VD_ROUTER.POPSTATE_EVENT || samePageHash(path)) {
++        load(path, "", VD_ROUTER.HISTORY_POP);
++      }
+     };
+ 
+     const onPrefetchIntent = (e: Event) => {
+@@ -772,8 +767,8 @@
+     };
+ 
+     document.addEventListener("click", onDocumentClick);
+-    window.addEventListener(VD_ROUTER.POPSTATE_EVENT, onPopState);
+-    window.addEventListener(VD_ROUTER.HASHCHANGE_EVENT, onHashChange);
++    window.addEventListener(VD_ROUTER.POPSTATE_EVENT, onBrowserNavigation);
++    window.addEventListener(VD_ROUTER.HASHCHANGE_EVENT, onBrowserNavigation);
+     for (const eventName of VD_ROUTER.PREFETCH_EVENTS) {
+       document.addEventListener(eventName, onPrefetchIntent, {
+         passive: true
+@@ -781,8 +776,8 @@
+     }
+     removeRouterListeners = () => {
+       document.removeEventListener("click", onDocumentClick);
+-      window.removeEventListener(VD_ROUTER.POPSTATE_EVENT, onPopState);
+-      window.removeEventListener(VD_ROUTER.HASHCHANGE_EVENT, onHashChange);
++      window.removeEventListener(VD_ROUTER.POPSTATE_EVENT, onBrowserNavigation);
++      window.removeEventListener(VD_ROUTER.HASHCHANGE_EVENT, onBrowserNavigation);
+       for (const eventName of VD_ROUTER.PREFETCH_EVENTS) {
+         document.removeEventListener(eventName, onPrefetchIntent);
+       }
+@@ -852,7 +847,7 @@
+ 
+     const cleanup = activePageCleanup;
+     activePageCleanup = null;
+-    committedPageCleanup = null;
++    hasCommittedScope = false;
+     currentRoute = null;
+     activeLocationPath = "";
+     await cleanup?.();
+@@ -1182,11 +1177,7 @@
+ function dispatchRouterHashChange(previousUrl: string): void {
+   const currentUrl = window.location.href;
+ 
+-  if (previousUrl === currentUrl) return;
+-  const previous = new URL(previousUrl);
+-  const current = new URL(currentUrl);
+-  if (previous.pathname !== current.pathname || previous.search !== current.search
+-    || previous.hash === current.hash) return;
++  if (previousUrl === currentUrl || previousUrl.split("#")[0] !== currentUrl.split("#")[0]) return;
+ 
+   const event = typeof window.HashChangeEvent === "function"
+     ? new window.HashChangeEvent(VD_ROUTER.HASHCHANGE_EVENT, {
+@@ -1216,29 +1207,6 @@
+   return event;
+ }
+ 
+-/** Evaluates the `canHandleSamePageHashNavigation()` condition for the supplied input. */
+-function canHandleSamePageHashNavigation(
+-  route: RouteLocation | null,
+-  targetRoute: RouteLocation,
+-  targetUrl: URL,
+-  activeLocationPath: string,
+-  pagePath: string,
+-  hasCommittedScope: boolean,
+-  allowSameHash: boolean
+-): route is RouteLocation {
+-  if (!route?.matched || !targetRoute.matched || !hasCommittedScope
+-    || !activeLocationPath || pagePath || route.page !== targetRoute.page
+-    || route.pattern !== targetRoute.pattern || route.path !== targetRoute.path) return false;
+-
+-  // Compare against the mounted route, not the address bar, which has already
+-  // moved on popstate. Preserve every actual pathname or query change.
+-  const activeUrl = createRouterUrl(activeLocationPath);
+-  return activeUrl.origin === targetUrl.origin
+-    && activeUrl.pathname === targetUrl.pathname
+-    && activeUrl.search === targetUrl.search
+-    && (activeUrl.hash !== targetUrl.hash || (allowSameHash && Boolean(targetUrl.hash)));
+-}
+-
+ /** Creates the router URL. */
+ function createRouterUrl(path: string): URL {
+   return new URL(

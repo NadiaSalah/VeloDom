@@ -1,0 +1,322 @@
+diff --git a/packages/velodom/src/page-router.ts b/packages/velodom/src/page-router.ts
+index 5331da9..df32bbe 100644
+--- a/packages/velodom/src/page-router.ts
++++ b/packages/velodom/src/page-router.ts
+@@ -163,6 +163,8 @@ export function createPageRouter(
+   const globalGuards = normalizeGuards(options.beforeEach);
+   const notFoundPage = String(options.notFoundPage || "404").trim();
+   let activePageCleanup: PageCleanup | null = null;
++  // The old route can remain recorded while its scope is being torn down.
++  let committedPageCleanup: PageCleanup | null = null;
+   let activeLocationPath = "";
+   let currentRoute: RouteLocation | null = null;
+   let initialized = false;
+@@ -224,7 +226,8 @@ export function createPageRouter(
+     // On popstate the address bar already points to the destination, while
+     // the visible document and scroll position still belong to the old page.
+     const previousScrollKey = activeLocationPath || getCurrentLocationPath();
+-    const targetUrl = createRouterUrl(path);
++    const targetUrl = createRouterUrl((!historyMode || historyMode === VD_ROUTER.HISTORY_POP)
++      ? getCurrentLocationPath() : addBasePath(path, basePath));
+     const route = pagePath
+       ? createLegacyRoute(path, pagePath)
+       : resolveRouteLocation(path, routeTable);
+@@ -250,10 +253,12 @@ export function createPageRouter(
+       if (
+         canHandleSamePageHashNavigation(
+           currentRoute,
++          route,
+           targetUrl,
++          activeLocationPath,
+           pagePath,
+-          historyMode,
+-          basePath
++          activePageCleanup !== null && activePageCleanup === committedPageCleanup,
++          historyMode !== VD_ROUTER.HISTORY_POP
+         )
+       ) {
+         // Hash navigation cancels a pending replacement, never the visible page.
+@@ -267,7 +272,8 @@ export function createPageRouter(
+         activeLocationPath = getCurrentLocationPath();
+         restoreScrollPosition(currentRoute, scrollPositions, historyMode);
+         moveFocusAfterNavigation(currentRoute, historyMode);
+-        dispatchRouterHashChange(previousUrl);
++        // Native fragment navigation already emits hashchange after popstate.
++        if (historyMode !== VD_ROUTER.HISTORY_POP) dispatchRouterHashChange(previousUrl);
+         devtools?.emit("route:navigate:end", {
+           durationMs: readPerformanceTime() - navigationStartedAt,
+           hashOnly: true,
+@@ -438,6 +444,7 @@ export function createPageRouter(
+ 
+       const previousCleanup = activePageCleanup;
+       activePageCleanup = null;
++      committedPageCleanup = null;
+       if (previousCleanup) await awaitWithAbort(previousCleanup(), signal);
+       else await awaitWithAbort(disposeTree(app), signal);
+       assertRequestActive(signal);
+@@ -543,8 +550,9 @@ export function createPageRouter(
+       await awaitWithAbort(runModuleHook(pageModule?.mounted, hookArgs), ctx.signal);
+       assertRequestActive(signal);
+       currentRoute = route;
++      committedPageCleanup = localCleanup;
+       devtools?.setRoute(route);
+-      activeLocationPath = getCurrentLocationPath();
++      activeLocationPath = `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
+       restoreScrollPosition(route, scrollPositions, historyMode);
+       moveFocusAfterNavigation(route, historyMode);
+       devtools?.emit("route:navigate:end", {
+@@ -566,6 +574,7 @@ export function createPageRouter(
+       // never discover owners by querying the reusable #app after an await.
+       const previousCleanup = activePageCleanup;
+       activePageCleanup = null;
++      committedPageCleanup = null;
+       await release(previousCleanup, signal);
+       if (previousCleanup !== localCleanup) await release(localCleanup, signal);
+       if (signal.aborted) return false;
+@@ -739,6 +748,18 @@ export function createPageRouter(
+       load(getCurrentLocationPath(), "", VD_ROUTER.HISTORY_POP);
+     };
+ 
++    // Some fragment changes only deliver hashchange. Popstate handles the
++    // ordinary browser sequence synchronously; the active URL then matches.
++    const onHashChange = (): void => {
++      const path = getCurrentLocationPath();
++      const targetUrl = createRouterUrl(path);
++      const route = resolveRouteLocation(stripBasePath(path, basePath), routeTable);
++      if (canHandleSamePageHashNavigation(
++        currentRoute, route, targetUrl, activeLocationPath, "",
++        activePageCleanup !== null && activePageCleanup === committedPageCleanup, false
++      )) load(path, "", VD_ROUTER.HISTORY_POP);
++    };
++
+     const onPrefetchIntent = (e: Event) => {
+       const link = getClosestEventElement(e, VD_ROUTER.PREFETCH_SELECTOR);
+ 
+@@ -752,6 +773,7 @@ export function createPageRouter(
+ 
+     document.addEventListener("click", onDocumentClick);
+     window.addEventListener(VD_ROUTER.POPSTATE_EVENT, onPopState);
++    window.addEventListener(VD_ROUTER.HASHCHANGE_EVENT, onHashChange);
+     for (const eventName of VD_ROUTER.PREFETCH_EVENTS) {
+       document.addEventListener(eventName, onPrefetchIntent, {
+         passive: true
+@@ -760,6 +782,7 @@ export function createPageRouter(
+     removeRouterListeners = () => {
+       document.removeEventListener("click", onDocumentClick);
+       window.removeEventListener(VD_ROUTER.POPSTATE_EVENT, onPopState);
++      window.removeEventListener(VD_ROUTER.HASHCHANGE_EVENT, onHashChange);
+       for (const eventName of VD_ROUTER.PREFETCH_EVENTS) {
+         document.removeEventListener(eventName, onPrefetchIntent);
+       }
+@@ -829,6 +852,7 @@ export function createPageRouter(
+ 
+     const cleanup = activePageCleanup;
+     activePageCleanup = null;
++    committedPageCleanup = null;
+     currentRoute = null;
+     activeLocationPath = "";
+     await cleanup?.();
+@@ -1159,6 +1183,10 @@ function dispatchRouterHashChange(previousUrl: string): void {
+   const currentUrl = window.location.href;
+ 
+   if (previousUrl === currentUrl) return;
++  const previous = new URL(previousUrl);
++  const current = new URL(currentUrl);
++  if (previous.pathname !== current.pathname || previous.search !== current.search
++    || previous.hash === current.hash) return;
+ 
+   const event = typeof window.HashChangeEvent === "function"
+     ? new window.HashChangeEvent(VD_ROUTER.HASHCHANGE_EVENT, {
+@@ -1191,21 +1219,24 @@ function createHashChangeFallback(oldURL: string, newURL: string): Event {
+ /** Evaluates the `canHandleSamePageHashNavigation()` condition for the supplied input. */
+ function canHandleSamePageHashNavigation(
+   route: RouteLocation | null,
++  targetRoute: RouteLocation,
+   targetUrl: URL,
++  activeLocationPath: string,
+   pagePath: string,
+-  historyMode: string,
+-  basePath: string
++  hasCommittedScope: boolean,
++  allowSameHash: boolean
+ ): route is RouteLocation {
+-  return Boolean(
+-    route
+-    && !pagePath
+-    && historyMode !== VD_ROUTER.HISTORY_POP
+-    && targetUrl.hash
+-    && route.path === normalizeLocationPathname(targetUrl.pathname)
+-    && normalizeLocationPathname(stripBasePath(location.pathname, basePath)).replace(/\/$/, "")
+-      === normalizeLocationPathname(targetUrl.pathname).replace(/\/$/, "")
+-    && location.search === targetUrl.search
+-  );
++  if (!route?.matched || !targetRoute.matched || !hasCommittedScope
++    || !activeLocationPath || pagePath || route.page !== targetRoute.page
++    || route.pattern !== targetRoute.pattern || route.path !== targetRoute.path) return false;
++
++  // Compare against the mounted route, not the address bar, which has already
++  // moved on popstate. Preserve every actual pathname or query change.
++  const activeUrl = createRouterUrl(activeLocationPath);
++  return activeUrl.origin === targetUrl.origin
++    && activeUrl.pathname === targetUrl.pathname
++    && activeUrl.search === targetUrl.search
++    && (activeUrl.hash !== targetUrl.hash || (allowSameHash && Boolean(targetUrl.hash)));
+ }
+ 
+ /** Creates the router URL. */
+@@ -1381,15 +1412,6 @@ function normalizeHash(hash: string): string {
+   return String(hash || "").replace(/^#/, "");
+ }
+ 
+-/** Normalizes the location pathname. */
+-function normalizeLocationPathname(pathname: string): string {
+-  const normalized = String(pathname || "/").replace(/\/{2,}/g, "/");
+-
+-  return normalized === ""
+-    ? "/"
+-    : normalized;
+-}
+-
+ /** Scrolls the to position. */
+ function scrollToPosition(position: ScrollPosition): void {
+   if (typeof window.scrollTo === "function") {
+diff --git a/tools/tests/integration/navigation-lifecycle.test.js b/tools/tests/integration/navigation-lifecycle.test.js
+index a57b463..f66bb1f 100644
+--- a/tools/tests/integration/navigation-lifecycle.test.js
++++ b/tools/tests/integration/navigation-lifecycle.test.js
+@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
+ import test from "node:test";
+ import { createPageRouter } from "../../../packages/velodom/src/page-router.ts";
+ import { VD_INTERNAL } from "../../../packages/velodom/src/constants.ts";
+-import { installDom } from "../../test-support/dom.js";
++import { installDom, waitFor } from "../../test-support/dom.js";
+ 
+ const removeDom = installDom();
+ test.after(removeDom);
+@@ -467,3 +467,126 @@ function deferred() {
+   const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
+   return { promise, resolve, reject };
+ }
++
++test("native fragment history retains committed data and scope, including clearing", async () => {
++  let reads = 0, mounts = 0, guards = 0;
++  let context;
++  const hashes = [];
++  const onHash = event => hashes.push(event);
++  const router = createPageRouter(adapter({
++    html: { home: async () => '<h1>Home</h1><div id="section"></div><div id="other"></div>' },
++    data: { home: async () => ({ load: () => ({ count: ++reads }) }) },
++    modules: { home: async () => ({ init({ ctx }) { context = ctx; }, mounted() { mounts++; } }) }
++  }), { beforeEach: () => { guards++; return true; } });
++  window.addEventListener("hashchange", onHash);
++  try {
++    await router.init();
++    const root = document.querySelector("h1");
++    const initialContext = context;
++    for (const hash of ["#section", "#other", "", "#section"]) {
++      history.pushState({}, "", "/" + hash);
++      window.dispatchEvent(new Event("popstate"));
++      window.dispatchEvent(new Event("hashchange"));
++      assert.equal(context.route.hash, hash.slice(1));
++      assert.equal(document.querySelector("h1"), root);
++      assert.equal(context, initialContext);
++      assert.equal(context.signal.aborted, false);
++      if (hash) assert.equal(document.activeElement.id, hash.slice(1));
++    }
++    // Exactly one event supplied by the browser per fragment, no duplicate
++    // synthetic events. Programmatic removal still emits an event.
++    assert.equal(hashes.length, 4);
++    await router.navigate("/#section");
++    assert.equal(hashes.length, 4);
++    await router.navigate("/");
++    assert.equal(hashes.length, 5);
++    assert.equal(context.route.hash, "");
++    assert.equal(reads, 1);
++    assert.equal(mounts, 1);
++    assert.equal(guards, 1);
++  } finally {
++    window.removeEventListener("hashchange", onHash);
++    await router.destroy();
++  }
++});
++
++for (const eventName of ["popstate", "hashchange"]) test(`fragment-only ${eventName} cancels a pending page read`, async () => {
++  const read = deferred();
++  const started = deferred();
++  let original;
++  let pendingSignal;
++  const router = createPageRouter(adapter({
++    modules: { home: async () => ({ init({ ctx }) { original = ctx; } }) },
++    data: { slow: async () => ({ load({ signal }) {
++      pendingSignal = signal;
++      started.resolve();
++      return read.promise;
++    } }) }
++  }));
++  try {
++    await router.init();
++    const root = document.querySelector("h1");
++    const pending = router.navigate("/slow");
++    await started.promise;
++    history.pushState({}, "", "/#section");
++    window.dispatchEvent(new Event(eventName));
++    read.resolve({ title: "Obsolete page" });
++    assert.equal(await pending, false);
++    assert.equal(pendingSignal.aborted, true);
++    assert.equal(original.signal.aborted, false);
++    assert.equal(original.route.hash, "section");
++    assert.equal(document.querySelector("h1"), root);
++  } finally { await router.destroy(); }
++});
++
++test("query changes with fragments still run guards and remount", async () => {
++  const readQueries = [];
++  const guardQueries = [];
++  const router = createPageRouter(adapter({
++    data: { home: async () => ({ load({ query }) {
++      readQueries.push(query.version);
++      return {};
++    } }) }
++  }), { beforeEach: ({ to }) => {
++    guardQueries.push(to.query.version);
++    return to.query.version !== "blocked";
++  } });
++  try {
++    await router.init();
++    await router.navigate("/?version=one#section");
++    const old = document.querySelector("h1");
++    history.pushState({}, "", "/?version=blocked#section");
++    window.dispatchEvent(new Event("popstate"));
++    await waitFor(() => assert.equal(location.search, "?version=one"));
++    assert.equal(document.querySelector("h1"), old);
++    history.pushState({}, "", "/?version=two#section");
++    window.dispatchEvent(new Event("popstate"));
++    await waitFor(() => assert.notEqual(document.querySelector("h1"), old));
++    assert.deepEqual(guardQueries, [undefined, "one", "blocked", "two"]);
++    assert.deepEqual(readQueries, [undefined, "one", "two"]);
++  } finally { await router.destroy(); }
++});
++
++test("fragment navigation cannot reuse a scope already being replaced", async () => {
++  const mounting = deferred();
++  const started = deferred();
++  let homeMounts = 0;
++  const router = createPageRouter(adapter({
++    modules: {
++      home: async () => ({ mounted() { homeMounts++; } }),
++      slow: async () => ({ mounted() { started.resolve(); return mounting.promise; } })
++    }
++  }));
++  try {
++    await router.init();
++    const pending = router.navigate("/slow");
++    await started.promise;
++    // The recorded route is home, but its DOM and scope are gone.
++    assert.equal(document.querySelector("h1").textContent, "Slow page");
++    await router.navigate("/#section");
++    mounting.resolve();
++    assert.equal(await pending, false);
++    assert.equal(document.querySelector("h1").textContent, "Home");
++    assert.equal(homeMounts, 2);
++  } finally { mounting.resolve(); await router.destroy(); }
++});

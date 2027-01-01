@@ -1,0 +1,456 @@
+{
+  "startedAt": "2027-01-01T23:41:56.624Z",
+  "variants": {
+    "baseline": {
+      "steps": [
+        {
+          "name": "initial 24 cards",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products",
+              "status": 200,
+              "bytes": 217371,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 217371
+        },
+        {
+          "name": "search Amber",
+          "status": "pass",
+          "requests": [],
+          "bodyBytes": 0
+        },
+        {
+          "name": "search page 2",
+          "status": "pass",
+          "requests": [],
+          "bodyBytes": 0
+        },
+        {
+          "name": "category Home and price desc",
+          "status": "pass",
+          "requests": [],
+          "bodyBytes": 0
+        },
+        {
+          "name": "reset search, category, sort",
+          "status": "pass",
+          "requests": [],
+          "bodyBytes": 0
+        },
+        {
+          "name": "product detail and add",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products",
+              "status": 200,
+              "bytes": 217371,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 217371
+        },
+        {
+          "name": "cart selected product",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products",
+              "status": 200,
+              "bytes": 217371,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 217371
+        },
+        {
+          "name": "checkout and stock receipt",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/orders",
+              "status": 201,
+              "bytes": 138,
+              "method": "POST"
+            },
+            {
+              "path": "/api/products",
+              "status": 200,
+              "bytes": 217370,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 217508
+        },
+        {
+          "name": "dashboard metrics",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products",
+              "status": 200,
+              "bytes": 217370,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 217370
+        },
+        {
+          "name": "return to catalog with current stock",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products",
+              "status": 200,
+              "bytes": 217370,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 217370
+        }
+      ],
+      "cases": [],
+      "errors": [],
+      "status": "pass",
+      "totalAPIResponseBodyBytes": 1304361,
+      "requests": [
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217371,
+          "method": "GET"
+        },
+        {
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 138,
+          "method": "POST"
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217370,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217370,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products",
+          "status": 200,
+          "bytes": 217370,
+          "method": "GET"
+        }
+      ]
+    },
+    "paged": {
+      "steps": [
+        {
+          "name": "initial 24 cards",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+              "status": 200,
+              "bytes": 2256,
+              "method": "GET"
+            },
+            {
+              "path": "/api/catalog/meta",
+              "status": 200,
+              "bytes": 81,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 2337
+        },
+        {
+          "name": "search Amber",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=Amber",
+              "status": 200,
+              "bytes": 2276,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 2276
+        },
+        {
+          "name": "search page 2",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=2&limit=24&category=all&sort=id&search=Amber",
+              "status": 200,
+              "bytes": 2310,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 2310
+        },
+        {
+          "name": "category Home and price desc",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=1&limit=24&category=Home&sort=id&search=Amber",
+              "status": 200,
+              "bytes": 1872,
+              "method": "GET"
+            },
+            {
+              "path": "/api/catalog?page=1&limit=24&category=Home&sort=price-desc&search=Amber",
+              "status": 200,
+              "bytes": 1872,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 3744
+        },
+        {
+          "name": "reset search, category, sort",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=1&limit=24&category=Home&sort=price-desc&search=",
+              "status": 200,
+              "bytes": 2263,
+              "method": "GET"
+            },
+            {
+              "path": "/api/catalog?page=1&limit=24&category=all&sort=price-desc&search=",
+              "status": 200,
+              "bytes": 2321,
+              "method": "GET"
+            },
+            {
+              "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+              "status": 200,
+              "bytes": 2256,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 6840
+        },
+        {
+          "name": "product detail and add",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products/1",
+              "status": 200,
+              "bytes": 181,
+              "method": "GET"
+            },
+            {
+              "path": "/api/products/1",
+              "status": 200,
+              "bytes": 181,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 362
+        },
+        {
+          "name": "cart selected product",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/products/by-ids?ids=1",
+              "status": 200,
+              "bytes": 102,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 102
+        },
+        {
+          "name": "checkout and stock receipt",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/orders",
+              "status": 201,
+              "bytes": 138,
+              "method": "POST"
+            }
+          ],
+          "bodyBytes": 138
+        },
+        {
+          "name": "dashboard metrics",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog/metrics",
+              "status": 200,
+              "bytes": 46,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 46
+        },
+        {
+          "name": "return to catalog with current stock",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+              "status": 200,
+              "bytes": 2255,
+              "method": "GET"
+            },
+            {
+              "path": "/api/catalog/meta",
+              "status": 200,
+              "bytes": 81,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 2336
+        },
+        {
+          "name": "rapid search late response cannot overwrite newer results",
+          "status": "pass",
+          "requests": [
+            {
+              "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=Birch",
+              "status": 200,
+              "bytes": 2285,
+              "method": "GET"
+            }
+          ],
+          "bodyBytes": 2285
+        }
+      ],
+      "cases": [],
+      "errors": [],
+      "status": "pass",
+      "totalAPIResponseBodyBytes": 22776,
+      "requests": [
+        {
+          "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+          "status": 200,
+          "bytes": 2256,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog/meta",
+          "status": 200,
+          "bytes": 81,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=Amber",
+          "status": 200,
+          "bytes": 2276,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=2&limit=24&category=all&sort=id&search=Amber",
+          "status": 200,
+          "bytes": 2310,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=Home&sort=id&search=Amber",
+          "status": 200,
+          "bytes": 1872,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=Home&sort=price-desc&search=Amber",
+          "status": 200,
+          "bytes": 1872,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=Home&sort=price-desc&search=",
+          "status": 200,
+          "bytes": 2263,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=all&sort=price-desc&search=",
+          "status": 200,
+          "bytes": 2321,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+          "status": 200,
+          "bytes": 2256,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products/1",
+          "status": 200,
+          "bytes": 181,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products/1",
+          "status": 200,
+          "bytes": 181,
+          "method": "GET"
+        },
+        {
+          "path": "/api/products/by-ids?ids=1",
+          "status": 200,
+          "bytes": 102,
+          "method": "GET"
+        },
+        {
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 138,
+          "method": "POST"
+        },
+        {
+          "path": "/api/catalog/metrics",
+          "status": 200,
+          "bytes": 46,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+          "status": 200,
+          "bytes": 2255,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog/meta",
+          "status": 200,
+          "bytes": 81,
+          "method": "GET"
+        },
+        {
+          "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=Birch",
+          "status": 200,
+          "bytes": 2285,
+          "method": "GET"
+        }
+      ]
+    }
+  }
+}

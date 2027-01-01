@@ -1,0 +1,442 @@
+{
+  "startedAt": "2027-01-01T23:46:19.626Z",
+  "variants": {
+    "lean": {
+      "cases": [
+        {
+          "name": "nonzero scroll and direct anchors focus actual targets",
+          "status": "pass",
+          "evidence": {
+            "start": 400,
+            "alpha": 970,
+            "beta": 1806,
+            "focus": [
+              "alpha",
+              "beta"
+            ]
+          }
+        },
+        {
+          "name": "native history restores saved nonzero positions",
+          "status": "fail",
+          "error": "AssertionError [ERR_ASSERTION]: {\"expected\":1090,\"actual\":970}\n    at file://<data-lab-root>/hash-lean/browser-review.mjs:27:76\n    at check (file://<data-lab-root>/hash-lean/browser-review.mjs:14:82)\n    at file://<data-lab-root>/hash-lean/browser-review.mjs:27:8"
+        },
+        {
+          "name": "same-document scope and data/guard counts survive hash and clearing",
+          "status": "pass",
+          "evidence": {
+            "hash": "",
+            "search": "",
+            "scroll": 0,
+            "focus": "H1",
+            "events": [
+              "home-guard",
+              "home-data",
+              "home-init",
+              "home-mounted",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:",
+              "hash:#alpha",
+              "hash:"
+            ],
+            "sameHeader": true,
+            "draft": "Preserve draft"
+          }
+        },
+        {
+          "name": "one hashchange per native fragment transition",
+          "status": "pass",
+          "evidence": "ok"
+        },
+        {
+          "name": "native fragment cancels pending route read and keeps mounted scope",
+          "status": "pass",
+          "evidence": {
+            "hash": "#alpha",
+            "search": "",
+            "scroll": 970,
+            "focus": "alpha",
+            "events": [
+              "home-guard",
+              "home-data",
+              "home-init",
+              "home-mounted",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:",
+              "hash:#alpha",
+              "hash:",
+              "slow-start",
+              "slow-abort",
+              "hash:#alpha"
+            ],
+            "sameHeader": true,
+            "draft": "Preserve draft"
+          }
+        },
+        {
+          "name": "rejected true query change preserves current route and suppresses data",
+          "status": "pass",
+          "evidence": {
+            "hash": "",
+            "search": "",
+            "scroll": 0,
+            "focus": "blocked-query",
+            "events": [
+              "home-guard",
+              "home-data",
+              "home-init",
+              "home-mounted",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:",
+              "hash:#alpha",
+              "hash:",
+              "slow-start",
+              "slow-abort",
+              "hash:#alpha",
+              "hash:",
+              "home-guard"
+            ],
+            "sameHeader": true,
+            "draft": "Preserve draft"
+          }
+        },
+        {
+          "name": "accepted real query change runs guard/data and remounts",
+          "status": "pass",
+          "evidence": {
+            "hash": "#alpha",
+            "search": "?mode=2",
+            "scroll": 970,
+            "focus": "alpha",
+            "events": [
+              "home-guard",
+              "home-data",
+              "home-init",
+              "home-mounted",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:#beta",
+              "hash:#alpha",
+              "hash:",
+              "hash:#alpha",
+              "hash:",
+              "slow-start",
+              "slow-abort",
+              "hash:#alpha",
+              "hash:",
+              "home-guard",
+              "home-guard",
+              "home-data",
+              "home-cleanup",
+              "home-init",
+              "home-mounted"
+            ],
+            "sameHeader": false,
+            "draft": ""
+          }
+        },
+        {
+          "name": "superseded real route aborts pending load and commits newer route",
+          "status": "pass",
+          "evidence": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:",
+            "hash:#alpha",
+            "hash:",
+            "slow-start",
+            "slow-abort",
+            "hash:#alpha",
+            "hash:",
+            "home-guard",
+            "home-guard",
+            "home-data",
+            "home-cleanup",
+            "home-init",
+            "home-mounted",
+            "slow-start",
+            "other-guard",
+            "slow-abort",
+            "other-data",
+            "home-cleanup"
+          ]
+        },
+        {
+          "name": "no runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "initial": {
+        "hash": "",
+        "search": "",
+        "scroll": 400,
+        "focus": "draft",
+        "events": [
+          "home-guard",
+          "home-data",
+          "home-init",
+          "home-mounted"
+        ],
+        "sameHeader": true,
+        "draft": "Preserve draft"
+      },
+      "hashObservations": {
+        "startState": {
+          "hash": "",
+          "search": "",
+          "scroll": 400,
+          "focus": "draft",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "alpha": {
+          "hash": "#alpha",
+          "search": "",
+          "scroll": 970,
+          "focus": "alpha",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "alphaSaved": {
+          "hash": "#alpha",
+          "search": "",
+          "scroll": 1090,
+          "focus": "alpha",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "beta": {
+          "hash": "#beta",
+          "search": "",
+          "scroll": 1806,
+          "focus": "beta",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha",
+            "hash:#beta"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "backAlpha": {
+          "hash": "#alpha",
+          "search": "",
+          "scroll": 970,
+          "focus": "alpha",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "forwardBeta": {
+          "hash": "#beta",
+          "search": "",
+          "scroll": 1806,
+          "focus": "beta",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:#beta"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "backInitial": {
+          "hash": "",
+          "search": "",
+          "scroll": 400,
+          "focus": "H1",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        },
+        "clear": {
+          "hash": "",
+          "search": "",
+          "scroll": 0,
+          "focus": "H1",
+          "events": [
+            "home-guard",
+            "home-data",
+            "home-init",
+            "home-mounted",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:#beta",
+            "hash:#alpha",
+            "hash:",
+            "hash:#alpha",
+            "hash:"
+          ],
+          "sameHeader": true,
+          "draft": "Preserve draft"
+        }
+      },
+      "blocked": {
+        "hash": "",
+        "search": "",
+        "scroll": 0,
+        "focus": "blocked-query",
+        "events": [
+          "home-guard",
+          "home-data",
+          "home-init",
+          "home-mounted",
+          "hash:#alpha",
+          "hash:#beta",
+          "hash:#alpha",
+          "hash:#beta",
+          "hash:#alpha",
+          "hash:",
+          "hash:#alpha",
+          "hash:",
+          "slow-start",
+          "slow-abort",
+          "hash:#alpha",
+          "hash:",
+          "home-guard"
+        ],
+        "sameHeader": true,
+        "draft": "Preserve draft"
+      },
+      "query": {
+        "hash": "#alpha",
+        "search": "?mode=2",
+        "scroll": 970,
+        "focus": "alpha",
+        "events": [
+          "home-guard",
+          "home-data",
+          "home-init",
+          "home-mounted",
+          "hash:#alpha",
+          "hash:#beta",
+          "hash:#alpha",
+          "hash:#beta",
+          "hash:#alpha",
+          "hash:",
+          "hash:#alpha",
+          "hash:",
+          "slow-start",
+          "slow-abort",
+          "hash:#alpha",
+          "hash:",
+          "home-guard",
+          "home-guard",
+          "home-data",
+          "home-cleanup",
+          "home-init",
+          "home-mounted"
+        ],
+        "sameHeader": false,
+        "draft": ""
+      },
+      "other": {
+        "hash": "",
+        "search": "",
+        "scroll": 0,
+        "focus": "H1",
+        "events": [
+          "home-guard",
+          "home-data",
+          "home-init",
+          "home-mounted",
+          "hash:#alpha",
+          "hash:#beta",
+          "hash:#alpha",
+          "hash:#beta",
+          "hash:#alpha",
+          "hash:",
+          "hash:#alpha",
+          "hash:",
+          "slow-start",
+          "slow-abort",
+          "hash:#alpha",
+          "hash:",
+          "home-guard",
+          "home-guard",
+          "home-data",
+          "home-cleanup",
+          "home-init",
+          "home-mounted",
+          "slow-start",
+          "other-guard",
+          "slow-abort",
+          "other-data",
+          "home-cleanup"
+        ],
+        "sameHeader": false
+      },
+      "status": "fail",
+      "errors": []
+    }
+  }
+}

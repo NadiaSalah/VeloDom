@@ -1,0 +1,20 @@
+{
+  "cohorts": {
+    "native-hash-scope": {
+      "description": "Frozen stable shell+preload Atlas app source, same backend, independently installed baseline versus hash-fix candidate.",
+      "backend": "atlas",
+      "variants": {
+        "hash-baseline": "lab/hash-base/dist",
+        "hash-candidate": "lab/hash-candidate/dist"
+      }
+    },
+    "priority-api": {
+      "description": "Full-catalog versus critical-first paginated data architecture; compare app/endpoint behavior, not framework performance.",
+      "backend": "priority",
+      "variants": {
+        "priority-baseline": "priority-lab/baseline/dist",
+        "priority-paged": "priority-lab/paged/dist"
+      }
+    }
+  }
+}

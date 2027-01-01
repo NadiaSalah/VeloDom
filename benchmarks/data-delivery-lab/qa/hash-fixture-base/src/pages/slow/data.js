@@ -1,0 +1,1 @@
+export async function load({signal}){(globalThis.__events??=[]).push('slow-start');await new Promise((resolve,reject)=>{const timer=setTimeout(resolve,900);signal?.addEventListener('abort',()=>{clearTimeout(timer);globalThis.__events.push('slow-abort');reject(new DOMException('aborted','AbortError'));},{once:true});});globalThis.__events.push('slow-end');return {};}

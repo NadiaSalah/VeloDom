@@ -1,0 +1,47 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:38889/api/products"
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "bytes": "217371"
+    }
+  ],
+  "actions": [
+    {
+      "name": "detail 1",
+      "hash": "#product/1",
+      "requests": 0
+    },
+    {
+      "name": "catalog 1",
+      "hash": "#catalog",
+      "requests": 0
+    },
+    {
+      "name": "detail 2",
+      "hash": "#product/1",
+      "requests": 0
+    },
+    {
+      "name": "catalog 2",
+      "hash": "#catalog",
+      "requests": 0
+    },
+    {
+      "name": "back to detail",
+      "hash": "#product/1",
+      "requests": 0
+    },
+    {
+      "name": "forward to catalog",
+      "hash": "#catalog",
+      "requests": 0
+    }
+  ],
+  "errors": []
+}

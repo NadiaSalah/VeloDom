@@ -1,0 +1,51 @@
+{
+  "measurement": "Actual fresh SQLite seed HTTP response body bytes (uncompressed server); hypothetical gzipSync bytes measured separately, not transmitted.",
+  "fullCatalog": {
+    "path": "/api/products",
+    "status": 200,
+    "bytes": 217371,
+    "gzipBytes": 22290
+  },
+  "metadata": {
+    "path": "/api/catalog/meta",
+    "status": 200,
+    "bytes": 81,
+    "gzipBytes": 96
+  },
+  "firstPage": {
+    "path": "/api/catalog?page=1&limit=24&category=all&sort=id&search=",
+    "status": 200,
+    "bytes": 2256,
+    "gzipBytes": 575
+  },
+  "criticalTotal": {
+    "bytes": 2337,
+    "gzipBytes": 671,
+    "reductionPercentRaw": 98.92487958375312,
+    "reductionPercentHypotheticalGzip": 96.98968147151189
+  },
+  "detail": {
+    "path": "/api/products/1",
+    "status": 200,
+    "bytes": 181,
+    "gzipBytes": 161
+  },
+  "cartTwoItems": {
+    "path": "/api/products/by-ids?ids=1,2",
+    "status": 200,
+    "bytes": 192,
+    "gzipBytes": 146
+  },
+  "metrics": {
+    "path": "/api/catalog/metrics",
+    "status": 200,
+    "bytes": 46,
+    "gzipBytes": 66
+  },
+  "emptyOrders": {
+    "path": "/api/orders",
+    "status": 200,
+    "bytes": 13,
+    "gzipBytes": 33
+  }
+}

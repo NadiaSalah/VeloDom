@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "name": "same 1200 products / first 24 summaries and actual body bytes",
+      "status": "pass",
+      "evidence": {
+        "fullBytes": 217371,
+        "metaBytes": 81,
+        "pageBytes": 2256,
+        "criticalBytes": 2337
+      }
+    },
+    {
+      "name": "server case-insensitive search + category + stable price order + pagination",
+      "status": "pass",
+      "evidence": {
+        "matches": 20,
+        "secondPageIDs": [
+          241,
+          661,
+          1081,
+          361,
+          781
+        ],
+        "secondPageBytes": 504
+      }
+    },
+    {
+      "name": "query validation and literal search, no giant page or sort injection",
+      "status": "pass",
+      "evidence": {
+        "invalid": 7,
+        "literalPercentMatches": 0
+      }
+    },
+    {
+      "name": "detail and cart only requested product IDs",
+      "status": "pass",
+      "evidence": {
+        "detailBytes": 181,
+        "twoItemCartBytes": 196
+      }
+    },
+    {
+      "name": "dashboard aggregate matches full catalogue",
+      "status": "pass",
+      "evidence": {
+        "metrics": {
+          "count": 1200,
+          "units": 62274,
+          "average": 9963.25
+        },
+        "bytes": 46
+      }
+    },
+    {
+      "name": "atomic checkout, reject price tampering, updated stock consistent across endpoints",
+      "status": "pass",
+      "evidence": {
+        "o": {
+          "id": "6b11673c-f541-4de7-bb3d-5ec1ba149cf8",
+          "total": 1554,
+          "items": [
+            {
+              "id": 1,
+              "quantity": 3
+            }
+          ],
+          "createdAt": "2027-01-01T23:39:21.979Z"
+        },
+        "remaining": 7,
+        "updatedUnits": 62271
+      }
+    }
+  ],
+  "totals": {
+    "pass": 6,
+    "fail": 0,
+    "skip": 0
+  }
+}
