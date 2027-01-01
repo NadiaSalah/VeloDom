@@ -34,14 +34,44 @@ export function addBasePath(path: string, base: string): string {
   return base === "/" ? path : `${base}${path}`;
 }
 
+/** Validates a network URL without rewriting the developer's request value. */
+export function requireHttpUrl(value: string, base = "https://velodom.invalid/"): URL {
+  if (!value || value !== value.trim() || value.startsWith("//")
+    || [...value].some(char => char < " " || char === "\u007f" || char === "\\")
+    || (/^[a-z][a-z\d+.-]*:/i.test(value) && !/^https?:\/\/[^/]/i.test(value))) {
+    throw new TypeError("Expected an unambiguous relative or HTTP(S) URL");
+  }
+
+  const url = new URL(value, base);
+  if (!/^https?:$/.test(url.protocol) || url.username || url.password) {
+    throw new TypeError("Expected an HTTP(S) URL without embedded credentials");
+  }
+  return url;
+}
+
+/** Browser fetch resolves relative URLs against document.baseURI; an external base
+ * must not silently retarget a relative API request. */
+export function requireRequestUrl(value: string): URL {
+  const location = typeof window === "undefined" ? undefined : window.location;
+  const base = typeof document !== "undefined" ? document.baseURI : location?.href;
+  const url = requireHttpUrl(value, base);
+  if (location && !/^https?:\/\//i.test(value) && url.origin !== location.origin) {
+    throw new TypeError("Relative API URLs must resolve to the application origin");
+  }
+  return url;
+}
+
 /** Returns whether a navigation target stays on the current application origin. */
 export function isAppRelativePath(value: unknown): value is string {
-  return Boolean(
-    typeof value === "string"
-    && value.startsWith("/")
-    && !value.startsWith("//")
-    && !value.startsWith("/\\")
-  );
+  if (typeof value !== "string" || !value.startsWith("/")) return false;
+  try { return requireHttpUrl(value).origin === "https://velodom.invalid"; }
+  catch { return false; }
+}
+
+/** Requests in templates name registered routes, not network destinations. */
+export function isNamedRequestRoute(value: string): boolean {
+  return Boolean(value && !/[\s\\/:?#]/.test(value)
+    && !value.split(".").some(key => ["__proto__", "prototype", "constructor"].includes(key)));
 }
 
 /** Normalizes a folder path and rejects traversal segments. */

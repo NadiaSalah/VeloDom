@@ -212,8 +212,7 @@ data-only feature choices and not general code templates.
 Treat PWA support as an explicit build choice. Import it from `velodom/pwa`,
 keep the manifest, offline page, and cache policy application-owned, and never
 add a service worker to an unrequested project. Prefer network-only navigation
-and same-origin asset caching; do not cache API/auth responses without a
-reviewed application policy. Use `--pwa` or `vd add pwa` for the supported
+and same-origin asset caching; the worker rejects private/no-store/no-cache responses and auth headers, and requires explicit public cache headers for cookie-capable requests. Do not cache private API paths. Use `--pwa` or `vd add pwa` for the supported
 starter shape.
 
 Treat advanced doctor checks as proof-driven. Declare component props through a

@@ -40,7 +40,7 @@ export default {
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> functions run before the matched page's <code>beforeEnter</code>. They improve navigation UX; private data still requires server authorization.</div>
+<div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> functions run before the matched page's <code>beforeEnter</code>. Guards require app-relative destinations. Route dictionaries ignore prototype-sensitive keys; private data still needs server authorization.</div>
 <!-- /vd-html -->
 
 

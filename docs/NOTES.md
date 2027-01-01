@@ -233,6 +233,19 @@ separate before/after check of boot, plugin and navigation semantics, and
 splitting the lesson is conditional on usability evidence. Before/after
 Minimal artifact and showcase budgets stayed unchanged.
 
+Second security pass, measured 2027-01-01 (Node 24.24.0, Linux x64, locked
+workspace dependencies, `npm run build` and `npm run performance:check`):
+the previous security merge measured 129.2 KiB initial, 262.9 KiB total
+showcase JS and 377.1 KiB package browser graph. The hardened candidate
+measured 131.7, 265.7 and 386.6 KiB respectively. Security checks account
+for the modest cost; the optional Minimal starter still meets its existing
+120/140 KiB raw and 41/50 KiB gzip ceilings. Record the new narrowly bounded
+showcase ceilings of 133/267 KiB and package browser graph ceiling of
+389 KiB (previously 130/264/380), leaving largest-chunk, gzip, module and
+package-artifact budgets unchanged. These changes are for the measured
+privacy, URL, and prototype safety work, not a general license to raise
+budgets or claim faster runtime.
+
 Lifecycle regression: 25 round trips delivered one event per active owner,
 zero per departed owner, and left no page listener or non-aborted home scope
 after router destruction. This is an ownership check, not a browser heap claim.

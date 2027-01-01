@@ -867,7 +867,7 @@ function ensureComponentGroup(
   registry: ComponentRegistry,
   refName: string
 ): ComponentGroupApi {
-  const existing = registry[refName];
+  const existing = Object.hasOwn(registry, refName) ? registry[refName] : undefined;
 
   if (existing?.__isComponentGroup) {
     return existing;
@@ -875,7 +875,8 @@ function ensureComponentGroup(
 
   const groupState: ComponentGroupState = {
     all: [],
-    byKey: {}
+    // Keys may come from application data rather than the authored template.
+    byKey: Object.create(null)
   };
 
   /** Adds one mounted instance to this component-ref group. */
@@ -938,7 +939,10 @@ function ensureComponentGroup(
     }
   });
 
-  registry[refName] = groupApi;
+  // A ref name is a dictionary key, never a prototype setter.
+  Object.defineProperty(registry, refName, {
+    value: groupApi, writable: true, enumerable: true, configurable: true
+  });
 
   return groupApi;
 }

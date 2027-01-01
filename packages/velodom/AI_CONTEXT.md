@@ -124,8 +124,7 @@ isolates consumer cancellation and fences pending completions on `clear()` or
 scope changes. Clear after successful writes, then explicitly refetch UI.
 Use uncached `requestJson` with `cache: "no-store"` for session/no-store
 endpoints, and return `Cache-Control: private, no-store` from the backend.
-The JSON helper forwards other standard `fetch` options; no HttpOnly cookie
-change, HTTP cache policy or page-data invalidation is inferred automatically.
+The JSON helper validates destinations and defaults HTTP redirects to error. Explicit cache policies bypass the request cache; response HTTP no-store/no-cache/max-age and Vary constrain retention. HttpOnly cookie identity and page-data invalidation are not inferred. See the [requests lesson](docs/lessons/features/requests.md) and [cache lesson](docs/lessons/features/cache.md) for form origin allowlists and safe API authoring.
 Legacy `ttlMs: 0` remains retained-until-clear/eviction; default capacity is 100.
 
 Page `data.js|ts` caching is separately public-only: up to 100 LRU route/query

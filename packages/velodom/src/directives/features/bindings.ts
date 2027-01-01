@@ -398,7 +398,7 @@ function isSafeBoundAttribute(el: Element, name: string, value: string): boolean
   } catch {
     return false;
   }
-  if (url.protocol === "http:" || url.protocol === "https:") return true;
+  if (url.protocol === "http:" || url.protocol === "https:") return !url.username && !url.password;
 
   const link = attribute === "href" && (tag === "a" || tag === "area");
   if (link && /^(?:mailto|tel|sms):$/.test(url.protocol)) return true;

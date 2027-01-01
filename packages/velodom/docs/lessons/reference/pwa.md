@@ -31,5 +31,5 @@ export default defineConfig({
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Security default:</strong> navigation is network-only and authenticated/API responses are never cached implicitly. The generated worker exists only in an opted-in production build.</div>
+<div class="callout"><strong>Security default:</strong> navigation is network-only; cookie-capable requests require an explicitly public response, auth headers and no-store/private/no-cache responses bypass storage, and precache is anonymous. The worker exists only in an opted-in build.</div>
 <!-- /vd-html -->

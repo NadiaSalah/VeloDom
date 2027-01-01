@@ -30,7 +30,7 @@ test("configured HTTP client rejects ambiguous targets and missing CSRF tokens",
     assert.throws(() => createHttpClient({ baseUrl }), TypeError);
   }
   const client = createHttpClient({ baseUrl: "https://api.example.test/v1", getCsrfToken: () => null });
-  for (const path of ["https://evil.test", "//evil.test", "../x", "%2e%2e/x", "a%2fb", "a%252fb"]) {
+  for (const path of ["https://evil.test", "//evil.test", "../x", "%2e%2e/x", "a%2fb", "a%252fb", "a%00b", "a%0ab"]) {
     await assert.rejects(client.request(path), TypeError);
   }
   await assert.rejects(client.request("products", { method: "POST" }), /CSRF token/);

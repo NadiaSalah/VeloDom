@@ -143,3 +143,20 @@ test("custom auth providers receive request context", async () => {
   assert.equal(session.authenticated, true);
   assert.deepEqual(session.roles, ["editor"]);
 });
+
+
+test("server session provider validates destinations and avoids caching or automatic redirects", async t => {
+  for (const url of ["data:application/json,{}", "//unexpected.example/session", "https://user:pass@example.test/session"]) {
+    assert.throws(() => createServerSessionAuthProvider({ sessionUrl: url }), TypeError);
+  }
+  let called;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    called = { url, options };
+    return Response.json({ authenticated: false });
+  });
+  const provider = createServerSessionAuthProvider({ sessionUrl: "/session" });
+  await provider({});
+  assert.equal(called.url, "/session");
+  assert.equal(called.options.cache, "no-store");
+  assert.equal(called.options.redirect, "error");
+});

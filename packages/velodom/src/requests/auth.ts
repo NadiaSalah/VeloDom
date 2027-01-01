@@ -13,6 +13,7 @@ import {
   VD_REQUEST
 } from "../constants.ts";
 import { isPlainObject } from "../shared/object.ts";
+import { requireHttpUrl, requireRequestUrl } from "../shared/path.ts";
 import {
   getThrownString,
   hasThrownProperty
@@ -202,8 +203,11 @@ export function createServerSessionAuthProvider(
     let response;
 
     try {
+      requireRequestUrl(options.sessionUrl);
       response = await fetch(options.sessionUrl, {
         method: "GET",
+        cache: "no-store",
+        redirect: "error",
         credentials: options.credentials,
         signal: context.signal,
         headers: {
@@ -376,6 +380,8 @@ function normalizeServerOptions(value: unknown): ServerAuthOptions {
   if (!sessionUrl) {
     throw new TypeError("Server auth provider requires a session URL");
   }
+
+  requireHttpUrl(sessionUrl);
 
   if (!VD_AUTH.CREDENTIALS.some(value => value === credentials)) {
     throw new TypeError(`Invalid auth credentials mode "${credentials}"`);

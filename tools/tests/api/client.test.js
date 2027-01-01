@@ -110,3 +110,44 @@ test("HTTP failures expose status, URL, and response body", async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+test("JSON transport rejects executable, ambiguous and credential-bearing destinations before fetch", async t => {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push({ url, options });
+    return Response.json({ ok: true });
+  });
+  for (const url of [
+    "javascript:void(0)", "data:application/json,{}", "blob:https://example.test/id",
+    "//example.test/api", "/\\example.test/api", "/\t/example.test/api",
+    "https:example.test/api", "https://user:pass@example.test/api",
+    new URL("https://user:pass@example.test/api")
+  ]) {
+    await assert.rejects(requestJson(url), TypeError);
+  }
+  assert.equal(calls.length, 0);
+  await requestJson("/api/items", { redirect: undefined });
+  await requestJson("https://api.example.test/items", { redirect: "follow" });
+  assert.equal(calls[0].options.redirect, "error");
+  assert.equal(calls[1].options.redirect, "follow");
+});
+
+test("relative API URLs cannot silently follow an external document base", async t => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "document");
+  const previousWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  Object.defineProperty(globalThis, "document", { configurable: true, value: { baseURI: "https://unexpected.example/" } });
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { location: new URL("https://app.example/") } });
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => { calls++; return Response.json({ ok: true }); });
+  try {
+    await assert.rejects(requestJson("/api/items"), /application origin/);
+    assert.equal(calls, 0);
+    await requestJson("https://api.example.test/items");
+    assert.equal(calls, 1);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, "document", previous);
+    else delete globalThis.document;
+    if (previousWindow) Object.defineProperty(globalThis, "window", previousWindow);
+    else delete globalThis.window;
+  }
+});

@@ -121,3 +121,22 @@ test("navigation guards reject invalid and external redirect results", async () 
     /must return true, false, undefined, or an app-relative path/
   );
 });
+
+
+test("route query and parameter dictionaries ignore prototype-sensitive keys", () => {
+  const table = createRouteTable(["posts/[__proto__]/[constructor]/[prototype]/[id]"]);
+  const route = resolveRouteLocation(
+    "/posts/one/two/three/42?__%70roto__=first&__proto__=second&constructor=x&prototype=y&on=1&tag=a&tag=b",
+    table
+  );
+
+  assert.equal(route.matched, true);
+  assert.equal(Object.getPrototypeOf(route.params), Object.prototype);
+  assert.equal(Object.getPrototypeOf(route.query), Object.prototype);
+  assert.deepEqual(route.params, { id: "42" });
+  assert.deepEqual(route.query, { on: "1", tag: ["a", "b"] });
+  for (const key of ["__proto__", "constructor", "prototype"]) {
+    assert.equal(Object.hasOwn(route.params, key), false);
+    assert.equal(Object.hasOwn(route.query, key), false);
+  }
+});

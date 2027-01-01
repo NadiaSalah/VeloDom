@@ -236,7 +236,8 @@ function matchSegments(
     if (!expected || actual === undefined) return null;
 
     if (expected.startsWith(":")) {
-      params[expected.slice(1)] = decodePathValue(actual);
+      const key = expected.slice(1);
+      if (!isPrototypeKey(key)) params[key] = decodePathValue(actual);
       continue;
     }
 
@@ -253,6 +254,7 @@ function parseQuery(searchParams: URLSearchParams) {
   const query: Record<string, string | string[]> = {};
 
   for (const key of new Set(searchParams.keys())) {
+    if (isPrototypeKey(key)) continue;
     const values = searchParams.getAll(key);
     query[key] = values.length > 1
       ? values
@@ -260,6 +262,11 @@ function parseQuery(searchParams: URLSearchParams) {
   }
 
   return query;
+}
+
+/** Keep external keys from changing prototypes or shadowing constructors. */
+function isPrototypeKey(key: string) {
+  return key === "__proto__" || key === "constructor" || key === "prototype";
 }
 
 /** Decodes the path value. */

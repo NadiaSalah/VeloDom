@@ -40,7 +40,7 @@ URL bindings allow relative/HTTP(S) URLs, mail/phone/SMS links, image data URLs,
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Expression boundary:</strong> VeloDom parses expressions into an AST instead of using <code>eval</code> or <code>new Function</code>. It is not a security sandbox: expressions reach app objects, methods and DOM elements. Only compile developer-authored templates, never untrusted input.</div>
+<div class="callout"><strong>Expression boundary:</strong> VeloDom parses expressions into an AST instead of using <code>eval</code> or <code>new Function</code>. It is not a security sandbox: expressions reach app objects, methods and DOM elements. Only compile developer-authored templates. State merges reject protected keys; validate nested API data.</div>
 <!-- /vd-html -->
 
 

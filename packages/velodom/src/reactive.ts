@@ -25,18 +25,43 @@ export interface ReactiveStateMethods {
 /** Combines application state with its reactive subscriber methods. */
 export type ReactiveState<T extends object> = T & ReactiveStateMethods;
 
+/** Prototype keys are never valid top-level state members. */
+function assertStatePrototypeKey(key: PropertyKey) {
+  if (key === "__proto__" || key === "constructor" || key === "prototype") {
+    throw new TypeError(`Cannot replace protected state "${key}"`);
+  }
+}
+
+/** Identifies keys reserved by framework state and component expose APIs. */
+function isProtectedMergeKey(key: string) {
+  return VD_PROTECTED_STATE_KEYS.includes(key) || key.startsWith("__vd");
+}
+
+/** Preserve ordinary state objects without allowing their shape to be polluted. */
+const statePrototypeTraps = {
+  setPrototypeOf(target: object, prototype: object | null) {
+    return Object.getPrototypeOf(target) === prototype;
+  },
+  defineProperty(target: object, key: PropertyKey, descriptor: PropertyDescriptor) {
+    assertStatePrototypeKey(key);
+    return Reflect.defineProperty(target, key, descriptor);
+  }
+};
+
 /** Wraps an object in VeloDom's shallow reactive proxy. */
 export function reactive<T extends object>(
   obj: T
 ): ReactiveState<T> {
 
   const listeners = new Set<() => void>();
+  Reflect.ownKeys(obj).forEach(assertStatePrototypeKey);
 
   const proxy = new Proxy(obj, {
+    ...statePrototypeTraps,
 
     set(target, key, value) {
-
-      Reflect.set(target, key, value);
+      assertStatePrototypeKey(key);
+      if (!Reflect.set(target, key, value)) return false;
 
       listeners.forEach(fn => fn());
 
@@ -175,6 +200,7 @@ export function createChildState<
 ): ReactiveState<TParent & TDefaults> {
   const listeners = new Set<() => void>();
   const target = { ...defaults };
+  Reflect.ownKeys(target).forEach(assertStatePrototypeKey);
 
   const notify = () => {
     listeners.forEach(fn => fn());
@@ -183,6 +209,7 @@ export function createChildState<
   const unsubscribeParent = parent?._subscribe?.(notify);
 
   const proxy = new Proxy(target, {
+    ...statePrototypeTraps,
     get(target, key) {
       if (key in target) {
         return Reflect.get(target, key);
@@ -194,7 +221,8 @@ export function createChildState<
     },
 
     set(target, key, value) {
-      Reflect.set(target, key, value);
+      assertStatePrototypeKey(key);
+      if (!Reflect.set(target, key, value)) return false;
       notify();
 
       return true;
@@ -244,6 +272,12 @@ export function mergeState<TState extends object>(
     return state;
   }
 
+  // Validate the whole merge before notifying listeners or changing any fields.
+  for (const name of Object.keys(next)) {
+    if (isProtectedMergeKey(name)) {
+      throw new TypeError(`Cannot replace protected state "${name}"`);
+    }
+  }
   Object.assign(state, next);
 
   return state;
@@ -262,13 +296,15 @@ export function mergeExposedMembers(
     throw new TypeError("Component expose must be a plain object");
   }
 
-  Object.entries(expose).forEach(([name, value]) => {
-    if (VD_PROTECTED_STATE_KEYS.includes(name)) {
+  for (const name of Object.keys(expose)) {
+    if (isProtectedMergeKey(name)) {
       throw new TypeError(
         `Component expose member "${name}" conflicts with protected state`
       );
     }
+  }
 
+  Object.entries(expose).forEach(([name, value]) => {
     state[name] = typeof value === "function"
       ? (...args: unknown[]) => Reflect.apply(value, state, args)
       : value;

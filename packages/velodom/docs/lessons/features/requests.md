@@ -8,7 +8,7 @@ eyebrow: "06 · data and forms"
 
 ## Keep common request UX declarative; keep business rules in src/api.
 
-File route discovery and explicit registries both produce named request handlers. The browser can bind a request to a result destination and derive loading/error state. Middleware, auth providers, retry, cache, debounce, throttle, hooks, and validation remain opt-in.
+File routes and explicit registries produce named handlers. `vd-request` accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON transport rejects ambiguous URLs, embedded credentials and automatic HTTP redirects by default. Middleware, auth, retry, cache and validation remain opt-in.
 
 
 <!-- code-meta: {"title":"list request","label":"loading + error + empty + success","recipe":"request-list"} -->
@@ -50,7 +50,7 @@ File route discovery and explicit registries both produce named request handlers
 ```
 
 
-The same list markup covers all four common states without manual loading/error assignments. The form remains usable HTML; the optional plugin adds native validation, status text, and accessible server field errors. Use `vd-form` for native action/FormData or `vd-request` for an application API route, not both on one form. A multipart file form keeps its native `enctype` and needs a real server; upload progress and resume are not built in. Pending enhanced forms abort when removed, but an accepted server write cannot be undone. The server still owns authentication, CSRF, validation, redirects, and authorization.
+Use `vd-form` for action/FormData or `vd-request` for a named route, not both. Enhanced forms honor submitter overrides, block GET passwords, and allow only same-origin HTTP(S) actions/redirects unless developer code specifies exact `allowedActionOrigins` or `allowedRedirectOrigins`. Prefer JSON redirects; `followHttpRedirects` is an explicit trusted-backend opt-in. Native fallback and server authorization/CSRF still need application policy. Multipart files and accessible server errors are supported; abort cannot undo a server write.
 
 ### Editing shared records needs an explicit revision.
 

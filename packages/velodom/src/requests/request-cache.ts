@@ -11,10 +11,11 @@
  */
 
 import { VD_INTERNAL, VD_OPTIONAL_TOOLS } from "../constants.ts";
-import { requestJson } from "./http-client.ts";
+import { requestJson, requestJsonWithResponse } from "./http-client.ts";
 import type { JsonRequestOptions } from "./http-client.ts";
 import type { RequestCache, RequestCacheOptions, UnknownRecord } from "../types.ts";
 import { joinSharedRead, type SharedAsyncRead } from "../shared/cancellation.ts";
+import { requireRequestUrl } from "../shared/path.ts";
 
 interface CacheEntry {
   baseKey: string;
@@ -63,6 +64,15 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
     }
   };
 
+  const invalidate = (baseKey: string) => {
+    for (const [key, entry] of entries) {
+      if (entry.baseKey === baseKey) entries.delete(key);
+    }
+    for (const [key, read] of pending) {
+      if (read.baseKey === baseKey) pending.delete(key);
+    }
+  };
+
   return Object.freeze({
     async requestJson(url: RequestInfo | URL, requestOptions: UnknownRecord = {}) {
       const jsonOptions = requestOptions as JsonRequestOptions;
@@ -77,14 +87,28 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
         || jsonOptions.body !== undefined || (typeof Request !== "undefined" && url instanceof Request)) {
         return requestJson(url, jsonOptions);
       }
+      // A custom key must not make an invalid URL look like a valid cache hit.
+      const resolvedUrl = requireRequestUrl(String(url));
       const baseKey = typeof options.key === "function"
         ? options.key(url, requestOptions)
         : `${method} ${String(url)}`;
 
       if (typeof baseKey !== "string") throw new TypeError("VeloDom request cache key must be a string");
-      const headers = [...new Headers(jsonOptions.headers).entries()]
+      const requestHeaders = new Headers(jsonOptions.headers);
+      const scoped = Boolean(scope.trim());
+      // Explicit transport policies must reach fetch, not an earlier in-memory
+      // response or a shared read. Private requests require app-owned identity.
+      if (hasExplicitTransportPolicy(jsonOptions, requestHeaders)
+        || (!scoped && (jsonOptions.credentials === "include"
+          || requestHeaders.has("authorization") || requestHeaders.has("cookie")
+          || requestHeaders.has("proxy-authorization")))) {
+        invalidate(baseKey);
+        return requestJson(url, jsonOptions);
+      }
+
+      const headers = [...requestHeaders.entries()]
         .sort(([left], [right]) => left.localeCompare(right));
-      const key = JSON.stringify([scope, baseKey, headers, jsonOptions.credentials || "same-origin"]);
+      const key = JSON.stringify([scope, baseKey, options.key ? resolvedUrl.origin : resolvedUrl.href, headers, jsonOptions.credentials || "same-origin"]);
       prune();
       const cached = entries.get(key);
 
@@ -104,17 +128,19 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
           promise: Promise.resolve(undefined)
         };
         pending.set(key, task);
-        task.promise = requestJson(url, { ...jsonOptions, signal: controller.signal })
-          .then(value => {
+        task.promise = requestJsonWithResponse(url, { ...jsonOptions, signal: controller.signal })
+          .then(({ value, response }) => {
             synchronizeScope();
             // Identity, not a reusable key, fences clear() and scope switch-back.
             if (pending.get(key) === task && !controller.signal.aborted) {
+              const expiresAt = cacheExpiry(response.headers, ttlMs, scoped);
+              if (expiresAt <= Date.now()) {
+                invalidate(baseKey);
+                return value;
+              }
               prune();
               entries.delete(key);
-              entries.set(key, {
-                baseKey, value,
-                expiresAt: ttlMs > 0 ? Date.now() + ttlMs : Infinity
-              });
+              entries.set(key, { baseKey, value, expiresAt });
               while (entries.size > maxEntries) {
                 const oldest = entries.keys().next().value;
                 if (oldest === undefined) break;
@@ -137,12 +163,7 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
         pending.clear();
         return;
       }
-      for (const [key, entry] of entries) {
-        if (entry.baseKey === baseKey) entries.delete(key);
-      }
-      for (const [key, read] of pending) {
-        if (read.baseKey === baseKey) pending.delete(key);
-      }
+      invalidate(baseKey);
     },
     get size() {
       synchronizeScope();
@@ -150,6 +171,40 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
       return entries.size;
     }
   });
+}
+
+/** A caller's explicit transport/cache policy must not be satisfied from memory. */
+function hasExplicitTransportPolicy(options: JsonRequestOptions, headers: Headers) {
+  return (options.cache !== undefined && options.cache !== "default")
+    || headers.has("cache-control") || headers.has("pragma")
+    || options.mode !== undefined || options.redirect !== undefined
+    || options.integrity !== undefined || options.referrer !== undefined
+    || options.referrerPolicy !== undefined;
+}
+
+/** Honor retention restrictions and cap the opt-in app TTL at HTTP max-age. */
+function cacheExpiry(headers: Headers, ttlMs: number, scoped: boolean) {
+  const control = headers.get("cache-control") || "";
+  const vary = (headers.get("vary") || "").split(",").map(name => name.trim().toLowerCase());
+  if (/(?:^|,)\s*(?:no-store|no-cache)\s*(?:=|,|$)/i.test(control)
+    || /(?:^|,)\s*no-cache\s*(?:,|$)/i.test(headers.get("pragma") || "")
+    || vary.includes("*")
+    || (!scoped && (/(?:^|,)\s*private\s*(?:=|,|$)/i.test(control)
+      || vary.includes("authorization") || vary.includes("cookie") || headers.has("set-cookie")))) {
+    return 0;
+  }
+
+  let maxAgeMs = Infinity;
+  for (const directive of control.split(",")) {
+    if (!/^\s*max-age\s*(?:=|$)/i.test(directive)) continue;
+    const match = directive.match(/^\s*max-age\s*=\s*(?:"([0-9]+)"|([0-9]+))\s*$/i);
+    const seconds = Number(match?.[1] ?? match?.[2]);
+    if (!Number.isSafeInteger(seconds) || seconds < 0) return 0;
+    maxAgeMs = Math.min(maxAgeMs, seconds * 1000);
+  }
+  const age = Number(headers.get("age") || 0);
+  if (!Number.isSafeInteger(age) || age < 0) return 0;
+  return Date.now() + Math.min(ttlMs > 0 ? ttlMs : Infinity, maxAgeMs - age * 1000);
 }
 
 /** Matches the standard cancellation name used by the existing HTTP client. */

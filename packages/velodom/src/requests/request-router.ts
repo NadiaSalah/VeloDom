@@ -16,6 +16,7 @@ import {
 } from "../constants.ts";
 import { reportUserActionError } from "../errors/error-reporter.ts";
 import { isPlainObject } from "../shared/object.ts";
+import { isAppRelativePath, isNamedRequestRoute } from "../shared/path.ts";
 import {
   assertRequestActive, isRequestAbortError, waitForRetryDelay
 } from "../shared/cancellation.ts";
@@ -354,6 +355,16 @@ async function runRequestDirective(
     return;
   }
 
+  if (!isNamedRequestRoute(routeName)) {
+    reportRequestDirectiveProblem(state, el, routeName, "vd-request requires a registered route name, not a URL", {
+      title: "Invalid Request Route",
+      directive: VD.REQUEST,
+      expression: routeName,
+      hint: "Use an application route such as posts.getOne."
+    });
+    return;
+  }
+
   if (!hasApiRoute(routeName)) {
     reportRequestDirectiveProblem(state, el, routeName, `Unknown API route "${routeName}"`, {
       title: "Unknown API Route",
@@ -391,14 +402,14 @@ async function runRequestDirective(
   );
 
   if (isRequestAbort(params)) {
-    reportRequestDirectiveProblem(state, el, routeName, "vd-params must return an object", {
+    reportRequestDirectiveProblem(state, el, routeName, "vd-params must return an object without prototype-sensitive keys", {
       title: "Invalid Request Params",
       directive: VD.PARAMS,
       expression: typeof paramsInput === "string"
         ? paramsInput
         : el.getAttribute(VD.REQUEST_CONFIG) || routeName,
       line: 85,
-      hint: "Use object syntax. Example: { id: 1 }"
+      hint: "Use plain data with safe keys. Example: { id: 1 }"
     });
     return;
   }
@@ -710,7 +721,7 @@ function getRequestParams(
     : {};
 
   if (!paramsInput) {
-    return formParams;
+    return validRequestParamKeys(formParams) ? { ...formParams } : VD_INTERNAL.REQUEST_ABORT;
   }
 
   const evaluated = typeof paramsInput === "string"
@@ -719,7 +730,7 @@ function getRequestParams(
     })
     : paramsInput;
 
-  if (!evaluated || typeof evaluated !== "object" || Array.isArray(evaluated)) {
+  if (!isPlainObject(evaluated) || !validRequestParamKeys(evaluated) || !validRequestParamKeys(formParams)) {
     return VD_INTERNAL.REQUEST_ABORT;
   }
 
@@ -727,6 +738,11 @@ function getRequestParams(
     ...formParams,
     ...evaluated
   };
+}
+
+/** Keep form and directive data from replacing inherited object properties. */
+function validRequestParamKeys(value: UnknownRecord): boolean {
+  return !Object.keys(value).some(key => ["__proto__", "constructor", "prototype"].includes(key));
 }
 
 /** Returns the request config. */
@@ -757,6 +773,16 @@ function getRequestConfig(
       hint: "Use object syntax. Example: { params: { id: 1 }, target: 'home', state: 'posts' }"
     });
 
+    return VD_INTERNAL.REQUEST_ABORT;
+  }
+
+  if (["url", "href", "endpoint", "action", "method", "headers"].some(key => Object.hasOwn(evaluated, key))) {
+    reportRequestDirectiveProblem(state, el, routeName, "Request URLs, methods and headers belong to the registered route", {
+      title: "Invalid Request Transport Override",
+      directive: VD.REQUEST_CONFIG,
+      expression,
+      hint: "Set the transport in a developer-owned API route or configured HTTP client."
+    });
     return VD_INTERNAL.REQUEST_ABORT;
   }
 
@@ -1055,9 +1081,7 @@ function normalizeAuthRedirectPath(value: unknown): string | null {
 
   const path = String(value).trim();
 
-  if (!path || !path.startsWith("/") || path.startsWith("//")) {
-    return null;
-  }
+  if (!isAppRelativePath(path)) return null;
 
   return path;
 }
@@ -1279,7 +1303,7 @@ function readFormValues(
   const values: Record<
     string,
     FormDataEntryValue | FormDataEntryValue[]
-  > = {};
+  > = Object.create(null);
 
   [...formData.entries()].forEach(([key, value]) => {
     const existing = values[key];
@@ -1743,7 +1767,7 @@ function getRequestErrorTitle(error: unknown): string {
 
 /** Evaluates the `hasApiRoute()` condition for the supplied input. */
 function hasApiRoute(name: string): boolean {
-  return Object.hasOwn(apiRoutes, name);
+  return isNamedRequestRoute(name) && Object.hasOwn(apiRoutes, name);
 }
 
 /** Lists the registered API routes. */

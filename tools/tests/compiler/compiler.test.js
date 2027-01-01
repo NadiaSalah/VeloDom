@@ -542,3 +542,17 @@ test("Vite template modules can explicitly control compiler artifacts", () => {
   assert.match(module.code, /__vdMetadata/);
   assert.doesNotMatch(module.code, /__vdManifest/);
 });
+
+test("compiler rejects executable static form links and direct URL request directives", () => {
+  const result = compileTemplate(`
+    <form action="java&#x73;cript&colon;void(0)" method="post">
+      <button formaction="javascript: void(0)">Send</button>
+    </form>
+    <iframe src="java&#9;script:void(0)" title="Example"></iframe>
+    <button vd-request="https://unexpected.example/api">Load</button>
+    <button data-vd-request="//unexpected.example/api">Load</button>
+    <button vd-request="posts.getOne">Load</button>
+  `);
+  assert.equal(result.diagnostics.filter(d => d.code === "VD_SECURITY_JAVASCRIPT_URL").length, 3);
+  assert.equal(result.diagnostics.filter(d => d.code === "VD_SECURITY_REQUEST_ROUTE_URL").length, 2);
+});

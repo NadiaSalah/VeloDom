@@ -1304,3 +1304,55 @@ async function withoutConsoleError(callback) {
     console.error = original;
   }
 }
+
+test("HTML requests reject URL-shaped registry names and transport overrides", async () => {
+  let calls = 0;
+  configureRequestRuntime({ routes: {
+    "https://unexpected.example/api": () => calls++,
+    "posts.load": () => calls++
+  } });
+  const root = createRoot(`
+    <button id="url" data-vd-request="https://unexpected.example/api">Bad</button>
+    <button id="override" data-vd-request="posts.load" data-vd-request-config="{ url: '/private' }">Bad</button>
+    <button id="safe" data-vd-request="posts.load" data-vd-target="result">Safe</button>
+  `);
+  const events = createPageEventHub();
+  const errors = [];
+  events.on(VD_REQUEST.EVENTS.ERROR, event => errors.push(event));
+  const state = createState({ emit: events.emit });
+  await withoutConsoleError(async () => {
+    const cleanup = await applyDirectives(root, state);
+    try {
+      for (const id of ["url", "override"]) {
+        root.querySelector("#" + id).click();
+        await waitFor(() => assert.ok(errors.length >= (id === "url" ? 1 : 2)));
+      }
+      assert.equal(calls, 0);
+      root.querySelector("#safe").click();
+      await waitFor(() => assert.equal(calls, 1));
+    } finally { cleanup(); }
+  });
+});
+
+test("declarative request rejects prototype-sensitive form and params keys", async () => {
+  let calls = 0;
+  configureRequestRuntime({ routes: { "posts.load": () => calls++ } });
+  const root = createRoot(`
+    <form data-vd-request="posts.load"><input name="__proto__" value="x"></form>
+    <button data-vd-request="posts.load" data-vd-params="payload">Bad params</button>
+  `);
+  const events = createPageEventHub();
+  const errors = [];
+  events.on(VD_REQUEST.EVENTS.ERROR, event => errors.push(event));
+  const state = createState({ emit: events.emit, payload: JSON.parse('{"__proto__":{"unexpected":true}}') });
+  await withoutConsoleError(async () => {
+    const cleanup = await applyDirectives(root, state);
+    try {
+      root.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      await waitFor(() => assert.equal(errors.length, 1));
+      root.querySelector("button").click();
+      await waitFor(() => assert.equal(errors.length, 2));
+      assert.equal(calls, 0);
+    } finally { cleanup(); }
+  });
+});

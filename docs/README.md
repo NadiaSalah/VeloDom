@@ -2395,15 +2395,15 @@ export async function create(payload, { signal } = {}) {
 
 - sets `Accept: application/json`
 - adds JSON content type only when a body is present
-- forwards standard `fetch` options such as `cache`, `credentials`, `redirect`,
-  and `signal` when supplied; private reads can request `cache: "no-store"`
+- validates unambiguous relative and HTTP(S) URLs, rejects embedded credentials and relative requests resolving through an external document base
+- defaults HTTP redirects to error; forwards explicit developer-owned `fetch` options such as `cache`, `credentials`, `redirect`, and `signal`; use `createHttpClient` for fixed API bases and `cache: "no-store"` for private reads
 - returns `null` for HTTP 204
 - throws `ApiError` with `status`, `url`, and parsed `body`
 
 ### File Routes (Simplest)
 
 For a straightforward handler, use a nested file with one default export. Its
-folder path becomes the `vd-request` name, so no central registry is needed:
+folder path becomes the `vd-request` name, so no central registry is needed. HTML cannot supply an API URL, method, headers or endpoint override through `vd-request-config`; those are developer-owned route policy. Validate and encode data used as endpoint parameters. The compiler rejects URL-shaped route names and executable literal URL schemes:
 
 ```js
 // src/api/posts/get-one.js
@@ -2826,10 +2826,7 @@ write; a redirect failure retains success with a navigation warning. Browser
 upload progress/resume and backend file policy are not supplied by VeloDom.
 
 The server keeps ownership of validation, session cookies, CSRF policy, and
-redirect responses. A standard HTTP redirect or a successful JSON
-`{ redirect: "/thanks" }` follows normally. For custom CSRF headers or a
-custom redirect integration, pass `headers` or `onRedirect` to
-`createProgressiveFormsPlugin()`.
+redirect responses. Enhanced forms validate action and submitter overrides, reject GET passwords, and allow HTTP(S) same-origin destinations by default. In application code set exact additional `allowedActionOrigins` for submissions and `allowedRedirectOrigins` for navigation separately. Prefer a successful JSON `{ redirect: "/thanks" }`. Automatic HTTP redirect following is blocked by default to prevent forwarding form data before origin checks; `followHttpRedirects: true` is an explicit opt-in for trusted backends that guarantee redirect destinations. Final redirects are validated before `onRedirect` or built-in navigation; a blocked redirect does not undo a successful write. Pass `headers` for application-owned CSRF policy. Native forms without the plugin remain browser/application policy.
 
 For a dirty edit, use the existing `router.beforeEach` guard in application
 bootstrap and a page-owned draft tracker rather than a global framework form
@@ -4543,8 +4540,7 @@ base-key convention and clears every header/credential variant. With a custom
 `key`, pass that returned base key to `clear`.
 
 Do not wrap private session/no-store endpoints in this helper. It uses the
-existing JSON transport and does **not** infer HTTP cache policy or see HttpOnly
-cookie changes. If the backend/application explicitly permits private read
+existing JSON transport. Explicit request cache/transport policy bypasses memory; no-store/no-cache and Vary:* responses are not retained, max-age/Age cap freshness, and unscoped credential-bearing/private reads are excluded. The helper still cannot see HttpOnly cookie changes. If the backend/application explicitly permits private read
 caching, supply an application-owned scope, for example
 `scope: () => tenantId + ':' + userId + ':' + sessionEpoch`, and clear on
 login/logout/account changes. A changed scope clears old entries and fences
@@ -5338,8 +5334,7 @@ same-origin paths, display mode, scope, and icon sizes.
 user function is serialized into the worker. A manifest-only configuration
 emits no worker or registration. Supplying `serviceWorker` explicitly emits
 the external worker/registration and declared fallback. Navigation defaults
-to network-only, and application API/auth responses are never cached
-implicitly.
+to network-only. Only anonymous or explicitly public cookie-capable responses are eligible for runtime caching; auth header requests bypass it, as do no-store/no-cache requests, and private/no-store/no-cache or sensitive Vary responses are not stored. Precache is anonymous and same-origin. The privacy namespace rotates old framework-owned caches. Keep private API paths outside the worker cache policy.
 
 ## Editor Intelligence
 

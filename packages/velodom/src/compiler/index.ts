@@ -18,6 +18,7 @@ import {
   parseExpression
 } from "../expression/parser.ts";
 import { getThrownString } from "../shared/thrown.ts";
+import { isNamedRequestRoute } from "../shared/path.ts";
 import { runTemplateOptimizers } from "./optimizer.ts";
 import { getSourceLocation } from "./source-location.ts";
 import type {
@@ -326,6 +327,16 @@ function compileStartTag(
   ));
 
   parsed.attributes.forEach(attribute => {
+    const name = attribute.name.toLowerCase();
+    if (/^(?:href|xlink:href|src|action|formaction)$/.test(name)
+      && isExecutableStaticUrl(attribute.value)) {
+      diagnostics.push(createDiagnostic(
+        fullSource, filename, attribute.start, "error",
+        VD_SECURITY.CODES.JAVASCRIPT_URL,
+        "Executable URL schemes are blocked because they can execute injected script"
+      ));
+    }
+
     const compiled = compileDirectiveName(attribute.name);
 
     if (!compiled) return;
@@ -340,6 +351,14 @@ function compileStartTag(
         compiled.error
       ));
       return;
+    }
+
+    if (compiled.name === VD.REQUEST && !isNamedRequestRoute(attribute.value.trim())) {
+      diagnostics.push(createDiagnostic(
+        fullSource, filename, attribute.start, "error",
+        VD_SECURITY.CODES.REQUEST_ROUTE_URL,
+        "vd-request requires a registered route name, not a URL"
+      ));
     }
 
     const expression = getDirectiveExpression(
@@ -824,23 +843,23 @@ function createAccessibilityDiagnostics(
   return diagnostics;
 }
 
+/** Handles ASCII numeric entities and URL-scheme whitespace in literal attributes. */
+function isExecutableStaticUrl(value: string): boolean {
+  let decoded = value.replace(/&#(?:x([\da-f]+)|(\d+));?/gi, (all, hex, decimal) => {
+    const point = Number.parseInt(hex || decimal, hex ? 16 : 10);
+    return point <= 127 ? String.fromCharCode(point) : all;
+  }).replace(/&colon;/g, ":").replace(/&Tab;|&NewLine;/g, "")
+    .replace(/[\t\r\n]/g, "").trimStart();
+  while (decoded[0] && decoded[0] <= " ") decoded = decoded.slice(1);
+  return /^(?:javascript|vbscript):/i.test(decoded);
+}
+
 /** Creates the security diagnostics. */
 function createSecurityDiagnostics(
   source: string,
   filename: string
 ): CompilerDiagnostic[] {
   const diagnostics: CompilerDiagnostic[] = [];
-
-  for (const match of source.matchAll(/\bhref\s*=\s*(["'])\s*javascript:/gi)) {
-    diagnostics.push(createDiagnostic(
-      source,
-      filename,
-      match.index || 0,
-      "error",
-      VD_SECURITY.CODES.JAVASCRIPT_URL,
-      "javascript: URLs are blocked because they execute injected script"
-    ));
-  }
 
   for (const match of source.matchAll(/<a\b[^>]*\btarget\s*=\s*(["'])_blank\1[^>]*>/gi)) {
     if (/\brel\s*=\s*(["'])[^"']*\bnoopener\b/i.test(match[0])) continue;

@@ -6,7 +6,7 @@
 - [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
 - [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts let groups of pages share navigation and footer shells…
 - [Routing](lessons/features/routing.md) — Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
-- [Requests and forms](lessons/features/requests.md) — File route discovery and explicit registries both produce named request handlers. The browser can bind a request to a result destination and derive loading/error state. Middleware, auth providers, retry, cache, debounce, throttle,…
+- [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
 
 This is the canonical package-local syntax reference for VeloDom 1.0.1. It
@@ -460,6 +460,8 @@ Request directives:
 | `vd-debounce="delay"` | Delay rapidly repeated triggers |
 | `vd-throttle="delay"` | Limit trigger frequency |
 
+URL-shaped `vd-request` names and transport overrides in `vd-request-config` are rejected; choose network destinations, methods and headers in registered API handlers. Prototype-sensitive top-level form/params keys are rejected. `requestJson` accepts unambiguous relative or HTTP(S) URLs without embedded credentials; redirects default to error. Use `createHttpClient` for scoped API endpoints.
+
 Cross-page writes must be explicitly allowed by page config. Request routes may
 declare auth, roles, named/custom middleware, and auth-failure redirects.
 Files under `src/api` are browser application modules, not secret server
@@ -524,8 +526,7 @@ different route/account. Failed writes do not auto-invalidate.
 tracking bypasses caching. Use a finite TTL; legacy zero retains values until
 clear/eviction. Private/session/no-store endpoints should use `requestJson`
 directly with `cache: "no-store"`; the backend must also set no-store headers.
-The helper forwards standard `fetch` options but does not inspect HTTP cache
-headers or HttpOnly cookies.
+Explicit cache/transport policies bypass memory; HTTP no-store/no-cache, max-age/Age and Vary headers constrain retention. Credential-bearing/private reads require an explicit identity scope, and HttpOnly cookie changes cannot be inferred.
 For explicitly permitted private caching, supply a `scope` string or getter
 including tenant/user/session epoch and clear on auth changes. Scope changes
 fence old work, including switch-back; they do not guard page state updates.
@@ -555,6 +556,7 @@ plugin forwards `FormData` without JSON conversion. Form removal or plugin
 teardown aborts pending work and fences late success/redirect effects. Aborted
 requests cannot undo accepted server writes, and redirect failure after an
 accepted write is reported as a navigation problem, not a failed submit.
+Enhanced form action and response redirect destinations default to same-origin HTTP(S). Set exact `allowedActionOrigins` and `allowedRedirectOrigins` separately in plugin options. Native submitter action/method/enctype overrides are validated; GET passwords are blocked. HTTP redirects default to error; prefer JSON redirects. `followHttpRedirects: true` is a trusted-server opt-in that can follow before final navigation validation. Native non-enhanced forms and server policy remain application-owned.
 Progress/resume and server file policy remain application/backend concerns.
 Repeatable fields and multi-step drafts use normal page state, keyed `vd-for`
 rows, native constraints and application handlers; they are not new Core

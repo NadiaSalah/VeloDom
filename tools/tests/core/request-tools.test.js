@@ -157,7 +157,7 @@ test("cache identity includes request headers and credentials", async t => {
   t.after(() => { globalThis.fetch = originalFetch; });
   let calls = 0;
   globalThis.fetch = async () => jsonResponse({ calls: ++calls });
-  const cache = createRequestCache();
+  const cache = createRequestCache({ scope: "tenant:user:session" });
   const url = "/account";
 
   assert.deepEqual(await cache.requestJson(url, { headers: { Authorization: "A" } }), { calls: 1 });
@@ -166,6 +166,159 @@ test("cache identity includes request headers and credentials", async t => {
   assert.deepEqual(await cache.requestJson(url, { headers: { Authorization: "A" }, credentials: "omit" }), { calls: 3 });
   cache.clear("GET /account");
   assert.equal(cache.size, 0, "the legacy default base key clears every header variant");
+});
+
+test("explicit fetch cache policy bypasses retained and pending application data", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const requests = [];
+  globalThis.fetch = async (_url, options) => {
+    requests.push(options);
+    return jsonResponse({ calls: requests.length });
+  };
+  const cache = createRequestCache();
+  const url = "/catalog";
+  await cache.requestJson(url);
+  assert.equal(cache.size, 1);
+  for (const mode of ["no-store", "no-cache", "reload", "force-cache", "only-if-cached"]) {
+    const count = requests.length;
+    assert.deepEqual(await cache.requestJson(url, { cache: mode }), { calls: count + 1 });
+    assert.deepEqual(await cache.requestJson(url, { cache: mode }), { calls: count + 2 });
+    assert.equal(requests.at(-1).cache, mode);
+    assert.equal(cache.size, 0);
+  }
+  for (const headers of [{ "Cache-Control": "no-store" }, { Pragma: "no-cache" }]) {
+    const count = requests.length;
+    assert.deepEqual(await cache.requestJson(url, { headers }), { calls: count + 1 });
+    assert.deepEqual(await cache.requestJson(url, { headers }), { calls: count + 2 });
+    assert.equal(cache.size, 0);
+  }
+  await cache.requestJson(url);
+  assert.equal(cache.size, 1);
+  const count = requests.length;
+  assert.deepEqual(await cache.requestJson(url, { redirect: "error" }), { calls: count + 1 });
+  assert.equal(requests.at(-1).redirect, "error");
+});
+
+test("unscoped credential-bearing GETs do not coalesce or retain responses", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const completions = [];
+  globalThis.fetch = () => new Promise(resolve => { completions.push(resolve); });
+  const cache = createRequestCache();
+  for (const options of [{ headers: { Authorization: "example" } }, { credentials: "include" }]) {
+    const start = completions.length;
+    const first = cache.requestJson("/account", options);
+    const second = cache.requestJson("/account", options);
+    assert.equal(completions.length, start + 2);
+    completions[start](jsonResponse({ id: 1 }));
+    completions[start + 1](jsonResponse({ id: 2 }));
+    assert.deepEqual(await first, { id: 1 });
+    assert.deepEqual(await second, { id: 2 });
+    assert.equal(cache.size, 0);
+  }
+});
+
+test("server cache directives block retention and preserve explicitly scoped private reads", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  let calls = 0;
+  let responseHeaders = {};
+  globalThis.fetch = async () => new Response(JSON.stringify({ calls: ++calls }), {
+    headers: { "Content-Type": "application/json", ...responseHeaders }
+  });
+  const publicCache = createRequestCache();
+  const scopedCache = createRequestCache({ scope: "tenant:user:session" });
+  for (const directive of ["no-store", "NO-CACHE", 'private="Set-Cookie", no-store', "max-age=0"]) {
+    responseHeaders = { "Cache-Control": directive };
+    for (const cache of [publicCache, scopedCache]) {
+      const count = calls;
+      assert.deepEqual(await cache.requestJson("/profile"), { calls: count + 1 });
+      assert.deepEqual(await cache.requestJson("/profile"), { calls: count + 2 });
+      assert.equal(cache.size, 0);
+    }
+  }
+  responseHeaders = { "Cache-Control": "private" };
+  const count = calls;
+  assert.deepEqual(await publicCache.requestJson("/profile"), { calls: count + 1 });
+  assert.deepEqual(await publicCache.requestJson("/profile"), { calls: count + 2 });
+  assert.equal(publicCache.size, 0);
+  assert.deepEqual(await scopedCache.requestJson("/profile"), { calls: count + 3 });
+  assert.deepEqual(await scopedCache.requestJson("/profile"), { calls: count + 3 });
+  assert.equal(scopedCache.size, 1);
+  for (const vary of ["*", "Cookie", "Authorization"]) {
+    responseHeaders = { Vary: vary };
+    const start = calls;
+    assert.deepEqual(await publicCache.requestJson("/vary"), { calls: start + 1 });
+    assert.deepEqual(await publicCache.requestJson("/vary"), { calls: start + 2 });
+    assert.equal(publicCache.size, 0);
+  }
+});
+
+test("HTTP max-age and Age cap the application-owned retention period", async t => {
+  const originalFetch = globalThis.fetch;
+  const originalNow = Date.now;
+  t.after(() => { globalThis.fetch = originalFetch; Date.now = originalNow; });
+  let now = 1_000;
+  let calls = 0;
+  Date.now = () => now;
+  globalThis.fetch = async () => new Response(JSON.stringify({ calls: ++calls }), {
+    headers: { "Cache-Control": "public, max-age=3", Age: "2" }
+  });
+  const cache = createRequestCache({ ttlMs: 0 });
+  assert.deepEqual(await cache.requestJson("/public"), { calls: 1 });
+  now += 999;
+  assert.deepEqual(await cache.requestJson("/public"), { calls: 1 });
+  now += 1;
+  assert.equal(cache.size, 0);
+  assert.deepEqual(await cache.requestJson("/public"), { calls: 2 });
+});
+
+test("server no-store invalidates retained variants and fences pending variants", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const completions = [];
+  globalThis.fetch = () => new Promise(resolve => { completions.push(resolve); });
+  const cache = createRequestCache();
+  const existing = cache.requestJson("/profile");
+  completions[0](jsonResponse({ old: true }));
+  await existing;
+  assert.equal(cache.size, 1);
+  const pending = cache.requestJson("/profile", { headers: { "Accept-Language": "en" } });
+  const fresh = cache.requestJson("/profile", { headers: { "Accept-Language": "ar" } });
+  completions[2](new Response('{"fresh":true}', { headers: { "Cache-Control": "no-store" } }));
+  assert.deepEqual(await fresh, { fresh: true });
+  assert.equal(cache.size, 0);
+  completions[1](jsonResponse({ late: true }));
+  assert.deepEqual(await pending, { late: true });
+  assert.equal(cache.size, 0);
+});
+
+test("a fresh no-store request fences older pending cache writes", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const completions = [];
+  globalThis.fetch = () => new Promise(resolve => { completions.push(resolve); });
+  const cache = createRequestCache();
+  const older = cache.requestJson("/catalog");
+  const fresh = cache.requestJson("/catalog", { cache: "no-store" });
+  assert.equal(completions.length, 2);
+  completions[1](jsonResponse({ revision: 2 }));
+  assert.deepEqual(await fresh, { revision: 2 });
+  completions[0](jsonResponse({ revision: 1 }));
+  assert.deepEqual(await older, { revision: 1 });
+  assert.equal(cache.size, 0);
+});
+
+test("a custom key cannot disguise an invalid request URL as a cache hit", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  let calls = 0;
+  globalThis.fetch = async () => jsonResponse({ calls: ++calls });
+  const cache = createRequestCache({ key: () => "catalog" });
+  await cache.requestJson("/catalog");
+  await assert.rejects(cache.requestJson("javascript:void(0)"), TypeError);
+  assert.equal(calls, 1);
 });
 
 test("request cache bounds memory using LRU and rejects aborted cache hits", async t => {
