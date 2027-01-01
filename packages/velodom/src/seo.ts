@@ -397,6 +397,13 @@ function appendMeta(
 ) {
   if (!content) return;
 
+  // Page-defined values override conflicting author-provided metadata.
+  for (const existing of doc.head.querySelectorAll("meta")) {
+    if (existing.getAttribute(attribute)?.toLowerCase() === key.toLowerCase()) {
+      existing.remove();
+    }
+  }
+
   const meta = doc.createElement("meta");
   meta.setAttribute(attribute, key);
   meta.setAttribute("content", content);
@@ -406,6 +413,11 @@ function appendMeta(
 
 /** Appends the link. */
 function appendLink(doc: Document, rel: string, href: string) {
+  if (rel === "canonical") {
+    for (const existing of doc.head.querySelectorAll("link")) {
+      if (existing.getAttribute("rel")?.toLowerCase() === rel) existing.remove();
+    }
+  }
   const link = doc.createElement("link");
   link.setAttribute("rel", rel);
   link.setAttribute("href", href);
@@ -426,6 +438,12 @@ function applyAlternateLinks(
 
     if (!resolvedHref) continue;
 
+    for (const existing of doc.head.querySelectorAll("link")) {
+      if (existing.getAttribute("rel")?.toLowerCase() === "alternate"
+        && existing.getAttribute("hreflang")?.toLowerCase() === lang.toLowerCase()) {
+        existing.remove();
+      }
+    }
     const link = doc.createElement("link");
     link.setAttribute("rel", "alternate");
     link.setAttribute("hreflang", lang);

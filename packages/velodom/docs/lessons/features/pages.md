@@ -9,7 +9,7 @@ eyebrow: "02 · authoring"
 ## Pages stay visible and close to their policy.
 
 
-Folder mode is the default for a growing feature. The optional `.vd` format co-locates template, script, style, and config without replacing folders. Both use the same compiler and runtime contracts.
+Folder mode is the default. Optional `.vd` co-locates template, script, style and config; both modes share compiler/runtime contracts.
 
 
 <!-- code-meta: {"title":"folder mode","label":"route feature"} -->
@@ -25,7 +25,7 @@ src/pages/about/
 ### Shallow state is the shortest path to interaction.
 
 
-Export plain defaults for simple behavior. Move multi-step work, async logic, event subscriptions, and cleanup into `init()`.
+Export plain state defaults; use `init()` for async work, subscriptions and cleanup. Page hooks read `ctx.params` and `ctx.query`, not top-level arguments.
 
 
 <!-- code-meta: {"title":"src/pages/counter/","label":"state + event"} -->

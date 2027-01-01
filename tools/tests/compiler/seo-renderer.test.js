@@ -444,3 +444,28 @@ test("static SEO renderer transpiles self-contained TypeScript page config", asy
     });
   }
 });
+
+test("static route SEO overrides duplicate shell metadata and preserves unrelated nodes", () => {
+  const source = shell.replace("</head>", `
+    <meta NAME=description content="Default > text">
+    <META content='Old' name='description' />
+    <meta name="viewport" content="width=device-width">
+    <meta property="og:title" content="Old">
+    <link href="/old" rel='canonical'>
+    <link rel="alternate" hreflang="ar" href="/old-ar">
+    <link rel="alternate" type="application/rss+xml" href="/feed">
+    <!-- <meta name="description" content="comment"> -->
+    <script>const example = '<meta name="description" content="literal">';</script>
+    </head>`);
+  const html = renderSeoDocument(source, {
+    title: "New", description: "New desc", canonical: "/new",
+    alternates: { ar: "/ar/new" }
+  }, {siteUrl: "https://example.com"});
+  assert.doesNotMatch(html, /Default > text|content='Old'|content="Old"|href="\/old(?:-ar)?"/);
+  assert.match(html, /name="viewport"/);
+  assert.match(html, /href="\/feed"/);
+  assert.match(html, /<!-- <meta name="description" content="comment"> -->/);
+  assert.match(html, /const example = '<meta name="description" content="literal">'/);
+  assert.equal((html.match(/name="description" content="New desc"/g) || []).length, 1);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+});

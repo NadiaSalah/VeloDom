@@ -212,6 +212,7 @@ export function renderSeoDocument(
 
   html = replaceDocumentLang(html, seo.lang);
   html = replaceDocumentTitle(html, seo.title);
+  html = removeSupersededHeadMetadata(html, metadata);
   html = html.replace(
     /<\/head>/i,
     `${metadata}\n</head>`
@@ -794,6 +795,45 @@ function replaceDocumentTitle(source: string, title: string) {
   }
 
   return source.replace(/<\/head>/i, `${value}\n</head>`);
+}
+
+/**
+ * Keeps unrelated author-provided head nodes, while page-owned SEO keys have
+ * exactly one value. Match whole quoted tags and skip raw text/comments.
+ */
+function removeSupersededHeadMetadata(source: string, metadata: string) {
+  const token = /<!--[\s\S]*?-->|<(script|style)\b(?:"[^"]*"|'[^']*'|[^'">])*?>[\s\S]*?<\/\1\s*>|<(meta|link)\b(?:"[^"]*"|'[^']*'|[^'">])*?>/gi;
+  const identity = (tag: string, kind: string | undefined) => {
+    if (!kind) return undefined;
+    const attributes = new Map<string, string>();
+    const body = tag.slice(kind.length + 1, -1);
+    for (const match of body.matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+      attributes.set((match[1] ?? "").toLowerCase(), match[2] ?? match[3] ?? match[4] ?? "");
+    }
+    if (kind.toLowerCase() === "meta") {
+      const name = attributes.get("name");
+      const property = attributes.get("property");
+      return name ? `name:${name.toLowerCase()}`
+        : property ? `property:${property.toLowerCase()}` : undefined;
+    }
+    const rel = attributes.get("rel")?.toLowerCase();
+    if (rel === "canonical") return "link:canonical";
+    const lang = attributes.get("hreflang");
+    if (rel === "alternate" && lang) return `link:alternate:${lang.toLowerCase()}`;
+    return undefined;
+  };
+  const keys = new Set<string>();
+  for (const match of metadata.matchAll(token)) {
+    const key = identity(match[0], match[2]);
+    if (key) keys.add(key);
+  }
+  return source.replace(/(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i,
+    (_head, start: string, content: string, end: string) =>
+      start + content.replace(token, (tag, raw, kind) => {
+        if (raw) return tag;
+        const key = identity(tag, kind);
+        return key && keys.has(key) ? "" : tag;
+      }) + end);
 }
 
 /** Renders the head metadata. */

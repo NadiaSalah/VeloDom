@@ -1,0 +1,36 @@
+{
+  "app": "Atlas Market",
+  "framework": "VeloDom",
+  "frameworkVersion": "1.0.1 (locally packed after documentation and SEO fixes; not a new registry release)",
+  "packageSha256": "d144ac285fa0dff10ceacf3d4287c7448dc7d29c26317e9027fd346c68bf1646",
+  "viteVersion": "8.4.6",
+  "nodeVersion": "24.24.0",
+  "npmVersion": "11.21.3",
+  "evaluator": "Independent simulated AI developer, not human feedback",
+  "distDirectory": "dist",
+  "sourceLOC": 132,
+  "sourceBytes": 11102,
+  "sourceLOCDefinition": "Physical source lines in index.html, vite.config.js, src/main.js, src/pages/home/* and src/api/**/*.js, excludes exact shared CSS, test code, dependencies, generated artifacts, lockfile and docs. Compact authored whitespace makes LOC only a descriptive metric; use byte count as additional context.",
+  "testLOC": 26,
+  "cssSha256": "5f6a10cfc6f4039ecef39b4068593a89f73824b6e7cd52fb78beef5e49583aa7",
+  "buildTimeMs": 192,
+  "buildTimeDefinition": "Vite's internal reported production build time from developer run, parallel team work; not a fair comparative wall time; common QA repeated measured runs are authoritative.",
+  "commands": [
+    {"command": "npm_config_cache=/tmp/vd-company-cache npm install", "result": "PASS; 16 packages installed from final packed archive and pinned Vite, lockfile created"},
+    {"command": "npm ls velodom vite", "result": "PASS; velodom@1.0.1, vite@8.4.6 deduped"},
+    {"command": "npm run build", "result": "PASS; 71 modules transformed; internal Vite time 192 ms; output dist"},
+    {"command": "npm run check", "result": "PASS ok:true; 0 compiler, references, security, build-sanity diagnostics; 3 nonblocking maintainability warnings; browser explicitly not run"},
+    {"command": "npm run test:browser", "result": "PASS: 1,200 products, 24/page, pagination, category, sort, search, detail, reactive quantity and subtotal, localStorage reload, real checkout HTTP 201, receipt, orders, dashboard, desktop/mobile no overflow, zero uncaught errors"},
+    {"command": "cmp src/style.css ../shared/style.css", "result": "PASS exact CSS bytes match"}
+  ],
+  "functionalScope": ["Case-insensitive search, categories and price sort","Stable keyed 24-product page loops","Hash navigation with catalog/cart/orders/dashboard/detail","LocalStorage cart and quantity/remove","Server-authoritative API checkout, receipt and stock refresh","Order history, dashboard metrics, responsive layout"],
+  "developerNotes": [
+    "VeloDom page state and compiler directives supported every required interaction without another UI layer, using ordinary HTML plus public JavaScript state/lifecycle functions.",
+    "Native hash navigation rather than VeloDom path router is intentional: benchmark contract requires identical hash URLs, not equivalent path URLs. One genuine VeloDom page renders conditional route sections.",
+    "Public createHttpClient provides same-origin API calls and route cancellation signal. Programmatic calls keep cart clearing, inventory refresh, and order receipt explicit rather than introducing extra synthetic UI or manual HTTP wrappers.",
+    "Custom data-id values use documented vd-attr generic attribute map. No compiler errors during this build; installed package retained dependency lock and build output.",
+    "The check command reports catalog.list, orders.create, and orders.list as unused declarative routes; each is in fact imported by script.js and reached over real HTTP. This is a nonblocking maintainability false positive for programmatic handlers, not a failed request. Consider tracing imports or supporting an intentional-programmatic marker."
+  ],
+  "limitations": ["One app, one AI developer; browser test Chromium only; independent QA's common harness supplies fair repeated performance measurements.","Uses an identical common backend and exact common CSS; no SSR, external imagery or fonts.","No real payments, accounts, deployment, human UX evaluation, or claim that local performance generalizes to all applications."
+  ]
+}

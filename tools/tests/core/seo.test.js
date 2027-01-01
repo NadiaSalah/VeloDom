@@ -159,3 +159,24 @@ test("SEO config rejects invalid alternate language declarations", () => {
     /BCP 47/
   );
 });
+
+test("runtime SEO avoids duplicate shell metadata while preserving unrelated tags", () => {
+  document.head.insertAdjacentHTML("beforeend", `
+    <meta name="description" content="old one"><meta NAME="DESCRIPTION" content="old two">
+    <meta name="viewport" content="width=device-width">
+    <meta property="og:title" content="old">
+    <link rel="canonical" href="/old">
+    <link rel="alternate" hreflang="ar" href="/old-ar">
+    <link rel="alternate" type="application/rss+xml" href="/feed">`);
+  applyPageSeo({
+    title: "New", description: "New desc", canonical: "/new",
+    alternates: {ar: "/ar/new"}
+  }, "/new");
+  assert.equal(document.head.querySelectorAll('meta[name="description"]').length, 1);
+  assert.equal(document.head.querySelector('meta[name="description"]').content, "New desc");
+  assert.equal(document.head.querySelectorAll('meta[property="og:title"]').length, 1);
+  assert.equal(document.head.querySelectorAll('link[rel="canonical"]').length, 1);
+  assert.equal(document.head.querySelectorAll('link[hreflang="ar"]').length, 1);
+  assert.ok(document.head.querySelector('meta[name="viewport"]'));
+  assert.ok(document.head.querySelector('link[type="application/rss+xml"]'));
+});

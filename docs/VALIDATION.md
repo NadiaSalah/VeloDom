@@ -2,7 +2,9 @@
 
 This runbook is for the project owner and independent participants. It does not
 authorize publishing, contacting participants, provisioning services or
-deploying externally. Results are not yet collected.
+deploying externally. Independent human-participant results are not yet collected.
+The separate [AI-assisted application benchmark evidence](BENCHMARKS.md) is
+reproducible laboratory work and does not complete the human P1/APP1 studies.
 
 ## Prepare one candidate
 

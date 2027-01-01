@@ -40,6 +40,26 @@ independent application developer and a chosen persistent backend. Keep the
 historical Store report under release monitoring and the hosted incident
 separately open.
 
+## AI-assisted application evaluations and maintenance
+
+See [benchmark evidence](BENCHMARKS.md) for the three-application lab, the
+five-framework Atlas Market comparison, measured limitations and open follow-up.
+These runs are not human pilot results or a release authorization.
+
+- [x] Correct the page-init route-context documentation and deduplicate matching
+  route-owned head metadata; cover static generation and runtime navigation.
+- [x] Trace startup bottleneck and demonstrate isolated chunking/layout experiments;
+  prepare selected runtime features before DOM insertion. Evidence: [performance diagnosis](PERFORMANCE_DIAGNOSIS.md).
+- [ ] Eliminate remaining initial route discovery waves with a route-aware preload
+  strategy while keeping lazy feature isolation; re-run all five frameworks under
+  identical stable loading layouts and production-like transport.
+- [ ] Improve programmatically invoked request/handler diagnostics, JS/MJS
+  tooling and beginner recipes, and test docs examples as installed consumers.
+- [ ] Verify public npm onboarding (both packages) only after an explicitly
+  authorized release candidate is ready; no public publish in this study.
+- [ ] Run a published-site Lighthouse/field study, cross-browser parity and
+  independent human validation rather than extrapolating from local Chromium.
+
 ## V1 local baseline
 
 Progress: **6/6 capability groups implemented (100%)**.

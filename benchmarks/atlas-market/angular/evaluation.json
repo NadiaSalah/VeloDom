@@ -1,0 +1,92 @@
+{
+  "application": "Atlas Market",
+  "framework": "Angular",
+  "frameworkVersion": "22.3.4",
+  "angularCliVersion": "22.3.2",
+  "angularBuildVersion": "22.3.2",
+  "typescriptVersion": "6.0.3",
+  "nodeVersion": "24.24.0",
+  "npmVersion": "11.21.3",
+  "evaluator": "AI software developer simulation, not a human evaluator",
+  "commands": [
+    "npm install --no-audit --no-fund",
+    "npm run build",
+    "npm run test:smoke"
+  ],
+  "productionOutput": "dist/browser",
+  "sourceLoc": {
+    "src/main.ts": 4,
+    "src/app.component.ts": 217,
+    "src/app.component.html": 132,
+    "src/index.html": 10,
+    "total": 363,
+    "nonBlank": 341,
+    "method": "physical source lines including blank lines, excluding CSS, tests, configuration, shared API and dependencies"
+  },
+  "sourceBytes": {
+    "src/main.ts": 199,
+    "src/app.component.ts": 7376,
+    "src/app.component.html": 6294,
+    "src/index.html": 249,
+    "total": 14118
+  },
+  "sharedCssSha256": "5f6a10cfc6f4039ecef39b4068593a89f73824b6e7cd52fb78beef5e49583aa7",
+  "observedBuild": {
+    "status": "pass",
+    "angularCliReportedMs": 2242,
+    "wallTimeMs": 3138,
+    "javascriptBytes": 120771,
+    "javascriptGzipBytes": 40320,
+    "cssBytes": 2945,
+    "cssGzipBytes": 1128,
+    "timingCaveat": "Concurrent, warm local build for verification only; independent harness measures common conditions."
+  },
+  "developerBrowserSmoke": {
+    "status": "pass",
+    "browser": "shared Playwright + Chromium; common production-serving SQLite backend",
+    "checks": [
+      "catalog 24/1200",
+      "pagination",
+      "filter",
+      "sort",
+      "empty state",
+      "detail",
+      "cart",
+      "quantity",
+      "subtotal",
+      "reload",
+      "remove",
+      "checkout 201",
+      "receipt",
+      "orders",
+      "dashboard",
+      "desktop/mobile fit",
+      "no page errors"
+    ],
+    "desktop": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "mobile": {
+      "width": 390,
+      "scroll": 390
+    },
+    "script": "test/smoke.mjs"
+  },
+  "developerNotes": {
+    "strengths": [
+      "Standalone component and TypeScript types enable strict compile-time template validation.",
+      "Signals and computed selectors handle derived filters, cart totals, and dashboard metrics without external state libraries.",
+      "Angular @for tracks stable IDs; OnPush recognizes signal updates, and application builder optimizes and hashes production output."
+    ],
+    "friction": [
+      "Angular requires more setup files and TypeScript/template types than simple JS-only frameworks.",
+      "The standard Angular change detection scheduler updates DOM asynchronously after an interaction; tests must wait for observable DOM state, rather than use manual detection just to win an immediate assertion.",
+      "Hash navigation and fetch/persistence lifecycles remain application code for the shared SPA contract; full Angular Router and HttpClient were not necessary."
+    ],
+    "limits": [
+      "No extra UI libraries, SSR, auth, real payments or separate backend.",
+      "Build time and bundle byte counts alone do not establish runtime speed or developer productivity."
+    ]
+  }
+}

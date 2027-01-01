@@ -89,7 +89,7 @@ export const state = {
   count: 0
 };
 
-export function init({ state, ctx, data, params, query, props }) {
+export function init({ state, ctx, data, props }) {
   state.increment = () => { state.count += 1; };
   ctx.onCleanup(() => { /* cleanup */ });
 }
@@ -100,7 +100,7 @@ export function destroy({ state, ctx }) {}
 
 Prefer `state` for shallow defaults. Use `init` for functions, async work, and
 subscriptions. Components additionally receive `props`; pages receive route
-data. Do not destructure a standalone `onCleanup`; use `ctx.onCleanup()`.
+data; read route parameters and query values from `ctx.params` and `ctx.query` (page hooks only). Do not destructure a standalone `onCleanup`; use `ctx.onCleanup()`.
 
 ## Expressions
 

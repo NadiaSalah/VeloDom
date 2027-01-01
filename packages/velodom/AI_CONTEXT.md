@@ -227,11 +227,13 @@ export const state = { count: 0, query: "" };
 Use lifecycle code for methods, async work, and cleanup:
 
 ```js
-export function init({ state, ctx, data, params, query, props }) {
+export function init({ state, ctx, data, props }) {
   state.increment = () => { state.count += 1; };
   ctx.onCleanup(() => { /* release application resources */ });
 }
 ```
+
+Page hook route parameters and query values are available through `ctx.params` and `ctx.query`, not top-level hook arguments.
 
 Supported page/component lifecycle exports are `init`, `mounted`, and
 `destroy`. Register ordinary cleanup with `ctx.onCleanup()`.

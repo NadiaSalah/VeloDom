@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.angular/
+artifacts/
+screenshots/
+*.sqlite*
+*.db
+*.log
+velodom-preload/
+velodom-early/
+velodom-stable/
+dist-profile-single/
+profile-single.config.mjs
+*-repeat.json

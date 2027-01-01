@@ -1,0 +1,1 @@
+{"name":"atlas-market-benchmark-shared","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test","benchmark":"node benchmark.mjs"},"devDependencies":{"playwright":"1.61.1","@sparticuz/chromium":"158.0.0"}}

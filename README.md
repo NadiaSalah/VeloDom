@@ -31,6 +31,7 @@ are separate operations requiring owner approval.
 - [Syntax reference](packages/velodom/docs/SYNTAX_REFERENCE.md)
 - [Feature inventory and limitations](packages/velodom/docs/FEATURE_INVENTORY.md)
 - [AI context](packages/velodom/AI_CONTEXT.md) and [AI guide](packages/velodom/docs/AI_GUIDE.md)
+- [Application and framework benchmark evidence](docs/BENCHMARKS.md) — reproducible, dated local tests and limitations.
 - [Current TODO](docs/TODO.md), [release checklist](docs/RELEASING.md),
   [engineering decisions](docs/NOTES.md), and [change history](docs/CHANGELOG.md)
 

@@ -1,0 +1,9 @@
+--- a/src/pages/home/script.js
++++ b/src/pages/home/script.js
+@@ -53,5 +53,5 @@
+   };
+   state.load=async()=>{navigate();try{await refreshProducts();}catch(e){if(!ctx.signal.aborted)state.error=e.message;}finally{if(!ctx.signal.aborted)state.loading=false;}};
+   window.addEventListener('hashchange',navigate);ctx.onCleanup(()=>window.removeEventListener('hashchange',navigate));
++  void state.load();
+ }
+-export function mounted({state}){void state.load();}
