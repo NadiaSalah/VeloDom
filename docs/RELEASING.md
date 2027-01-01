@@ -216,6 +216,16 @@ VeloDom does not ship browser polyfills by default.
 
 ## Current Release Decision
 
+### Verification of candidate 84b0986
+
+- Local: 468 regression tests, full build and package/consumer checks passed.
+- GitHub Actions: [strict browser matrix](https://github.com/NadiaSalah/VeloDom/actions/runs/53156923004)
+  and [learning deployment](https://github.com/NadiaSalah/VeloDom/actions/runs/53156922991) passed.
+- The browser test now waits for the Store's scheduled focus after reload.
+- Registry queries returned 404 for both 1.0.1 packages; local `npm whoami`
+  returned 401. No publication or tag was performed. Recheck ownership and
+  availability immediately before an approved release.
+
 VeloDom source is prepared for the first official public V1 release. The
 local package manifests now say `1.0.1`; the earlier `1.0.0` cannot be
 republished for `velodom`. The package manifest, public exports, CLI binaries, tarball

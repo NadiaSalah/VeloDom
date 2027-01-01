@@ -209,6 +209,9 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   `npm test`, `npm run build`, `npm run pack:check`, and the strict
   Chromium/mobile Chromium/Firefox/WebKit/mobile WebKit workflow on the exact
   candidate commit. Record the SHA and results in the release record.
+  Candidate `84b0986` passed GitHub's strict browser matrix, build, regression
+  and package checks; see RELEASING for evidence. This record-only change
+  requires its own CI confirmation before selecting the final release SHA.
   Local verification of `e1f67b7` passed install, 450 tests, build and packing;
   one Firefox checkout run failed, and the dependency audit needs remediation.
   See [candidate evidence](RELEASING.md#local-candidate-verification--2026-12-30).
