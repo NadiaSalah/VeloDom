@@ -1,0 +1,6 @@
+diff -ru data-atlas-serial/src/pages/home/config.js data-atlas-parallel/src/pages/home/config.js
+--- data-atlas-serial/src/pages/home/config.js	2027-01-02 00:49:26.208555887 +0200
++++ data-atlas-parallel/src/pages/home/config.js	2027-01-02 01:22:57.275334495 +0200
+@@ -1 +1 @@
+-export default {path:'/'};
++export default {path:'/',prepareData:'parallel-public'};

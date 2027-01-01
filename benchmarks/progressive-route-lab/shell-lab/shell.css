@@ -1,0 +1,11 @@
+/* Application-owned shell and catalog slot, identical across frameworks. */
+[data-atlas-root][hidden]{display:none!important}
+#atlas-shell nav span{color:white;border:1px solid #8daeb9;padding:8px 12px;border-radius:5px}
+.shell-control{display:grid;gap:4px;font-size:14px;flex:1;min-width:120px}
+.shell-control span{display:block;height:42px;border:1px solid var(--border);border-radius:5px;background:white}
+.atlas-result{font-size:inherit;margin:1em 0}
+#atlas-shell .atlas-result{visibility:hidden}
+.catalog-status{min-height:1.6em;margin:0 0 6px}
+.catalog-status.is-ready{visibility:hidden}
+.catalog-loading{min-height:65vh;border-radius:9px;background:repeating-linear-gradient(180deg,#e3eaef 0 88px,transparent 88px 102px)}
+@media(max-width:520px){#atlas-shell nav span{padding:6px 8px;font-size:13px}.shell-control{min-width:100%}}

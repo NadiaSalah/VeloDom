@@ -1,0 +1,10 @@
+{
+  "procedure":"Fresh shared SQLite backend per app, open catalog, add first real product, navigate cart, direct URL /#cart and reload. Assert one row with same product ID, actual cart count 1, quantity 1, static shell removed.",
+  "results":[
+    {"name":"velodom","passed":true},
+    {"name":"react","passed":true},
+    {"name":"vue","passed":true},
+    {"name":"svelte","passed":true},
+    {"name":"angular","passed":true}
+  ]
+}

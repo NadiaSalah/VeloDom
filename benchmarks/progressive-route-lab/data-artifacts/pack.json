@@ -1,0 +1,1996 @@
+[
+  {
+    "id": "velodom@1.0.1",
+    "name": "velodom",
+    "version": "1.0.1",
+    "size": 766857,
+    "unpackedSize": 3194168,
+    "shasum": "cc0e2ca704468d81d5f3469b5d1ff51329a2531f",
+    "integrity": "sha512-9UXM2JKeia3vqeLYe7rKbCK/ag2bBi13jrDvVtEcYF0Ny0dTqt3gkEoFwHLSB4yR5Ap7gx4lvdUD06tJ3MoLVQ==",
+    "filename": "velodom-1.0.1.tgz",
+    "files": [
+      {
+        "path": "AI_CONTEXT.md",
+        "size": 21960,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1077,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 17917,
+        "mode": 420
+      },
+      {
+        "path": "bin/create-velodom.js",
+        "size": 307,
+        "mode": 493
+      },
+      {
+        "path": "bin/vd.js",
+        "size": 131,
+        "mode": 493
+      },
+      {
+        "path": "bin/velodom.js",
+        "size": 392,
+        "mode": 493
+      },
+      {
+        "path": "docs/AI_GUIDE.md",
+        "size": 20195,
+        "mode": 420
+      },
+      {
+        "path": "docs/FEATURE_INVENTORY.md",
+        "size": 13035,
+        "mode": 420
+      },
+      {
+        "path": "docs/LESSONS.md",
+        "size": 3491,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/api.md",
+        "size": 2367,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/architecture.md",
+        "size": 4001,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/assets.md",
+        "size": 1752,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/auth.md",
+        "size": 1855,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/cache.md",
+        "size": 3647,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/components.md",
+        "size": 1178,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/directives.md",
+        "size": 2228,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/lab.md",
+        "size": 1355,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/pages.md",
+        "size": 1140,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/production.md",
+        "size": 3794,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/pwa.md",
+        "size": 1367,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/quality.md",
+        "size": 3635,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/requests.md",
+        "size": 3800,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/routing.md",
+        "size": 1914,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/rtl.md",
+        "size": 1520,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/start.md",
+        "size": 1281,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/features/tooling.md",
+        "size": 3090,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/README.md",
+        "size": 1374,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/assets.md",
+        "size": 1137,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/cli.md",
+        "size": 3050,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/compiler.md",
+        "size": 929,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/content.md",
+        "size": 979,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/integrations.md",
+        "size": 2070,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/localization.md",
+        "size": 1328,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/overview.md",
+        "size": 3134,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/pwa.md",
+        "size": 1366,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/requests.md",
+        "size": 1083,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/runtime.md",
+        "size": 2000,
+        "mode": 420
+      },
+      {
+        "path": "docs/lessons/reference/syntax.md",
+        "size": 2184,
+        "mode": 420
+      },
+      {
+        "path": "docs/QUICK_START.md",
+        "size": 7785,
+        "mode": 420
+      },
+      {
+        "path": "docs/SYNTAX_REFERENCE.md",
+        "size": 29404,
+        "mode": 420
+      },
+      {
+        "path": "lib/adapters/resource-map.js",
+        "size": 5267,
+        "mode": 420
+      },
+      {
+        "path": "lib/adapters/resource-map.js.map",
+        "size": 13551,
+        "mode": 420
+      },
+      {
+        "path": "lib/adapters/vite.js",
+        "size": 9249,
+        "mode": 420
+      },
+      {
+        "path": "lib/adapters/vite.js.map",
+        "size": 19485,
+        "mode": 420
+      },
+      {
+        "path": "lib/assets.js",
+        "size": 7623,
+        "mode": 420
+      },
+      {
+        "path": "lib/assets.js.map",
+        "size": 20468,
+        "mode": 420
+      },
+      {
+        "path": "lib/authoring.js",
+        "size": 296,
+        "mode": 420
+      },
+      {
+        "path": "lib/authoring.js.map",
+        "size": 1735,
+        "mode": 420
+      },
+      {
+        "path": "lib/build-metadata.js",
+        "size": 3466,
+        "mode": 420
+      },
+      {
+        "path": "lib/build-metadata.js.map",
+        "size": 9640,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli.js",
+        "size": 86159,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli.js.map",
+        "size": 173146,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/analyzer.js",
+        "size": 3811,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/analyzer.js.map",
+        "size": 9664,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/application-declarations.js",
+        "size": 2487,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/application-declarations.js.map",
+        "size": 5793,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/branding.js",
+        "size": 2197,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/branding.js.map",
+        "size": 4782,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/build-analysis.js",
+        "size": 5134,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/build-analysis.js.map",
+        "size": 12735,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/css-assets.js",
+        "size": 21432,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/css-assets.js.map",
+        "size": 51542,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/diagnostics.js",
+        "size": 9647,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/diagnostics.js.map",
+        "size": 16525,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/documentation-formatter.js",
+        "size": 1953,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/documentation-formatter.js.map",
+        "size": 5517,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/feature-installer.js",
+        "size": 14470,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/feature-installer.js.map",
+        "size": 32839,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/feature-lifecycle.js",
+        "size": 12191,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/feature-lifecycle.js.map",
+        "size": 28951,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/fixes.js",
+        "size": 3137,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/fixes.js.map",
+        "size": 8147,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/localization.js",
+        "size": 5185,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/localization.js.map",
+        "size": 11060,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/project-graph-builder.js",
+        "size": 4759,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/project-graph-builder.js.map",
+        "size": 9914,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/project-graph.js",
+        "size": 1142,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/project-graph.js.map",
+        "size": 3701,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/project-index.js",
+        "size": 4032,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/project-index.js.map",
+        "size": 10996,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/reporters.js",
+        "size": 1256,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/reporters.js.map",
+        "size": 3966,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/scaffolds.js",
+        "size": 17482,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/scaffolds.js.map",
+        "size": 35167,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/source-analysis.js",
+        "size": 7543,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/source-analysis.js.map",
+        "size": 16663,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/test-runner.js",
+        "size": 2941,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/test-runner.js.map",
+        "size": 7270,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/types.js",
+        "size": 44,
+        "mode": 420
+      },
+      {
+        "path": "lib/cli/types.js.map",
+        "size": 1198,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/index.js",
+        "size": 24014,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/index.js.map",
+        "size": 52680,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/optimizer.js",
+        "size": 7079,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/optimizer.js.map",
+        "size": 14723,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/source-location.js",
+        "size": 228,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/source-location.js.map",
+        "size": 920,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/types.js",
+        "size": 44,
+        "mode": 420
+      },
+      {
+        "path": "lib/compiler/types.js.map",
+        "size": 2765,
+        "mode": 420
+      },
+      {
+        "path": "lib/constants.js",
+        "size": 17794,
+        "mode": 420
+      },
+      {
+        "path": "lib/constants.js.map",
+        "size": 34562,
+        "mode": 420
+      },
+      {
+        "path": "lib/content.js",
+        "size": 13073,
+        "mode": 420
+      },
+      {
+        "path": "lib/content.js.map",
+        "size": 34701,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools.js",
+        "size": 2082,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools.js.map",
+        "size": 6693,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/error-overlay.js",
+        "size": 5112,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/error-overlay.js.map",
+        "size": 12160,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/hook.js",
+        "size": 1038,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/hook.js.map",
+        "size": 3613,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/lab.js",
+        "size": 34065,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/lab.js.map",
+        "size": 68095,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/protocol.js",
+        "size": 216,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/protocol.js.map",
+        "size": 4352,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/runtime.js",
+        "size": 14762,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/runtime.js.map",
+        "size": 31778,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/serializer.js",
+        "size": 5290,
+        "mode": 420
+      },
+      {
+        "path": "lib/devtools/serializer.js.map",
+        "size": 12309,
+        "mode": 420
+      },
+      {
+        "path": "lib/direction.js",
+        "size": 6900,
+        "mode": 420
+      },
+      {
+        "path": "lib/direction.js.map",
+        "size": 15094,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives.js",
+        "size": 5344,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives.js.map",
+        "size": 12140,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/expression.js",
+        "size": 5008,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/expression.js.map",
+        "size": 11602,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/bindings.js",
+        "size": 10659,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/bindings.js.map",
+        "size": 24548,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/conditionals.js",
+        "size": 4441,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/conditionals.js.map",
+        "size": 10049,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/events.js",
+        "size": 4274,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/events.js.map",
+        "size": 9188,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/loops.js",
+        "size": 14664,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/loops.js.map",
+        "size": 31836,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/model.js",
+        "size": 1871,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/model.js.map",
+        "size": 4368,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/requests.js",
+        "size": 527,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/requests.js.map",
+        "size": 1628,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/text.js",
+        "size": 950,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/text.js.map",
+        "size": 2501,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/visibility.js",
+        "size": 932,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/features/visibility.js.map",
+        "size": 2519,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/runtime.js",
+        "size": 848,
+        "mode": 420
+      },
+      {
+        "path": "lib/directives/runtime.js.map",
+        "size": 4918,
+        "mode": 420
+      },
+      {
+        "path": "lib/errors/error-boundary.js",
+        "size": 2427,
+        "mode": 420
+      },
+      {
+        "path": "lib/errors/error-boundary.js.map",
+        "size": 6071,
+        "mode": 420
+      },
+      {
+        "path": "lib/errors/error-reporter.js",
+        "size": 8203,
+        "mode": 420
+      },
+      {
+        "path": "lib/errors/error-reporter.js.map",
+        "size": 20082,
+        "mode": 420
+      },
+      {
+        "path": "lib/errors/error-screen.js",
+        "size": 2711,
+        "mode": 420
+      },
+      {
+        "path": "lib/errors/error-screen.js.map",
+        "size": 5807,
+        "mode": 420
+      },
+      {
+        "path": "lib/events.js",
+        "size": 2733,
+        "mode": 420
+      },
+      {
+        "path": "lib/events.js.map",
+        "size": 5887,
+        "mode": 420
+      },
+      {
+        "path": "lib/expression/evaluator.js",
+        "size": 9209,
+        "mode": 420
+      },
+      {
+        "path": "lib/expression/evaluator.js.map",
+        "size": 21246,
+        "mode": 420
+      },
+      {
+        "path": "lib/expression/index.js",
+        "size": 211,
+        "mode": 420
+      },
+      {
+        "path": "lib/expression/index.js.map",
+        "size": 926,
+        "mode": 420
+      },
+      {
+        "path": "lib/expression/parser.js",
+        "size": 19281,
+        "mode": 420
+      },
+      {
+        "path": "lib/expression/parser.js.map",
+        "size": 41582,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.js",
+        "size": 1076,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.js.map",
+        "size": 5229,
+        "mode": 420
+      },
+      {
+        "path": "lib/init-runner.js",
+        "size": 1424,
+        "mode": 420
+      },
+      {
+        "path": "lib/init-runner.js.map",
+        "size": 4461,
+        "mode": 420
+      },
+      {
+        "path": "lib/language-service.js",
+        "size": 1761,
+        "mode": 420
+      },
+      {
+        "path": "lib/language-service.js.map",
+        "size": 5550,
+        "mode": 420
+      },
+      {
+        "path": "lib/lifecycle.js",
+        "size": 2188,
+        "mode": 420
+      },
+      {
+        "path": "lib/lifecycle.js.map",
+        "size": 4731,
+        "mode": 420
+      },
+      {
+        "path": "lib/localization.js",
+        "size": 18743,
+        "mode": 420
+      },
+      {
+        "path": "lib/localization.js.map",
+        "size": 46382,
+        "mode": 420
+      },
+      {
+        "path": "lib/mount.js",
+        "size": 23995,
+        "mode": 420
+      },
+      {
+        "path": "lib/mount.js.map",
+        "size": 52996,
+        "mode": 420
+      },
+      {
+        "path": "lib/node.js",
+        "size": 2835,
+        "mode": 420
+      },
+      {
+        "path": "lib/node.js.map",
+        "size": 8143,
+        "mode": 420
+      },
+      {
+        "path": "lib/page-data-runtime.js",
+        "size": 3561,
+        "mode": 420
+      },
+      {
+        "path": "lib/page-data-runtime.js.map",
+        "size": 8508,
+        "mode": 420
+      },
+      {
+        "path": "lib/page-data.js",
+        "size": 7859,
+        "mode": 420
+      },
+      {
+        "path": "lib/page-data.js.map",
+        "size": 18978,
+        "mode": 420
+      },
+      {
+        "path": "lib/page-router.js",
+        "size": 41433,
+        "mode": 420
+      },
+      {
+        "path": "lib/page-router.js.map",
+        "size": 84258,
+        "mode": 420
+      },
+      {
+        "path": "lib/plugins.js",
+        "size": 11009,
+        "mode": 420
+      },
+      {
+        "path": "lib/plugins.js.map",
+        "size": 25607,
+        "mode": 420
+      },
+      {
+        "path": "lib/progressive-forms.js",
+        "size": 14435,
+        "mode": 420
+      },
+      {
+        "path": "lib/progressive-forms.js.map",
+        "size": 32364,
+        "mode": 420
+      },
+      {
+        "path": "lib/pwa.js",
+        "size": 22111,
+        "mode": 420
+      },
+      {
+        "path": "lib/pwa.js.map",
+        "size": 43847,
+        "mode": 420
+      },
+      {
+        "path": "lib/reactive.js",
+        "size": 5703,
+        "mode": 420
+      },
+      {
+        "path": "lib/reactive.js.map",
+        "size": 14170,
+        "mode": 420
+      },
+      {
+        "path": "lib/refs.js",
+        "size": 644,
+        "mode": 420
+      },
+      {
+        "path": "lib/refs.js.map",
+        "size": 2009,
+        "mode": 420
+      },
+      {
+        "path": "lib/request-tools.js",
+        "size": 4173,
+        "mode": 420
+      },
+      {
+        "path": "lib/request-tools.js.map",
+        "size": 9247,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/auth.js",
+        "size": 8752,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/auth.js.map",
+        "size": 18553,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/http-client-configured.js",
+        "size": 3200,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/http-client-configured.js.map",
+        "size": 7910,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/http-client.js",
+        "size": 3516,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/http-client.js.map",
+        "size": 8539,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/index.js",
+        "size": 361,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/index.js.map",
+        "size": 1369,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/middleware-engine.js",
+        "size": 7715,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/middleware-engine.js.map",
+        "size": 17148,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/request-bindings.js",
+        "size": 10425,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/request-bindings.js.map",
+        "size": 21932,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/request-cache.js",
+        "size": 7834,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/request-cache.js.map",
+        "size": 16709,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/request-router.js",
+        "size": 40481,
+        "mode": 420
+      },
+      {
+        "path": "lib/requests/request-router.js.map",
+        "size": 84761,
+        "mode": 420
+      },
+      {
+        "path": "lib/resource-adapter.js",
+        "size": 9277,
+        "mode": 420
+      },
+      {
+        "path": "lib/resource-adapter.js.map",
+        "size": 21332,
+        "mode": 420
+      },
+      {
+        "path": "lib/router.js",
+        "size": 5416,
+        "mode": 420
+      },
+      {
+        "path": "lib/router.js.map",
+        "size": 12552,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/create-project.js",
+        "size": 11789,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/create-project.js.map",
+        "size": 22266,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/features/application-files.js",
+        "size": 6210,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/features/application-files.js.map",
+        "size": 11915,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/features/optional-files.js",
+        "size": 6619,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/features/optional-files.js.map",
+        "size": 9548,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/features/package-files.js",
+        "size": 7558,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/features/package-files.js.map",
+        "size": 14402,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/index.js",
+        "size": 154,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/index.js.map",
+        "size": 1119,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/options.js",
+        "size": 4177,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/options.js.map",
+        "size": 9515,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/package-manager.js",
+        "size": 3227,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/package-manager.js.map",
+        "size": 8306,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/prompts.js",
+        "size": 5020,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/prompts.js.map",
+        "size": 12473,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/types.js",
+        "size": 44,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/types.js.map",
+        "size": 2038,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/validation.js",
+        "size": 4294,
+        "mode": 420
+      },
+      {
+        "path": "lib/scaffolder/validation.js.map",
+        "size": 10352,
+        "mode": 420
+      },
+      {
+        "path": "lib/seo.js",
+        "size": 11089,
+        "mode": 420
+      },
+      {
+        "path": "lib/seo.js.map",
+        "size": 26250,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared-state.js",
+        "size": 1822,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared-state.js.map",
+        "size": 4469,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/cancellation.js",
+        "size": 2670,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/cancellation.js.map",
+        "size": 6666,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/directives.js",
+        "size": 1056,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/directives.js.map",
+        "size": 2631,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/object.js",
+        "size": 301,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/object.js.map",
+        "size": 1134,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/package-version.js",
+        "size": 415,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/package-version.js.map",
+        "size": 1399,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/path.js",
+        "size": 2964,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/path.js.map",
+        "size": 7758,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/regexp.js",
+        "size": 131,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/regexp.js.map",
+        "size": 615,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/thrown.js",
+        "size": 543,
+        "mode": 420
+      },
+      {
+        "path": "lib/shared/thrown.js.map",
+        "size": 1926,
+        "mode": 420
+      },
+      {
+        "path": "lib/styles.js",
+        "size": 4671,
+        "mode": 420
+      },
+      {
+        "path": "lib/styles.js.map",
+        "size": 10505,
+        "mode": 420
+      },
+      {
+        "path": "lib/testing.js",
+        "size": 3732,
+        "mode": 420
+      },
+      {
+        "path": "lib/testing.js.map",
+        "size": 11479,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.js",
+        "size": 78,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.js.map",
+        "size": 22901,
+        "mode": 420
+      },
+      {
+        "path": "lib/validation.js",
+        "size": 3117,
+        "mode": 420
+      },
+      {
+        "path": "lib/validation.js.map",
+        "size": 7140,
+        "mode": 420
+      },
+      {
+        "path": "lib/velodom.js",
+        "size": 2186,
+        "mode": 420
+      },
+      {
+        "path": "lib/velodom.js.map",
+        "size": 4704,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/compiler-cache.js",
+        "size": 5387,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/compiler-cache.js.map",
+        "size": 13320,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/html-shell-diagnostics.js",
+        "size": 1342,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/html-shell-diagnostics.js.map",
+        "size": 3409,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/index.js",
+        "size": 15138,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/index.js.map",
+        "size": 32182,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/rtl-css-diagnostics.js",
+        "size": 2538,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/rtl-css-diagnostics.js.map",
+        "size": 6014,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/seo-renderer.js",
+        "size": 23957,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/seo-renderer.js.map",
+        "size": 53178,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/single-file.js",
+        "size": 6422,
+        "mode": 420
+      },
+      {
+        "path": "lib/vite-plugin/single-file.js.map",
+        "size": 14972,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 4197,
+        "mode": 420
+      },
+      {
+        "path": "templates/default/_env.example",
+        "size": 236,
+        "mode": 420
+      },
+      {
+        "path": "templates/default/_gitignore",
+        "size": 89,
+        "mode": 420
+      },
+      {
+        "path": "templates/default/AGENTS.md",
+        "size": 730,
+        "mode": 420
+      },
+      {
+        "path": "templates/default/public/velodom-favicon.svg",
+        "size": 8777,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/blog/src/components/post-card/index.html",
+        "size": 102,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/blog/src/pages/home/config.js",
+        "size": 165,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/blog/src/pages/home/index.html",
+        "size": 258,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/blog/src/pages/posts/config.js",
+        "size": 157,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/blog/src/pages/posts/index.html",
+        "size": 364,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/blog/src/pages/posts/script.js",
+        "size": 305,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/empty/src/pages/home/config.js",
+        "size": 33,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/empty/src/pages/home/index.html",
+        "size": 53,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/minimal/src/components/starter-card/index.html",
+        "size": 148,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/minimal/src/pages/home/config.js",
+        "size": 148,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/minimal/src/pages/home/index.html",
+        "size": 481,
+        "mode": 420
+      },
+      {
+        "path": "templates/starters/minimal/src/pages/home/script.js",
+        "size": 38,
+        "mode": 420
+      },
+      {
+        "path": "types/adapters/resource-map.d.ts",
+        "size": 2541,
+        "mode": 420
+      },
+      {
+        "path": "types/adapters/vite.d.ts",
+        "size": 1367,
+        "mode": 420
+      },
+      {
+        "path": "types/assets.d.ts",
+        "size": 3380,
+        "mode": 420
+      },
+      {
+        "path": "types/authoring.d.ts",
+        "size": 1216,
+        "mode": 420
+      },
+      {
+        "path": "types/build-metadata.d.ts",
+        "size": 1578,
+        "mode": 420
+      },
+      {
+        "path": "types/cli.d.ts",
+        "size": 644,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/analyzer.d.ts",
+        "size": 1878,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/application-declarations.d.ts",
+        "size": 463,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/branding.d.ts",
+        "size": 1166,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/build-analysis.d.ts",
+        "size": 1688,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/css-assets.d.ts",
+        "size": 2499,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/diagnostics.d.ts",
+        "size": 1572,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/documentation-formatter.d.ts",
+        "size": 1182,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/feature-installer.d.ts",
+        "size": 2497,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/feature-lifecycle.d.ts",
+        "size": 2390,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/fixes.d.ts",
+        "size": 1191,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/localization.d.ts",
+        "size": 575,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/project-graph-builder.d.ts",
+        "size": 653,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/project-graph.d.ts",
+        "size": 1038,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/project-index.d.ts",
+        "size": 2393,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/reporters.d.ts",
+        "size": 1326,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/scaffolds.d.ts",
+        "size": 659,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/source-analysis.d.ts",
+        "size": 2062,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/test-runner.d.ts",
+        "size": 576,
+        "mode": 420
+      },
+      {
+        "path": "types/cli/types.d.ts",
+        "size": 1047,
+        "mode": 420
+      },
+      {
+        "path": "types/compiler/index.d.ts",
+        "size": 1435,
+        "mode": 420
+      },
+      {
+        "path": "types/compiler/optimizer.d.ts",
+        "size": 1346,
+        "mode": 420
+      },
+      {
+        "path": "types/compiler/source-location.d.ts",
+        "size": 338,
+        "mode": 420
+      },
+      {
+        "path": "types/compiler/types.d.ts",
+        "size": 2580,
+        "mode": 420
+      },
+      {
+        "path": "types/constants.d.ts",
+        "size": 17049,
+        "mode": 420
+      },
+      {
+        "path": "types/content.d.ts",
+        "size": 7641,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools.d.ts",
+        "size": 2513,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools/error-overlay.d.ts",
+        "size": 1380,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools/hook.d.ts",
+        "size": 1659,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools/lab.d.ts",
+        "size": 1403,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools/protocol.d.ts",
+        "size": 4008,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools/runtime.d.ts",
+        "size": 871,
+        "mode": 420
+      },
+      {
+        "path": "types/devtools/serializer.d.ts",
+        "size": 920,
+        "mode": 420
+      },
+      {
+        "path": "types/direction.d.ts",
+        "size": 763,
+        "mode": 420
+      },
+      {
+        "path": "types/directives.d.ts",
+        "size": 1114,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/expression.d.ts",
+        "size": 1885,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/bindings.d.ts",
+        "size": 531,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/conditionals.d.ts",
+        "size": 513,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/events.d.ts",
+        "size": 494,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/loops.d.ts",
+        "size": 512,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/model.d.ts",
+        "size": 473,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/requests.d.ts",
+        "size": 500,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/text.d.ts",
+        "size": 411,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/features/visibility.d.ts",
+        "size": 462,
+        "mode": 420
+      },
+      {
+        "path": "types/directives/runtime.d.ts",
+        "size": 3273,
+        "mode": 420
+      },
+      {
+        "path": "types/errors/error-boundary.d.ts",
+        "size": 1437,
+        "mode": 420
+      },
+      {
+        "path": "types/errors/error-reporter.d.ts",
+        "size": 1303,
+        "mode": 420
+      },
+      {
+        "path": "types/errors/error-screen.d.ts",
+        "size": 629,
+        "mode": 420
+      },
+      {
+        "path": "types/events.d.ts",
+        "size": 866,
+        "mode": 420
+      },
+      {
+        "path": "types/expression/evaluator.d.ts",
+        "size": 1113,
+        "mode": 420
+      },
+      {
+        "path": "types/expression/index.d.ts",
+        "size": 613,
+        "mode": 420
+      },
+      {
+        "path": "types/expression/parser.d.ts",
+        "size": 4010,
+        "mode": 420
+      },
+      {
+        "path": "types/index.d.ts",
+        "size": 3895,
+        "mode": 420
+      },
+      {
+        "path": "types/init-runner.d.ts",
+        "size": 1362,
+        "mode": 420
+      },
+      {
+        "path": "types/language-service.d.ts",
+        "size": 2018,
+        "mode": 420
+      },
+      {
+        "path": "types/lifecycle.d.ts",
+        "size": 713,
+        "mode": 420
+      },
+      {
+        "path": "types/localization.d.ts",
+        "size": 7529,
+        "mode": 420
+      },
+      {
+        "path": "types/mount.d.ts",
+        "size": 2353,
+        "mode": 420
+      },
+      {
+        "path": "types/node.d.ts",
+        "size": 1988,
+        "mode": 420
+      },
+      {
+        "path": "types/page-data-runtime.d.ts",
+        "size": 1512,
+        "mode": 420
+      },
+      {
+        "path": "types/page-data.d.ts",
+        "size": 2252,
+        "mode": 420
+      },
+      {
+        "path": "types/page-router.d.ts",
+        "size": 1090,
+        "mode": 420
+      },
+      {
+        "path": "types/plugins.d.ts",
+        "size": 1362,
+        "mode": 420
+      },
+      {
+        "path": "types/progressive-forms.d.ts",
+        "size": 1121,
+        "mode": 420
+      },
+      {
+        "path": "types/pwa.d.ts",
+        "size": 4007,
+        "mode": 420
+      },
+      {
+        "path": "types/reactive.d.ts",
+        "size": 2649,
+        "mode": 420
+      },
+      {
+        "path": "types/refs.d.ts",
+        "size": 477,
+        "mode": 420
+      },
+      {
+        "path": "types/request-tools.d.ts",
+        "size": 1086,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/auth.d.ts",
+        "size": 2238,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/http-client-configured.d.ts",
+        "size": 1306,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/http-client.d.ts",
+        "size": 1448,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/index.d.ts",
+        "size": 910,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/middleware-engine.d.ts",
+        "size": 1624,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/request-bindings.d.ts",
+        "size": 2051,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/request-cache.d.ts",
+        "size": 887,
+        "mode": 420
+      },
+      {
+        "path": "types/requests/request-router.d.ts",
+        "size": 1597,
+        "mode": 420
+      },
+      {
+        "path": "types/resource-adapter.d.ts",
+        "size": 1718,
+        "mode": 420
+      },
+      {
+        "path": "types/router.d.ts",
+        "size": 1284,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/create-project.d.ts",
+        "size": 575,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/features/application-files.d.ts",
+        "size": 532,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/features/optional-files.d.ts",
+        "size": 994,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/features/package-files.d.ts",
+        "size": 565,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/index.d.ts",
+        "size": 848,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/options.d.ts",
+        "size": 561,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/package-manager.d.ts",
+        "size": 1527,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/prompts.d.ts",
+        "size": 1540,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/types.d.ts",
+        "size": 1853,
+        "mode": 420
+      },
+      {
+        "path": "types/scaffolder/validation.d.ts",
+        "size": 1351,
+        "mode": 420
+      },
+      {
+        "path": "types/seo.d.ts",
+        "size": 909,
+        "mode": 420
+      },
+      {
+        "path": "types/shared-state.d.ts",
+        "size": 810,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/cancellation.d.ts",
+        "size": 1827,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/directives.d.ts",
+        "size": 685,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/object.d.ts",
+        "size": 473,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/package-version.d.ts",
+        "size": 149,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/path.d.ts",
+        "size": 1669,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/regexp.d.ts",
+        "size": 321,
+        "mode": 420
+      },
+      {
+        "path": "types/shared/thrown.d.ts",
+        "size": 832,
+        "mode": 420
+      },
+      {
+        "path": "types/styles.d.ts",
+        "size": 745,
+        "mode": 420
+      },
+      {
+        "path": "types/testing.d.ts",
+        "size": 3739,
+        "mode": 420
+      },
+      {
+        "path": "types/types.d.ts",
+        "size": 22273,
+        "mode": 420
+      },
+      {
+        "path": "types/validation.d.ts",
+        "size": 628,
+        "mode": 420
+      },
+      {
+        "path": "types/velodom.d.ts",
+        "size": 525,
+        "mode": 420
+      },
+      {
+        "path": "types/vite-plugin/compiler-cache.d.ts",
+        "size": 1531,
+        "mode": 420
+      },
+      {
+        "path": "types/vite-plugin/html-shell-diagnostics.d.ts",
+        "size": 710,
+        "mode": 420
+      },
+      {
+        "path": "types/vite-plugin/index.d.ts",
+        "size": 2235,
+        "mode": 420
+      },
+      {
+        "path": "types/vite-plugin/rtl-css-diagnostics.d.ts",
+        "size": 717,
+        "mode": 420
+      },
+      {
+        "path": "types/vite-plugin/seo-renderer.d.ts",
+        "size": 1516,
+        "mode": 420
+      },
+      {
+        "path": "types/vite-plugin/single-file.d.ts",
+        "size": 1752,
+        "mode": 420
+      }
+    ],
+    "entryCount": 396,
+    "bundled": []
+  }
+]

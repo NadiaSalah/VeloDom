@@ -1,0 +1,128 @@
+diff --git a/packages/velodom/src/vite-plugin/index.ts b/packages/velodom/src/vite-plugin/index.ts
+index b30b283..1b0310d 100644
+--- a/packages/velodom/src/vite-plugin/index.ts
++++ b/packages/velodom/src/vite-plugin/index.ts
+@@ -41,6 +41,7 @@ import {
+   VD_DEVTOOLS,
+   VD_SINGLE_FILE
+ } from "../constants.ts";
++import { createPageStyleGroups } from "./page-style-groups.ts";
+ import { createVeloDomBuildMetadata } from "../build-metadata.ts";
+ import { inspectLocalization } from "../localization.ts";
+ import type { LocalizationOptions } from "../localization.ts";
+@@ -64,6 +65,8 @@ import type {
+ 
+ /** Configuration for VeloDom's Vite template compiler integration. */
+ export interface VeloDomVitePluginOptions {
++  /** Experimental production-only aggregation of folder page CSS; scripts, data and config remain separate. */
++  experimentalRouteStyleGrouping?: boolean;
+   compiler?: Omit<CompilerOptions, "filename" | "mode">;
+   emitManifest?: boolean;
+   emitMetadata?: boolean | "development";
+@@ -116,6 +119,7 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+   let resolvedConfig: ResolvedConfig | undefined;
+   let developmentServer: ViteDevServer | undefined;
+   let shouldGenerateSeo = false;
++  let groupedPageStyles: ReturnType<typeof createPageStyleGroups> | undefined;
+   const compilerRecords = new Map<string, DevtoolsCompilerRecord>();
+   const compilerCache = createIncrementalCompilerCache<
+     ReturnType<typeof createTemplateModule>
+@@ -157,6 +161,9 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+ 
+     configResolved(config) {
+       resolvedConfig = config;
++      if (options.experimentalRouteStyleGrouping && config.command === "build" && !config.build.ssr && !config.build.lib) {
++        groupedPageStyles = createPageStyleGroups(config.root);
++      }
+       shouldGenerateSeo = (
+         config.command === "build"
+         && !config.build.ssr
+@@ -230,7 +237,13 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+       return createLabHtmlTags(labMetadataPath);
+     },
+ 
++    resolveId(id) {
++      return groupedPageStyles?.resolve(id);
++    },
++
+     transform(code, id) {
++      const grouped = groupedPageStyles?.transform(code, id);
++      if (grouped) return { code: grouped, map: null };
+       // Query modules are already reduced to one generated block by load().
+       // Parsing that generated JavaScript as a complete .vd file would both
+       // duplicate work and incorrectly require another <template> block.
+@@ -284,6 +297,8 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+     },
+ 
+     async load(id) {
++      const grouped = await groupedPageStyles?.load(id);
++      if (grouped) return { code: grouped, map: null };
+       const queryIndex = id.indexOf("?");
+ 
+       if (queryIndex === -1) return null;
+diff --git a/packages/velodom/src/vite-plugin/page-style-groups.ts b/packages/velodom/src/vite-plugin/page-style-groups.ts
+new file mode 100644
+index 0000000..2a78304
+--- /dev/null
++++ b/packages/velodom/src/vite-plugin/page-style-groups.ts
+@@ -0,0 +1,60 @@
++/** Optional folder-style aggregation. Keeps page script/data/config imports untouched. */
++import { readdir } from "node:fs/promises";
++import { resolve } from "node:path";
++
++const id = "virtual:velodom/page-style-groups";
++const prefix = `${id}/`;
++const globPattern = /const pageStyleFiles = import\.meta\.glob(?:<string>)?\(\s*"\/src\/pages\/\*\*\/\*\.css",\s*\{\s*query:\s*"\?inline",\s*import:\s*"default"\s*\}\s*\);/;
++
++export function createPageStyleGroups(root: string) {
++  const groups = new Map<string, string[]>();
++
++  async function discover(relative = "src/pages") {
++    let entries;
++    try { entries = await readdir(resolve(root, relative), { withFileTypes: true }); }
++    catch (error) {
++      if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
++      throw error;
++    }
++    // Match normal Vite glob discovery for ordinary project files. Reject
++    // symlinks instead of silently omitting resources in this experiment.
++    for (const entry of entries) {
++      if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
++      const path = `${relative}/${entry.name}`;
++      if (entry.isSymbolicLink()) throw new Error(`Experimental page style grouping does not support symlink: ${path}`);
++      if (entry.isDirectory()) await discover(path);
++      if (entry.isFile() && entry.name.endsWith(".css")) {
++        const files = groups.get(relative) || [];
++        files.push(`/${path}`);
++        groups.set(relative, files);
++      }
++    }
++  }
++
++  return {
++    transform(code: string, moduleId: string) {
++      if (!/\/velodom\/(?:lib|src)\/adapters\/vite\.[jt]s$/.test(moduleId.replace(/\\/g, "/"))) return null;
++      if (!globPattern.test(code)) throw new Error("Experimental page style grouping: unexpected VeloDom adapter shape");
++      return code.replace(globPattern, `import pageStyleFiles from ${JSON.stringify(id)};`);
++    },
++    resolve(specifier: string) {
++      return specifier === id || specifier.startsWith(prefix) ? `\0${specifier}` : null;
++    },
++    async load(moduleId: string) {
++      if (moduleId === `\0${id}`) {
++        groups.clear();
++        await discover();
++        const entries = [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
++        return `export default {${entries.flatMap(([folder, files]) => files.sort().map((file, index) => {
++          const group = `${prefix}${encodeURIComponent(folder)}`;
++          return `${JSON.stringify(file)}: () => import(${JSON.stringify(group)}).then(m => m.styles[${index}])`;
++        })).join(",\n")}};`;
++      }
++      if (!moduleId.startsWith(`\0${prefix}`)) return null;
++      const folder = decodeURIComponent(moduleId.slice(prefix.length + 1));
++      const files = groups.get(folder);
++      if (!files) throw new Error(`Unknown experimental page style group: ${folder}`);
++      return `${files.map((file, index) => `import s${index} from ${JSON.stringify(`${file}?inline`)};`).join("\n")}\nexport const styles = [${files.map((_, index) => `s${index}`).join(",")}];`;
++    }
++  };
++}

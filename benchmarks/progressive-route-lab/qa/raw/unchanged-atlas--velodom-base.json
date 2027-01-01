@@ -1,0 +1,3143 @@
+{
+  "path": "lab/velodom-base/dist",
+  "artifact": {
+    "files": [
+      {
+        "path": "assets/bindings-DvvIVsx1.js",
+        "bytes": 4026,
+        "sha256": "13841a7ce36eebc17f4235c6af99e7e88d4bb238e22c0cf2f4062cafc6e6932d"
+      },
+      {
+        "path": "assets/conditionals-DkvDs3xL.js",
+        "bytes": 1983,
+        "sha256": "c8b8209f28310970cbc8b2d7cc84cbd8315eca8e905b3918bd8d518cfe4e9417"
+      },
+      {
+        "path": "assets/evaluator-A5HdS_do.js",
+        "bytes": 17399,
+        "sha256": "a32172958d99237c47d3c10507178e4c0ee0b4e1301fabe70008adc286a2084d"
+      },
+      {
+        "path": "assets/events-DuaPiQnP.js",
+        "bytes": 1733,
+        "sha256": "d22cc95f3e2afd7c47a592b5ec342add1a93807ba68b5e2e093ad609a0f7c176"
+      },
+      {
+        "path": "assets/home-DbC5cAMp.js",
+        "bytes": 6370,
+        "sha256": "1a1bf3ad607394ca9b67bc7d514955255849fcc5a89619803956f755a3f55b40"
+      },
+      {
+        "path": "assets/index-DgHuaYJ8.js",
+        "bytes": 62135,
+        "sha256": "700a9380eaa398a27e8f4cf6513cf14fc4ddf27e5eeab7b2a160d28fdf6b2727"
+      },
+      {
+        "path": "assets/index-y4KV3zcp.css",
+        "bytes": 2927,
+        "sha256": "416e5d14cd898024f9c82ed53553fd7ff9c61bd001b2cb02fb578c26204b0d60"
+      },
+      {
+        "path": "assets/list-BOouC1Rk.js",
+        "bytes": 3400,
+        "sha256": "653e51a2b5cca7c24b361c6154fb5d568d81ebb2efed7c3ab8a96ce09f219d9a"
+      },
+      {
+        "path": "assets/loops-DiADKQlI.js",
+        "bytes": 5275,
+        "sha256": "449e462967717c4cfd1ec585f01625c2b0494b42a81c4f53eacc05de689d3656"
+      },
+      {
+        "path": "assets/model-BhpY9dBo.js",
+        "bytes": 792,
+        "sha256": "3198edc41c659880dfcfa5a6d4730d56dfeff79a66ba49e2ff21190e2892c4e7"
+      },
+      {
+        "path": "assets/object-CvROpWFj.js",
+        "bytes": 168,
+        "sha256": "99284619bcee01d54824cc1731440e777b8fd83e41538342ce837559b7b79739"
+      },
+      {
+        "path": "assets/path-D9tjGPG7.js",
+        "bytes": 13998,
+        "sha256": "6c023728b4a5b39990680f0c24a304a872a6e80528093363b0b8fb443ffa4c5c"
+      },
+      {
+        "path": "assets/request-router-c6aCmndV.js",
+        "bytes": 29214,
+        "sha256": "32fb50f3153daf0cf03a57e13ebae7c726390454e212e31b5a4ff112a1b444c8"
+      },
+      {
+        "path": "assets/requests-xjM1lETA.js",
+        "bytes": 297,
+        "sha256": "5c6a34e3c61ded8cb41c3c6c39e135d0102d03239e9653b8a0713b36c387e54a"
+      },
+      {
+        "path": "assets/runtime-DHK3WtXR.js",
+        "bytes": 2673,
+        "sha256": "35e9661b168580da8aa30918253e541d449cc716bb9c85a1a603bb1ba4a1b969"
+      },
+      {
+        "path": "assets/script-BZCNoKKS.js",
+        "bytes": 3434,
+        "sha256": "4d3ddddb4c48116096ab9d28545116f6a29a9f3eb24a0c1859a50aec3bbfe045"
+      },
+      {
+        "path": "assets/text-CMIC5Cao.js",
+        "bytes": 375,
+        "sha256": "d7138f7f82630597827120f55d6994107d8cfb94f19cadb4bab6b6197225e253"
+      },
+      {
+        "path": "assets/visibility-Cx5NYPOU.js",
+        "bytes": 405,
+        "sha256": "9fc752035106267b6c35d1deced4e2cff8109e989c7c169b9b92212ae3780c86"
+      },
+      {
+        "path": "index.html",
+        "bytes": 738,
+        "sha256": "c2fdd5bf8cc1e709fa9df422dd34fe2a5c4c9a1d5204a68ec9bdfe6db4651c1d"
+      },
+      {
+        "path": "velodom-build-meta.json",
+        "bytes": 13542,
+        "sha256": "58efe82952ab594ff044d3fdbab9579b5f30974f0ffcc526994d81d7dc6bb0a9"
+      }
+    ],
+    "jsBytes": 153677,
+    "jsGzipBytes": 54588,
+    "jsBrotliBytes": 48089,
+    "cssBytes": 2927,
+    "allBytes": 170884,
+    "sha256Manifest": "64924fcf33f0ba0f169752fd1ebcbb3f9dde16a04c1549b39718b7c59116b933",
+    "dependencies": {
+      "velodom": "file:../../artifacts/base/velodom-1.0.1.tgz"
+    },
+    "resolvedVersions": {
+      "velodom": "1.0.1",
+      "vite": "8.4.6"
+    },
+    "lockfileSHA256": "003b869871f656870d58444bbde33cec5655c7f4eb8b78d35b97520a5a5dea59"
+  },
+  "functional": {
+    "desktop": {
+      "cases": [
+        {
+          "name": "catalog loaded 24 rows, all count, layout",
+          "status": "pass",
+          "evidence": {
+            "width": 1440,
+            "scroll": 1440
+          }
+        },
+        {
+          "name": "search, category and sort",
+          "status": "pass",
+          "evidence": {
+            "search": "Amber",
+            "category": "Home",
+            "matches": 20
+          }
+        },
+        {
+          "name": "reset filters and paginate next/previous",
+          "status": "pass",
+          "evidence": "page 2 then 1"
+        },
+        {
+          "name": "detail via keyed card, add and return",
+          "status": "pass",
+          "evidence": "items 1 and 2"
+        },
+        {
+          "name": "cart quantity, subtotal, reload and remove",
+          "status": "pass",
+          "evidence": {
+            "subtotal": 22.09,
+            "remaining": 3
+          }
+        },
+        {
+          "name": "checkout server total, receipt, orders view",
+          "status": "pass",
+          "evidence": {
+            "id": "af851c32-3153-4e2a-aa48-ade1fde07deb",
+            "total": 1554,
+            "items": [
+              {
+                "id": 1,
+                "quantity": 3
+              }
+            ],
+            "createdAt": "2027-01-01T23:20:19.627Z"
+          }
+        },
+        {
+          "name": "dashboard and navigation",
+          "status": "pass",
+          "evidence": "dashboard count 1200"
+        },
+        {
+          "name": "no browser runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "errors": []
+    },
+    "mobile": {
+      "cases": [
+        {
+          "name": "catalog loaded 24 rows, all count, layout",
+          "status": "pass",
+          "evidence": {
+            "width": 390,
+            "scroll": 390
+          }
+        },
+        {
+          "name": "search, category and sort",
+          "status": "pass",
+          "evidence": {
+            "search": "Amber",
+            "category": "Home",
+            "matches": 20
+          }
+        },
+        {
+          "name": "reset filters and paginate next/previous",
+          "status": "pass",
+          "evidence": "page 2 then 1"
+        },
+        {
+          "name": "detail via keyed card, add and return",
+          "status": "pass",
+          "evidence": "items 1 and 2"
+        },
+        {
+          "name": "cart quantity, subtotal, reload and remove",
+          "status": "pass",
+          "evidence": {
+            "subtotal": 22.09,
+            "remaining": 3
+          }
+        },
+        {
+          "name": "checkout server total, receipt, orders view",
+          "status": "pass",
+          "evidence": {
+            "id": "7d8c11a2-29ab-45f4-982b-8903c2762e54",
+            "total": 1554,
+            "items": [
+              {
+                "id": 1,
+                "quantity": 3
+              }
+            ],
+            "createdAt": "2027-01-01T23:20:24.361Z"
+          }
+        },
+        {
+          "name": "dashboard and navigation",
+          "status": "pass",
+          "evidence": "dashboard count 1200"
+        },
+        {
+          "name": "no browser runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "functionalTotals": {
+    "pass": 16,
+    "fail": 0,
+    "skip": 0
+  },
+  "status": "complete",
+  "performance": {
+    "desktop": {
+      "raw": [
+        {
+          "status": "pass",
+          "cold": {
+            "readyMs": 505.39999999990687,
+            "staticShellMs": null,
+            "shellHandoffMs": null,
+            "shellMs": 411.69999999995343,
+            "apiCallMs": 435.5,
+            "apiHeadersMs": 468.39999999990687,
+            "apiNetworkStartMs": 433.70599999980186,
+            "apiNetworkEndMs": 445.79899999985173,
+            "apiBodyEndMs": 471.5999999998603,
+            "afterApiBodyToReadyMs": 33.800000000046566,
+            "fcpMs": 640,
+            "lcpMs": 640,
+            "cls": 0.7307016529224537,
+            "layoutShifts": [
+              {
+                "time": 562.3999999999069,
+                "value": 0.7307016529224537,
+                "sources": [
+                  {
+                    "node": "SECTION",
+                    "tid": "catalog",
+                    "cls": "",
+                    "previous": {
+                      "x": 97.59375,
+                      "y": 149.59375,
+                      "w": 1244.8125,
+                      "h": 341.9375
+                    },
+                    "current": {
+                      "x": 97.59375,
+                      "y": 92,
+                      "w": 1244.8125,
+                      "h": 808
+                    }
+                  },
+                  {
+                    "node": "FOOTER",
+                    "tid": null,
+                    "cls": "",
+                    "previous": {
+                      "x": 0,
+                      "y": 565.53125,
+                      "w": 1440,
+                      "h": 70
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  },
+                  {
+                    "node": "DIV",
+                    "tid": null,
+                    "cls": "paging",
+                    "previous": {
+                      "x": 117.59375,
+                      "y": 449.53125,
+                      "w": 1204.8125,
+                      "h": 42
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "fetches": [
+              {
+                "path": "/api/products",
+                "call": 435.5,
+                "headers": 468.39999999990687,
+                "status": 200
+              }
+            ],
+            "bodies": [
+              {
+                "path": "/api/products",
+                "method": "text",
+                "start": 468.89999999990687,
+                "end": 471.5999999998603
+              }
+            ],
+            "network": [
+              {
+                "path": "/",
+                "type": "Document",
+                "method": "GET",
+                "startMs": 0,
+                "initiator": "other",
+                "headersMs": 45.483999999987645,
+                "status": 200,
+                "contentLength": 738,
+                "endMs": 40.929000000005544,
+                "encodedDataLength": 927
+              },
+              {
+                "path": "/assets/index-DgHuaYJ8.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 73.05599999995138,
+                "initiator": "parser",
+                "headersMs": 165.59699999993427,
+                "status": 200,
+                "contentLength": 62135,
+                "endMs": 109.01499999999942,
+                "encodedDataLength": 62332
+              },
+              {
+                "path": "/assets/path-D9tjGPG7.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 75.5580000000009,
+                "initiator": "parser",
+                "headersMs": 206.44999999990432,
+                "status": 200,
+                "contentLength": 13998,
+                "endMs": 164.99599999997372,
+                "encodedDataLength": 14195
+              },
+              {
+                "path": "/assets/object-CvROpWFj.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 75.65499999986969,
+                "initiator": "parser",
+                "headersMs": 204.66999999985092,
+                "status": 200,
+                "contentLength": 168,
+                "endMs": 164.8889999999028,
+                "encodedDataLength": 363
+              },
+              {
+                "path": "/assets/list-BOouC1Rk.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 75.71899999993548,
+                "initiator": "parser",
+                "headersMs": 204.89899999984118,
+                "status": 200,
+                "contentLength": 3400,
+                "endMs": 164.92399999992813,
+                "encodedDataLength": 3596
+              },
+              {
+                "path": "/assets/evaluator-A5HdS_do.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 75.77700000001641,
+                "initiator": "parser",
+                "headersMs": 206.22099999991406,
+                "status": 200,
+                "contentLength": 17399,
+                "endMs": 165.24299999991854,
+                "encodedDataLength": 17596
+              },
+              {
+                "path": "/assets/request-router-c6aCmndV.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 75.83799999997609,
+                "initiator": "parser",
+                "headersMs": 204.29599999988568,
+                "status": 200,
+                "contentLength": 29214,
+                "endMs": 164.95999999983724,
+                "encodedDataLength": 29411
+              },
+              {
+                "path": "/assets/index-y4KV3zcp.css",
+                "type": "Stylesheet",
+                "method": "GET",
+                "startMs": 75.89599999982966,
+                "initiator": "parser",
+                "headersMs": 177.38699999995333,
+                "status": 200,
+                "contentLength": 2927,
+                "endMs": 164.76799999986724,
+                "encodedDataLength": 3116
+              },
+              {
+                "path": "/assets/home-DbC5cAMp.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 267.08099999996193,
+                "initiator": "script",
+                "headersMs": 299.81599999996433,
+                "status": 200,
+                "contentLength": 6370,
+                "endMs": 285.60399999992114,
+                "encodedDataLength": 6566
+              },
+              {
+                "path": "/assets/conditionals-DkvDs3xL.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 303.58799999999064,
+                "initiator": "script",
+                "headersMs": 351.38499999993655,
+                "status": 200,
+                "contentLength": 1983,
+                "endMs": 328.90699999984463,
+                "encodedDataLength": 2179
+              },
+              {
+                "path": "/assets/runtime-DHK3WtXR.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 303.8289999999506,
+                "initiator": "script",
+                "headersMs": 360.98699999979544,
+                "status": 200,
+                "contentLength": 2673,
+                "endMs": 339.80399999995825,
+                "encodedDataLength": 2869
+              },
+              {
+                "path": "/assets/text-CMIC5Cao.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 304.05099999984486,
+                "initiator": "script",
+                "headersMs": 365.58999999988373,
+                "status": 200,
+                "contentLength": 375,
+                "endMs": 339.87999999999374,
+                "encodedDataLength": 570
+              },
+              {
+                "path": "/assets/bindings-DvvIVsx1.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 305.78099999979713,
+                "initiator": "script",
+                "headersMs": 357.47799999990093,
+                "status": 200,
+                "contentLength": 4026,
+                "endMs": 340.72999999989406,
+                "encodedDataLength": 4222
+              },
+              {
+                "path": "/assets/events-DuaPiQnP.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 305.97899999997935,
+                "initiator": "script",
+                "headersMs": 364.00800000001254,
+                "status": 200,
+                "contentLength": 1733,
+                "endMs": 340.6679999998232,
+                "encodedDataLength": 1929
+              },
+              {
+                "path": "/assets/loops-DiADKQlI.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 308.83799999992334,
+                "initiator": "script",
+                "headersMs": 365.80199999980323,
+                "status": 200,
+                "contentLength": 5275,
+                "endMs": 340.78699999986384,
+                "encodedDataLength": 5471
+              },
+              {
+                "path": "/assets/script-BZCNoKKS.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 309.46499999981825,
+                "initiator": "script",
+                "headersMs": 368.05599999979677,
+                "status": 200,
+                "contentLength": 3434,
+                "endMs": 340.98599999992985,
+                "encodedDataLength": 3630
+              },
+              {
+                "path": "/api/products",
+                "type": "Fetch",
+                "method": "GET",
+                "startMs": 433.70599999980186,
+                "initiator": "script",
+                "headersMs": 465.9449999999197,
+                "status": 200,
+                "contentLength": 217371,
+                "endMs": 445.79899999985173,
+                "encodedDataLength": 217570
+              }
+            ],
+            "responses": [
+              {
+                "pathname": "/",
+                "status": 200,
+                "length": 738
+              },
+              {
+                "pathname": "/assets/index-DgHuaYJ8.js",
+                "status": 200,
+                "length": 62135
+              },
+              {
+                "pathname": "/assets/index-y4KV3zcp.css",
+                "status": 200,
+                "length": 2927
+              },
+              {
+                "pathname": "/assets/request-router-c6aCmndV.js",
+                "status": 200,
+                "length": 29214
+              },
+              {
+                "pathname": "/assets/object-CvROpWFj.js",
+                "status": 200,
+                "length": 168
+              },
+              {
+                "pathname": "/assets/list-BOouC1Rk.js",
+                "status": 200,
+                "length": 3400
+              },
+              {
+                "pathname": "/assets/evaluator-A5HdS_do.js",
+                "status": 200,
+                "length": 17399
+              },
+              {
+                "pathname": "/assets/path-D9tjGPG7.js",
+                "status": 200,
+                "length": 13998
+              },
+              {
+                "pathname": "/assets/home-DbC5cAMp.js",
+                "status": 200,
+                "length": 6370
+              },
+              {
+                "pathname": "/assets/conditionals-DkvDs3xL.js",
+                "status": 200,
+                "length": 1983
+              },
+              {
+                "pathname": "/assets/bindings-DvvIVsx1.js",
+                "status": 200,
+                "length": 4026
+              },
+              {
+                "pathname": "/assets/runtime-DHK3WtXR.js",
+                "status": 200,
+                "length": 2673
+              },
+              {
+                "pathname": "/assets/events-DuaPiQnP.js",
+                "status": 200,
+                "length": 1733
+              },
+              {
+                "pathname": "/assets/text-CMIC5Cao.js",
+                "status": 200,
+                "length": 375
+              },
+              {
+                "pathname": "/assets/loops-DiADKQlI.js",
+                "status": 200,
+                "length": 5275
+              },
+              {
+                "pathname": "/assets/script-BZCNoKKS.js",
+                "status": 200,
+                "length": 3434
+              },
+              {
+                "pathname": "/api/products",
+                "status": 200,
+                "length": 217371
+              }
+            ],
+            "scriptRequests": 14,
+            "apiRequests": 1,
+            "initialBodyBytes": 373219,
+            "initialJSBodyBytes": 152183,
+            "apiBodyBytes": 217371
+          },
+          "warm": [
+            {
+              "loop": 0,
+              "route": "detail",
+              "readyMs": 156.19999999995343,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 2194.333999999799,
+                  "initiator": "script",
+                  "headersMs": 2205.4569999997966,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 2204.2849999997998,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 0,
+              "route": "catalog",
+              "readyMs": 106.39999999990687,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 2330.6639999998424,
+                  "initiator": "script",
+                  "headersMs": 2344.6239999998397,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 2345.961999999872,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "detail",
+              "readyMs": 84.69999999995343,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 2421.723999999813,
+                  "initiator": "script",
+                  "headersMs": 2433.2190000000082,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 2434.9459999998544,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "catalog",
+              "readyMs": 228.89999999990687,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 2585.7519999999568,
+                  "initiator": "script",
+                  "headersMs": 2627.668999999969,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 2625.663999999915,
+                  "encodedDataLength": 217570
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "iteration": 1
+        },
+        {
+          "status": "pass",
+          "cold": {
+            "readyMs": 120.79999999981374,
+            "staticShellMs": null,
+            "shellHandoffMs": null,
+            "shellMs": 83.5999999998603,
+            "apiCallMs": 91.19999999995343,
+            "apiHeadersMs": 102.89999999990687,
+            "apiNetworkStartMs": 91.66099999993094,
+            "apiNetworkEndMs": 97.97600000001694,
+            "apiBodyEndMs": 104.89999999990687,
+            "afterApiBodyToReadyMs": 15.899999999906868,
+            "fcpMs": 112,
+            "lcpMs": 112,
+            "cls": 0.7307016529224537,
+            "layoutShifts": [
+              {
+                "time": 131.79999999981374,
+                "value": 0.7307016529224537,
+                "sources": [
+                  {
+                    "node": "SECTION",
+                    "tid": "catalog",
+                    "cls": "",
+                    "previous": {
+                      "x": 97.59375,
+                      "y": 149.59375,
+                      "w": 1244.8125,
+                      "h": 341.9375
+                    },
+                    "current": {
+                      "x": 97.59375,
+                      "y": 92,
+                      "w": 1244.8125,
+                      "h": 808
+                    }
+                  },
+                  {
+                    "node": "FOOTER",
+                    "tid": null,
+                    "cls": "",
+                    "previous": {
+                      "x": 0,
+                      "y": 565.53125,
+                      "w": 1440,
+                      "h": 70
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  },
+                  {
+                    "node": "DIV",
+                    "tid": null,
+                    "cls": "paging",
+                    "previous": {
+                      "x": 117.59375,
+                      "y": 449.53125,
+                      "w": 1204.8125,
+                      "h": 42
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "fetches": [
+              {
+                "path": "/api/products",
+                "call": 91.19999999995343,
+                "headers": 102.89999999990687,
+                "status": 200
+              }
+            ],
+            "bodies": [
+              {
+                "path": "/api/products",
+                "method": "text",
+                "start": 103.0999999998603,
+                "end": 104.89999999990687
+              }
+            ],
+            "network": [
+              {
+                "path": "/",
+                "type": "Document",
+                "method": "GET",
+                "startMs": 0,
+                "initiator": "other",
+                "headersMs": 2.9289999999946303,
+                "status": 200,
+                "contentLength": 738,
+                "endMs": 2.4439999999685824,
+                "encodedDataLength": 927
+              },
+              {
+                "path": "/assets/index-DgHuaYJ8.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 11.520000000018626,
+                "initiator": "parser",
+                "headersMs": 23.236999999880936,
+                "status": 200,
+                "contentLength": 62135,
+                "endMs": 16.558999999915613,
+                "encodedDataLength": 62332
+              },
+              {
+                "path": "/assets/path-D9tjGPG7.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 12.240999999903579,
+                "initiator": "parser",
+                "headersMs": 28.74399999996058,
+                "status": 200,
+                "contentLength": 13998,
+                "endMs": 18.52099999996426,
+                "encodedDataLength": 14195
+              },
+              {
+                "path": "/assets/object-CvROpWFj.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 12.358999999833031,
+                "initiator": "parser",
+                "headersMs": 27.351999999837062,
+                "status": 200,
+                "contentLength": 168,
+                "endMs": 22.631999999930486,
+                "encodedDataLength": 363
+              },
+              {
+                "path": "/assets/list-BOouC1Rk.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 12.45399999993424,
+                "initiator": "parser",
+                "headersMs": 27.924999999868305,
+                "status": 200,
+                "contentLength": 3400,
+                "endMs": 22.706999999854816,
+                "encodedDataLength": 3596
+              },
+              {
+                "path": "/assets/evaluator-A5HdS_do.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 12.514999999893917,
+                "initiator": "parser",
+                "headersMs": 28.984000000036758,
+                "status": 200,
+                "contentLength": 17399,
+                "endMs": 22.817999999915628,
+                "encodedDataLength": 17596
+              },
+              {
+                "path": "/assets/request-router-c6aCmndV.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 12.567999999873791,
+                "initiator": "parser",
+                "headersMs": 29.123999999910666,
+                "status": 200,
+                "contentLength": 29214,
+                "endMs": 22.85699999993085,
+                "encodedDataLength": 29411
+              },
+              {
+                "path": "/assets/index-y4KV3zcp.css",
+                "type": "Stylesheet",
+                "method": "GET",
+                "startMs": 12.62799999994968,
+                "initiator": "parser",
+                "headersMs": 17.977999999857275,
+                "status": 200,
+                "contentLength": 2927,
+                "endMs": 17.70799999985684,
+                "encodedDataLength": 3116
+              },
+              {
+                "path": "/assets/home-DbC5cAMp.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 47.16699999994489,
+                "initiator": "script",
+                "headersMs": 56.102999999893655,
+                "status": 200,
+                "contentLength": 6370,
+                "endMs": 49.858999999969456,
+                "encodedDataLength": 6566
+              },
+              {
+                "path": "/assets/conditionals-DkvDs3xL.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 58.32199999986187,
+                "initiator": "script",
+                "headersMs": 78.29599999990933,
+                "status": 200,
+                "contentLength": 1983,
+                "endMs": 66.04399999991983,
+                "encodedDataLength": 2179
+              },
+              {
+                "path": "/assets/runtime-DHK3WtXR.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 58.577999999897656,
+                "initiator": "script",
+                "headersMs": 78.66500000000087,
+                "status": 200,
+                "contentLength": 2673,
+                "endMs": 67.64099999986684,
+                "encodedDataLength": 2869
+              },
+              {
+                "path": "/assets/text-CMIC5Cao.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 58.712000000014086,
+                "initiator": "script",
+                "headersMs": 78.84899999999107,
+                "status": 200,
+                "contentLength": 375,
+                "endMs": 67.9569999999785,
+                "encodedDataLength": 570
+              },
+              {
+                "path": "/assets/bindings-DvvIVsx1.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 59.56300000002557,
+                "initiator": "script",
+                "headersMs": 79.10100000003695,
+                "status": 200,
+                "contentLength": 4026,
+                "endMs": 69.4429999998647,
+                "encodedDataLength": 4222
+              },
+              {
+                "path": "/assets/events-DuaPiQnP.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 59.89199999999073,
+                "initiator": "script",
+                "headersMs": 79.25000000000182,
+                "status": 200,
+                "contentLength": 1733,
+                "endMs": 69.97400000000198,
+                "encodedDataLength": 1929
+              },
+              {
+                "path": "/assets/loops-DiADKQlI.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 60.06800000000112,
+                "initiator": "script",
+                "headersMs": 79.7939999999926,
+                "status": 200,
+                "contentLength": 5275,
+                "endMs": 70.24599999999737,
+                "encodedDataLength": 5471
+              },
+              {
+                "path": "/assets/script-BZCNoKKS.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 60.21899999996094,
+                "initiator": "script",
+                "headersMs": 79.56799999988107,
+                "status": 200,
+                "contentLength": 3434,
+                "endMs": 70.5000000000382,
+                "encodedDataLength": 3630
+              },
+              {
+                "path": "/api/products",
+                "type": "Fetch",
+                "method": "GET",
+                "startMs": 91.66099999993094,
+                "initiator": "script",
+                "headersMs": 102.55099999994854,
+                "status": 200,
+                "contentLength": 217371,
+                "endMs": 97.97600000001694,
+                "encodedDataLength": 217570
+              }
+            ],
+            "responses": [
+              {
+                "pathname": "/",
+                "status": 200,
+                "length": 738
+              },
+              {
+                "pathname": "/assets/index-y4KV3zcp.css",
+                "status": 200,
+                "length": 2927
+              },
+              {
+                "pathname": "/assets/index-DgHuaYJ8.js",
+                "status": 200,
+                "length": 62135
+              },
+              {
+                "pathname": "/assets/object-CvROpWFj.js",
+                "status": 200,
+                "length": 168
+              },
+              {
+                "pathname": "/assets/list-BOouC1Rk.js",
+                "status": 200,
+                "length": 3400
+              },
+              {
+                "pathname": "/assets/path-D9tjGPG7.js",
+                "status": 200,
+                "length": 13998
+              },
+              {
+                "pathname": "/assets/evaluator-A5HdS_do.js",
+                "status": 200,
+                "length": 17399
+              },
+              {
+                "pathname": "/assets/request-router-c6aCmndV.js",
+                "status": 200,
+                "length": 29214
+              },
+              {
+                "pathname": "/assets/home-DbC5cAMp.js",
+                "status": 200,
+                "length": 6370
+              },
+              {
+                "pathname": "/assets/conditionals-DkvDs3xL.js",
+                "status": 200,
+                "length": 1983
+              },
+              {
+                "pathname": "/assets/runtime-DHK3WtXR.js",
+                "status": 200,
+                "length": 2673
+              },
+              {
+                "pathname": "/assets/text-CMIC5Cao.js",
+                "status": 200,
+                "length": 375
+              },
+              {
+                "pathname": "/assets/bindings-DvvIVsx1.js",
+                "status": 200,
+                "length": 4026
+              },
+              {
+                "pathname": "/assets/events-DuaPiQnP.js",
+                "status": 200,
+                "length": 1733
+              },
+              {
+                "pathname": "/assets/script-BZCNoKKS.js",
+                "status": 200,
+                "length": 3434
+              },
+              {
+                "pathname": "/assets/loops-DiADKQlI.js",
+                "status": 200,
+                "length": 5275
+              },
+              {
+                "pathname": "/api/products",
+                "status": 200,
+                "length": 217371
+              }
+            ],
+            "scriptRequests": 14,
+            "apiRequests": 1,
+            "initialBodyBytes": 373219,
+            "initialJSBodyBytes": 152183,
+            "apiBodyBytes": 217371
+          },
+          "warm": [
+            {
+              "loop": 0,
+              "route": "detail",
+              "readyMs": 236.10000000009313,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 991.7009999999209,
+                  "initiator": "script",
+                  "headersMs": 1000.5109999999604,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1001.0579999998299,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 0,
+              "route": "catalog",
+              "readyMs": 73.5,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 1186.4869999999428,
+                  "initiator": "script",
+                  "headersMs": 1191.334999999981,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1191.2949999998546,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "detail",
+              "readyMs": 59.199999999953434,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 1250.2219999998943,
+                  "initiator": "script",
+                  "headersMs": 1256.8679999999404,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1256.6110000000208,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "catalog",
+              "readyMs": 72.5999999998603,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 1319.234999999935,
+                  "initiator": "script",
+                  "headersMs": 1325.3760000000057,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1325.0679999998738,
+                  "encodedDataLength": 217570
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "iteration": 2
+        },
+        {
+          "status": "pass",
+          "cold": {
+            "readyMs": 101.10000000009313,
+            "staticShellMs": null,
+            "shellHandoffMs": null,
+            "shellMs": 65.9000000001397,
+            "apiCallMs": 73.4000000001397,
+            "apiHeadersMs": 84.30000000004657,
+            "apiNetworkStartMs": 73.44999999986612,
+            "apiNetworkEndMs": 80.53499999982705,
+            "apiBodyEndMs": 87.19999999995343,
+            "afterApiBodyToReadyMs": 13.900000000139698,
+            "fcpMs": 92,
+            "lcpMs": 92,
+            "cls": 0.7307016529224537,
+            "layoutShifts": [
+              {
+                "time": 109,
+                "value": 0.7307016529224537,
+                "sources": [
+                  {
+                    "node": "SECTION",
+                    "tid": "catalog",
+                    "cls": "",
+                    "previous": {
+                      "x": 97.59375,
+                      "y": 149.59375,
+                      "w": 1244.8125,
+                      "h": 341.9375
+                    },
+                    "current": {
+                      "x": 97.59375,
+                      "y": 92,
+                      "w": 1244.8125,
+                      "h": 808
+                    }
+                  },
+                  {
+                    "node": "FOOTER",
+                    "tid": null,
+                    "cls": "",
+                    "previous": {
+                      "x": 0,
+                      "y": 565.53125,
+                      "w": 1440,
+                      "h": 70
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  },
+                  {
+                    "node": "DIV",
+                    "tid": null,
+                    "cls": "paging",
+                    "previous": {
+                      "x": 117.59375,
+                      "y": 449.53125,
+                      "w": 1204.8125,
+                      "h": 42
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "fetches": [
+              {
+                "path": "/api/products",
+                "call": 73.4000000001397,
+                "headers": 84.30000000004657,
+                "status": 200
+              }
+            ],
+            "bodies": [
+              {
+                "path": "/api/products",
+                "method": "text",
+                "start": 84.4000000001397,
+                "end": 87.19999999995343
+              }
+            ],
+            "network": [
+              {
+                "path": "/",
+                "type": "Document",
+                "method": "GET",
+                "startMs": 0,
+                "initiator": "other",
+                "headersMs": 2.5069999999232095,
+                "status": 200,
+                "contentLength": 738,
+                "endMs": 2.227999999831809,
+                "encodedDataLength": 927
+              },
+              {
+                "path": "/assets/index-DgHuaYJ8.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 8.0040000000281,
+                "initiator": "parser",
+                "headersMs": 20.944999999983338,
+                "status": 200,
+                "contentLength": 62135,
+                "endMs": 11.800999999877604,
+                "encodedDataLength": 62332
+              },
+              {
+                "path": "/assets/path-D9tjGPG7.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 8.347999999841704,
+                "initiator": "parser",
+                "headersMs": 20.330999999941923,
+                "status": 200,
+                "contentLength": 13998,
+                "endMs": 12.367999999923995,
+                "encodedDataLength": 14195
+              },
+              {
+                "path": "/assets/object-CvROpWFj.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 8.422999999993408,
+                "initiator": "parser",
+                "headersMs": 20.56799999991199,
+                "status": 200,
+                "contentLength": 168,
+                "endMs": 15.399999999999636,
+                "encodedDataLength": 363
+              },
+              {
+                "path": "/assets/list-BOouC1Rk.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 8.512999999993554,
+                "initiator": "parser",
+                "headersMs": 20.768999999972948,
+                "status": 200,
+                "contentLength": 3400,
+                "endMs": 16.26499999997577,
+                "encodedDataLength": 3596
+              },
+              {
+                "path": "/assets/evaluator-A5HdS_do.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 8.57199999995828,
+                "initiator": "parser",
+                "headersMs": 21.186999999827094,
+                "status": 200,
+                "contentLength": 17399,
+                "endMs": 17.447999999831154,
+                "encodedDataLength": 17596
+              },
+              {
+                "path": "/assets/request-router-c6aCmndV.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 8.657999999968524,
+                "initiator": "parser",
+                "headersMs": 22.740999999996347,
+                "status": 200,
+                "contentLength": 29214,
+                "endMs": 17.515000000003056,
+                "encodedDataLength": 29411
+              },
+              {
+                "path": "/assets/index-y4KV3zcp.css",
+                "type": "Stylesheet",
+                "method": "GET",
+                "startMs": 8.735999999998967,
+                "initiator": "parser",
+                "headersMs": 19.37699999984943,
+                "status": 200,
+                "contentLength": 2927,
+                "endMs": 14.805000000023938,
+                "encodedDataLength": 3116
+              },
+              {
+                "path": "/assets/home-DbC5cAMp.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 33.910999999989144,
+                "initiator": "script",
+                "headersMs": 39.070999999921696,
+                "status": 200,
+                "contentLength": 6370,
+                "endMs": 37.85299999981362,
+                "encodedDataLength": 6566
+              },
+              {
+                "path": "/assets/conditionals-DkvDs3xL.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 40.74500000001535,
+                "initiator": "script",
+                "headersMs": 45.71199999986675,
+                "status": 200,
+                "contentLength": 1983,
+                "endMs": 44.154999999818756,
+                "encodedDataLength": 2179
+              },
+              {
+                "path": "/assets/runtime-DHK3WtXR.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 41.034999999965294,
+                "initiator": "script",
+                "headersMs": 57.81299999989642,
+                "status": 200,
+                "contentLength": 2673,
+                "endMs": 45.16199999989112,
+                "encodedDataLength": 2869
+              },
+              {
+                "path": "/assets/text-CMIC5Cao.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 41.31999999981417,
+                "initiator": "script",
+                "headersMs": 58.08799999999792,
+                "status": 200,
+                "contentLength": 375,
+                "endMs": 45.38899999988644,
+                "encodedDataLength": 570
+              },
+              {
+                "path": "/assets/bindings-DvvIVsx1.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 41.637999999920794,
+                "initiator": "script",
+                "headersMs": 58.292999999821404,
+                "status": 200,
+                "contentLength": 4026,
+                "endMs": 46.24199999989287,
+                "encodedDataLength": 4222
+              },
+              {
+                "path": "/assets/events-DuaPiQnP.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 41.861999999809996,
+                "initiator": "script",
+                "headersMs": 58.46499999984189,
+                "status": 200,
+                "contentLength": 1733,
+                "endMs": 46.155999999882624,
+                "encodedDataLength": 1929
+              },
+              {
+                "path": "/assets/loops-DiADKQlI.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 42.02399999985573,
+                "initiator": "script",
+                "headersMs": 59.01899999980742,
+                "status": 200,
+                "contentLength": 5275,
+                "endMs": 46.503000000029715,
+                "encodedDataLength": 5471
+              },
+              {
+                "path": "/assets/script-BZCNoKKS.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 42.28499999999258,
+                "initiator": "script",
+                "headersMs": 58.641999999963446,
+                "status": 200,
+                "contentLength": 3434,
+                "endMs": 46.6999999998734,
+                "encodedDataLength": 3630
+              },
+              {
+                "path": "/api/products",
+                "type": "Fetch",
+                "method": "GET",
+                "startMs": 73.44999999986612,
+                "initiator": "script",
+                "headersMs": 83.87700000002951,
+                "status": 200,
+                "contentLength": 217371,
+                "endMs": 80.53499999982705,
+                "encodedDataLength": 217570
+              }
+            ],
+            "responses": [
+              {
+                "pathname": "/",
+                "status": 200,
+                "length": 738
+              },
+              {
+                "pathname": "/assets/index-y4KV3zcp.css",
+                "status": 200,
+                "length": 2927
+              },
+              {
+                "pathname": "/assets/path-D9tjGPG7.js",
+                "status": 200,
+                "length": 13998
+              },
+              {
+                "pathname": "/assets/object-CvROpWFj.js",
+                "status": 200,
+                "length": 168
+              },
+              {
+                "pathname": "/assets/list-BOouC1Rk.js",
+                "status": 200,
+                "length": 3400
+              },
+              {
+                "pathname": "/assets/index-DgHuaYJ8.js",
+                "status": 200,
+                "length": 62135
+              },
+              {
+                "pathname": "/assets/evaluator-A5HdS_do.js",
+                "status": 200,
+                "length": 17399
+              },
+              {
+                "pathname": "/assets/request-router-c6aCmndV.js",
+                "status": 200,
+                "length": 29214
+              },
+              {
+                "pathname": "/assets/home-DbC5cAMp.js",
+                "status": 200,
+                "length": 6370
+              },
+              {
+                "pathname": "/assets/conditionals-DkvDs3xL.js",
+                "status": 200,
+                "length": 1983
+              },
+              {
+                "pathname": "/assets/runtime-DHK3WtXR.js",
+                "status": 200,
+                "length": 2673
+              },
+              {
+                "pathname": "/assets/text-CMIC5Cao.js",
+                "status": 200,
+                "length": 375
+              },
+              {
+                "pathname": "/assets/bindings-DvvIVsx1.js",
+                "status": 200,
+                "length": 4026
+              },
+              {
+                "pathname": "/assets/events-DuaPiQnP.js",
+                "status": 200,
+                "length": 1733
+              },
+              {
+                "pathname": "/assets/script-BZCNoKKS.js",
+                "status": 200,
+                "length": 3434
+              },
+              {
+                "pathname": "/assets/loops-DiADKQlI.js",
+                "status": 200,
+                "length": 5275
+              },
+              {
+                "pathname": "/api/products",
+                "status": 200,
+                "length": 217371
+              }
+            ],
+            "scriptRequests": 14,
+            "apiRequests": 1,
+            "initialBodyBytes": 373219,
+            "initialJSBodyBytes": 152183,
+            "apiBodyBytes": 217371
+          },
+          "warm": [
+            {
+              "loop": 0,
+              "route": "detail",
+              "readyMs": 301.19999999995343,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 998.9889999999377,
+                  "initiator": "script",
+                  "headersMs": 1164.8499999998876,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1008.6459999999988,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 0,
+              "route": "catalog",
+              "readyMs": 128.10000000009313,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 1277.4239999998827,
+                  "initiator": "script",
+                  "headersMs": 1287.936999999829,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1284.5129999998335,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "detail",
+              "readyMs": 129.80000000004657,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 1410.1369999998496,
+                  "initiator": "script",
+                  "headersMs": 1424.3189999999686,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1426.2999999998556,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "catalog",
+              "readyMs": 160.89999999990687,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 1563.6199999999008,
+                  "initiator": "script",
+                  "headersMs": 1578.7379999999303,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 1576.0369999998147,
+                  "encodedDataLength": 217570
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "iteration": 3
+        }
+      ],
+      "medians": {
+        "readyMs": 120.8,
+        "staticShellMs": null,
+        "shellHandoffMs": null,
+        "shellMs": 83.6,
+        "apiCallMs": 91.2,
+        "apiNetworkStartMs": 91.661,
+        "apiNetworkEndMs": 97.976,
+        "apiBodyEndMs": 104.9,
+        "afterApiBodyToReadyMs": 15.9,
+        "fcpMs": 112,
+        "lcpMs": 112,
+        "cls": 0.731,
+        "scriptRequests": 14,
+        "apiRequests": 1,
+        "initialBodyBytes": 373219,
+        "initialJSBodyBytes": 152183,
+        "apiBodyBytes": 217371,
+        "warm0detailMs": 236.1,
+        "warm0catalogMs": 106.4,
+        "warm1detailMs": 84.7,
+        "warm1catalogMs": 160.9
+      },
+      "success": 3
+    },
+    "throttled-mobile": {
+      "raw": [
+        {
+          "status": "pass",
+          "cold": {
+            "readyMs": 3668.5999999998603,
+            "staticShellMs": null,
+            "shellHandoffMs": null,
+            "shellMs": 2116.5999999998603,
+            "apiCallMs": 2187.6999999999534,
+            "apiHeadersMs": 2357.5,
+            "apiNetworkStartMs": 2192.7089999999225,
+            "apiNetworkEndMs": 3448.462999999947,
+            "apiBodyEndMs": 3471.6999999999534,
+            "afterApiBodyToReadyMs": 196.89999999990687,
+            "fcpMs": 2276,
+            "lcpMs": 2276,
+            "cls": 0.8168064163324826,
+            "layoutShifts": [
+              {
+                "time": 3805.5999999998603,
+                "value": 0.8168064163324826,
+                "sources": [
+                  {
+                    "node": "SECTION",
+                    "tid": "catalog",
+                    "cls": "",
+                    "previous": {
+                      "x": 12,
+                      "y": 171.59375,
+                      "w": 366,
+                      "h": 497.53125
+                    },
+                    "current": {
+                      "x": 12,
+                      "y": 114,
+                      "w": 366,
+                      "h": 730
+                    }
+                  },
+                  {
+                    "node": "FOOTER",
+                    "tid": null,
+                    "cls": "",
+                    "previous": {
+                      "x": 0,
+                      "y": 706.125,
+                      "w": 390,
+                      "h": 70
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  },
+                  {
+                    "node": "DIV",
+                    "tid": null,
+                    "cls": "paging",
+                    "previous": {
+                      "x": 32,
+                      "y": 627.125,
+                      "w": 326,
+                      "h": 42
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "fetches": [
+              {
+                "path": "/api/products",
+                "call": 2187.6999999999534,
+                "headers": 2357.5,
+                "status": 200
+              }
+            ],
+            "bodies": [
+              {
+                "path": "/api/products",
+                "method": "text",
+                "start": 2358.399999999907,
+                "end": 3471.6999999999534
+              }
+            ],
+            "network": [
+              {
+                "path": "/",
+                "type": "Document",
+                "method": "GET",
+                "startMs": 0,
+                "initiator": "other",
+                "headersMs": 159.02799999980743,
+                "status": 200,
+                "contentLength": 738,
+                "endMs": 158.03299999993214,
+                "encodedDataLength": 927
+              },
+              {
+                "path": "/assets/index-DgHuaYJ8.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 191.4719999999761,
+                "initiator": "parser",
+                "headersMs": 1029.002999999875,
+                "status": 200,
+                "contentLength": 62135,
+                "endMs": 1026.5399999998408,
+                "encodedDataLength": 62332
+              },
+              {
+                "path": "/assets/path-D9tjGPG7.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 193.3169999999791,
+                "initiator": "parser",
+                "headersMs": 685.0989999998092,
+                "status": 200,
+                "contentLength": 13998,
+                "endMs": 681.4369999999599,
+                "encodedDataLength": 14195
+              },
+              {
+                "path": "/assets/object-CvROpWFj.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 193.46199999995406,
+                "initiator": "parser",
+                "headersMs": 372.89399999986017,
+                "status": 200,
+                "contentLength": 168,
+                "endMs": 367.39799999986644,
+                "encodedDataLength": 363
+              },
+              {
+                "path": "/assets/list-BOouC1Rk.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 196.22499999991305,
+                "initiator": "parser",
+                "headersMs": 452.03799999990224,
+                "status": 200,
+                "contentLength": 3400,
+                "endMs": 448.7899999999172,
+                "encodedDataLength": 3596
+              },
+              {
+                "path": "/assets/evaluator-A5HdS_do.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 197.19999999983884,
+                "initiator": "parser",
+                "headersMs": 734.8769999998694,
+                "status": 200,
+                "contentLength": 17399,
+                "endMs": 733.1359999998313,
+                "encodedDataLength": 17596
+              },
+              {
+                "path": "/assets/request-router-c6aCmndV.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 197.8719999999612,
+                "initiator": "parser",
+                "headersMs": 863.7129999999615,
+                "status": 200,
+                "contentLength": 29214,
+                "endMs": 861.4969999998721,
+                "encodedDataLength": 29411
+              },
+              {
+                "path": "/assets/index-y4KV3zcp.css",
+                "type": "Stylesheet",
+                "method": "GET",
+                "startMs": 197.98599999990074,
+                "initiator": "parser",
+                "headersMs": 558.4739999999329,
+                "status": 200,
+                "contentLength": 2927,
+                "endMs": 628.4899999998288,
+                "encodedDataLength": 3116
+              },
+              {
+                "path": "/assets/home-DbC5cAMp.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1104.8769999999877,
+                "initiator": "script",
+                "headersMs": 1302.2289999998975,
+                "status": 200,
+                "contentLength": 6370,
+                "endMs": 1295.9719999998924,
+                "encodedDataLength": 6566
+              },
+              {
+                "path": "/assets/conditionals-DkvDs3xL.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1314.3149999998514,
+                "initiator": "script",
+                "headersMs": 1495.3969999999117,
+                "status": 200,
+                "contentLength": 1983,
+                "endMs": 1490.7509999998183,
+                "encodedDataLength": 2179
+              },
+              {
+                "path": "/assets/runtime-DHK3WtXR.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1319.7779999998147,
+                "initiator": "script",
+                "headersMs": 1524.7039999999288,
+                "status": 200,
+                "contentLength": 2673,
+                "endMs": 1522.5409999998192,
+                "encodedDataLength": 2869
+              },
+              {
+                "path": "/assets/text-CMIC5Cao.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1322.7409999999509,
+                "initiator": "script",
+                "headersMs": 1509.7889999999552,
+                "status": 200,
+                "contentLength": 375,
+                "endMs": 1499.748999999838,
+                "encodedDataLength": 570
+              },
+              {
+                "path": "/assets/bindings-DvvIVsx1.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1327.7259999999842,
+                "initiator": "script",
+                "headersMs": 1572.875999999951,
+                "status": 200,
+                "contentLength": 4026,
+                "endMs": 1559.5639999999094,
+                "encodedDataLength": 4222
+              },
+              {
+                "path": "/assets/events-DuaPiQnP.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1332.5760000000173,
+                "initiator": "script",
+                "headersMs": 1551.9269999999779,
+                "status": 200,
+                "contentLength": 1733,
+                "endMs": 1545.2359999999317,
+                "encodedDataLength": 1929
+              },
+              {
+                "path": "/assets/loops-DiADKQlI.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1335.7849999999871,
+                "initiator": "script",
+                "headersMs": 1593.7299999998231,
+                "status": 200,
+                "contentLength": 5275,
+                "endMs": 1577.1379999998771,
+                "encodedDataLength": 5471
+              },
+              {
+                "path": "/assets/script-BZCNoKKS.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1339.1090000000077,
+                "initiator": "script",
+                "headersMs": 2060.25499999987,
+                "status": 200,
+                "contentLength": 3434,
+                "endMs": 1663.2429999999658,
+                "encodedDataLength": 3630
+              },
+              {
+                "path": "/api/products",
+                "type": "Fetch",
+                "method": "GET",
+                "startMs": 2192.7089999999225,
+                "initiator": "script",
+                "headersMs": 2356.062999999949,
+                "status": 200,
+                "contentLength": 217371,
+                "endMs": 3448.462999999947,
+                "encodedDataLength": 217570
+              }
+            ],
+            "responses": [
+              {
+                "pathname": "/",
+                "status": 200,
+                "length": 738
+              },
+              {
+                "pathname": "/assets/object-CvROpWFj.js",
+                "status": 200,
+                "length": 168
+              },
+              {
+                "pathname": "/assets/list-BOouC1Rk.js",
+                "status": 200,
+                "length": 3400
+              },
+              {
+                "pathname": "/assets/index-y4KV3zcp.css",
+                "status": 200,
+                "length": 2927
+              },
+              {
+                "pathname": "/assets/path-D9tjGPG7.js",
+                "status": 200,
+                "length": 13998
+              },
+              {
+                "pathname": "/assets/evaluator-A5HdS_do.js",
+                "status": 200,
+                "length": 17399
+              },
+              {
+                "pathname": "/assets/request-router-c6aCmndV.js",
+                "status": 200,
+                "length": 29214
+              },
+              {
+                "pathname": "/assets/index-DgHuaYJ8.js",
+                "status": 200,
+                "length": 62135
+              },
+              {
+                "pathname": "/assets/home-DbC5cAMp.js",
+                "status": 200,
+                "length": 6370
+              },
+              {
+                "pathname": "/assets/conditionals-DkvDs3xL.js",
+                "status": 200,
+                "length": 1983
+              },
+              {
+                "pathname": "/assets/text-CMIC5Cao.js",
+                "status": 200,
+                "length": 375
+              },
+              {
+                "pathname": "/assets/runtime-DHK3WtXR.js",
+                "status": 200,
+                "length": 2673
+              },
+              {
+                "pathname": "/assets/events-DuaPiQnP.js",
+                "status": 200,
+                "length": 1733
+              },
+              {
+                "pathname": "/assets/bindings-DvvIVsx1.js",
+                "status": 200,
+                "length": 4026
+              },
+              {
+                "pathname": "/assets/loops-DiADKQlI.js",
+                "status": 200,
+                "length": 5275
+              },
+              {
+                "pathname": "/assets/script-BZCNoKKS.js",
+                "status": 200,
+                "length": 3434
+              },
+              {
+                "pathname": "/api/products",
+                "status": 200,
+                "length": 217371
+              }
+            ],
+            "scriptRequests": 14,
+            "apiRequests": 1,
+            "initialBodyBytes": 373219,
+            "initialJSBodyBytes": 152183,
+            "apiBodyBytes": 217371
+          },
+          "warm": [
+            {
+              "loop": 0,
+              "route": "detail",
+              "readyMs": 2101.3000000000466,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 5160.167999999885,
+                  "initiator": "script",
+                  "headersMs": 5318.941999999879,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 6423.360999999886,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 0,
+              "route": "catalog",
+              "readyMs": 1725.8999999999069,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 7100.790999999845,
+                  "initiator": "script",
+                  "headersMs": 7291.4650000000165,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 8362.602999999808,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "detail",
+              "readyMs": 1857.6999999999534,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 8955.911000000015,
+                  "initiator": "script",
+                  "headersMs": 9112.286999999924,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 10198.930999999902,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "catalog",
+              "readyMs": 2418.1999999999534,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 11522.22699999993,
+                  "initiator": "script",
+                  "headersMs": 11686.893999999938,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 12771.266999999852,
+                  "encodedDataLength": 217570
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "iteration": 1
+        },
+        {
+          "status": "pass",
+          "cold": {
+            "readyMs": 3247.6999999999534,
+            "staticShellMs": null,
+            "shellHandoffMs": null,
+            "shellMs": 1687.7999999998137,
+            "apiCallMs": 1772.2999999998137,
+            "apiHeadersMs": 2146.6999999999534,
+            "apiNetworkStartMs": 1775.801999999885,
+            "apiNetworkEndMs": 3072.5330000000213,
+            "apiBodyEndMs": 3084.5999999998603,
+            "afterApiBodyToReadyMs": 163.10000000009313,
+            "fcpMs": 2152,
+            "lcpMs": 2152,
+            "cls": 0.8168064163324826,
+            "layoutShifts": [
+              {
+                "time": 3319,
+                "value": 0.8168064163324826,
+                "sources": [
+                  {
+                    "node": "SECTION",
+                    "tid": "catalog",
+                    "cls": "",
+                    "previous": {
+                      "x": 12,
+                      "y": 171.59375,
+                      "w": 366,
+                      "h": 497.53125
+                    },
+                    "current": {
+                      "x": 12,
+                      "y": 114,
+                      "w": 366,
+                      "h": 730
+                    }
+                  },
+                  {
+                    "node": "FOOTER",
+                    "tid": null,
+                    "cls": "",
+                    "previous": {
+                      "x": 0,
+                      "y": 706.125,
+                      "w": 390,
+                      "h": 70
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  },
+                  {
+                    "node": "DIV",
+                    "tid": null,
+                    "cls": "paging",
+                    "previous": {
+                      "x": 32,
+                      "y": 627.125,
+                      "w": 326,
+                      "h": 42
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "fetches": [
+              {
+                "path": "/api/products",
+                "call": 1772.2999999998137,
+                "headers": 2146.6999999999534,
+                "status": 200
+              }
+            ],
+            "bodies": [
+              {
+                "path": "/api/products",
+                "method": "text",
+                "start": 2152.6999999999534,
+                "end": 3084.5999999998603
+              }
+            ],
+            "network": [
+              {
+                "path": "/",
+                "type": "Document",
+                "method": "GET",
+                "startMs": 0,
+                "initiator": "other",
+                "headersMs": 160.27299999996103,
+                "status": 200,
+                "contentLength": 738,
+                "endMs": 156.49699999994482,
+                "encodedDataLength": 927
+              },
+              {
+                "path": "/assets/index-DgHuaYJ8.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 196.26999999991313,
+                "initiator": "parser",
+                "headersMs": 1034.5839999999953,
+                "status": 200,
+                "contentLength": 62135,
+                "endMs": 1032.5720000000729,
+                "encodedDataLength": 62332
+              },
+              {
+                "path": "/assets/path-D9tjGPG7.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 202.837000000045,
+                "initiator": "parser",
+                "headersMs": 665.6769999999597,
+                "status": 200,
+                "contentLength": 13998,
+                "endMs": 658.2719999998972,
+                "encodedDataLength": 14195
+              },
+              {
+                "path": "/assets/object-CvROpWFj.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 204.12499999997635,
+                "initiator": "parser",
+                "headersMs": 389.12699999991673,
+                "status": 200,
+                "contentLength": 168,
+                "endMs": 381.21899999987363,
+                "encodedDataLength": 363
+              },
+              {
+                "path": "/assets/list-BOouC1Rk.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 204.2710000000625,
+                "initiator": "parser",
+                "headersMs": 478.7899999998899,
+                "status": 200,
+                "contentLength": 3400,
+                "endMs": 471.12799999990784,
+                "encodedDataLength": 3596
+              },
+              {
+                "path": "/assets/evaluator-A5HdS_do.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 216.4069999998901,
+                "initiator": "parser",
+                "headersMs": 721.4719999999488,
+                "status": 200,
+                "contentLength": 17399,
+                "endMs": 717.8989999999885,
+                "encodedDataLength": 17596
+              },
+              {
+                "path": "/assets/request-router-c6aCmndV.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 217.63699999996788,
+                "initiator": "parser",
+                "headersMs": 922.890999999936,
+                "status": 200,
+                "contentLength": 29214,
+                "endMs": 920.3339999999116,
+                "encodedDataLength": 29411
+              },
+              {
+                "path": "/assets/index-y4KV3zcp.css",
+                "type": "Stylesheet",
+                "method": "GET",
+                "startMs": 219.1889999999148,
+                "initiator": "parser",
+                "headersMs": 424.53900000009526,
+                "status": 200,
+                "contentLength": 2927,
+                "endMs": 492.6829999999427,
+                "encodedDataLength": 3116
+              },
+              {
+                "path": "/assets/home-DbC5cAMp.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1109.3379999999797,
+                "initiator": "script",
+                "headersMs": 1297.7799999998751,
+                "status": 200,
+                "contentLength": 6370,
+                "endMs": 1295.4389999999876,
+                "encodedDataLength": 6566
+              },
+              {
+                "path": "/assets/conditionals-DkvDs3xL.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1320.404999999937,
+                "initiator": "script",
+                "headersMs": 1506.3390000000254,
+                "status": 200,
+                "contentLength": 1983,
+                "endMs": 1504.940999999917,
+                "encodedDataLength": 2179
+              },
+              {
+                "path": "/assets/runtime-DHK3WtXR.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1321.6609999999491,
+                "initiator": "script",
+                "headersMs": 1537.9539999998997,
+                "status": 200,
+                "contentLength": 2673,
+                "endMs": 1535.9020000000783,
+                "encodedDataLength": 2869
+              },
+              {
+                "path": "/assets/text-CMIC5Cao.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1324.4939999999588,
+                "initiator": "script",
+                "headersMs": 1503.4719999998742,
+                "status": 200,
+                "contentLength": 375,
+                "endMs": 1499.9330000000555,
+                "encodedDataLength": 570
+              },
+              {
+                "path": "/assets/bindings-DvvIVsx1.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1331.8569999999,
+                "initiator": "script",
+                "headersMs": 1566.9660000000931,
+                "status": 200,
+                "contentLength": 4026,
+                "endMs": 1565.6289999999444,
+                "encodedDataLength": 4222
+              },
+              {
+                "path": "/assets/events-DuaPiQnP.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1332.4179999999615,
+                "initiator": "script",
+                "headersMs": 1551.3670000000275,
+                "status": 200,
+                "contentLength": 1733,
+                "endMs": 1549.5559999999386,
+                "encodedDataLength": 1929
+              },
+              {
+                "path": "/assets/loops-DiADKQlI.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1332.6010000000679,
+                "initiator": "script",
+                "headersMs": 1581.9500000000062,
+                "status": 200,
+                "contentLength": 5275,
+                "endMs": 1580.3909999999632,
+                "encodedDataLength": 5471
+              },
+              {
+                "path": "/assets/script-BZCNoKKS.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1332.9029999999875,
+                "initiator": "script",
+                "headersMs": 1672.9459999999108,
+                "status": 200,
+                "contentLength": 3434,
+                "endMs": 1670.6440000000384,
+                "encodedDataLength": 3630
+              },
+              {
+                "path": "/api/products",
+                "type": "Fetch",
+                "method": "GET",
+                "startMs": 1775.801999999885,
+                "initiator": "script",
+                "headersMs": 2140.084999999999,
+                "status": 200,
+                "contentLength": 217371,
+                "endMs": 3072.5330000000213,
+                "encodedDataLength": 217570
+              }
+            ],
+            "responses": [
+              {
+                "pathname": "/",
+                "status": 200,
+                "length": 738
+              },
+              {
+                "pathname": "/assets/object-CvROpWFj.js",
+                "status": 200,
+                "length": 168
+              },
+              {
+                "pathname": "/assets/index-y4KV3zcp.css",
+                "status": 200,
+                "length": 2927
+              },
+              {
+                "pathname": "/assets/list-BOouC1Rk.js",
+                "status": 200,
+                "length": 3400
+              },
+              {
+                "pathname": "/assets/path-D9tjGPG7.js",
+                "status": 200,
+                "length": 13998
+              },
+              {
+                "pathname": "/assets/evaluator-A5HdS_do.js",
+                "status": 200,
+                "length": 17399
+              },
+              {
+                "pathname": "/assets/request-router-c6aCmndV.js",
+                "status": 200,
+                "length": 29214
+              },
+              {
+                "pathname": "/assets/index-DgHuaYJ8.js",
+                "status": 200,
+                "length": 62135
+              },
+              {
+                "pathname": "/assets/home-DbC5cAMp.js",
+                "status": 200,
+                "length": 6370
+              },
+              {
+                "pathname": "/assets/text-CMIC5Cao.js",
+                "status": 200,
+                "length": 375
+              },
+              {
+                "pathname": "/assets/conditionals-DkvDs3xL.js",
+                "status": 200,
+                "length": 1983
+              },
+              {
+                "pathname": "/assets/runtime-DHK3WtXR.js",
+                "status": 200,
+                "length": 2673
+              },
+              {
+                "pathname": "/assets/events-DuaPiQnP.js",
+                "status": 200,
+                "length": 1733
+              },
+              {
+                "pathname": "/assets/bindings-DvvIVsx1.js",
+                "status": 200,
+                "length": 4026
+              },
+              {
+                "pathname": "/assets/loops-DiADKQlI.js",
+                "status": 200,
+                "length": 5275
+              },
+              {
+                "pathname": "/assets/script-BZCNoKKS.js",
+                "status": 200,
+                "length": 3434
+              },
+              {
+                "pathname": "/api/products",
+                "status": 200,
+                "length": 217371
+              }
+            ],
+            "scriptRequests": 14,
+            "apiRequests": 1,
+            "initialBodyBytes": 373219,
+            "initialJSBodyBytes": 152183,
+            "apiBodyBytes": 217371
+          },
+          "warm": [
+            {
+              "loop": 0,
+              "route": "detail",
+              "readyMs": 1689,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 4481.238000000076,
+                  "initiator": "script",
+                  "headersMs": 4642.456999999922,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 5727.253000000019,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 0,
+              "route": "catalog",
+              "readyMs": 1770.3999999999069,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 6157.28799999988,
+                  "initiator": "script",
+                  "headersMs": 6329.334000000017,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 7409.267,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "detail",
+              "readyMs": 1543.9000000001397,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 7802.091999999902,
+                  "initiator": "script",
+                  "headersMs": 7980.714999999918,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 9058.048000000099,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "catalog",
+              "readyMs": 1756.2000000001863,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 9469.356999999945,
+                  "initiator": "script",
+                  "headersMs": 9631.13700000008,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 10722.917000000052,
+                  "encodedDataLength": 217570
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "iteration": 2
+        },
+        {
+          "status": "pass",
+          "cold": {
+            "readyMs": 4341.899999999907,
+            "staticShellMs": null,
+            "shellHandoffMs": null,
+            "shellMs": 2373.1999999999534,
+            "apiCallMs": 2509.100000000093,
+            "apiHeadersMs": 2700.100000000093,
+            "apiNetworkStartMs": 2516.742999999906,
+            "apiNetworkEndMs": 3776.982999999973,
+            "apiBodyEndMs": 3842,
+            "afterApiBodyToReadyMs": 499.89999999990687,
+            "fcpMs": 2684,
+            "lcpMs": 2684,
+            "cls": 0.8168064163324826,
+            "layoutShifts": [
+              {
+                "time": 4551.800000000047,
+                "value": 0.8168064163324826,
+                "sources": [
+                  {
+                    "node": "SECTION",
+                    "tid": "catalog",
+                    "cls": "",
+                    "previous": {
+                      "x": 12,
+                      "y": 171.59375,
+                      "w": 366,
+                      "h": 497.53125
+                    },
+                    "current": {
+                      "x": 12,
+                      "y": 114,
+                      "w": 366,
+                      "h": 730
+                    }
+                  },
+                  {
+                    "node": "FOOTER",
+                    "tid": null,
+                    "cls": "",
+                    "previous": {
+                      "x": 0,
+                      "y": 706.125,
+                      "w": 390,
+                      "h": 70
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  },
+                  {
+                    "node": "DIV",
+                    "tid": null,
+                    "cls": "paging",
+                    "previous": {
+                      "x": 32,
+                      "y": 627.125,
+                      "w": 326,
+                      "h": 42
+                    },
+                    "current": {
+                      "x": 0,
+                      "y": 0,
+                      "w": 0,
+                      "h": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "fetches": [
+              {
+                "path": "/api/products",
+                "call": 2509.100000000093,
+                "headers": 2700.100000000093,
+                "status": 200
+              }
+            ],
+            "bodies": [
+              {
+                "path": "/api/products",
+                "method": "text",
+                "start": 2701.3000000000466,
+                "end": 3842
+              }
+            ],
+            "network": [
+              {
+                "path": "/",
+                "type": "Document",
+                "method": "GET",
+                "startMs": 0,
+                "initiator": "other",
+                "headersMs": 160.7299999998304,
+                "status": 200,
+                "contentLength": 738,
+                "endMs": 158.5499999998774,
+                "encodedDataLength": 927
+              },
+              {
+                "path": "/assets/index-DgHuaYJ8.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 190.35699999994904,
+                "initiator": "parser",
+                "headersMs": 1025.8519999999862,
+                "status": 200,
+                "contentLength": 62135,
+                "endMs": 1020.853999999872,
+                "encodedDataLength": 62332
+              },
+              {
+                "path": "/assets/path-D9tjGPG7.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 192.26599999979044,
+                "initiator": "parser",
+                "headersMs": 640.6509999999344,
+                "status": 200,
+                "contentLength": 13998,
+                "endMs": 638.5039999997844,
+                "encodedDataLength": 14195
+              },
+              {
+                "path": "/assets/object-CvROpWFj.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 192.489999999907,
+                "initiator": "parser",
+                "headersMs": 365.12199999992845,
+                "status": 200,
+                "contentLength": 168,
+                "endMs": 362.9729999997835,
+                "encodedDataLength": 363
+              },
+              {
+                "path": "/assets/list-BOouC1Rk.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 193.7759999998434,
+                "initiator": "parser",
+                "headersMs": 462.1629999999186,
+                "status": 200,
+                "contentLength": 3400,
+                "endMs": 458.5399999998572,
+                "encodedDataLength": 3596
+              },
+              {
+                "path": "/assets/evaluator-A5HdS_do.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 194.4269999999051,
+                "initiator": "parser",
+                "headersMs": 704.1569999998956,
+                "status": 200,
+                "contentLength": 17399,
+                "endMs": 698.5919999999624,
+                "encodedDataLength": 17596
+              },
+              {
+                "path": "/assets/request-router-c6aCmndV.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 194.48099999999613,
+                "initiator": "parser",
+                "headersMs": 907.120999999961,
+                "status": 200,
+                "contentLength": 29214,
+                "endMs": 901.3739999998052,
+                "encodedDataLength": 29411
+              },
+              {
+                "path": "/assets/index-y4KV3zcp.css",
+                "type": "Stylesheet",
+                "method": "GET",
+                "startMs": 194.54899999982445,
+                "initiator": "parser",
+                "headersMs": 378.4409999998388,
+                "status": 200,
+                "contentLength": 2927,
+                "endMs": 451.22799999990093,
+                "encodedDataLength": 3116
+              },
+              {
+                "path": "/assets/home-DbC5cAMp.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1133.8839999998527,
+                "initiator": "script",
+                "headersMs": 1406.6139999999905,
+                "status": 200,
+                "contentLength": 6370,
+                "endMs": 1328.9069999998446,
+                "encodedDataLength": 6566
+              },
+              {
+                "path": "/assets/conditionals-DkvDs3xL.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 1996.8659999999545,
+                "initiator": "script",
+                "headersMs": 2186.4859999998316,
+                "status": 200,
+                "contentLength": 1983,
+                "endMs": 2179.6539999998004,
+                "encodedDataLength": 2179
+              },
+              {
+                "path": "/assets/runtime-DHK3WtXR.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 2007.1609999999964,
+                "initiator": "script",
+                "headersMs": 2210.3689999999006,
+                "status": 200,
+                "contentLength": 2673,
+                "endMs": 2206.702999999834,
+                "encodedDataLength": 2869
+              },
+              {
+                "path": "/assets/text-CMIC5Cao.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 2017.3959999999624,
+                "initiator": "script",
+                "headersMs": 2196.2459999999737,
+                "status": 200,
+                "contentLength": 375,
+                "endMs": 2192.148999999972,
+                "encodedDataLength": 570
+              },
+              {
+                "path": "/assets/bindings-DvvIVsx1.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 2020.7570000000032,
+                "initiator": "script",
+                "headersMs": 2256.9979999998395,
+                "status": 200,
+                "contentLength": 4026,
+                "endMs": 2251.743999999917,
+                "encodedDataLength": 4222
+              },
+              {
+                "path": "/assets/events-DuaPiQnP.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 2025.2029999999195,
+                "initiator": "script",
+                "headersMs": 2240.1820000000043,
+                "status": 200,
+                "contentLength": 1733,
+                "endMs": 2236.6779999999835,
+                "encodedDataLength": 1929
+              },
+              {
+                "path": "/assets/loops-DiADKQlI.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 2035.0899999998546,
+                "initiator": "script",
+                "headersMs": 2269.351999999799,
+                "status": 200,
+                "contentLength": 5275,
+                "endMs": 2266.49099999986,
+                "encodedDataLength": 5471
+              },
+              {
+                "path": "/assets/script-BZCNoKKS.js",
+                "type": "Script",
+                "method": "GET",
+                "startMs": 2043.5559999998532,
+                "initiator": "script",
+                "headersMs": 2350.767999999789,
+                "status": 200,
+                "contentLength": 3434,
+                "endMs": 2349.3729999997868,
+                "encodedDataLength": 3630
+              },
+              {
+                "path": "/api/products",
+                "type": "Fetch",
+                "method": "GET",
+                "startMs": 2516.742999999906,
+                "initiator": "script",
+                "headersMs": 2693.764999999985,
+                "status": 200,
+                "contentLength": 217371,
+                "endMs": 3776.982999999973,
+                "encodedDataLength": 217570
+              }
+            ],
+            "responses": [
+              {
+                "pathname": "/",
+                "status": 200,
+                "length": 738
+              },
+              {
+                "pathname": "/assets/object-CvROpWFj.js",
+                "status": 200,
+                "length": 168
+              },
+              {
+                "pathname": "/assets/index-y4KV3zcp.css",
+                "status": 200,
+                "length": 2927
+              },
+              {
+                "pathname": "/assets/list-BOouC1Rk.js",
+                "status": 200,
+                "length": 3400
+              },
+              {
+                "pathname": "/assets/path-D9tjGPG7.js",
+                "status": 200,
+                "length": 13998
+              },
+              {
+                "pathname": "/assets/evaluator-A5HdS_do.js",
+                "status": 200,
+                "length": 17399
+              },
+              {
+                "pathname": "/assets/request-router-c6aCmndV.js",
+                "status": 200,
+                "length": 29214
+              },
+              {
+                "pathname": "/assets/index-DgHuaYJ8.js",
+                "status": 200,
+                "length": 62135
+              },
+              {
+                "pathname": "/assets/home-DbC5cAMp.js",
+                "status": 200,
+                "length": 6370
+              },
+              {
+                "pathname": "/assets/conditionals-DkvDs3xL.js",
+                "status": 200,
+                "length": 1983
+              },
+              {
+                "pathname": "/assets/text-CMIC5Cao.js",
+                "status": 200,
+                "length": 375
+              },
+              {
+                "pathname": "/assets/runtime-DHK3WtXR.js",
+                "status": 200,
+                "length": 2673
+              },
+              {
+                "pathname": "/assets/events-DuaPiQnP.js",
+                "status": 200,
+                "length": 1733
+              },
+              {
+                "pathname": "/assets/bindings-DvvIVsx1.js",
+                "status": 200,
+                "length": 4026
+              },
+              {
+                "pathname": "/assets/loops-DiADKQlI.js",
+                "status": 200,
+                "length": 5275
+              },
+              {
+                "pathname": "/assets/script-BZCNoKKS.js",
+                "status": 200,
+                "length": 3434
+              },
+              {
+                "pathname": "/api/products",
+                "status": 200,
+                "length": 217371
+              }
+            ],
+            "scriptRequests": 14,
+            "apiRequests": 1,
+            "initialBodyBytes": 373219,
+            "initialJSBodyBytes": 152183,
+            "apiBodyBytes": 217371
+          },
+          "warm": [
+            {
+              "loop": 0,
+              "route": "detail",
+              "readyMs": 1891.0999999998603,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 5920.528999999988,
+                  "initiator": "script",
+                  "headersMs": 6209.406999999828,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 7223.622999999861,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 0,
+              "route": "catalog",
+              "readyMs": 1867.8999999999069,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 7700.643999999784,
+                  "initiator": "script",
+                  "headersMs": 7884.017999999969,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 8963.966999999911,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "detail",
+              "readyMs": 1600.1999999999534,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 9396.970999999894,
+                  "initiator": "script",
+                  "headersMs": 9561.391999999842,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 10644.669999999905,
+                  "encodedDataLength": 217570
+                }
+              ]
+            },
+            {
+              "loop": 1,
+              "route": "catalog",
+              "readyMs": 1775.7000000001863,
+              "requests": [
+                {
+                  "path": "/api/products",
+                  "type": "Fetch",
+                  "method": "GET",
+                  "startMs": 11221.388999999817,
+                  "initiator": "script",
+                  "headersMs": 11388.463000000002,
+                  "status": 200,
+                  "contentLength": 217371,
+                  "endMs": 12474.317999999812,
+                  "encodedDataLength": 217570
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "iteration": 3
+        }
+      ],
+      "medians": {
+        "readyMs": 3668.6,
+        "staticShellMs": null,
+        "shellHandoffMs": null,
+        "shellMs": 2116.6,
+        "apiCallMs": 2187.7,
+        "apiNetworkStartMs": 2192.709,
+        "apiNetworkEndMs": 3448.463,
+        "apiBodyEndMs": 3471.7,
+        "afterApiBodyToReadyMs": 196.9,
+        "fcpMs": 2276,
+        "lcpMs": 2276,
+        "cls": 0.817,
+        "scriptRequests": 14,
+        "apiRequests": 1,
+        "initialBodyBytes": 373219,
+        "initialJSBodyBytes": 152183,
+        "apiBodyBytes": 217371,
+        "warm0detailMs": 1891.1,
+        "warm0catalogMs": 1770.4,
+        "warm1detailMs": 1600.2,
+        "warm1catalogMs": 1775.7
+      },
+      "success": 3
+    }
+  }
+}

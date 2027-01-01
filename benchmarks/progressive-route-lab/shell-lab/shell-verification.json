@@ -1,0 +1,22 @@
+[
+  {
+    "name": "velodom",
+    "passed": true
+  },
+  {
+    "name": "react",
+    "passed": true
+  },
+  {
+    "name": "vue",
+    "passed": true
+  },
+  {
+    "name": "svelte",
+    "passed": true
+  },
+  {
+    "name": "angular",
+    "passed": true
+  }
+]

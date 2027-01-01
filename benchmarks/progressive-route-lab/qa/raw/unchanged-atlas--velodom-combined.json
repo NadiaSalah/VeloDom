@@ -1,0 +1,5 @@
+{
+  "path": "lab/velodom-combined/dist",
+  "status": "skip",
+  "reason": "Only shell + preload combination was produced, in equal-shell cohort"
+}

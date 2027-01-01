@@ -1,0 +1,543 @@
+diff --git a/packages/velodom/docs/ROUTE_PRELOAD_EXPERIMENT.md b/packages/velodom/docs/ROUTE_PRELOAD_EXPERIMENT.md
+new file mode 100644
+index 0000000..deb1ad7
+--- /dev/null
++++ b/packages/velodom/docs/ROUTE_PRELOAD_EXPERIMENT.md
+@@ -0,0 +1,42 @@
++# Experimental opt-in: document-specific route preloads
++
++For a deployment with distinct HTML documents for concrete routes (including
++static SEO entries), an explicit mapping can add local modulepreload hints
++during production builds. For example:
++
++```js
++velodom({
++  routePreload: {
++    routes: {
++      "/catalog": { page: "catalog", layout: "default" },
++      "/posts/example": { page: "posts/[id]", layout: false }
++    }
++  }
++})
++```
++
++Names are the logical page and layout names under `src/pages` and
++`src/layouts`; specify the resolved layout explicitly, or omit it if you do
++not want layout hints. The mapping is application-owned, not automatic route
++discovery. Only existing built route documents are annotated, after static SEO
++generation. Missing documents, missing chunks, relative/external bases and
++ambiguous multiple-entry output are skipped with a warning.
++
++Use a root mapping (`"/"`) **only** when that document serves the same initial
++page for every URL at which it is returned (for example, a single page with
++hash-based sections). Do not map the root if your host serves it as the generic
++fallback for unrelated routes. Keep the fallback document unannotated instead.
++Build hints do not enforce runtime guards or change route matching; avoid
++mapping guarded pages if fetching their public client code before acceptance is
++not desired. Guards and server authorization remain necessary.
++
++Hints identify the route's emitted template/manifest, script, data and direct
++style modules, optional layout, compiler-manifest-selected directive features
++and proven static imports. They do not traverse lazy component graphs, dynamic
++imports, unselected features or unrelated pages. Mixed chunks containing
++unrelated resource modules are conservatively skipped. Existing modulepreload
++links are deduplicated, and the path is qualified with a local absolute Vite
++base. This fetch/compile hint does not evaluate application modules, alter
++request lifecycles, or replace normal dynamic imports. The default is off;
++`routePreload: false` explicitly disables it. Measure cold-load performance
++for your own deployment before enabling this experiment.
+diff --git a/packages/velodom/src/vite-plugin/index.ts b/packages/velodom/src/vite-plugin/index.ts
+index b30b283..550b901 100644
+--- a/packages/velodom/src/vite-plugin/index.ts
++++ b/packages/velodom/src/vite-plugin/index.ts
+@@ -42,6 +42,10 @@ import {
+   VD_SINGLE_FILE
+ } from "../constants.ts";
+ import { createVeloDomBuildMetadata } from "../build-metadata.ts";
++import type { VeloDomBuildMetadata } from "../build-metadata.ts";
++import { writeRoutePreloadDocuments } from "./route-preload.ts";
++import type { VeloDomRoutePreloadOptions } from "./route-preload.ts";
++export type { VeloDomRoutePreloadOptions, VeloDomRoutePreloadEntry } from "./route-preload.ts";
+ import { inspectLocalization } from "../localization.ts";
+ import type { LocalizationOptions } from "../localization.ts";
+ import type {
+@@ -70,6 +74,7 @@ export interface VeloDomVitePluginOptions {
+   lab?: boolean | VeloDomLabBuildOptions;
+   localization?: false | VeloDomLocalizationBuildOptions;
+   seo?: false | VeloDomSeoBuildOptions;
++  routePreload?: false | VeloDomRoutePreloadOptions;
+ }
+ 
+ /** Optional, development-only VeloDom Lab integration. */
+@@ -116,6 +121,7 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+   let resolvedConfig: ResolvedConfig | undefined;
+   let developmentServer: ViteDevServer | undefined;
+   let shouldGenerateSeo = false;
++  let buildMetadata: VeloDomBuildMetadata | undefined;
+   const compilerRecords = new Map<string, DevtoolsCompilerRecord>();
+   const compilerCache = createIncrementalCompilerCache<
+     ReturnType<typeof createTemplateModule>
+@@ -211,6 +217,8 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+         resolvedConfig?.root || process.cwd()
+       );
+ 
++      buildMetadata = metadata;
++
+       this.emitFile({
+         type: "asset",
+         fileName: VD_BUILD.METADATA_FILE,
+@@ -372,28 +380,40 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
+     },
+ 
+     async writeBundle() {
+-      if (
+-        options.seo === false
+-        || !shouldGenerateSeo
+-        || !resolvedConfig
+-      ) {
+-        return;
++      if (!shouldGenerateSeo || !resolvedConfig) return;
++
++      const outDir = resolve(
++        resolvedConfig.root,
++        resolvedConfig.build.outDir
++      );
++
++      if (options.seo !== false) {
++        const seo = options.seo || {};
++        await generateStaticSeoPages({
++          root: resolvedConfig.root,
++          outDir,
++          siteUrl: seo.siteUrl,
++          generateSitemap: seo.generateSitemap,
++          generateRobots: seo.generateRobots,
++          entries: seo.entries,
++          renderPage: seo.renderPage
++        });
+       }
+ 
+-      const seo = options.seo || {};
+-
+-      await generateStaticSeoPages({
+-        root: resolvedConfig.root,
+-        outDir: resolve(
+-          resolvedConfig.root,
+-          resolvedConfig.build.outDir
+-        ),
+-        siteUrl: seo.siteUrl,
+-        generateSitemap: seo.generateSitemap,
+-        generateRobots: seo.generateRobots,
+-        entries: seo.entries,
+-        renderPage: seo.renderPage
+-      });
++      if (options.routePreload && buildMetadata) {
++        const skipped = await writeRoutePreloadDocuments({
++          outDir,
++          base: resolvedConfig.base,
++          metadata: buildMetadata,
++          routes: options.routePreload.routes,
++          manifests: options.emitManifest === false ? undefined : new Map(
++            [...compilerRecords].map(([file, record]) => [file, record.features])
++          )
++        });
++        for (const route of skipped) {
++          this.warn(`[VD_ROUTE_PRELOAD] Skipped ${route}: no eligible emitted document/chunks or unsupported base.`);
++        }
++      }
+     }
+   };
+ }
+diff --git a/packages/velodom/src/vite-plugin/route-preload.ts b/packages/velodom/src/vite-plugin/route-preload.ts
+new file mode 100644
+index 0000000..65701ab
+--- /dev/null
++++ b/packages/velodom/src/vite-plugin/route-preload.ts
+@@ -0,0 +1,261 @@
++/**
++ * Opt-in document-specific modulepreload hints. Only emitted chunks and their
++ * static import graph participate; dynamic imports are deliberately not chased.
++ * Modulepreload fetches/compiles modules without changing their evaluation order.
++ */
++import { readFile, realpath, writeFile } from "node:fs/promises";
++import { resolve, sep } from "node:path";
++import { VD_DIRECTIVE_RUNTIME_FEATURES } from "../constants.ts";
++import type {
++  VeloDomBuildChunkMetadata,
++  VeloDomBuildMetadata
++} from "../build-metadata.ts";
++
++export interface VeloDomRoutePreloadEntry {
++  /** Logical name below src/pages, e.g. "posts/[id]". */
++  page: string;
++  /** Resolved layout name below src/layouts; omit or false for no layout. */
++  layout?: string | false;
++}
++
++export interface VeloDomRoutePreloadOptions {
++  /**
++   * Map concrete document paths to their known initial page/layout. The
++   * application guarantees these mappings and serves each generated document
++   * only for its route (never an unrelated SPA fallback).
++   */
++  routes: Record<string, VeloDomRoutePreloadEntry>;
++}
++
++const resourceNames = new Set([
++  "index.html", "script.ts", "script.js", "page.js",
++  "data.ts", "data.js", "style.css"
++]);
++
++/** Only simple, local, canonical paths are eligible for generated hints. */
++function safeSegments(path: string, allowParams = false): boolean {
++  return path.split("/").every(part => (
++    Boolean(part)
++    && part !== "." && part !== ".."
++    && (allowParams
++      ? /^[A-Za-z0-9._~-]+$|^\[[A-Za-z0-9_-]+\]$/.test(part)
++      : /^[A-Za-z0-9._~-]+$/.test(part))
++  ));
++}
++
++function validResource(value: unknown): value is string {
++  return typeof value === "string" && safeSegments(value, true);
++}
++
++function validRoute(route: string): boolean {
++  return route === "/" || (route.startsWith("/") && safeSegments(route.slice(1)));
++}
++
++function validBase(base: string): boolean {
++  return base === "/" || (
++    base.startsWith("/") && base.endsWith("/")
++    && safeSegments(base.slice(1, -1))
++  );
++}
++
++function safeChunk(filename: string): boolean {
++  return safeSegments(filename) && /\.m?js$/.test(filename);
++}
++
++function ownedModule(
++  id: string,
++  directory: "pages" | "layouts",
++  name: string | false | undefined
++): boolean {
++  if (!name) return false;
++  const prefix = `src/${directory}/${name}`;
++  if (id === prefix + ".vd") return true;
++  if (!id.startsWith(prefix + "/")) return false;
++  const file = id.slice(prefix.length + 1);
++  return directory === "layouts"
++    ? file === "index.html" || file === "style.css"
++    : resourceNames.has(file);
++}
++
++function ownsResource(
++  id: string,
++  entry: VeloDomRoutePreloadEntry
++): boolean {
++  return ownedModule(id, "pages", entry.page)
++    || ownedModule(id, "layouts", entry.layout);
++}
++
++/** Recognize only the framework's known runtime feature module IDs. */
++function runtimeFeature(id: string): string | undefined {
++  const match = id.match(
++    /^(?:node_modules\/velodom\/lib|packages\/velodom\/(?:lib|src))\/directives\/features\/([a-z-]+)\.(?:js|ts)$/
++  );
++  return match?.[1];
++}
++
++/** Returns route-owned JS plus only its provable static dependencies. */
++export function collectRoutePreloadFiles(
++  metadata: VeloDomBuildMetadata,
++  entry: VeloDomRoutePreloadEntry,
++  manifests?: ReadonlyMap<string, readonly string[]>
++): string[] {
++  if (!validResource(entry.page)
++    || (entry.layout !== undefined && entry.layout !== false
++      && !validResource(entry.layout))) {
++    throw new TypeError("routePreload requires safe logical page/layout names");
++  }
++
++  const chunks = new Map(metadata.chunks.map(chunk => [chunk.fileName, chunk]));
++  const entries = metadata.chunks.filter(chunk => chunk.isEntry);
++  // The HTML-to-entry mapping is unambiguous only for a single app entry.
++  if (entries.length !== 1) return [];
++  const eager = new Set<string>();
++  function markEager(filename: string) {
++    if (eager.has(filename)) return;
++    eager.add(filename);
++    for (const dependency of chunks.get(filename)?.imports || []) {
++      markEager(dependency);
++    }
++  }
++  markEager(entries[0]!.fileName);
++
++  // Folder resources win over an identically named .vd file in the adapter.
++  const isFolder = (directory: string, name: string | false | undefined) => (
++    Boolean(name && metadata.chunks.some(chunk => chunk.modules.some(module =>
++      module.id === `src/${directory}/${name}/index.html`
++    )))
++  );
++  const pageIsFolder = isFolder("pages", entry.page);
++  const layoutIsFolder = isFolder("layouts", entry.layout);
++  const targetOwns = (id: string) => ownsResource(id, entry)
++    && !(pageIsFolder && id === `src/pages/${entry.page}.vd`)
++    && !(layoutIsFolder && id === `src/layouts/${entry.layout}.vd`);
++
++  // Require an actual matching page template (or its single-file runtime).
++  const pageFound = metadata.chunks.some(chunk => !eager.has(chunk.fileName)
++    && chunk.modules.some(module => (
++      module.id === `src/pages/${entry.page}/index.html`
++      || (!pageIsFolder && module.id === `src/pages/${entry.page}.vd`)
++    )));
++  if (!pageFound) return [];
++
++  // Exact compiler manifest records establish which directive runtime chunks
++  // the initial page and layout will request. Components may be dynamic, so
++  // their templates/manifests are intentionally not traversed.
++  const selectedFeatures = new Set<string>();
++  const pageTemplate = pageIsFolder
++    ? `src/pages/${entry.page}/index.html` : `src/pages/${entry.page}.vd`;
++  const layoutTemplate = entry.layout && (layoutIsFolder
++    ? `src/layouts/${entry.layout}/index.html` : `src/layouts/${entry.layout}.vd`);
++  for (const template of [pageTemplate, layoutTemplate]) {
++    if (!template) continue;
++    for (const feature of manifests?.get(template) || []) {
++      if (VD_DIRECTIVE_RUNTIME_FEATURES.some(value => value === feature)) {
++        selectedFeatures.add(feature);
++      }
++    }
++  }
++  const selectsFeature = (id: string) => {
++    const feature = runtimeFeature(id);
++    return feature !== undefined && selectedFeatures.has(feature);
++  };
++  const hasUnrelatedResource = (chunk: VeloDomBuildChunkMetadata) =>
++    chunk.modules.some(module => (
++      (/^src\/(?:pages|layouts)\//.test(module.id) && !targetOwns(module.id))
++      || (runtimeFeature(module.id) !== undefined && !selectsFeature(module.id))
++    ));
++
++  const selected = new Set<string>();
++  for (const chunk of metadata.chunks) {
++    if (eager.has(chunk.fileName)
++      || !chunk.modules.some(module => targetOwns(module.id) || selectsFeature(module.id))) continue;
++    const closure = new Set<string>();
++    const visit = (filename: string): boolean => {
++      if (eager.has(filename) || closure.has(filename)) return true;
++      const dependency = chunks.get(filename);
++      if (!dependency || !safeChunk(filename)
++        || hasUnrelatedResource(dependency)) return false;
++      closure.add(filename);
++      return dependency.imports.every(visit);
++    };
++    if (visit(chunk.fileName)) {
++      for (const filename of closure) selected.add(filename);
++    }
++  }
++  return [...selected].sort();
++}
++
++/** Adds links without introducing evaluation, inline code, or URL guessing. */
++export function injectRoutePreloadLinks(
++  html: string,
++  files: string[],
++  base: string
++): string {
++  if (!validBase(base) || !/<\/head>/i.test(html)) return html;
++  const existing = new Set<string>();
++  for (const match of html.matchAll(/<link\b[^>]*>/gi)) {
++    const href = match[0].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
++    const rel = match[0].match(/\brel\s*=\s*["']([^"']+)["']/i)?.[1];
++    if (href && rel?.toLowerCase().split(/\s+/).includes("modulepreload")) {
++      existing.add(href);
++    }
++  }
++  const links: string[] = [];
++  for (const file of new Set(files)) {
++    if (!safeChunk(file)) continue;
++    const href = base + file;
++    if (existing.has(href)) continue;
++    existing.add(href);
++    links.push(`<link rel="modulepreload" crossorigin href="${href}">`);
++  }
++  return links.length
++    ? html.replace(/<\/head>/i, match => links.join("\n") + "\n" + match)
++    : html;
++}
++
++/**
++ * Annotates the existing route documents after static SEO generation, so the
++ * root hints cannot leak into the source copied to other SEO documents.
++ * Missing documents are skipped; this experiment does not alter routing or
++ * create new SEO artifacts.
++ */
++export async function writeRoutePreloadDocuments(options: {
++  outDir: string;
++  base: string;
++  metadata: VeloDomBuildMetadata;
++  routes: VeloDomRoutePreloadOptions["routes"];
++  manifests?: ReadonlyMap<string, readonly string[]>;
++}): Promise<string[]> {
++  const skipped: string[] = [];
++  const root = resolve(options.outDir);
++  const realRoot = await realpath(root);
++  for (const [route, entry] of Object.entries(options.routes)) {
++    if (!validRoute(route) || !entry || typeof entry !== "object") {
++      throw new TypeError("routePreload routes require concrete local paths");
++    }
++    const files = collectRoutePreloadFiles(options.metadata, entry, options.manifests);
++    if (!validBase(options.base) || !files.length) {
++      skipped.push(route);
++      continue;
++    }
++    const filename = resolve(root, "." + route, "index.html");
++    if (!filename.startsWith(root + sep)) {
++      throw new TypeError("routePreload document escaped build directory");
++    }
++    let html: string;
++    try {
++      const realFilename = await realpath(filename);
++      if (!realFilename.startsWith(realRoot + sep)) {
++        throw new TypeError("routePreload document symlink escaped build directory");
++      }
++      html = await readFile(realFilename, "utf8");
++    } catch (error) {
++      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
++      skipped.push(route);
++      continue;
++    }
++    const updated = injectRoutePreloadLinks(html, files, options.base);
++    if (updated !== html) await writeFile(filename, updated, "utf8");
++  }
++  return skipped;
++}
+diff --git a/tools/tests/compiler/route-preload.test.js b/tools/tests/compiler/route-preload.test.js
+new file mode 100644
+index 0000000..e67ba49
+--- /dev/null
++++ b/tools/tests/compiler/route-preload.test.js
+@@ -0,0 +1,121 @@
++import assert from "node:assert/strict";
++import { mkdtemp, mkdir, readFile, rm, writeFile, symlink } from "node:fs/promises";
++import { join } from "node:path";
++import { tmpdir } from "node:os";
++import test from "node:test";
++import {
++  collectRoutePreloadFiles,
++  injectRoutePreloadLinks,
++  writeRoutePreloadDocuments
++} from "../../../packages/velodom/src/vite-plugin/route-preload.ts";
++import { velodom } from "../../../packages/velodom/src/vite-plugin/index.ts";
++
++const chunk = (file, modules, imports = [], isEntry = false, dynamicImports = []) => ({
++  fileName: `assets/${file}.js`, bytes: 100, isEntry,
++  isDynamicEntry: !isEntry,
++  imports: imports.map(name => `assets/${name}.js`),
++  dynamicImports: dynamicImports.map(name => `assets/${name}.js`),
++  modules: modules.map(id => ({ id, originalBytes: 100, renderedBytes: 100 }))
++});
++const graph = {
++  chunks: [
++    chunk("entry", ["src/main.js", "src/pages/home/config.js", "src/pages/about.vd"], ["core"], true, ["home", "about"]),
++    chunk("core", ["src/core.js"]),
++    chunk("home", ["src/pages/home/index.html"], [], false, ["about"]),
++    chunk("home-script", ["src/pages/home/script.js"], ["shared"]),
++    chunk("home-css", ["src/pages/home/style.css"]),
++    chunk("about", ["src/pages/about.vd"]),
++    chunk("detail", ["src/pages/posts/[id]/index.html"]),
++    chunk("layout", ["src/layouts/default.vd"]),
++    chunk("shared", ["src/helpers.js"]),
++    chunk("mixed", ["src/pages/home/data.js", "src/pages/other/index.html"]),
++    chunk("mixed-transitive", ["src/pages/home/page.js"], ["mixed"]),
++    chunk("text", ["node_modules/velodom/lib/directives/features/text.js"], ["core"]),
++    chunk("events", ["node_modules/velodom/lib/directives/features/events.js"]),
++    chunk("loops", ["node_modules/velodom/lib/directives/features/loops.js"]),
++    chunk("mixed-feature", ["node_modules/velodom/lib/directives/features/text.js", "node_modules/velodom/lib/directives/features/requests.js"])
++  ],
++  generator: "velodom/vite-plugin", version: 1
++};
++const manifests = new Map([
++  ["src/pages/home/index.html", ["text"]],
++  ["src/pages/about.vd", ["loops"]],
++  ["src/layouts/default.vd", ["events"]]
++]);
++const home = { page: "home", layout: "default" };
++const expected = ["events", "home", "home-css", "home-script", "layout", "shared", "text"].map(name => `assets/${name}.js`).sort();
++const html = '<html><head><link rel="modulepreload" crossorigin href="/shop/assets/core.js"></head><body></body></html>';
++
++test("collects own resources, selected features and static deps, but no speculative route", () => {
++  assert.deepEqual(collectRoutePreloadFiles(graph, home, manifests), expected);
++  assert.deepEqual(collectRoutePreloadFiles(graph, { page: "about", layout: false }, manifests), ["assets/about.js", "assets/loops.js"]);
++  assert.deepEqual(collectRoutePreloadFiles(graph, { page: "posts/[id]" }), ["assets/detail.js"]);
++  assert.deepEqual(collectRoutePreloadFiles(graph, { page: "missing" }), []);
++  assert(!collectRoutePreloadFiles(graph, home).includes("assets/text.js"));
++  const multipleEntries = { ...graph, chunks: [...graph.chunks, chunk("another", [], [], true)] };
++  assert.deepEqual(collectRoutePreloadFiles(multipleEntries, home, manifests), []);
++});
++
++test("folder template wins and manual mixed chunks are rejected", () => {
++  const both = { ...graph, chunks: [...graph.chunks, chunk("duplicate", ["src/pages/home.vd"])] };
++  assert.deepEqual(collectRoutePreloadFiles(both, home, manifests), expected);
++  assert.throws(() => collectRoutePreloadFiles(graph, { page: "../home" }), /safe logical/);
++});
++
++test("subpath links are stable, deduplicated and local only", () => {
++  const result = injectRoutePreloadLinks(html, ["assets/core.js", ...expected, ...expected, "../escape.js", "https://external.com/evil.js"], "/shop/");
++  assert.equal((result.match(/rel="modulepreload"/g) || []).length, expected.length + 1);
++  for (const file of expected) assert(result.includes(`href="/shop/${file}"`));
++  assert.equal(injectRoutePreloadLinks(result, expected, "/shop/"), result);
++  assert.equal(injectRoutePreloadLinks(html, expected, "./"), html);
++  assert.equal(injectRoutePreloadLinks(html, expected, "https://example.com/"), html);
++  assert.equal(injectRoutePreloadLinks(html, expected, "//example.com/"), html);
++  assert(!result.includes("escape.js"));
++});
++
++test("only modifies existing matched route documents and rejects traversal/symlink", async () => {
++  const root = await mkdtemp(join(tmpdir(), "vd-route-preload-"));
++  const outDir = join(root, "dist");
++  const about = join(outDir, "about");
++  const outside = join(root, "outside");
++  try {
++    await mkdir(about, { recursive: true });
++    await mkdir(outside);
++    await writeFile(join(outDir, "index.html"), html);
++    await writeFile(join(about, "index.html"), html);
++    await writeFile(join(outside, "index.html"), html);
++    const options = {
++      outDir, base: "/shop/", metadata: graph, manifests,
++      routes: { "/": home, "/about": { page: "about" }, "/missing": home }
++    };
++    assert.deepEqual(await writeRoutePreloadDocuments(options), ["/missing"]);
++    const homeDoc = await readFile(join(outDir, "index.html"), "utf8");
++    const aboutDoc = await readFile(join(about, "index.html"), "utf8");
++    assert.match(homeDoc, /assets\/home\.js/);
++    assert.doesNotMatch(homeDoc, /assets\/about\.js/);
++    assert.match(aboutDoc, /assets\/about\.js/);
++    assert.doesNotMatch(aboutDoc, /assets\/home\.js/);
++    await assert.rejects(writeRoutePreloadDocuments({ ...options, routes: { "/../outside": home } }), /concrete local paths/);
++    await symlink(outside, join(outDir, "escape"), "dir");
++    await assert.rejects(writeRoutePreloadDocuments({ ...options, routes: { "/escape": home } }), /symlink escaped/);
++    assert.equal(await readFile(join(outside, "index.html"), "utf8"), html);
++  } finally {
++    await rm(root, { recursive: true, force: true });
++  }
++});
++
++test("default and false option leave existing production documents unchanged", async () => {
++  const root = await mkdtemp(join(tmpdir(), "vd-route-preload-default-"));
++  try {
++    for (const setting of [undefined, false]) {
++      await writeFile(join(root, "index.html"), html);
++      const plugin = velodom({ seo: false, routePreload: setting });
++      plugin.configResolved({ root, command: "build", mode: "production",
++        base: "/", build: { outDir: root, ssr: false, lib: false } });
++      await plugin.writeBundle.call({});
++      assert.equal(await readFile(join(root, "index.html"), "utf8"), html);
++    }
++  } finally {
++    await rm(root, { recursive: true, force: true });
++  }
++});

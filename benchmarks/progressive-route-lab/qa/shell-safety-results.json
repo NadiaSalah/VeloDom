@@ -1,0 +1,107 @@
+{
+  "startedAt": "2027-01-01T23:23:05.809Z",
+  "apps": {
+    "velodom": [
+      {
+        "mode": "javascript-disabled",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "entry-blocked",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "normal",
+        "status": "pass",
+        "apiRequests": 1
+      }
+    ],
+    "react": [
+      {
+        "mode": "javascript-disabled",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "entry-blocked",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "normal",
+        "status": "pass",
+        "apiRequests": 1
+      }
+    ],
+    "vue": [
+      {
+        "mode": "javascript-disabled",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "entry-blocked",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "normal",
+        "status": "pass",
+        "apiRequests": 1
+      }
+    ],
+    "svelte": [
+      {
+        "mode": "javascript-disabled",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "entry-blocked",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "normal",
+        "status": "pass",
+        "apiRequests": 1
+      }
+    ],
+    "angular": [
+      {
+        "mode": "javascript-disabled",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "entry-blocked",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "normal",
+        "status": "pass",
+        "apiRequests": 1
+      }
+    ],
+    "velodom-combined": [
+      {
+        "mode": "javascript-disabled",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "entry-blocked",
+        "status": "pass",
+        "apiRequests": 0
+      },
+      {
+        "mode": "normal",
+        "status": "pass",
+        "apiRequests": 1
+      }
+    ]
+  }
+}

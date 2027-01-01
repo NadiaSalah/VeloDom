@@ -1,0 +1,4 @@
+@charset "UTF-8";
+@import "../../shared/imported.css";
+main { color: rgb(200, 0, 0); background-image: url("../../shared/mark.svg"); }
+h1 { font-size: 22px; }

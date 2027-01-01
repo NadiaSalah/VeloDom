@@ -1,0 +1,2076 @@
+{
+  "startedAt": "2027-01-01T23:22:15.779Z",
+  "variants": {
+    "standard": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "pass",
+          "evidence": {
+            "initialScripts": 10
+          }
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-script",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted"
+            ],
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-DtrK84QX.js",
+              "log-CSq8bxvo.js",
+              "path-CaqLq3Ix.js",
+              "request-router-ZeN5n2JN.js",
+              "home-C_xxWIul.js",
+              "text-CPMPGLnS.js",
+              "runtime-C9cfi1Nw.js",
+              "script-BTJ8tr-A.js",
+              "extra-C6Ind4Ux.js",
+              "style-QWTL_6yf.js",
+              "js-B7rZYIcj.js",
+              "data-B7xfQMPk.js",
+              "ts-BUK0h_aI.js",
+              "data-DLNNRJOo.js",
+              "script-dd3e9xIv.js",
+              "extra-D9KySiIb.js",
+              "style-BZ9dTGFs.js",
+              "script-D6PV0z_U.js",
+              "extra-BAIy903d.js",
+              "style-v-9-tvbx.js",
+              "single-BWHcycKe.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:33179/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-DtrK84QX.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "extra-C6Ind4Ux.js",
+          "style-QWTL_6yf.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:33179/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-DtrK84QX.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "extra-C6Ind4Ux.js",
+          "style-QWTL_6yf.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:33179/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-DtrK84QX.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "extra-C6Ind4Ux.js",
+          "style-QWTL_6yf.js",
+          "js-B7rZYIcj.js",
+          "data-B7xfQMPk.js",
+          "ts-BUK0h_aI.js",
+          "data-DLNNRJOo.js",
+          "script-dd3e9xIv.js",
+          "extra-D9KySiIb.js",
+          "style-BZ9dTGFs.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:33179/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-DtrK84QX.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "extra-C6Ind4Ux.js",
+          "style-QWTL_6yf.js",
+          "js-B7rZYIcj.js",
+          "data-B7xfQMPk.js",
+          "ts-BUK0h_aI.js",
+          "data-DLNNRJOo.js",
+          "script-dd3e9xIv.js",
+          "extra-D9KySiIb.js",
+          "style-BZ9dTGFs.js",
+          "script-D6PV0z_U.js",
+          "extra-BAIy903d.js",
+          "style-v-9-tvbx.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:33179/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-DtrK84QX.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "extra-C6Ind4Ux.js",
+          "style-QWTL_6yf.js",
+          "js-B7rZYIcj.js",
+          "data-B7xfQMPk.js",
+          "ts-BUK0h_aI.js",
+          "data-DLNNRJOo.js",
+          "script-dd3e9xIv.js",
+          "extra-D9KySiIb.js",
+          "style-BZ9dTGFs.js",
+          "script-D6PV0z_U.js",
+          "extra-BAIy903d.js",
+          "style-v-9-tvbx.js",
+          "single-BWHcycKe.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:33179/shop/single"
+      },
+      "errors": [],
+      "status": "pass"
+    },
+    "aggressive": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "fail",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     file: 'page-js-CYQwFOhy.js',\n+     marker: 'js-script'\n+   },\n+   {\n+     file: 'page-js-CYQwFOhy.js',\n+     marker: 'js-data-module'\n+   },\n+   {\n+     file: 'page-ts-qn2H0Sm4.js',\n+     marker: 'ts-script'\n+   },\n+   {\n+     file: 'page-ts-qn2H0Sm4.js',\n+     marker: 'ts-data-module'\n+   }\n+ ]\n- []\n\n    at file://<experiment-root>/qa/group-safety.mjs:30:268\n    at oneCase (file://<experiment-root>/qa/group-safety.mjs:13:89)\n    at file://<experiment-root>/qa/group-safety.mjs:30:8"
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-script",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted"
+            ],
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-wGlW5h6h.js",
+              "rolldown-runtime-B0lUwjiP.js",
+              "log-RaO2s6Ow.js",
+              "page-home-r6fgC7y-.js",
+              "page-js-CYQwFOhy.js",
+              "page-ts-qn2H0Sm4.js",
+              "path-GE2Zf_zw.js",
+              "request-router-BTZd2ZKl.js",
+              "home-5SQ8Dh9k.js",
+              "text-B8iCA13Q.js",
+              "runtime-DtpJAVzy.js",
+              "script-DussJYih.js",
+              "extra-BrTOOsJk.js",
+              "style-4QJn1a1b.js",
+              "js-ChwTnjcw.js",
+              "data-d-iraZtA.js",
+              "ts-D7PwhMCT.js",
+              "data-4UapwVWT.js",
+              "script-Qb4TZ_y-.js",
+              "extra-C9ftKCG8.js",
+              "style-BR0b9mYc.js",
+              "script-CgS_t39D.js",
+              "extra-3BzxEBXZ.js",
+              "style-VOeOeA-u.js",
+              "single-CcxRXold.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:36399/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-wGlW5h6h.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "page-home-r6fgC7y-.js",
+          "page-js-CYQwFOhy.js",
+          "page-ts-qn2H0Sm4.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-5SQ8Dh9k.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DussJYih.js",
+          "extra-BrTOOsJk.js",
+          "style-4QJn1a1b.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:36399/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-wGlW5h6h.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "page-home-r6fgC7y-.js",
+          "page-js-CYQwFOhy.js",
+          "page-ts-qn2H0Sm4.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-5SQ8Dh9k.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DussJYih.js",
+          "extra-BrTOOsJk.js",
+          "style-4QJn1a1b.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:36399/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-wGlW5h6h.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "page-home-r6fgC7y-.js",
+          "page-js-CYQwFOhy.js",
+          "page-ts-qn2H0Sm4.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-5SQ8Dh9k.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DussJYih.js",
+          "extra-BrTOOsJk.js",
+          "style-4QJn1a1b.js",
+          "js-ChwTnjcw.js",
+          "data-d-iraZtA.js",
+          "ts-D7PwhMCT.js",
+          "data-4UapwVWT.js",
+          "script-Qb4TZ_y-.js",
+          "extra-C9ftKCG8.js",
+          "style-BR0b9mYc.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:36399/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-wGlW5h6h.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "page-home-r6fgC7y-.js",
+          "page-js-CYQwFOhy.js",
+          "page-ts-qn2H0Sm4.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-5SQ8Dh9k.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DussJYih.js",
+          "extra-BrTOOsJk.js",
+          "style-4QJn1a1b.js",
+          "js-ChwTnjcw.js",
+          "data-d-iraZtA.js",
+          "ts-D7PwhMCT.js",
+          "data-4UapwVWT.js",
+          "script-Qb4TZ_y-.js",
+          "extra-C9ftKCG8.js",
+          "style-BR0b9mYc.js",
+          "script-CgS_t39D.js",
+          "extra-3BzxEBXZ.js",
+          "style-VOeOeA-u.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:36399/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-wGlW5h6h.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "page-home-r6fgC7y-.js",
+          "page-js-CYQwFOhy.js",
+          "page-ts-qn2H0Sm4.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-5SQ8Dh9k.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DussJYih.js",
+          "extra-BrTOOsJk.js",
+          "style-4QJn1a1b.js",
+          "js-ChwTnjcw.js",
+          "data-d-iraZtA.js",
+          "ts-D7PwhMCT.js",
+          "data-4UapwVWT.js",
+          "script-Qb4TZ_y-.js",
+          "extra-C9ftKCG8.js",
+          "style-BR0b9mYc.js",
+          "script-CgS_t39D.js",
+          "extra-3BzxEBXZ.js",
+          "style-VOeOeA-u.js",
+          "single-CcxRXold.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:36399/shop/single"
+      },
+      "errors": [],
+      "status": "fail"
+    },
+    "single": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "fail",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     file: 'index-B-LB6d9J.js',\n+     marker: 'js-script'\n+   },\n+   {\n+     file: 'index-B-LB6d9J.js',\n+     marker: 'ts-script'\n+   },\n+   {\n+     file: 'index-B-LB6d9J.js',\n+     marker: 'js-data-module'\n+   },\n+   {\n+     file: 'index-B-LB6d9J.js',\n+     marker: 'ts-data-module'\n+   },\n+   {\n+     file: 'index-B-LB6d9J.js',\n+     marker: 'single-script'\n+   }\n+ ]\n- []\n\n    at file://<experiment-root>/qa/group-safety.mjs:30:268\n    at oneCase (file://<experiment-root>/qa/group-safety.mjs:13:89)\n    at file://<experiment-root>/qa/group-safety.mjs:30:8"
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-script",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted"
+            ],
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-B-LB6d9J.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:42741/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-B-LB6d9J.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42741/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-B-LB6d9J.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42741/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-B-LB6d9J.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42741/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-B-LB6d9J.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42741/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-B-LB6d9J.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42741/shop/single"
+      },
+      "errors": [],
+      "status": "fail"
+    },
+    "naive": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "pass",
+          "evidence": {
+            "initialScripts": 11
+          }
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-script",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "fail",
+          "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(e.lastIndexOf('js-data-end')<e.lastIndexOf('js-script'))\n\n    at file://<experiment-root>/qa/group-safety.mjs:37:125\n    at oneCase (file://<experiment-root>/qa/group-safety.mjs:13:89)\n    at file://<experiment-root>/qa/group-safety.mjs:37:8"
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-script",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-CtlIpCWt.js",
+              "log-CSq8bxvo.js",
+              "path-CaqLq3Ix.js",
+              "request-router-ZeN5n2JN.js",
+              "home-BgUNhCR3.js",
+              "page-home-ZZUDoNli.js",
+              "text-CPMPGLnS.js",
+              "runtime-C9cfi1Nw.js",
+              "script-CyEFzANZ.js",
+              "extra-DdTVuYMV.js",
+              "style-DceCy6hQ.js",
+              "js-Cou_JOQ6.js",
+              "page-js-BkTcz45c.js",
+              "data-B7xfQMPk.js",
+              "ts-CPLcyz7Q.js",
+              "page-ts--MmaZzlP.js",
+              "data-DLNNRJOo.js",
+              "script-sG02H-HH.js",
+              "extra-D-R0ihye.js",
+              "style-kccsSXwg.js",
+              "script-ZPYxe6Ko.js",
+              "extra-BIfqz56o.js",
+              "style-BIDEHTQ2.js",
+              "single-BWHcycKe.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:35645/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-CtlIpCWt.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-BgUNhCR3.js",
+          "page-home-ZZUDoNli.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-CyEFzANZ.js",
+          "extra-DdTVuYMV.js",
+          "style-DceCy6hQ.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:35645/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-CtlIpCWt.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-BgUNhCR3.js",
+          "page-home-ZZUDoNli.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-CyEFzANZ.js",
+          "extra-DdTVuYMV.js",
+          "style-DceCy6hQ.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:35645/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-script",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-CtlIpCWt.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-BgUNhCR3.js",
+          "page-home-ZZUDoNli.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-CyEFzANZ.js",
+          "extra-DdTVuYMV.js",
+          "style-DceCy6hQ.js",
+          "js-Cou_JOQ6.js",
+          "page-js-BkTcz45c.js",
+          "data-B7xfQMPk.js",
+          "ts-CPLcyz7Q.js",
+          "page-ts--MmaZzlP.js",
+          "data-DLNNRJOo.js",
+          "script-sG02H-HH.js",
+          "extra-D-R0ihye.js",
+          "style-kccsSXwg.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:35645/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-script",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-CtlIpCWt.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-BgUNhCR3.js",
+          "page-home-ZZUDoNli.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-CyEFzANZ.js",
+          "extra-DdTVuYMV.js",
+          "style-DceCy6hQ.js",
+          "js-Cou_JOQ6.js",
+          "page-js-BkTcz45c.js",
+          "data-B7xfQMPk.js",
+          "ts-CPLcyz7Q.js",
+          "page-ts--MmaZzlP.js",
+          "data-DLNNRJOo.js",
+          "script-sG02H-HH.js",
+          "extra-D-R0ihye.js",
+          "style-kccsSXwg.js",
+          "script-ZPYxe6Ko.js",
+          "extra-BIfqz56o.js",
+          "style-BIDEHTQ2.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:35645/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-script",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-CtlIpCWt.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-BgUNhCR3.js",
+          "page-home-ZZUDoNli.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-CyEFzANZ.js",
+          "extra-DdTVuYMV.js",
+          "style-DceCy6hQ.js",
+          "js-Cou_JOQ6.js",
+          "page-js-BkTcz45c.js",
+          "data-B7xfQMPk.js",
+          "ts-CPLcyz7Q.js",
+          "page-ts--MmaZzlP.js",
+          "data-DLNNRJOo.js",
+          "script-sG02H-HH.js",
+          "extra-D-R0ihye.js",
+          "style-kccsSXwg.js",
+          "script-ZPYxe6Ko.js",
+          "extra-BIfqz56o.js",
+          "style-BIDEHTQ2.js",
+          "single-BWHcycKe.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:35645/shop/single"
+      },
+      "errors": [],
+      "status": "fail"
+    },
+    "safe": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "pass",
+          "evidence": {
+            "initialScripts": 12
+          }
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-script",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted"
+            ],
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-CRbCpE58.js",
+              "rolldown-runtime-B0lUwjiP.js",
+              "log-RaO2s6Ow.js",
+              "path-GE2Zf_zw.js",
+              "request-router-BTZd2ZKl.js",
+              "home-M5dGcivA.js",
+              "page-home-CBZ3rt5N.js",
+              "text-B8iCA13Q.js",
+              "runtime-DtpJAVzy.js",
+              "script-usoMhRUO.js",
+              "extra-C76GQ4UP.js",
+              "style-C18twDI6.js",
+              "js-D6nTFH4o.js",
+              "page-js-Dkx1ocau.js",
+              "data-XUp6bQBM.js",
+              "ts-CKB5VQRW.js",
+              "page-ts-B3WW-fIn.js",
+              "data-6cVfG6_a.js",
+              "script-DTkXsKK2.js",
+              "extra-BR3yxi-b.js",
+              "style-BAo12BMD.js",
+              "script-xeyjnw-I.js",
+              "extra-BQiP6xfA.js",
+              "style-C818_Wl-.js",
+              "single-CcxRXold.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:41923/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-CRbCpE58.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-M5dGcivA.js",
+          "page-home-CBZ3rt5N.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-usoMhRUO.js",
+          "extra-C76GQ4UP.js",
+          "style-C18twDI6.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:41923/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-CRbCpE58.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-M5dGcivA.js",
+          "page-home-CBZ3rt5N.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-usoMhRUO.js",
+          "extra-C76GQ4UP.js",
+          "style-C18twDI6.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:41923/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-CRbCpE58.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-M5dGcivA.js",
+          "page-home-CBZ3rt5N.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-usoMhRUO.js",
+          "extra-C76GQ4UP.js",
+          "style-C18twDI6.js",
+          "js-D6nTFH4o.js",
+          "page-js-Dkx1ocau.js",
+          "data-XUp6bQBM.js",
+          "ts-CKB5VQRW.js",
+          "page-ts-B3WW-fIn.js",
+          "data-6cVfG6_a.js",
+          "script-DTkXsKK2.js",
+          "extra-BR3yxi-b.js",
+          "style-BAo12BMD.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:41923/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-CRbCpE58.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-M5dGcivA.js",
+          "page-home-CBZ3rt5N.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-usoMhRUO.js",
+          "extra-C76GQ4UP.js",
+          "style-C18twDI6.js",
+          "js-D6nTFH4o.js",
+          "page-js-Dkx1ocau.js",
+          "data-XUp6bQBM.js",
+          "ts-CKB5VQRW.js",
+          "page-ts-B3WW-fIn.js",
+          "data-6cVfG6_a.js",
+          "script-DTkXsKK2.js",
+          "extra-BR3yxi-b.js",
+          "style-BAo12BMD.js",
+          "script-xeyjnw-I.js",
+          "extra-BQiP6xfA.js",
+          "style-C818_Wl-.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:41923/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-CRbCpE58.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-M5dGcivA.js",
+          "page-home-CBZ3rt5N.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-usoMhRUO.js",
+          "extra-C76GQ4UP.js",
+          "style-C18twDI6.js",
+          "js-D6nTFH4o.js",
+          "page-js-Dkx1ocau.js",
+          "data-XUp6bQBM.js",
+          "ts-CKB5VQRW.js",
+          "page-ts-B3WW-fIn.js",
+          "data-6cVfG6_a.js",
+          "script-DTkXsKK2.js",
+          "extra-BR3yxi-b.js",
+          "style-BAo12BMD.js",
+          "script-xeyjnw-I.js",
+          "extra-BQiP6xfA.js",
+          "style-C818_Wl-.js",
+          "single-CcxRXold.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:41923/shop/single"
+      },
+      "errors": [],
+      "status": "pass"
+    },
+    "scripts": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "pass",
+          "evidence": {
+            "initialScripts": 12
+          }
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-script",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted"
+            ],
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-o_r10hfe.js",
+              "rolldown-runtime-B0lUwjiP.js",
+              "log-RaO2s6Ow.js",
+              "path-GE2Zf_zw.js",
+              "request-router-BTZd2ZKl.js",
+              "home-eXaKdQf7.js",
+              "page-home-0vCoiLLR.js",
+              "text-B8iCA13Q.js",
+              "runtime-DtpJAVzy.js",
+              "script-DRTHrEwY.js",
+              "extra-OmYMwEiy.js",
+              "style-DWDSvsIx.js",
+              "js-DkAJcSty.js",
+              "page-js-CAvfKUhW.js",
+              "data-XUp6bQBM.js",
+              "ts-DBNsFk45.js",
+              "page-ts-SxE-P1Th.js",
+              "data-6cVfG6_a.js",
+              "script-BmTsbbdE.js",
+              "extra-CQnARCN1.js",
+              "style-Bf5yrOle.js",
+              "script-Cq5hdlmP.js",
+              "extra-Bf9NYq8w.js",
+              "style-BVJFQT8Z.js",
+              "single-CcxRXold.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:40307/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-o_r10hfe.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-eXaKdQf7.js",
+          "page-home-0vCoiLLR.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DRTHrEwY.js",
+          "extra-OmYMwEiy.js",
+          "style-DWDSvsIx.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:40307/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-o_r10hfe.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-eXaKdQf7.js",
+          "page-home-0vCoiLLR.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DRTHrEwY.js",
+          "extra-OmYMwEiy.js",
+          "style-DWDSvsIx.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:40307/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-o_r10hfe.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-eXaKdQf7.js",
+          "page-home-0vCoiLLR.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DRTHrEwY.js",
+          "extra-OmYMwEiy.js",
+          "style-DWDSvsIx.js",
+          "js-DkAJcSty.js",
+          "page-js-CAvfKUhW.js",
+          "data-XUp6bQBM.js",
+          "ts-DBNsFk45.js",
+          "page-ts-SxE-P1Th.js",
+          "data-6cVfG6_a.js",
+          "script-BmTsbbdE.js",
+          "extra-CQnARCN1.js",
+          "style-Bf5yrOle.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:40307/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-o_r10hfe.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-eXaKdQf7.js",
+          "page-home-0vCoiLLR.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DRTHrEwY.js",
+          "extra-OmYMwEiy.js",
+          "style-DWDSvsIx.js",
+          "js-DkAJcSty.js",
+          "page-js-CAvfKUhW.js",
+          "data-XUp6bQBM.js",
+          "ts-DBNsFk45.js",
+          "page-ts-SxE-P1Th.js",
+          "data-6cVfG6_a.js",
+          "script-BmTsbbdE.js",
+          "extra-CQnARCN1.js",
+          "style-Bf5yrOle.js",
+          "script-Cq5hdlmP.js",
+          "extra-Bf9NYq8w.js",
+          "style-BVJFQT8Z.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:40307/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-o_r10hfe.js",
+          "rolldown-runtime-B0lUwjiP.js",
+          "log-RaO2s6Ow.js",
+          "path-GE2Zf_zw.js",
+          "request-router-BTZd2ZKl.js",
+          "home-eXaKdQf7.js",
+          "page-home-0vCoiLLR.js",
+          "text-B8iCA13Q.js",
+          "runtime-DtpJAVzy.js",
+          "script-DRTHrEwY.js",
+          "extra-OmYMwEiy.js",
+          "style-DWDSvsIx.js",
+          "js-DkAJcSty.js",
+          "page-js-CAvfKUhW.js",
+          "data-XUp6bQBM.js",
+          "ts-DBNsFk45.js",
+          "page-ts-SxE-P1Th.js",
+          "data-6cVfG6_a.js",
+          "script-BmTsbbdE.js",
+          "extra-CQnARCN1.js",
+          "style-Bf5yrOle.js",
+          "script-Cq5hdlmP.js",
+          "extra-Bf9NYq8w.js",
+          "style-BVJFQT8Z.js",
+          "single-CcxRXold.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:40307/shop/single"
+      },
+      "errors": [],
+      "status": "pass"
+    },
+    "style-group": {
+      "cases": [
+        {
+          "name": "home loads with no unrelated script/data evaluation",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script"
+          ]
+        },
+        {
+          "name": "no unrelated route script/data bytes requested on home",
+          "status": "pass",
+          "evidence": {
+            "initialScripts": 9
+          }
+        },
+        {
+          "name": "blocked guard leaves current view and does not run data/script",
+          "status": "pass",
+          "evidence": "no load or route commit"
+        },
+        {
+          "name": "superseded accepted navigation aborts old read and commits only newer page",
+          "status": "pass",
+          "evidence": [
+            "home-config",
+            "js-config",
+            "ts-config",
+            "home-script",
+            "js-data-module",
+            "js-data-start",
+            "js-data-abort",
+            "ts-data-module",
+            "ts-data-start",
+            "ts-data-end",
+            "ts-script",
+            "ts-mounted"
+          ]
+        },
+        {
+          "name": "accepted JS route loads data before script and correct CSS",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted"
+            ],
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        {
+          "name": "single-file route and styles still work",
+          "status": "pass",
+          "evidence": {
+            "events": [
+              "home-config",
+              "js-config",
+              "ts-config",
+              "home-script",
+              "js-data-module",
+              "js-data-start",
+              "js-data-abort",
+              "ts-data-module",
+              "ts-data-start",
+              "ts-data-end",
+              "ts-script",
+              "ts-mounted",
+              "js-data-start",
+              "js-data-end",
+              "js-script",
+              "js-mounted",
+              "single-script"
+            ],
+            "requests": [
+              "index-B7nkIWk7.js",
+              "log-CSq8bxvo.js",
+              "path-CaqLq3Ix.js",
+              "request-router-ZeN5n2JN.js",
+              "home-C_xxWIul.js",
+              "text-CPMPGLnS.js",
+              "runtime-C9cfi1Nw.js",
+              "script-BTJ8tr-A.js",
+              "src_2Fpages_2Fhome-BZzNKe9M.js",
+              "js-B7rZYIcj.js",
+              "data-B7xfQMPk.js",
+              "ts-BUK0h_aI.js",
+              "data-DLNNRJOo.js",
+              "script-dd3e9xIv.js",
+              "src_2Fpages_2Fts-BZzNKe9M.js",
+              "script-D6PV0z_U.js",
+              "src_2Fpages_2Fjs-BZzNKe9M.js",
+              "single-BWHcycKe.js"
+            ],
+            "body": "Single file ready\nHomeJavaScript",
+            "color": "rgb(12, 34, 56)",
+            "url": "http://127.0.0.1:42535/shop/single"
+          }
+        },
+        {
+          "name": "no page runtime errors",
+          "status": "pass",
+          "evidence": "ok"
+        }
+      ],
+      "cold": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-B7nkIWk7.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "src_2Fpages_2Fhome-BZzNKe9M.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42535/shop/"
+      },
+      "blocked": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script"
+        ],
+        "requests": [
+          "index-B7nkIWk7.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "src_2Fpages_2Fhome-BZzNKe9M.js"
+        ],
+        "body": "Home ready\nJavaScript TypeScript Single file Blocked Slow",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42535/shop/"
+      },
+      "cancel": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted"
+        ],
+        "requests": [
+          "index-B7nkIWk7.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "src_2Fpages_2Fhome-BZzNKe9M.js",
+          "js-B7rZYIcj.js",
+          "data-B7xfQMPk.js",
+          "ts-BUK0h_aI.js",
+          "data-DLNNRJOo.js",
+          "script-dd3e9xIv.js",
+          "src_2Fpages_2Fts-BZzNKe9M.js"
+        ],
+        "body": "TS module / TS fetched\nHomeJavaScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42535/shop/ts"
+      },
+      "js": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted"
+        ],
+        "requests": [
+          "index-B7nkIWk7.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "src_2Fpages_2Fhome-BZzNKe9M.js",
+          "js-B7rZYIcj.js",
+          "data-B7xfQMPk.js",
+          "ts-BUK0h_aI.js",
+          "data-DLNNRJOo.js",
+          "script-dd3e9xIv.js",
+          "src_2Fpages_2Fts-BZzNKe9M.js",
+          "script-D6PV0z_U.js",
+          "src_2Fpages_2Fjs-BZzNKe9M.js"
+        ],
+        "body": "JS module / JS fetched\nHomeTypeScriptSingle file",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42535/shop/js"
+      },
+      "single": {
+        "events": [
+          "home-config",
+          "js-config",
+          "ts-config",
+          "home-script",
+          "js-data-module",
+          "js-data-start",
+          "js-data-abort",
+          "ts-data-module",
+          "ts-data-start",
+          "ts-data-end",
+          "ts-script",
+          "ts-mounted",
+          "js-data-start",
+          "js-data-end",
+          "js-script",
+          "js-mounted",
+          "single-script"
+        ],
+        "requests": [
+          "index-B7nkIWk7.js",
+          "log-CSq8bxvo.js",
+          "path-CaqLq3Ix.js",
+          "request-router-ZeN5n2JN.js",
+          "home-C_xxWIul.js",
+          "text-CPMPGLnS.js",
+          "runtime-C9cfi1Nw.js",
+          "script-BTJ8tr-A.js",
+          "src_2Fpages_2Fhome-BZzNKe9M.js",
+          "js-B7rZYIcj.js",
+          "data-B7xfQMPk.js",
+          "ts-BUK0h_aI.js",
+          "data-DLNNRJOo.js",
+          "script-dd3e9xIv.js",
+          "src_2Fpages_2Fts-BZzNKe9M.js",
+          "script-D6PV0z_U.js",
+          "src_2Fpages_2Fjs-BZzNKe9M.js",
+          "single-BWHcycKe.js"
+        ],
+        "body": "Single file ready\nHomeJavaScript",
+        "color": "rgb(12, 34, 56)",
+        "url": "http://127.0.0.1:42535/shop/single"
+      },
+      "errors": [],
+      "status": "pass"
+    }
+  }
+}

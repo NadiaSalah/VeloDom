@@ -1,0 +1,3 @@
+<template><h1>Notes: {{ title }}</h1></template>
+<script>export const state={title:'live'};</script>
+<config>export default {path:'/notes',layout:false,seo:{title:'Notes',description:'Single file fixture'}};</config>
