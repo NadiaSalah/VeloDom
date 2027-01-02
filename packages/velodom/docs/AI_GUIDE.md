@@ -5,7 +5,7 @@
 
 - [Architecture](lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and checked; legacy data-vd-* remains compatible.
-- [API and middleware](lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.
+- [API and middleware](lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain helpers; routes.js declares middleware, roles and custom names.
 - [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 - [Authentication](lessons/features/auth.md) — Register providers at bootstrap, then declare route policy. The built-in server-session provider validates its HTTP(S) URL, uses no-store and rejects HTTP redirects. The localStorage provider is for demos only.
 - [Cache and resilience](lessons/features/cache.md) — Public page data may use memory cache. Request cache/retry are explicit; mutations bypass it. Keep sessions/private/no-store reads uncached.
@@ -178,6 +178,10 @@ review duplicate-alias, modifier, loop and model warnings via `vd explain`.
 Optional chains follow nullish short-circuiting across continuous member/call
 operations; grouping ends the chain. Guard separately nullable nested values.
 Never use an optional chain as an update target.
+
+For a large app, explicit API route policy can wrap known dynamic imports
+outside the nested eager `src/api` convention. Recheck the request signal
+after import; code evaluation is not cancellable or secret. Keep server auth.
 
 Before using a directive:
 

@@ -629,3 +629,36 @@ test("SEO loader propagates missing file errors and recovers after an async rend
     await rm(root, {recursive: true, force: true});
   }
 });
+
+test("static SEO prepares the invariant document defaults only once for multiple routes", async () => {
+  const root = await mkdtemp(join(tmpdir(), "velodom-seo-shell-reuse-"));
+  const source = shell.replace('<html lang="en">', '<html lang="en" data-vd-default-title="stale" data-vd-default-lang="stale">');
+  const entries = [
+    { path: "/one", title: "One", description: "First", lang: "en" },
+    { path: "/two", title: "Two", description: "Second", lang: "ar" },
+    { path: "/three", title: "Three", description: "Third", lang: "fr" }
+  ];
+  const replace = RegExp.prototype[Symbol.replace];
+  let defaultScans = 0;
+  try {
+    await mkdir(join(root, "dist"), { recursive: true });
+    await mkdir(join(root, "src", "pages", "posts"), { recursive: true });
+    await writeFile(join(root, "dist", "index.html"), source);
+    await writeFile(join(root, "src", "pages", "posts", "[id].vd"), `<template><main>Post</main></template><config>export default {seo:{title:"Post",description:"Fallback",entries:${JSON.stringify(entries)}}};</config>`);
+    RegExp.prototype[Symbol.replace] = function(...args) {
+      if (this.source.includes("data-vd-default-title=")) defaultScans += 1;
+      return replace.apply(this, args);
+    };
+    const result = await generateStaticSeoPages({ root, outDir: "dist" });
+    RegExp.prototype[Symbol.replace] = replace;
+    assert.deepEqual(result.routes, entries.map(entry => entry.path));
+    for (const entry of entries) {
+      const actual = await readFile(join(root, "dist", entry.path.slice(1), "index.html"), "utf8");
+      assert.equal(actual, renderSeoDocument(source, entry, { page: "posts/[id]", route: entry.path }));
+    }
+    assert.equal(defaultScans, 1);
+  } finally {
+    RegExp.prototype[Symbol.replace] = replace;
+    await rm(root, { recursive: true, force: true });
+  }
+});

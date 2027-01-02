@@ -9,7 +9,7 @@ eyebrow: "07 · application API"
 ## Keep handlers and business rules in visible application files.
 
 
-VeloDom discovers a nested default export in `src/api` as a named route. Root API modules remain ordinary helpers, while an explicit `routes.js` registry is the escape hatch for policies such as middleware, roles, and custom names.
+VeloDom discovers a nested default export in `src/api` as a named route. Root API modules remain helpers; `routes.js` declares middleware, roles and custom names.
 
 
 <!-- code-meta: {"title":"src/api/posts/get-one.js","label":"simple file route"} -->
@@ -44,6 +44,8 @@ export default {
 <div class="callout"><strong>Ownership:</strong> <code>src/api</code> is browser code. Keep database credentials, payment secrets, permission decisions, and authoritative business totals on a separately deployed backend. This folder organizes the calls to that backend.</div>
 <!-- /vd-html -->
 
+
+Nested discovery is eager. For many rare handlers, use a static registry with dynamic imports outside nested `src/api` and recheck abort after import. [Optional lazy API recipe](https://github.com/NadiaSalah/VeloDom/tree/main/examples/lazy-api-delivery): smaller startup, first-call loading cost; public code, not server authorization.
 
 Use `vd-request` for named routes and `createHttpClient` for a fixed backend base. Validate and encode route inputs; the client rejects traversal and encoded separators, and does not follow HTTP redirects. `requestJson` accepts explicit HTTP(S) or safe relative URLs, not credential-bearing or ambiguous targets. Handle 401/403 and 422 separately; cancellation cannot undo a server write.
 

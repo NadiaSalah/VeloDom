@@ -123,6 +123,7 @@ export async function generateStaticSeoPages(
     const files: string[] = [];
 
     const uniquePages = dedupePages(pages);
+    const preparedHtml = prepareSeoDocument(baseHtml);
 
     for (const page of uniquePages) {
       const outputPath = resolveRouteOutput(outDir, page.route);
@@ -137,9 +138,7 @@ export async function generateStaticSeoPages(
       });
       await writeFile(
         outputPath,
-        renderSeoDocument(baseHtml, page.seo, {
-          defaultTitle: readDocumentTitle(baseHtml),
-          defaultLang: readDocumentLang(baseHtml),
+        renderPreparedSeoDocument(preparedHtml, page.seo, {
           page: page.page,
           siteUrl: options.siteUrl,
           route: page.route,
@@ -198,6 +197,24 @@ export function renderSeoDocument(
   seo: SeoMetadata,
   options: RenderSeoDocumentOptions = {}
 ): string {
+  return renderPreparedSeoDocument(prepareSeoDocument(source, options), seo, options);
+}
+
+/** Prepares route-independent default attributes once per base document. */
+function prepareSeoDocument(source: string, options: RenderSeoDocumentOptions = {}) {
+  return preserveDocumentDefaults(
+    source,
+    options.defaultTitle || readDocumentTitle(source),
+    options.defaultLang ?? readDocumentLang(source)
+  );
+}
+
+/** Renders route-specific head and mount content into the prepared shell. */
+function renderPreparedSeoDocument(
+  source: string,
+  seo: SeoMetadata,
+  options: RenderSeoDocumentOptions
+): string {
   const canonical = resolveCanonical(
     seo.canonical || options.route,
     options.siteUrl
@@ -207,13 +224,7 @@ export function renderSeoDocument(
     heading: seo.title,
     text: seo.description
   };
-  let html = preserveDocumentDefaults(
-    source,
-    options.defaultTitle || readDocumentTitle(source),
-    options.defaultLang ?? readDocumentLang(source)
-  );
-
-  html = replaceDocumentLang(html, seo.lang);
+  let html = replaceDocumentLang(source, seo.lang);
   html = replaceDocumentTitle(html, seo.title);
   html = removeSupersededHeadMetadata(html, metadata);
   html = html.replace(

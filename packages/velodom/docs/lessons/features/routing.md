@@ -48,4 +48,4 @@ export default {
 <div class="callout"><strong>Same-page hashes:</strong> native or router-driven fragment-only history changes (including clearing) retain the page and data. Router-driven changes dispatch <code>hashchange</code>; native events are not duplicated. Path/query changes still run guards.</div>
 <!-- /vd-html -->
 
-Initial mounting without a hash keeps scroll; page changes reset to top. Back/Forward restores saved positions when no matching anchor takes priority. Initial hash opens its section.
+Initial mounting without a hash keeps scroll; page changes reset to top. Back/Forward restores non-zero saved positions when no matching anchor takes priority; top needs no cache entry. Initial hash opens its section.

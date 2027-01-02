@@ -8,6 +8,15 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Omit redundant top scroll entries; retain non-zero history and persistent
+  page state. Reuse bounded validated folder style selections without sharing
+  CSS, loaders or scopes. Reuse manifest-prepared directive applicators for
+  the same activation instead of selecting and checking them again.
+- Reuse the normalized compiler source fingerprint and invariant SEO shell
+  preparation without changing output or freshness.
+- Document and test optional application-owned lazy API handlers using the
+  existing explicit route registry; eager discovery and server auth unchanged.
+
 - Decode HTML entities once with original source locations, scan interpolation
   through comparisons and quoted delimiters, keep escaped tags literal, bound
   malformed interpolation rescans, preserve nested literal blocks,
