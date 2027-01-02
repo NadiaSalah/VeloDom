@@ -22,7 +22,7 @@ Identical authenticated server, shared live controller, UI shell, authorized pro
 | angular:delta | 14 | 0 | 0 |
 | angular:adaptive | 14 | 0 | 0 |
 
-Recovered raw totals: {"functional":{"pass":210,"fail":0,"skip":0},"primary":{"pass":30,"fail":0},"dynamic":{"pass":0,"fail":0}}
+Recovered raw totals: {"functional":{"pass":210,"fail":0,"skip":0},"primary":{"pass":30,"fail":0},"dynamic":{"pass":15,"fail":0}}
 
 Before workspace loss, independently observed 420/420 (15 arms × desktop/mobile ×14) and 7/7 browser races on the same frozen helper/server/policy. Those raw files vanished during cloud environment replacement; they are not counted again as retained evidence. Mobile functional cases were rerun to requalify recovered source; all primary profiles assert actual keyed content during timing.
 
@@ -212,6 +212,21 @@ Before workspace loss, independently observed 420/420 (15 arms × desktop/mobile
 
 Mid/missing hint → constrained/lying-fast → mid restore/SaveData. Synthetic hints are not actual device identity. Each phase exact sparse plus continuous trace; labels lab control only. Actual network CDP independently changes. Small n: raw results rather than population estimate.
 
+- velodom:snapshot trial 1 pass: mid/missing sparse 782.3 ms / 2247 B (); burst 1092.3 ms / 6754 B () | constrained/lying-fast sparse 417.1 ms / 2253 B (); burst 722.4 ms / 4506 B () | mid/save-data sparse 124.4 ms / 2253 B (); burst 1025.7 ms / 6759 B ()
+- velodom:delta trial 1 pass: mid/missing sparse 144.9 ms / 195 B (); burst 1156.3 ms / 1579 B () | constrained/lying-fast sparse 240.3 ms / 197 B (); burst 717.0 ms / 845 B () | mid/save-data sparse 140.8 ms / 197 B (); burst 1050.5 ms / 1583 B ()
+- velodom:adaptive trial 1 pass: mid/missing sparse 153.5 ms / 195 B (balanced:16); burst 1076.4 ms / 1579 B (balanced:16) | constrained/lying-fast sparse 257.4 ms / 197 B (constrained:25); burst 671.3 ms / 845 B (constrained:25) | mid/save-data sparse 137.9 ms / 197 B (constrained:25); burst 1031.4 ms / 1493 B (constrained:25)
+- react:snapshot trial 1 pass: mid/missing sparse 128.8 ms / 2247 B (); burst 1080.0 ms / 6753 B () | constrained/lying-fast sparse 282.7 ms / 2253 B (); burst 728.2 ms / 4506 B () | mid/save-data sparse 123.1 ms / 2253 B (); burst 1043.9 ms / 6759 B ()
+- react:delta trial 1 pass: mid/missing sparse 153.3 ms / 195 B (); burst 618.0 ms / 932 B () | constrained/lying-fast sparse 302.8 ms / 197 B (); burst 705.7 ms / 845 B () | mid/save-data sparse 130.0 ms / 197 B (); burst 1018.0 ms / 1493 B ()
+- react:adaptive trial 1 pass: mid/missing sparse 199.2 ms / 195 B (balanced:16); burst 987.6 ms / 1489 B (balanced:16) | constrained/lying-fast sparse 274.7 ms / 197 B (balanced:16); burst 684.9 ms / 845 B (balanced:16) | mid/save-data sparse 141.3 ms / 197 B (balanced:16); burst 1015.0 ms / 1493 B (balanced:16)
+- vue:snapshot trial 1 pass: mid/missing sparse 115.4 ms / 2247 B (); burst 1119.9 ms / 6753 B () | constrained/lying-fast sparse 219.3 ms / 2253 B (); burst 663.1 ms / 4506 B () | mid/save-data sparse 128.8 ms / 2253 B (); burst 1062.4 ms / 6759 B ()
+- vue:delta trial 1 pass: mid/missing sparse 122.6 ms / 195 B (); burst 1024.7 ms / 1489 B () | constrained/lying-fast sparse 256.1 ms / 197 B (); burst 722.9 ms / 935 B () | mid/save-data sparse 138.9 ms / 197 B (); burst 1025.0 ms / 1493 B ()
+- vue:adaptive trial 1 pass: mid/missing sparse 208.5 ms / 195 B (balanced:16); burst 1032.0 ms / 1489 B (balanced:16) | constrained/lying-fast sparse 308.0 ms / 197 B (balanced:16); burst 691.0 ms / 845 B (balanced:16) | mid/save-data sparse 155.3 ms / 197 B (balanced:16); burst 1002.9 ms / 1493 B (balanced:16)
+- svelte:snapshot trial 1 pass: mid/missing sparse 161.8 ms / 2247 B (); burst 1035.6 ms / 6753 B () | constrained/lying-fast sparse 228.3 ms / 2253 B (); burst 707.4 ms / 4506 B () | mid/save-data sparse 125.7 ms / 2253 B (); burst 1020.7 ms / 6759 B ()
+- svelte:delta trial 1 pass: mid/missing sparse 118.6 ms / 195 B (); burst 1110.9 ms / 1489 B () | constrained/lying-fast sparse 250.5 ms / 197 B (); burst 707.4 ms / 935 B () | mid/save-data sparse 149.6 ms / 197 B (); burst 1016.8 ms / 1583 B ()
+- svelte:adaptive trial 1 pass: mid/missing sparse 111.6 ms / 195 B (balanced:16); burst 1106.4 ms / 1489 B (balanced:16) | constrained/lying-fast sparse 265.3 ms / 197 B (balanced:16); burst 648.0 ms / 845 B (balanced:16) | mid/save-data sparse 147.6 ms / 197 B (balanced:16); burst 1067.2 ms / 1493 B (balanced:16)
+- angular:snapshot trial 1 pass: mid/missing sparse 150.5 ms / 2247 B (); burst 1037.9 ms / 6753 B () | constrained/lying-fast sparse 304.2 ms / 2253 B (); burst 742.2 ms / 4506 B () | mid/save-data sparse 158.8 ms / 2253 B (); burst 1071.0 ms / 6759 B ()
+- angular:delta trial 1 pass: mid/missing sparse 143.6 ms / 195 B (); burst 1077.1 ms / 1489 B () | constrained/lying-fast sparse 287.0 ms / 197 B (); burst 763.2 ms / 935 B () | mid/save-data sparse 118.9 ms / 197 B (); burst 1009.3 ms / 1493 B ()
+- angular:adaptive trial 1 pass: mid/missing sparse 161.5 ms / 195 B (balanced:16); burst 1064.1 ms / 1489 B (balanced:16) | constrained/lying-fast sparse 386.1 ms / 197 B (balanced:16); burst 776.5 ms / 935 B (balanced:16) | mid/save-data sparse 138.3 ms / 197 B (balanced:16); burst 1058.5 ms / 1493 B (balanced:16)
 
 ## Interpretation boundaries
 
