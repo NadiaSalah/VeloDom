@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 performance:check
+> node tools/scripts/performance/check-performance-budgets.mjs
+
+VeloDom performance budget check passed.
+  ok dist initial JavaScript: 132.4 kB / 133.0 kB
+  ok dist total JavaScript: 266.3 kB / 267.0 kB
+  ok dist largest JavaScript chunk: 69.0 kB / 120.0 kB
+  ok dist largest gzipped JavaScript chunk: 22.9 kB / 45.0 kB
+  ok package runtime JavaScript: 387.8 kB / 389.0 kB
+  ok package largest runtime JavaScript module: 39.5 kB / 40.0 kB
+  info dist total CSS: not enforced (set VELODOM_CSS_BUDGET_KB to opt in)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 performance:check
+> node tools/scripts/performance/check-performance-budgets.mjs
+
+VeloDom performance budget check passed.
+  ok dist initial JavaScript: 131.9 kB / 133.0 kB
+  ok dist total JavaScript: 265.7 kB / 267.0 kB
+  ok dist largest JavaScript chunk: 69.0 kB / 120.0 kB
+  ok dist largest gzipped JavaScript chunk: 22.9 kB / 45.0 kB
+  ok package runtime JavaScript: 387.1 kB / 389.0 kB
+  ok package largest runtime JavaScript module: 39.5 kB / 40.0 kB
+  info dist total CSS: not enforced (set VELODOM_CSS_BUDGET_KB to opt in)
+Actual JS: phase1 272644 B -> phase2 272110 B; meta chunks 273236 ->272702 B (both include the same 592 B attribution difference). Runtime graph 397133 ->396390 B; entities absent from runtime import graph.

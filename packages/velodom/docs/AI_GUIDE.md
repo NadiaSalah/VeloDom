@@ -4,7 +4,7 @@
 ## Related educational lessons
 
 - [Architecture](lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
-- [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
+- [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and checked; legacy data-vd-* remains compatible.
 - [API and middleware](lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.
 - [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 - [Authentication](lessons/features/auth.md) — Register providers at bootstrap, then declare route policy. The built-in server-session provider validates its HTTP(S) URL, uses no-store and rejects HTTP redirects. The localStorage provider is for demos only.
@@ -172,6 +172,13 @@ after cancellation. Cancellation fences late success, not accepted server
 writes or state applied before a callback. Resolve uncertain writes through
 backend status/idempotency rather than blindly repeating them.
 
+Encode HTML attribute expressions normally, including comparisons and quotes.
+Use `vd-model` on textarea and `vd-text` on title rather than interpolation;
+review duplicate-alias, modifier, loop and model warnings via `vd explain`.
+Optional chains follow nullish short-circuiting across continuous member/call
+operations; grouping ends the chain. Guard separately nullable nested values.
+Never use an optional chain as an update target.
+
 Before using a directive:
 
 1. Find it in `SYNTAX_REFERENCE.md`.
@@ -193,6 +200,10 @@ position are not statically provable.
 Use `vd check --json` for one non-destructive summary of the static gates. Its
 browser step is deliberately `not-run`; execute real project E2E tests when
 browser evidence is required.
+
+Do not ignore a CLI argument error or test-mode mismatch. Inspect `vd features`,
+remove only clean owned test files, then add the desired mode; do not overwrite
+application JSON with a preset export.
 
 Use `vd test` only as a thin entry point to the project's real package scripts.
 Select `unit`, `browser`, `compiler`, `route`, `request`, `component`, or
@@ -305,7 +316,9 @@ instead of inventing a solution.
 
 Examples:
 
-- Static SEO exists; universal automatic SSR does not.
+- Static SEO exists; universal automatic SSR does not. Folder config local
+  JS/TS imports refresh per SEO build, including async prerender hooks;
+  external module caching is unchanged.
 - Client navigation guards exist; they do not secure server data.
 - Optional localization helpers exist; AI translation is not required.
 - Project intelligence CLI exists; an always-running browser telemetry panel

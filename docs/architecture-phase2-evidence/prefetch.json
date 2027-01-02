@@ -1,0 +1,4580 @@
+{
+  "date": "2027-01-02T14:53:43.605Z",
+  "browser": "158.0.8127.0",
+  "artifacts": {
+    "current": {
+      "version": "1.0.1",
+      "tarballSha256": "675332e549383779e62e7528dff6eb2f16e7ad2ab5e5a9578705697b6ba29cd4",
+      "js": {
+        "assets/bindings-CDXHT2G5.js": "4f2f67d40d5f0b55f636c61d3fe27915832589aad03c3026de77e5a6465ebd3a",
+        "assets/card-VLy3yQZY.js": "55f88182db145baf37b07d52f77a6aac2b4662440c19882983ca9adcfe95ecdd",
+        "assets/conditionals-DXtquyor.js": "bd37d8bdbb253c9b66b89aa38d509baf3d1f0beb9be671ba57322c7a411878cc",
+        "assets/data-7KHH5kxK.js": "d04e73530a6863caad9b9cc0336359874e8ff469c06d33241054dbdab9575acc",
+        "assets/data-BPpWU0Is.js": "ed657a379e73a5a720ae59f51f97f27859155a0e5326e524ac8c7a9b5a03d5e8",
+        "assets/data-Br__jj6f.js": "c5a237729cc2b896e629aa825a1f1de728c7432ec2726bbed239fee3a7290c96",
+        "assets/data-BRUvMz27.js": "1381d6009936e75575ea497f24b5b770b4757ec7e0ea4a1454a4d6c0285f612c",
+        "assets/data-BvwkHqvp.js": "7b948c27a77d4a6386e096cf0b29dcbee90fd13ffc261c7a6f4abff2cebf6218",
+        "assets/data-DjzOY2yp.js": "eca6d3fc5560eb52a0da2291aab42ed944405967a32cc6a1ce04050e51c9b66a",
+        "assets/data-m0bAu9Hp.js": "da3ab64975b7f6fb8ec6a4e3125e98d40bbeb82f48040c6c4831df9bc9acffc8",
+        "assets/data-V4iv18FD.js": "469fa375f716865d8bd8a86e0a68e14a0ed0e2fc717974b7047b71caa71d8fe9",
+        "assets/events-BjAnMP5Z.js": "3a1c90dd458c38afdb6ca1eb04195be87fb7c919d3975653f3128aa9a858151f",
+        "assets/external-probe-TFj1Q34I.js": "dd0228a4bff740d6d311ce400e6a9fde7d1822d9f686f9e90d497d5203326cb7",
+        "assets/focus-Cv2HBusI.js": "ed43b554930542bc53fdbd45c04d5277d2386770fb86aa59d7e48f31b7506f71",
+        "assets/home-3GWc8yrQ.js": "09670fd2b220e88ec889a0ac93dd649c075bc304ec39697a5941f48173643297",
+        "assets/index-CAmvb8_J.js": "da8c68238dd387be1b4ff3e5743b8d23e12214d1ea4888a97ac3011053d6682d",
+        "assets/lazy-YI9xVNz-.js": "3ae6f6d9efdaa80f7bb68af4a5c7631f605712c0f7c9079a5070b9feb975976a",
+        "assets/lifecycle-probes-ByNSjRhM.js": "614a2710b9416fa33ac8e7a7899e54104fc99ad4bd877847205b8b6061ba8994",
+        "assets/likely-Bpsq-3YW.js": "2f43f6724716c6f3caea67a11480b8d63dada30138e6fd027ceba1b6315396a5",
+        "assets/loops-C6MZHlSM.js": "1847eb49b11851ba8e98f9c27af5260391a217494d4bea99aa14a3caa5dafb6c",
+        "assets/model-Jz7EC5ZF.js": "ff328fef37f6fe273b0dc30e8e434696e73ad914e84c6bc3a23f8eee551a0647",
+        "assets/path-BPuMYD8T.js": "82049b99252039a35cb3971f88e8c62c4f70e5caedb72c87058b6604ab35297a",
+        "assets/private-C1d4k3tZ.js": "9cd347a364ace343f9a4bb3f674646c1ce6ff6a549ab89d45b2b1e1fb914b2e2",
+        "assets/private-intent-Cg-13Q5t.js": "613da58106efbd438725ff495002b35f21c551240b50c6913b94cd1696572813",
+        "assets/request-router-CxzdomZN.js": "f67921b0b685cce98a6f1be1ab06059f723a4f9696b1196550438751bc95eec4",
+        "assets/requests-CUWsXito.js": "af31e358cbf8b74a55163acfaa7bfb77d99095acb0af7c4df2821b0b8b02b53a",
+        "assets/runtime-BZ1UXWna.js": "c010efe225db0f55acd1202712eb3a979c21d00a54f81e79d30764ccfb9838e4",
+        "assets/script-3S7KtmdY.js": "da0688fa83145a1c91ac152a297a0f16a8b5a2fd5ba559d5321015e542dd9e35",
+        "assets/script-bjYK5d1H.js": "7b4d72056149a8fb56966d18f4c60becf6efff216c4b31d459b84f391a852ed1",
+        "assets/script-BV9f8DC_.js": "75135b37b8c0498a43171f0cba7fe2ddba261b945df244e08c834db4dd7293ac",
+        "assets/script-CcnO_XFr.js": "8e6a514168d173390e6799826da42c32015723c0fd2e9f71fa30d66cd0a301ac",
+        "assets/script-Ch1T5B1r.js": "7db9bd3d84ed50469c535f8a249eedfc2ba9346589d7907e827edaf0a9a1774c",
+        "assets/script-CjBufaaM.js": "858241b7917c3cb6c8bf9e526630f15d1886882fc4563b8e8a0706957b2649eb",
+        "assets/script-Cqrc3hcg.js": "43ffe5844cfb2c603bb4e0bd7df44ccf398b30c08ff0e3dc08cbf79156240d12",
+        "assets/script-DS2joL_1.js": "bf1e8da3630a7a7ab9b6e64d399619479fde1025485f530735005b41e8caa582",
+        "assets/script-DsHlxANA.js": "4d6381b057cfd7d2579b1cb92e2c9c35786c3df340107897076934ed656f09cd",
+        "assets/text-CmuCWyF_.js": "109dbe0750a3bc5f15edd839d92699b052c2ea486adc21d1dcdb04d4d514d969",
+        "assets/touch-BML-NQGW.js": "2bc3626dde7f68a5db69c29072cce6c9a22f14db25b33192c8de8337067f19cf",
+        "assets/velodom-DAZwcqBE.js": "2d12c1ba383076766c33d3f8d37c9b593965ac9760f74487e6122269d7c7fa0d",
+        "assets/visibility-BD-wPrYJ.js": "65d89a4ebd1a3f850d3788ee98f8afde46c26aa2cf99d8e4162c41cb45813cdb"
+      },
+      "meta": {
+        "chunks": [
+          {
+            "bytes": 3089,
+            "dynamicImports": [],
+            "fileName": "assets/bindings-CDXHT2G5.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/bindings.js",
+                "originalBytes": 0,
+                "renderedBytes": 6646
+              }
+            ]
+          },
+          {
+            "bytes": 122,
+            "dynamicImports": [],
+            "fileName": "assets/card-VLy3yQZY.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/components/card/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 167
+              }
+            ]
+          },
+          {
+            "bytes": 1941,
+            "dynamicImports": [],
+            "fileName": "assets/conditionals-DXtquyor.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/conditionals.js",
+                "originalBytes": 0,
+                "renderedBytes": 3560
+              }
+            ]
+          },
+          {
+            "bytes": 190,
+            "dynamicImports": [],
+            "fileName": "assets/data-7KHH5kxK.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/external-probe/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 239
+              }
+            ]
+          },
+          {
+            "bytes": 172,
+            "dynamicImports": [],
+            "fileName": "assets/data-BPpWU0Is.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/touch/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 212
+              }
+            ]
+          },
+          {
+            "bytes": 190,
+            "dynamicImports": [],
+            "fileName": "assets/data-Br__jj6f.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private-intent/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 239
+              }
+            ]
+          },
+          {
+            "bytes": 176,
+            "dynamicImports": [],
+            "fileName": "assets/data-BRUvMz27.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 218
+              }
+            ]
+          },
+          {
+            "bytes": 170,
+            "dynamicImports": [],
+            "fileName": "assets/data-BvwkHqvp.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/lazy/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 209
+              }
+            ]
+          },
+          {
+            "bytes": 172,
+            "dynamicImports": [],
+            "fileName": "assets/data-DjzOY2yp.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/focus/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 212
+              }
+            ]
+          },
+          {
+            "bytes": 174,
+            "dynamicImports": [],
+            "fileName": "assets/data-m0bAu9Hp.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/likely/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 215
+              }
+            ]
+          },
+          {
+            "bytes": 170,
+            "dynamicImports": [],
+            "fileName": "assets/data-V4iv18FD.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/home/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 209
+              }
+            ]
+          },
+          {
+            "bytes": 1696,
+            "dynamicImports": [],
+            "fileName": "assets/events-BjAnMP5Z.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/events.js",
+                "originalBytes": 0,
+                "renderedBytes": 3093
+              }
+            ]
+          },
+          {
+            "bytes": 261,
+            "dynamicImports": [],
+            "fileName": "assets/external-probe-TFj1Q34I.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/external-probe/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 329
+              }
+            ]
+          },
+          {
+            "bytes": 252,
+            "dynamicImports": [],
+            "fileName": "assets/focus-Cv2HBusI.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/focus/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 302
+              }
+            ]
+          },
+          {
+            "bytes": 1330,
+            "dynamicImports": [],
+            "fileName": "assets/home-3GWc8yrQ.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/home/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 1469
+              }
+            ]
+          },
+          {
+            "bytes": 29177,
+            "dynamicImports": [
+              "assets/card-VLy3yQZY.js",
+              "assets/data-7KHH5kxK.js",
+              "assets/data-BPpWU0Is.js",
+              "assets/data-BRUvMz27.js",
+              "assets/data-Br__jj6f.js",
+              "assets/data-BvwkHqvp.js",
+              "assets/data-DjzOY2yp.js",
+              "assets/data-V4iv18FD.js",
+              "assets/data-m0bAu9Hp.js",
+              "assets/external-probe-TFj1Q34I.js",
+              "assets/focus-Cv2HBusI.js",
+              "assets/home-3GWc8yrQ.js",
+              "assets/lazy-YI9xVNz-.js",
+              "assets/lifecycle-probes-ByNSjRhM.js",
+              "assets/likely-Bpsq-3YW.js",
+              "assets/private-C1d4k3tZ.js",
+              "assets/private-intent-Cg-13Q5t.js",
+              "assets/script-3S7KtmdY.js",
+              "assets/script-BV9f8DC_.js",
+              "assets/script-CcnO_XFr.js",
+              "assets/script-Ch1T5B1r.js",
+              "assets/script-CjBufaaM.js",
+              "assets/script-Cqrc3hcg.js",
+              "assets/script-DS2joL_1.js",
+              "assets/script-DsHlxANA.js",
+              "assets/script-bjYK5d1H.js",
+              "assets/touch-BML-NQGW.js"
+            ],
+            "fileName": "assets/index-CAmvb8_J.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/request-router-CxzdomZN.js",
+              "assets/velodom-DAZwcqBE.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": true,
+            "modules": [
+              {
+                "id": "index.html",
+                "originalBytes": 0,
+                "renderedBytes": 0
+              },
+              {
+                "id": "node_modules/velodom/lib/adapters/resource-map.js",
+                "originalBytes": 0,
+                "renderedBytes": 3978
+              },
+              {
+                "id": "node_modules/velodom/lib/adapters/vite.js",
+                "originalBytes": 0,
+                "renderedBytes": 10005
+              },
+              {
+                "id": "node_modules/velodom/lib/devtools/runtime.js",
+                "originalBytes": 0,
+                "renderedBytes": 11419
+              },
+              {
+                "id": "node_modules/velodom/lib/devtools/serializer.js",
+                "originalBytes": 0,
+                "renderedBytes": 4135
+              },
+              {
+                "id": "node_modules/velodom/lib/direction.js",
+                "originalBytes": 0,
+                "renderedBytes": 4526
+              },
+              {
+                "id": "node_modules/velodom/lib/progressive-forms.js",
+                "originalBytes": 0,
+                "renderedBytes": 11869
+              },
+              {
+                "id": "node_modules/velodom/lib/request-tools.js",
+                "originalBytes": 0,
+                "renderedBytes": 1463
+              },
+              {
+                "id": "node_modules/velodom/lib/validation.js",
+                "originalBytes": 0,
+                "renderedBytes": 2498
+              },
+              {
+                "id": "src/main.js",
+                "originalBytes": 0,
+                "renderedBytes": 950
+              },
+              {
+                "id": "src/pages/external-probe/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 234
+              },
+              {
+                "id": "src/pages/focus/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 198
+              },
+              {
+                "id": "src/pages/home/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 186
+              },
+              {
+                "id": "src/pages/lazy/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 194
+              },
+              {
+                "id": "src/pages/likely/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 202
+              },
+              {
+                "id": "src/pages/private-intent/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 404
+              },
+              {
+                "id": "src/pages/private/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 369
+              },
+              {
+                "id": "src/pages/touch/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 196
+              },
+              {
+                "id": "vite/modulepreload-polyfill.js",
+                "originalBytes": 0,
+                "renderedBytes": 1201
+              }
+            ]
+          },
+          {
+            "bytes": 305,
+            "dynamicImports": [],
+            "fileName": "assets/lazy-YI9xVNz-.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/lazy/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 365
+              }
+            ]
+          },
+          {
+            "bytes": 1155,
+            "dynamicImports": [],
+            "fileName": "assets/lifecycle-probes-ByNSjRhM.js",
+            "imports": [
+              "assets/velodom-DAZwcqBE.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/lifecycle-probes.js",
+                "originalBytes": 0,
+                "renderedBytes": 1806
+              }
+            ]
+          },
+          {
+            "bytes": 253,
+            "dynamicImports": [],
+            "fileName": "assets/likely-Bpsq-3YW.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/likely/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 305
+              }
+            ]
+          },
+          {
+            "bytes": 5238,
+            "dynamicImports": [],
+            "fileName": "assets/loops-C6MZHlSM.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/loops.js",
+                "originalBytes": 0,
+                "renderedBytes": 11041
+              }
+            ]
+          },
+          {
+            "bytes": 755,
+            "dynamicImports": [],
+            "fileName": "assets/model-Jz7EC5ZF.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/model.js",
+                "originalBytes": 0,
+                "renderedBytes": 1284
+              }
+            ]
+          },
+          {
+            "bytes": 31638,
+            "dynamicImports": [],
+            "fileName": "assets/path-BPuMYD8T.js",
+            "imports": [],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/constants.js",
+                "originalBytes": 0,
+                "renderedBytes": 14835
+              },
+              {
+                "id": "node_modules/velodom/lib/errors/error-reporter.js",
+                "originalBytes": 0,
+                "renderedBytes": 6629
+              },
+              {
+                "id": "node_modules/velodom/lib/errors/error-screen.js",
+                "originalBytes": 0,
+                "renderedBytes": 2373
+              },
+              {
+                "id": "node_modules/velodom/lib/expression/evaluator.js",
+                "originalBytes": 0,
+                "renderedBytes": 7328
+              },
+              {
+                "id": "node_modules/velodom/lib/expression/parser.js",
+                "originalBytes": 0,
+                "renderedBytes": 14358
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/path.js",
+                "originalBytes": 0,
+                "renderedBytes": 2564
+              }
+            ]
+          },
+          {
+            "bytes": 254,
+            "dynamicImports": [],
+            "fileName": "assets/private-C1d4k3tZ.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 308
+              }
+            ]
+          },
+          {
+            "bytes": 261,
+            "dynamicImports": [],
+            "fileName": "assets/private-intent-Cg-13Q5t.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private-intent/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 329
+              }
+            ]
+          },
+          {
+            "bytes": 28813,
+            "dynamicImports": [],
+            "fileName": "assets/request-router-CxzdomZN.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/devtools/hook.js",
+                "originalBytes": 0,
+                "renderedBytes": 952
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/auth.js",
+                "originalBytes": 0,
+                "renderedBytes": 5636
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/middleware-engine.js",
+                "originalBytes": 0,
+                "renderedBytes": 5552
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/request-bindings.js",
+                "originalBytes": 0,
+                "renderedBytes": 8468
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/request-router.js",
+                "originalBytes": 0,
+                "renderedBytes": 32008
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/cancellation.js",
+                "originalBytes": 0,
+                "renderedBytes": 2047
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/object.js",
+                "originalBytes": 0,
+                "renderedBytes": 280
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/thrown.js",
+                "originalBytes": 0,
+                "renderedBytes": 457
+              }
+            ]
+          },
+          {
+            "bytes": 297,
+            "dynamicImports": [],
+            "fileName": "assets/requests-CUWsXito.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/request-router-CxzdomZN.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/requests.js",
+                "originalBytes": 0,
+                "renderedBytes": 288
+              }
+            ]
+          },
+          {
+            "bytes": 2636,
+            "dynamicImports": [],
+            "fileName": "assets/runtime-BZ1UXWna.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/expression.js",
+                "originalBytes": 0,
+                "renderedBytes": 3871
+              },
+              {
+                "id": "node_modules/velodom/lib/directives/runtime.js",
+                "originalBytes": 0,
+                "renderedBytes": 747
+              }
+            ]
+          },
+          {
+            "bytes": 186,
+            "dynamicImports": [],
+            "fileName": "assets/script-3S7KtmdY.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 214
+              }
+            ]
+          },
+          {
+            "bytes": 180,
+            "dynamicImports": [],
+            "fileName": "assets/script-bjYK5d1H.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/touch/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 206
+              }
+            ]
+          },
+          {
+            "bytes": 180,
+            "dynamicImports": [],
+            "fileName": "assets/script-BV9f8DC_.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/focus/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 206
+              }
+            ]
+          },
+          {
+            "bytes": 177,
+            "dynamicImports": [],
+            "fileName": "assets/script-CcnO_XFr.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/home/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 202
+              }
+            ]
+          },
+          {
+            "bytes": 207,
+            "dynamicImports": [],
+            "fileName": "assets/script-Ch1T5B1r.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private-intent/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 242
+              }
+            ]
+          },
+          {
+            "bytes": 183,
+            "dynamicImports": [],
+            "fileName": "assets/script-CjBufaaM.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/likely/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 210
+              }
+            ]
+          },
+          {
+            "bytes": 177,
+            "dynamicImports": [],
+            "fileName": "assets/script-Cqrc3hcg.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/lazy/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 202
+              }
+            ]
+          },
+          {
+            "bytes": 157,
+            "dynamicImports": [],
+            "fileName": "assets/script-DS2joL_1.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/components/card/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 191
+              }
+            ]
+          },
+          {
+            "bytes": 207,
+            "dynamicImports": [],
+            "fileName": "assets/script-DsHlxANA.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/external-probe/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 242
+              }
+            ]
+          },
+          {
+            "bytes": 380,
+            "dynamicImports": [],
+            "fileName": "assets/text-CmuCWyF_.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/text.js",
+                "originalBytes": 0,
+                "renderedBytes": 630
+              }
+            ]
+          },
+          {
+            "bytes": 252,
+            "dynamicImports": [],
+            "fileName": "assets/touch-BML-NQGW.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/touch/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 302
+              }
+            ]
+          },
+          {
+            "bytes": 56496,
+            "dynamicImports": [
+              "assets/bindings-CDXHT2G5.js",
+              "assets/conditionals-DXtquyor.js",
+              "assets/events-BjAnMP5Z.js",
+              "assets/loops-C6MZHlSM.js",
+              "assets/model-Jz7EC5ZF.js",
+              "assets/requests-CUWsXito.js",
+              "assets/text-CmuCWyF_.js",
+              "assets/visibility-BD-wPrYJ.js"
+            ],
+            "fileName": "assets/velodom-DAZwcqBE.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/request-router-CxzdomZN.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives.js",
+                "originalBytes": 0,
+                "renderedBytes": 5230
+              },
+              {
+                "id": "node_modules/velodom/lib/errors/error-boundary.js",
+                "originalBytes": 0,
+                "renderedBytes": 1833
+              },
+              {
+                "id": "node_modules/velodom/lib/events.js",
+                "originalBytes": 0,
+                "renderedBytes": 1990
+              },
+              {
+                "id": "node_modules/velodom/lib/init-runner.js",
+                "originalBytes": 0,
+                "renderedBytes": 1080
+              },
+              {
+                "id": "node_modules/velodom/lib/lifecycle.js",
+                "originalBytes": 0,
+                "renderedBytes": 1841
+              },
+              {
+                "id": "node_modules/velodom/lib/mount.js",
+                "originalBytes": 0,
+                "renderedBytes": 17565
+              },
+              {
+                "id": "node_modules/velodom/lib/page-data-runtime.js",
+                "originalBytes": 0,
+                "renderedBytes": 2510
+              },
+              {
+                "id": "node_modules/velodom/lib/page-data.js",
+                "originalBytes": 0,
+                "renderedBytes": 5394
+              },
+              {
+                "id": "node_modules/velodom/lib/page-router.js",
+                "originalBytes": 0,
+                "renderedBytes": 31014
+              },
+              {
+                "id": "node_modules/velodom/lib/plugins.js",
+                "originalBytes": 0,
+                "renderedBytes": 8957
+              },
+              {
+                "id": "node_modules/velodom/lib/reactive.js",
+                "originalBytes": 0,
+                "renderedBytes": 3138
+              },
+              {
+                "id": "node_modules/velodom/lib/refs.js",
+                "originalBytes": 0,
+                "renderedBytes": 498
+              },
+              {
+                "id": "node_modules/velodom/lib/resource-adapter.js",
+                "originalBytes": 0,
+                "renderedBytes": 7553
+              },
+              {
+                "id": "node_modules/velodom/lib/router.js",
+                "originalBytes": 0,
+                "renderedBytes": 4147
+              },
+              {
+                "id": "node_modules/velodom/lib/seo.js",
+                "originalBytes": 0,
+                "renderedBytes": 9409
+              },
+              {
+                "id": "node_modules/velodom/lib/styles.js",
+                "originalBytes": 0,
+                "renderedBytes": 4131
+              },
+              {
+                "id": "node_modules/velodom/lib/velodom.js",
+                "originalBytes": 0,
+                "renderedBytes": 2187
+              },
+              {
+                "id": "vite/preload-helper.js",
+                "originalBytes": 0,
+                "renderedBytes": 3524
+              }
+            ]
+          },
+          {
+            "bytes": 405,
+            "dynamicImports": [],
+            "fileName": "assets/visibility-BD-wPrYJ.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/visibility.js",
+                "originalBytes": 0,
+                "renderedBytes": 633
+              }
+            ]
+          }
+        ],
+        "generator": "velodom/vite-plugin",
+        "version": 1
+      }
+    },
+    "preload": {
+      "version": "1.0.1",
+      "tarballSha256": "675332e549383779e62e7528dff6eb2f16e7ad2ab5e5a9578705697b6ba29cd4",
+      "js": {
+        "assets/bindings-CDXHT2G5.js": "4f2f67d40d5f0b55f636c61d3fe27915832589aad03c3026de77e5a6465ebd3a",
+        "assets/card-VLy3yQZY.js": "55f88182db145baf37b07d52f77a6aac2b4662440c19882983ca9adcfe95ecdd",
+        "assets/conditionals-DXtquyor.js": "bd37d8bdbb253c9b66b89aa38d509baf3d1f0beb9be671ba57322c7a411878cc",
+        "assets/data-7KHH5kxK.js": "d04e73530a6863caad9b9cc0336359874e8ff469c06d33241054dbdab9575acc",
+        "assets/data-BPpWU0Is.js": "ed657a379e73a5a720ae59f51f97f27859155a0e5326e524ac8c7a9b5a03d5e8",
+        "assets/data-Br__jj6f.js": "c5a237729cc2b896e629aa825a1f1de728c7432ec2726bbed239fee3a7290c96",
+        "assets/data-BRUvMz27.js": "1381d6009936e75575ea497f24b5b770b4757ec7e0ea4a1454a4d6c0285f612c",
+        "assets/data-BvwkHqvp.js": "7b948c27a77d4a6386e096cf0b29dcbee90fd13ffc261c7a6f4abff2cebf6218",
+        "assets/data-DjzOY2yp.js": "eca6d3fc5560eb52a0da2291aab42ed944405967a32cc6a1ce04050e51c9b66a",
+        "assets/data-m0bAu9Hp.js": "da3ab64975b7f6fb8ec6a4e3125e98d40bbeb82f48040c6c4831df9bc9acffc8",
+        "assets/data-V4iv18FD.js": "469fa375f716865d8bd8a86e0a68e14a0ed0e2fc717974b7047b71caa71d8fe9",
+        "assets/events-BjAnMP5Z.js": "3a1c90dd458c38afdb6ca1eb04195be87fb7c919d3975653f3128aa9a858151f",
+        "assets/external-probe-TFj1Q34I.js": "dd0228a4bff740d6d311ce400e6a9fde7d1822d9f686f9e90d497d5203326cb7",
+        "assets/focus-Cv2HBusI.js": "ed43b554930542bc53fdbd45c04d5277d2386770fb86aa59d7e48f31b7506f71",
+        "assets/home-3GWc8yrQ.js": "09670fd2b220e88ec889a0ac93dd649c075bc304ec39697a5941f48173643297",
+        "assets/index-CAmvb8_J.js": "da8c68238dd387be1b4ff3e5743b8d23e12214d1ea4888a97ac3011053d6682d",
+        "assets/lazy-YI9xVNz-.js": "3ae6f6d9efdaa80f7bb68af4a5c7631f605712c0f7c9079a5070b9feb975976a",
+        "assets/lifecycle-probes-ByNSjRhM.js": "614a2710b9416fa33ac8e7a7899e54104fc99ad4bd877847205b8b6061ba8994",
+        "assets/likely-Bpsq-3YW.js": "2f43f6724716c6f3caea67a11480b8d63dada30138e6fd027ceba1b6315396a5",
+        "assets/loops-C6MZHlSM.js": "1847eb49b11851ba8e98f9c27af5260391a217494d4bea99aa14a3caa5dafb6c",
+        "assets/model-Jz7EC5ZF.js": "ff328fef37f6fe273b0dc30e8e434696e73ad914e84c6bc3a23f8eee551a0647",
+        "assets/path-BPuMYD8T.js": "82049b99252039a35cb3971f88e8c62c4f70e5caedb72c87058b6604ab35297a",
+        "assets/private-C1d4k3tZ.js": "9cd347a364ace343f9a4bb3f674646c1ce6ff6a549ab89d45b2b1e1fb914b2e2",
+        "assets/private-intent-Cg-13Q5t.js": "613da58106efbd438725ff495002b35f21c551240b50c6913b94cd1696572813",
+        "assets/request-router-CxzdomZN.js": "f67921b0b685cce98a6f1be1ab06059f723a4f9696b1196550438751bc95eec4",
+        "assets/requests-CUWsXito.js": "af31e358cbf8b74a55163acfaa7bfb77d99095acb0af7c4df2821b0b8b02b53a",
+        "assets/runtime-BZ1UXWna.js": "c010efe225db0f55acd1202712eb3a979c21d00a54f81e79d30764ccfb9838e4",
+        "assets/script-3S7KtmdY.js": "da0688fa83145a1c91ac152a297a0f16a8b5a2fd5ba559d5321015e542dd9e35",
+        "assets/script-bjYK5d1H.js": "7b4d72056149a8fb56966d18f4c60becf6efff216c4b31d459b84f391a852ed1",
+        "assets/script-BV9f8DC_.js": "75135b37b8c0498a43171f0cba7fe2ddba261b945df244e08c834db4dd7293ac",
+        "assets/script-CcnO_XFr.js": "8e6a514168d173390e6799826da42c32015723c0fd2e9f71fa30d66cd0a301ac",
+        "assets/script-Ch1T5B1r.js": "7db9bd3d84ed50469c535f8a249eedfc2ba9346589d7907e827edaf0a9a1774c",
+        "assets/script-CjBufaaM.js": "858241b7917c3cb6c8bf9e526630f15d1886882fc4563b8e8a0706957b2649eb",
+        "assets/script-Cqrc3hcg.js": "43ffe5844cfb2c603bb4e0bd7df44ccf398b30c08ff0e3dc08cbf79156240d12",
+        "assets/script-DS2joL_1.js": "bf1e8da3630a7a7ab9b6e64d399619479fde1025485f530735005b41e8caa582",
+        "assets/script-DsHlxANA.js": "4d6381b057cfd7d2579b1cb92e2c9c35786c3df340107897076934ed656f09cd",
+        "assets/text-CmuCWyF_.js": "109dbe0750a3bc5f15edd839d92699b052c2ea486adc21d1dcdb04d4d514d969",
+        "assets/touch-BML-NQGW.js": "2bc3626dde7f68a5db69c29072cce6c9a22f14db25b33192c8de8337067f19cf",
+        "assets/velodom-DAZwcqBE.js": "2d12c1ba383076766c33d3f8d37c9b593965ac9760f74487e6122269d7c7fa0d",
+        "assets/visibility-BD-wPrYJ.js": "65d89a4ebd1a3f850d3788ee98f8afde46c26aa2cf99d8e4162c41cb45813cdb"
+      },
+      "meta": {
+        "chunks": [
+          {
+            "bytes": 3089,
+            "dynamicImports": [],
+            "fileName": "assets/bindings-CDXHT2G5.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/bindings.js",
+                "originalBytes": 0,
+                "renderedBytes": 6646
+              }
+            ]
+          },
+          {
+            "bytes": 122,
+            "dynamicImports": [],
+            "fileName": "assets/card-VLy3yQZY.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/components/card/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 167
+              }
+            ]
+          },
+          {
+            "bytes": 1941,
+            "dynamicImports": [],
+            "fileName": "assets/conditionals-DXtquyor.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/conditionals.js",
+                "originalBytes": 0,
+                "renderedBytes": 3560
+              }
+            ]
+          },
+          {
+            "bytes": 190,
+            "dynamicImports": [],
+            "fileName": "assets/data-7KHH5kxK.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/external-probe/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 239
+              }
+            ]
+          },
+          {
+            "bytes": 172,
+            "dynamicImports": [],
+            "fileName": "assets/data-BPpWU0Is.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/touch/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 212
+              }
+            ]
+          },
+          {
+            "bytes": 190,
+            "dynamicImports": [],
+            "fileName": "assets/data-Br__jj6f.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private-intent/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 239
+              }
+            ]
+          },
+          {
+            "bytes": 176,
+            "dynamicImports": [],
+            "fileName": "assets/data-BRUvMz27.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 218
+              }
+            ]
+          },
+          {
+            "bytes": 170,
+            "dynamicImports": [],
+            "fileName": "assets/data-BvwkHqvp.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/lazy/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 209
+              }
+            ]
+          },
+          {
+            "bytes": 172,
+            "dynamicImports": [],
+            "fileName": "assets/data-DjzOY2yp.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/focus/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 212
+              }
+            ]
+          },
+          {
+            "bytes": 174,
+            "dynamicImports": [],
+            "fileName": "assets/data-m0bAu9Hp.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/likely/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 215
+              }
+            ]
+          },
+          {
+            "bytes": 170,
+            "dynamicImports": [],
+            "fileName": "assets/data-V4iv18FD.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/home/data.js",
+                "originalBytes": 0,
+                "renderedBytes": 209
+              }
+            ]
+          },
+          {
+            "bytes": 1696,
+            "dynamicImports": [],
+            "fileName": "assets/events-BjAnMP5Z.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/events.js",
+                "originalBytes": 0,
+                "renderedBytes": 3093
+              }
+            ]
+          },
+          {
+            "bytes": 261,
+            "dynamicImports": [],
+            "fileName": "assets/external-probe-TFj1Q34I.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/external-probe/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 329
+              }
+            ]
+          },
+          {
+            "bytes": 252,
+            "dynamicImports": [],
+            "fileName": "assets/focus-Cv2HBusI.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/focus/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 302
+              }
+            ]
+          },
+          {
+            "bytes": 1330,
+            "dynamicImports": [],
+            "fileName": "assets/home-3GWc8yrQ.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/home/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 1469
+              }
+            ]
+          },
+          {
+            "bytes": 29177,
+            "dynamicImports": [
+              "assets/card-VLy3yQZY.js",
+              "assets/data-7KHH5kxK.js",
+              "assets/data-BPpWU0Is.js",
+              "assets/data-BRUvMz27.js",
+              "assets/data-Br__jj6f.js",
+              "assets/data-BvwkHqvp.js",
+              "assets/data-DjzOY2yp.js",
+              "assets/data-V4iv18FD.js",
+              "assets/data-m0bAu9Hp.js",
+              "assets/external-probe-TFj1Q34I.js",
+              "assets/focus-Cv2HBusI.js",
+              "assets/home-3GWc8yrQ.js",
+              "assets/lazy-YI9xVNz-.js",
+              "assets/lifecycle-probes-ByNSjRhM.js",
+              "assets/likely-Bpsq-3YW.js",
+              "assets/private-C1d4k3tZ.js",
+              "assets/private-intent-Cg-13Q5t.js",
+              "assets/script-3S7KtmdY.js",
+              "assets/script-BV9f8DC_.js",
+              "assets/script-CcnO_XFr.js",
+              "assets/script-Ch1T5B1r.js",
+              "assets/script-CjBufaaM.js",
+              "assets/script-Cqrc3hcg.js",
+              "assets/script-DS2joL_1.js",
+              "assets/script-DsHlxANA.js",
+              "assets/script-bjYK5d1H.js",
+              "assets/touch-BML-NQGW.js"
+            ],
+            "fileName": "assets/index-CAmvb8_J.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/request-router-CxzdomZN.js",
+              "assets/velodom-DAZwcqBE.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": true,
+            "modules": [
+              {
+                "id": "index.html",
+                "originalBytes": 0,
+                "renderedBytes": 0
+              },
+              {
+                "id": "node_modules/velodom/lib/adapters/resource-map.js",
+                "originalBytes": 0,
+                "renderedBytes": 3978
+              },
+              {
+                "id": "node_modules/velodom/lib/adapters/vite.js",
+                "originalBytes": 0,
+                "renderedBytes": 10005
+              },
+              {
+                "id": "node_modules/velodom/lib/devtools/runtime.js",
+                "originalBytes": 0,
+                "renderedBytes": 11419
+              },
+              {
+                "id": "node_modules/velodom/lib/devtools/serializer.js",
+                "originalBytes": 0,
+                "renderedBytes": 4135
+              },
+              {
+                "id": "node_modules/velodom/lib/direction.js",
+                "originalBytes": 0,
+                "renderedBytes": 4526
+              },
+              {
+                "id": "node_modules/velodom/lib/progressive-forms.js",
+                "originalBytes": 0,
+                "renderedBytes": 11869
+              },
+              {
+                "id": "node_modules/velodom/lib/request-tools.js",
+                "originalBytes": 0,
+                "renderedBytes": 1463
+              },
+              {
+                "id": "node_modules/velodom/lib/validation.js",
+                "originalBytes": 0,
+                "renderedBytes": 2498
+              },
+              {
+                "id": "src/main.js",
+                "originalBytes": 0,
+                "renderedBytes": 950
+              },
+              {
+                "id": "src/pages/external-probe/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 234
+              },
+              {
+                "id": "src/pages/focus/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 198
+              },
+              {
+                "id": "src/pages/home/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 186
+              },
+              {
+                "id": "src/pages/lazy/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 194
+              },
+              {
+                "id": "src/pages/likely/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 202
+              },
+              {
+                "id": "src/pages/private-intent/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 404
+              },
+              {
+                "id": "src/pages/private/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 369
+              },
+              {
+                "id": "src/pages/touch/config.js",
+                "originalBytes": 0,
+                "renderedBytes": 196
+              },
+              {
+                "id": "vite/modulepreload-polyfill.js",
+                "originalBytes": 0,
+                "renderedBytes": 1201
+              }
+            ]
+          },
+          {
+            "bytes": 305,
+            "dynamicImports": [],
+            "fileName": "assets/lazy-YI9xVNz-.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/lazy/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 365
+              }
+            ]
+          },
+          {
+            "bytes": 1155,
+            "dynamicImports": [],
+            "fileName": "assets/lifecycle-probes-ByNSjRhM.js",
+            "imports": [
+              "assets/velodom-DAZwcqBE.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/lifecycle-probes.js",
+                "originalBytes": 0,
+                "renderedBytes": 1806
+              }
+            ]
+          },
+          {
+            "bytes": 253,
+            "dynamicImports": [],
+            "fileName": "assets/likely-Bpsq-3YW.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/likely/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 305
+              }
+            ]
+          },
+          {
+            "bytes": 5238,
+            "dynamicImports": [],
+            "fileName": "assets/loops-C6MZHlSM.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/loops.js",
+                "originalBytes": 0,
+                "renderedBytes": 11041
+              }
+            ]
+          },
+          {
+            "bytes": 755,
+            "dynamicImports": [],
+            "fileName": "assets/model-Jz7EC5ZF.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/model.js",
+                "originalBytes": 0,
+                "renderedBytes": 1284
+              }
+            ]
+          },
+          {
+            "bytes": 31638,
+            "dynamicImports": [],
+            "fileName": "assets/path-BPuMYD8T.js",
+            "imports": [],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/constants.js",
+                "originalBytes": 0,
+                "renderedBytes": 14835
+              },
+              {
+                "id": "node_modules/velodom/lib/errors/error-reporter.js",
+                "originalBytes": 0,
+                "renderedBytes": 6629
+              },
+              {
+                "id": "node_modules/velodom/lib/errors/error-screen.js",
+                "originalBytes": 0,
+                "renderedBytes": 2373
+              },
+              {
+                "id": "node_modules/velodom/lib/expression/evaluator.js",
+                "originalBytes": 0,
+                "renderedBytes": 7328
+              },
+              {
+                "id": "node_modules/velodom/lib/expression/parser.js",
+                "originalBytes": 0,
+                "renderedBytes": 14358
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/path.js",
+                "originalBytes": 0,
+                "renderedBytes": 2564
+              }
+            ]
+          },
+          {
+            "bytes": 254,
+            "dynamicImports": [],
+            "fileName": "assets/private-C1d4k3tZ.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 308
+              }
+            ]
+          },
+          {
+            "bytes": 261,
+            "dynamicImports": [],
+            "fileName": "assets/private-intent-Cg-13Q5t.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private-intent/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 329
+              }
+            ]
+          },
+          {
+            "bytes": 28813,
+            "dynamicImports": [],
+            "fileName": "assets/request-router-CxzdomZN.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/devtools/hook.js",
+                "originalBytes": 0,
+                "renderedBytes": 952
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/auth.js",
+                "originalBytes": 0,
+                "renderedBytes": 5636
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/middleware-engine.js",
+                "originalBytes": 0,
+                "renderedBytes": 5552
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/request-bindings.js",
+                "originalBytes": 0,
+                "renderedBytes": 8468
+              },
+              {
+                "id": "node_modules/velodom/lib/requests/request-router.js",
+                "originalBytes": 0,
+                "renderedBytes": 32008
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/cancellation.js",
+                "originalBytes": 0,
+                "renderedBytes": 2047
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/object.js",
+                "originalBytes": 0,
+                "renderedBytes": 280
+              },
+              {
+                "id": "node_modules/velodom/lib/shared/thrown.js",
+                "originalBytes": 0,
+                "renderedBytes": 457
+              }
+            ]
+          },
+          {
+            "bytes": 297,
+            "dynamicImports": [],
+            "fileName": "assets/requests-CUWsXito.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/request-router-CxzdomZN.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/requests.js",
+                "originalBytes": 0,
+                "renderedBytes": 288
+              }
+            ]
+          },
+          {
+            "bytes": 2636,
+            "dynamicImports": [],
+            "fileName": "assets/runtime-BZ1UXWna.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/expression.js",
+                "originalBytes": 0,
+                "renderedBytes": 3871
+              },
+              {
+                "id": "node_modules/velodom/lib/directives/runtime.js",
+                "originalBytes": 0,
+                "renderedBytes": 747
+              }
+            ]
+          },
+          {
+            "bytes": 186,
+            "dynamicImports": [],
+            "fileName": "assets/script-3S7KtmdY.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 214
+              }
+            ]
+          },
+          {
+            "bytes": 180,
+            "dynamicImports": [],
+            "fileName": "assets/script-bjYK5d1H.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/touch/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 206
+              }
+            ]
+          },
+          {
+            "bytes": 180,
+            "dynamicImports": [],
+            "fileName": "assets/script-BV9f8DC_.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/focus/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 206
+              }
+            ]
+          },
+          {
+            "bytes": 177,
+            "dynamicImports": [],
+            "fileName": "assets/script-CcnO_XFr.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/home/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 202
+              }
+            ]
+          },
+          {
+            "bytes": 207,
+            "dynamicImports": [],
+            "fileName": "assets/script-Ch1T5B1r.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/private-intent/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 242
+              }
+            ]
+          },
+          {
+            "bytes": 183,
+            "dynamicImports": [],
+            "fileName": "assets/script-CjBufaaM.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/likely/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 210
+              }
+            ]
+          },
+          {
+            "bytes": 177,
+            "dynamicImports": [],
+            "fileName": "assets/script-Cqrc3hcg.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/lazy/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 202
+              }
+            ]
+          },
+          {
+            "bytes": 157,
+            "dynamicImports": [],
+            "fileName": "assets/script-DS2joL_1.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/components/card/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 191
+              }
+            ]
+          },
+          {
+            "bytes": 207,
+            "dynamicImports": [],
+            "fileName": "assets/script-DsHlxANA.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/external-probe/script.js",
+                "originalBytes": 0,
+                "renderedBytes": 242
+              }
+            ]
+          },
+          {
+            "bytes": 380,
+            "dynamicImports": [],
+            "fileName": "assets/text-CmuCWyF_.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/text.js",
+                "originalBytes": 0,
+                "renderedBytes": 630
+              }
+            ]
+          },
+          {
+            "bytes": 252,
+            "dynamicImports": [],
+            "fileName": "assets/touch-BML-NQGW.js",
+            "imports": [],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "src/pages/touch/index.html",
+                "originalBytes": 0,
+                "renderedBytes": 302
+              }
+            ]
+          },
+          {
+            "bytes": 56496,
+            "dynamicImports": [
+              "assets/bindings-CDXHT2G5.js",
+              "assets/conditionals-DXtquyor.js",
+              "assets/events-BjAnMP5Z.js",
+              "assets/loops-C6MZHlSM.js",
+              "assets/model-Jz7EC5ZF.js",
+              "assets/requests-CUWsXito.js",
+              "assets/text-CmuCWyF_.js",
+              "assets/visibility-BD-wPrYJ.js"
+            ],
+            "fileName": "assets/velodom-DAZwcqBE.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/request-router-CxzdomZN.js"
+            ],
+            "isDynamicEntry": false,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives.js",
+                "originalBytes": 0,
+                "renderedBytes": 5230
+              },
+              {
+                "id": "node_modules/velodom/lib/errors/error-boundary.js",
+                "originalBytes": 0,
+                "renderedBytes": 1833
+              },
+              {
+                "id": "node_modules/velodom/lib/events.js",
+                "originalBytes": 0,
+                "renderedBytes": 1990
+              },
+              {
+                "id": "node_modules/velodom/lib/init-runner.js",
+                "originalBytes": 0,
+                "renderedBytes": 1080
+              },
+              {
+                "id": "node_modules/velodom/lib/lifecycle.js",
+                "originalBytes": 0,
+                "renderedBytes": 1841
+              },
+              {
+                "id": "node_modules/velodom/lib/mount.js",
+                "originalBytes": 0,
+                "renderedBytes": 17565
+              },
+              {
+                "id": "node_modules/velodom/lib/page-data-runtime.js",
+                "originalBytes": 0,
+                "renderedBytes": 2510
+              },
+              {
+                "id": "node_modules/velodom/lib/page-data.js",
+                "originalBytes": 0,
+                "renderedBytes": 5394
+              },
+              {
+                "id": "node_modules/velodom/lib/page-router.js",
+                "originalBytes": 0,
+                "renderedBytes": 31014
+              },
+              {
+                "id": "node_modules/velodom/lib/plugins.js",
+                "originalBytes": 0,
+                "renderedBytes": 8957
+              },
+              {
+                "id": "node_modules/velodom/lib/reactive.js",
+                "originalBytes": 0,
+                "renderedBytes": 3138
+              },
+              {
+                "id": "node_modules/velodom/lib/refs.js",
+                "originalBytes": 0,
+                "renderedBytes": 498
+              },
+              {
+                "id": "node_modules/velodom/lib/resource-adapter.js",
+                "originalBytes": 0,
+                "renderedBytes": 7553
+              },
+              {
+                "id": "node_modules/velodom/lib/router.js",
+                "originalBytes": 0,
+                "renderedBytes": 4147
+              },
+              {
+                "id": "node_modules/velodom/lib/seo.js",
+                "originalBytes": 0,
+                "renderedBytes": 9409
+              },
+              {
+                "id": "node_modules/velodom/lib/styles.js",
+                "originalBytes": 0,
+                "renderedBytes": 4131
+              },
+              {
+                "id": "node_modules/velodom/lib/velodom.js",
+                "originalBytes": 0,
+                "renderedBytes": 2187
+              },
+              {
+                "id": "vite/preload-helper.js",
+                "originalBytes": 0,
+                "renderedBytes": 3524
+              }
+            ]
+          },
+          {
+            "bytes": 405,
+            "dynamicImports": [],
+            "fileName": "assets/visibility-BD-wPrYJ.js",
+            "imports": [
+              "assets/path-BPuMYD8T.js",
+              "assets/runtime-BZ1UXWna.js"
+            ],
+            "isDynamicEntry": true,
+            "isEntry": false,
+            "modules": [
+              {
+                "id": "node_modules/velodom/lib/directives/features/visibility.js",
+                "originalBytes": 0,
+                "renderedBytes": 633
+              }
+            ]
+          }
+        ],
+        "generator": "velodom/vite-plugin",
+        "version": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "initial idle no implicit route/component prefetch",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          {
+            "url": "http://127.0.0.1:39167/",
+            "method": "GET",
+            "type": "document"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/index-CAmvb8_J.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/path-BPuMYD8T.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/request-router-CxzdomZN.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/velodom-DAZwcqBE.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/home-3GWc8yrQ.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/text-CmuCWyF_.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/runtime-BZ1UXWna.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/data-V4iv18FD.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/script-CcnO_XFr.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ],
+        "wire": [
+          {
+            "path": "/api/data/home",
+            "method": "GET",
+            "body": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "hover explicit public prefetch fetch/evaluate but no mount/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:39167/assets/likely-Bpsq-3YW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/script-CjBufaaM.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "repeat hover/focus dedup, actual activation loads data/init once",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely"
+        ],
+        "activationRequests": [
+          {
+            "url": "http://127.0.0.1:39167/assets/data-m0bAu9Hp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/api/data/likely",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:39167/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "keyboard focus prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:39167/assets/focus-Cv2HBusI.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/script-BV9f8DC_.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "touch intent prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:39167/assets/touch-BML-NQGW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/script-bjYK5d1H.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ],
+        "note": "DOM touchstart event; not physical device gesture"
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "unannotated lazy route and component load only on activation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:39167/assets/lazy-YI9xVNz-.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/data-BvwkHqvp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/api/data/lazy",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/script-Cqrc3hcg.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/card-VLy3yQZY.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/assets/script-DS2joL_1.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:39167/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "protected normal link guard before private code/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:39167/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "guarded intent does not evaluate or fetch protected route before guard (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:39167/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "protocol-relative external intent never warms matching local route (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "requests": [],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "built-in validation and progressive form real HTTP",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=reject"
+        },
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=hello"
+        }
+      ]
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "built-in direction and devtools navigation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home"
+        ],
+        "devtools": [
+          "app",
+          "protocolVersion",
+          "clearEvents",
+          "destroy",
+          "highlight",
+          "inspect",
+          "navigate",
+          "subscribe"
+        ],
+        "dir": "rtl"
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "native image lazy load only after viewport approach",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "url": "http://127.0.0.1:39167/pixel.svg",
+            "method": "GET",
+            "type": "image"
+          }
+        ],
+        "note": "native browser loading=lazy, not a VeloDom directive"
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "custom plugin order and destroy/remount cleanup",
+      "status": "pass",
+      "evidence": [
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "eval:home",
+        "init:home",
+        "app:ready",
+        "eval:likely",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "eval:focus",
+        "eval:touch",
+        "load:lazy",
+        "eval:lazy",
+        "cleanup:home",
+        "init:lazy",
+        "eval:card",
+        "init:card",
+        "load:home",
+        "cleanup:card",
+        "cleanup:lazy",
+        "init:home",
+        "guard:private",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "guard:private-intent",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "event:a",
+        "event:b",
+        "cleanup:home",
+        "cleanup:b",
+        "cleanup:a",
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "init:home",
+        "event:a",
+        "event:b"
+      ]
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "direct guarded route document preload fetch-only, no evaluation/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "guard:private",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          "http://127.0.0.1:39167/private",
+          "http://127.0.0.1:39167/assets/index-CAmvb8_J.js",
+          "http://127.0.0.1:39167/assets/path-BPuMYD8T.js",
+          "http://127.0.0.1:39167/assets/request-router-CxzdomZN.js",
+          "http://127.0.0.1:39167/assets/velodom-DAZwcqBE.js",
+          "http://127.0.0.1:39167/assets/home-3GWc8yrQ.js",
+          "http://127.0.0.1:39167/assets/text-CmuCWyF_.js",
+          "http://127.0.0.1:39167/assets/runtime-BZ1UXWna.js",
+          "http://127.0.0.1:39167/assets/data-V4iv18FD.js",
+          "http://127.0.0.1:39167/api/data/home",
+          "http://127.0.0.1:39167/assets/script-CcnO_XFr.js"
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "public createApp plugin races, cleanup failure, setup rollback (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "probe": {
+          "race": {
+            "cleanups": 1,
+            "mounts": 0,
+            "trace": [
+              "setup:start",
+              "cleanup",
+              "settled"
+            ]
+          },
+          "cleanup": {
+            "order": [
+              "second",
+              "first"
+            ],
+            "error": "Error: probe cleanup failure"
+          },
+          "rollback": [
+            "setup:a",
+            "setup:b",
+            "cleanup:a",
+            "Error: probe setup failure"
+          ]
+        },
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": false,
+      "id": "no runtime page errors",
+      "status": "pass",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "initial idle no implicit route/component prefetch",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          {
+            "url": "http://127.0.0.1:37787/",
+            "method": "GET",
+            "type": "document"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/index-CAmvb8_J.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/path-BPuMYD8T.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/request-router-CxzdomZN.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/velodom-DAZwcqBE.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/home-3GWc8yrQ.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/text-CmuCWyF_.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/runtime-BZ1UXWna.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/data-V4iv18FD.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/script-CcnO_XFr.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ],
+        "wire": [
+          {
+            "path": "/api/data/home",
+            "method": "GET",
+            "body": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "hover explicit public prefetch fetch/evaluate but no mount/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37787/assets/likely-Bpsq-3YW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/script-CjBufaaM.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "repeat hover/focus dedup, actual activation loads data/init once",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely"
+        ],
+        "activationRequests": [
+          {
+            "url": "http://127.0.0.1:37787/assets/data-m0bAu9Hp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/api/data/likely",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:37787/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "keyboard focus prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37787/assets/focus-Cv2HBusI.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/script-BV9f8DC_.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "touch intent prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37787/assets/touch-BML-NQGW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/script-bjYK5d1H.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ],
+        "note": "DOM touchstart event; not physical device gesture"
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "unannotated lazy route and component load only on activation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37787/assets/lazy-YI9xVNz-.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/data-BvwkHqvp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/api/data/lazy",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/script-Cqrc3hcg.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/card-VLy3yQZY.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/assets/script-DS2joL_1.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37787/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "protected normal link guard before private code/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37787/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "guarded intent does not evaluate or fetch protected route before guard (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37787/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "protocol-relative external intent never warms matching local route (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "requests": [],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "built-in validation and progressive form real HTTP",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=reject"
+        },
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=hello"
+        }
+      ]
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "built-in direction and devtools navigation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home"
+        ],
+        "devtools": [
+          "app",
+          "protocolVersion",
+          "clearEvents",
+          "destroy",
+          "highlight",
+          "inspect",
+          "navigate",
+          "subscribe"
+        ],
+        "dir": "rtl"
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "native image lazy load only after viewport approach",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "url": "http://127.0.0.1:37787/pixel.svg",
+            "method": "GET",
+            "type": "image"
+          }
+        ],
+        "note": "native browser loading=lazy, not a VeloDom directive"
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "custom plugin order and destroy/remount cleanup",
+      "status": "pass",
+      "evidence": [
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "eval:home",
+        "init:home",
+        "app:ready",
+        "eval:likely",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "eval:focus",
+        "eval:touch",
+        "load:lazy",
+        "eval:lazy",
+        "cleanup:home",
+        "init:lazy",
+        "eval:card",
+        "init:card",
+        "load:home",
+        "cleanup:card",
+        "cleanup:lazy",
+        "init:home",
+        "guard:private",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "guard:private-intent",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "event:a",
+        "event:b",
+        "cleanup:home",
+        "cleanup:b",
+        "cleanup:a",
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "init:home",
+        "event:a",
+        "event:b"
+      ]
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "direct guarded route document preload fetch-only, no evaluation/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "guard:private",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          "http://127.0.0.1:37787/private",
+          "http://127.0.0.1:37787/assets/index-CAmvb8_J.js",
+          "http://127.0.0.1:37787/assets/path-BPuMYD8T.js",
+          "http://127.0.0.1:37787/assets/request-router-CxzdomZN.js",
+          "http://127.0.0.1:37787/assets/velodom-DAZwcqBE.js",
+          "http://127.0.0.1:37787/assets/home-3GWc8yrQ.js",
+          "http://127.0.0.1:37787/assets/text-CmuCWyF_.js",
+          "http://127.0.0.1:37787/assets/runtime-BZ1UXWna.js",
+          "http://127.0.0.1:37787/assets/data-V4iv18FD.js",
+          "http://127.0.0.1:37787/api/data/home",
+          "http://127.0.0.1:37787/assets/script-CcnO_XFr.js"
+        ]
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "public createApp plugin races, cleanup failure, setup rollback (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "probe": {
+          "race": {
+            "cleanups": 1,
+            "mounts": 0,
+            "trace": [
+              "setup:start",
+              "cleanup",
+              "settled"
+            ]
+          },
+          "cleanup": {
+            "order": [
+              "second",
+              "first"
+            ],
+            "error": "Error: probe cleanup failure"
+          },
+          "rollback": [
+            "setup:a",
+            "setup:b",
+            "cleanup:a",
+            "Error: probe setup failure"
+          ]
+        },
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "current",
+      "mobile": true,
+      "id": "no runtime page errors",
+      "status": "pass",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "initial idle no implicit route/component prefetch",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          {
+            "url": "http://127.0.0.1:34989/",
+            "method": "GET",
+            "type": "document"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/index-CAmvb8_J.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/path-BPuMYD8T.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/request-router-CxzdomZN.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/velodom-DAZwcqBE.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/data-V4iv18FD.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/home-3GWc8yrQ.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/runtime-BZ1UXWna.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/script-CcnO_XFr.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/text-CmuCWyF_.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ],
+        "wire": [
+          {
+            "path": "/api/data/home",
+            "method": "GET",
+            "body": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "hover explicit public prefetch fetch/evaluate but no mount/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:34989/assets/likely-Bpsq-3YW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/script-CjBufaaM.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "repeat hover/focus dedup, actual activation loads data/init once",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely"
+        ],
+        "activationRequests": [
+          {
+            "url": "http://127.0.0.1:34989/assets/data-m0bAu9Hp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/api/data/likely",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:34989/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "keyboard focus prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:34989/assets/focus-Cv2HBusI.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/script-BV9f8DC_.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "touch intent prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:34989/assets/touch-BML-NQGW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/script-bjYK5d1H.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ],
+        "note": "DOM touchstart event; not physical device gesture"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "unannotated lazy route and component load only on activation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:34989/assets/lazy-YI9xVNz-.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/data-BvwkHqvp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/api/data/lazy",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/script-Cqrc3hcg.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/card-VLy3yQZY.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/assets/script-DS2joL_1.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:34989/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "protected normal link guard before private code/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:34989/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "guarded intent does not evaluate or fetch protected route before guard (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:34989/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "protocol-relative external intent never warms matching local route (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "requests": [],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "built-in validation and progressive form real HTTP",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=reject"
+        },
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=hello"
+        }
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "built-in direction and devtools navigation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home"
+        ],
+        "devtools": [
+          "app",
+          "protocolVersion",
+          "clearEvents",
+          "destroy",
+          "highlight",
+          "inspect",
+          "navigate",
+          "subscribe"
+        ],
+        "dir": "rtl"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "native image lazy load only after viewport approach",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "url": "http://127.0.0.1:34989/pixel.svg",
+            "method": "GET",
+            "type": "image"
+          }
+        ],
+        "note": "native browser loading=lazy, not a VeloDom directive"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "custom plugin order and destroy/remount cleanup",
+      "status": "pass",
+      "evidence": [
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "eval:home",
+        "init:home",
+        "app:ready",
+        "eval:likely",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "eval:focus",
+        "eval:touch",
+        "load:lazy",
+        "eval:lazy",
+        "cleanup:home",
+        "init:lazy",
+        "eval:card",
+        "init:card",
+        "load:home",
+        "cleanup:card",
+        "cleanup:lazy",
+        "init:home",
+        "guard:private",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "guard:private-intent",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "event:a",
+        "event:b",
+        "cleanup:home",
+        "cleanup:b",
+        "cleanup:a",
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "init:home",
+        "event:a",
+        "event:b"
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "direct guarded route document preload fetch-only, no evaluation/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "guard:private",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          "http://127.0.0.1:34989/private",
+          "http://127.0.0.1:34989/assets/index-CAmvb8_J.js",
+          "http://127.0.0.1:34989/assets/path-BPuMYD8T.js",
+          "http://127.0.0.1:34989/assets/request-router-CxzdomZN.js",
+          "http://127.0.0.1:34989/assets/velodom-DAZwcqBE.js",
+          "http://127.0.0.1:34989/assets/data-BRUvMz27.js",
+          "http://127.0.0.1:34989/assets/private-C1d4k3tZ.js",
+          "http://127.0.0.1:34989/assets/runtime-BZ1UXWna.js",
+          "http://127.0.0.1:34989/assets/script-3S7KtmdY.js",
+          "http://127.0.0.1:34989/assets/text-CmuCWyF_.js",
+          "http://127.0.0.1:34989/assets/home-3GWc8yrQ.js",
+          "http://127.0.0.1:34989/assets/data-V4iv18FD.js",
+          "http://127.0.0.1:34989/api/data/home",
+          "http://127.0.0.1:34989/assets/script-CcnO_XFr.js"
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "public createApp plugin races, cleanup failure, setup rollback (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "probe": {
+          "race": {
+            "cleanups": 1,
+            "mounts": 0,
+            "trace": [
+              "setup:start",
+              "cleanup",
+              "settled"
+            ]
+          },
+          "cleanup": {
+            "order": [
+              "second",
+              "first"
+            ],
+            "error": "Error: probe cleanup failure"
+          },
+          "rollback": [
+            "setup:a",
+            "setup:b",
+            "cleanup:a",
+            "Error: probe setup failure"
+          ]
+        },
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "no runtime page errors",
+      "status": "pass",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "initial idle no implicit route/component prefetch",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          {
+            "url": "http://127.0.0.1:37471/",
+            "method": "GET",
+            "type": "document"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/index-CAmvb8_J.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/path-BPuMYD8T.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/request-router-CxzdomZN.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/velodom-DAZwcqBE.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/data-V4iv18FD.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/home-3GWc8yrQ.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/runtime-BZ1UXWna.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/script-CcnO_XFr.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/text-CmuCWyF_.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ],
+        "wire": [
+          {
+            "path": "/api/data/home",
+            "method": "GET",
+            "body": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "hover explicit public prefetch fetch/evaluate but no mount/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37471/assets/likely-Bpsq-3YW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/script-CjBufaaM.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "repeat hover/focus dedup, actual activation loads data/init once",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely"
+        ],
+        "activationRequests": [
+          {
+            "url": "http://127.0.0.1:37471/assets/data-m0bAu9Hp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/api/data/likely",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:37471/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "keyboard focus prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37471/assets/focus-Cv2HBusI.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/script-BV9f8DC_.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "touch intent prefetch only on explicit link",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37471/assets/touch-BML-NQGW.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/script-bjYK5d1H.js",
+            "method": "GET",
+            "type": "script"
+          }
+        ],
+        "note": "DOM touchstart event; not physical device gesture"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "unannotated lazy route and component load only on activation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37471/assets/lazy-YI9xVNz-.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/data-BvwkHqvp.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/api/data/lazy",
+            "method": "GET",
+            "type": "fetch"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/script-Cqrc3hcg.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/card-VLy3yQZY.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/assets/script-DS2joL_1.js",
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:37471/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "protected normal link guard before private code/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37471/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "guarded intent does not evaluate or fetch protected route before guard (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "newRequests": [
+          {
+            "url": "http://127.0.0.1:37471/api/data/home",
+            "method": "GET",
+            "type": "fetch"
+          }
+        ],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "protocol-relative external intent never warms matching local route (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home"
+        ],
+        "requests": [],
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "built-in validation and progressive form real HTTP",
+      "status": "pass",
+      "evidence": [
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=reject"
+        },
+        {
+          "path": "/api/form",
+          "method": "POST",
+          "body": "message=hello"
+        }
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "built-in direction and devtools navigation",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready",
+          "eval:likely",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home",
+          "eval:focus",
+          "eval:touch",
+          "load:lazy",
+          "eval:lazy",
+          "cleanup:home",
+          "init:lazy",
+          "eval:card",
+          "init:card",
+          "load:home",
+          "cleanup:card",
+          "cleanup:lazy",
+          "init:home",
+          "guard:private",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "guard:private-intent",
+          "load:home",
+          "cleanup:home",
+          "init:home",
+          "load:likely",
+          "cleanup:home",
+          "init:likely",
+          "load:home",
+          "cleanup:likely",
+          "init:home"
+        ],
+        "devtools": [
+          "app",
+          "protocolVersion",
+          "clearEvents",
+          "destroy",
+          "highlight",
+          "inspect",
+          "navigate",
+          "subscribe"
+        ],
+        "dir": "rtl"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "native image lazy load only after viewport approach",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "url": "http://127.0.0.1:37471/pixel.svg",
+            "method": "GET",
+            "type": "image"
+          }
+        ],
+        "note": "native browser loading=lazy, not a VeloDom directive"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "custom plugin order and destroy/remount cleanup",
+      "status": "pass",
+      "evidence": [
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "eval:home",
+        "init:home",
+        "app:ready",
+        "eval:likely",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "eval:focus",
+        "eval:touch",
+        "load:lazy",
+        "eval:lazy",
+        "cleanup:home",
+        "init:lazy",
+        "eval:card",
+        "init:card",
+        "load:home",
+        "cleanup:card",
+        "cleanup:lazy",
+        "init:home",
+        "guard:private",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "guard:private-intent",
+        "load:home",
+        "cleanup:home",
+        "init:home",
+        "load:likely",
+        "cleanup:home",
+        "init:likely",
+        "load:home",
+        "cleanup:likely",
+        "init:home",
+        "event:a",
+        "event:b",
+        "cleanup:home",
+        "cleanup:b",
+        "cleanup:a",
+        "setup:a",
+        "setup:b",
+        "load:home",
+        "init:home",
+        "event:a",
+        "event:b"
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "direct guarded route document preload fetch-only, no evaluation/data",
+      "status": "pass",
+      "evidence": {
+        "trace": [
+          "setup:a",
+          "setup:b",
+          "guard:private",
+          "load:home",
+          "eval:home",
+          "init:home",
+          "app:ready"
+        ],
+        "requests": [
+          "http://127.0.0.1:37471/private",
+          "http://127.0.0.1:37471/assets/index-CAmvb8_J.js",
+          "http://127.0.0.1:37471/assets/path-BPuMYD8T.js",
+          "http://127.0.0.1:37471/assets/request-router-CxzdomZN.js",
+          "http://127.0.0.1:37471/assets/velodom-DAZwcqBE.js",
+          "http://127.0.0.1:37471/assets/data-BRUvMz27.js",
+          "http://127.0.0.1:37471/assets/private-C1d4k3tZ.js",
+          "http://127.0.0.1:37471/assets/runtime-BZ1UXWna.js",
+          "http://127.0.0.1:37471/assets/script-3S7KtmdY.js",
+          "http://127.0.0.1:37471/assets/text-CmuCWyF_.js",
+          "http://127.0.0.1:37471/assets/home-3GWc8yrQ.js",
+          "http://127.0.0.1:37471/assets/data-V4iv18FD.js",
+          "http://127.0.0.1:37471/api/data/home",
+          "http://127.0.0.1:37471/assets/script-CcnO_XFr.js"
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "public createApp plugin races, cleanup failure, setup rollback (baseline defect reproduction)",
+      "status": "pass",
+      "evidence": {
+        "probe": {
+          "race": {
+            "cleanups": 1,
+            "mounts": 0,
+            "trace": [
+              "setup:start",
+              "cleanup",
+              "settled"
+            ]
+          },
+          "cleanup": {
+            "order": [
+              "second",
+              "first"
+            ],
+            "error": "Error: probe cleanup failure"
+          },
+          "rollback": [
+            "setup:a",
+            "setup:b",
+            "cleanup:a",
+            "Error: probe setup failure"
+          ]
+        },
+        "baselineDefect": false
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "no runtime page errors",
+      "status": "pass",
+      "evidence": {
+        "errors": []
+      }
+    }
+  ]
+}

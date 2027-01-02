@@ -469,3 +469,163 @@ test("static route SEO overrides duplicate shell metadata and preserves unrelate
   assert.equal((html.match(/name="description" content="New desc"/g) || []).length, 1);
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
 });
+
+test("static SEO replaces the complete app interior, ignoring inert and raw text tags", () => {
+  for (const tag of ["div", "main"]) {
+    const before = '<aside id="before">Keep before</aside>';
+    const after = '<footer id="after">Keep after</footer>';
+    const opening = `<${tag} class="boot" data-name="x > y" ID = app>`;
+    const source = shell.replace('<div id="app"></div>', [
+      '<!-- <div id="app">comment</div> -->',
+      '<template><div id="app">inert</div></template>',
+      '<div data-id="app" title="id=app">Not root</div>',
+      before,
+      opening,
+      `<${tag}><div>Nested boot</div></${tag}>`,
+      `<!-- </${tag}> -->`,
+      `<script>const sample = "</${tag}>";</script>`,
+      `<textarea></${tag}></textarea>`,
+      '<template><div>inert nested template</div></template>',
+      '<p id="stale-sibling">Old boot sibling</p>',
+      `</${tag}>`,
+      after
+    ].join("\n"));
+    const html = renderSeoDocument(source, {
+      title: "Price $1",
+      description: "Literal $& remains"
+    });
+    const start = html.indexOf(opening);
+    const end = html.indexOf(after);
+    const inner = html.slice(start + opening.length, end);
+    assert.ok(start >= 0 && end >= 0);
+    assert.match(inner, /<section data-vd-seo-fallback/);
+    assert.match(inner, /<h1>Price \$1<\/h1>/);
+    assert.ok(inner.includes("Literal $&amp; remains"));
+    assert.doesNotMatch(inner, /Nested boot|Old boot sibling|inert nested template|const sample/);
+    assert.equal((inner.match(new RegExp(`</${tag}>`, "g")) || []).length, 1);
+    assert.ok(html.includes(before));
+    assert.ok(html.includes('<!-- <div id="app">comment</div> -->'));
+    assert.ok(html.includes('<template><div id="app">inert</div></template>'));
+    assert.ok(html.includes('<div data-id="app" title="id=app">Not root</div>'));
+    assert.match(html, /<title>Price \$1<\/title>/);
+  }
+});
+
+test("same-process Vite builds refresh transitive config dependencies and hook-time imports", async () => {
+  const { build } = await import("vite");
+  const { velodom } = await import("../../../packages/velodom/src/vite-plugin/index.ts");
+  const root = await mkdtemp(join(tmpdir(), "velodom-seo-repeat-"));
+  const home = join(root, "src", "pages", "home");
+  try {
+    await mkdir(home, { recursive: true });
+    await writeFile(join(root, "package.json"), '{"type":"module","private":true}');
+    await writeFile(join(root, "index.html"), shell
+      .replace('<div id="app"></div>', '<div id="app"><div>Nested boot</div><p id="stale-sibling">Old boot sibling</p></div>')
+      .replace('<script src="/app.js"></script>', '<script type="module" src="/src/main.js"></script>'));
+    await writeFile(join(root, "src", "main.js"), 'import config from "./pages/home/config.js"; document.body.dataset.title = config.seo.title;');
+    await writeFile(join(home, "index.html"), "<main>Home</main>");
+    const dependency = join(root, "src", "title-value.js");
+    await writeFile(dependency, 'export const title = "Version one";');
+    await writeFile(join(root, "src", "title.js"), 'export { title } from "./title-value.js";');
+    await writeFile(join(root, "src", "hook-value.js"), 'export const summary = "Hook one";');
+    await writeFile(join(home, "config.js"), `
+      import { title } from "../../title.js";
+      export default {
+        path: "/",
+        seo: { title, description: title },
+        prerender: {
+          entries: async () => [{path: "/", data: {title}}],
+          render: async ({data}) => {
+            const {summary} = await import("../../hook-value.js");
+            return "<article>" + data.title + ": " + summary + "</article>";
+          }
+        }
+      };
+    `);
+    const plugin = velodom();
+    const config = {
+      root, configFile: false, logLevel: "silent", plugins: [plugin],
+      build: { outDir: "dist", emptyOutDir: true }
+    };
+    await build(config);
+    const first = await readFile(join(root, "dist", "index.html"), "utf8");
+    assert.match(first, /<title>Version one<\/title>/);
+    assert.match(first, /Version one: Hook one/);
+    assert.doesNotMatch(first, /stale-sibling|Nested boot/);
+    await writeFile(dependency, 'export const title = "Version two";');
+    await writeFile(join(root, "src", "hook-value.js"), 'export const summary = "Hook two";');
+    await build(config);
+    const second = await readFile(join(root, "dist", "index.html"), "utf8");
+    assert.match(second, /<title>Version two<\/title>/);
+    assert.match(second, /property="og:title" content="Version two"/);
+    assert.match(second, /Version two: Hook two/);
+    assert.doesNotMatch(second, /Version one|Hook one|stale-sibling|Nested boot/);
+    const { readdir } = await import("node:fs/promises");
+    const files = await readdir(join(root, "dist", "assets"));
+    const client = (await Promise.all(files.filter(file => file.endsWith(".js"))
+      .map(file => readFile(join(root, "dist", "assets", file), "utf8")))).join("\n");
+    assert.match(client, /Version two/);
+    assert.doesNotMatch(client, /Version one/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("TypeScript SEO configs resolve source imports in repeated builds", async () => {
+  const root = await mkdtemp(join(tmpdir(), "velodom-seo-ts-import-"));
+  const page = join(root, "src", "pages", "typed");
+  try {
+    await mkdir(page, { recursive: true });
+    await mkdir(join(root, "dist"));
+    await writeFile(join(page, "index.html"), "<main>Typed</main>");
+    await writeFile(join(page, "config.ts"), `
+      import { title } from "../title.ts";
+      import type { PageConfig } from "velodom";
+      export default { path: "/typed", seo: { title, description: title } } satisfies PageConfig;
+    `);
+    const dependency = join(root, "src", "pages", "title.ts");
+    for (const title of ["Typed one", "Typed two"]) {
+      await writeFile(dependency, `export const title: string = "${title}";`);
+      await writeFile(join(root, "dist", "index.html"), shell);
+      await generateStaticSeoPages({root, outDir: "dist"});
+      const html = await readFile(join(root, "dist", "typed", "index.html"), "utf8");
+      assert.ok(html.includes(`<title>${title}</title>`));
+    }
+  } finally {
+    await rm(root, {recursive: true, force: true});
+  }
+});
+
+test("SEO loader propagates missing file errors and recovers after an async render hook fails", async () => {
+  const root = await mkdtemp(join(tmpdir(), "velodom-seo-recover-"));
+  const page = join(root, "src", "pages", "home");
+  try {
+    await mkdir(page, {recursive: true});
+    await mkdir(join(root, "dist"));
+    await writeFile(join(root, "package.json"), '{"type":"module"}');
+    await writeFile(join(page, "index.html"), "<main>Home</main>");
+    const config = join(page, "config.js");
+    await writeFile(join(root, "dist", "index.html"), shell);
+    await writeFile(config, `
+      import { readFile } from "node:fs/promises";
+      const value = await readFile(new URL("./missing.txt", import.meta.url), "utf8");
+      export default { seo: { title: value, description: value } };
+    `);
+    await assert.rejects(generateStaticSeoPages({root, outDir: "dist"}), /ENOENT.*missing.txt/);
+    await writeFile(config, `
+      export default {
+        seo: { title: "Home", description: "Description" },
+        prerender: { render: async () => {
+          await Promise.resolve();
+          throw new Error("render failure");
+        } }
+      };
+    `);
+    await assert.rejects(generateStaticSeoPages({root, outDir: "dist"}), /render failure/);
+    await writeFile(config, 'export default { seo: { title: "Recovered", description: "Okay" } };');
+    await generateStaticSeoPages({root, outDir: "dist"});
+    assert.match(await readFile(join(root, "dist", "index.html"), "utf8"), /<title>Recovered<\/title>/);
+  } finally {
+    await rm(root, {recursive: true, force: true});
+  }
+});

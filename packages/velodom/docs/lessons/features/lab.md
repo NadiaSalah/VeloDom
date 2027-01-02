@@ -8,7 +8,7 @@ eyebrow: "15 · optional visual inspection"
 
 ## VeloDom Lab explains a running app without becoming part of it.
 
-Lab is an experimental, read-only Vite development layer. It displays the current route, nested page/component ownership, safe state snapshots and recent diffs, a payload-free request waterfall, correlated route transitions, directive/source locations, and copyable local diagnostic commands. No AI account, telemetry service, or hosted backend is involved.
+Lab is an experimental, read-only Vite development layer. It displays the current route, nested page/component ownership, safe state snapshots and recent diffs, a payload-free request waterfall, correlated route transitions, directive/source locations, and copyable local diagnostic commands. Deleted templates leave the source index. No AI, telemetry, or hosted backend.
 
 
 <!-- code-meta: {"title":"terminal","label":"recommended"} -->

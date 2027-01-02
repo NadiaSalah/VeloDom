@@ -76,7 +76,9 @@ export async function installProjectFeature(
   const ownership = await readFeatureManifest(root);
   const installed = ownership.features[feature];
 
+  const testingMode = feature === "tests" ? resolveTestingMode(flags) : undefined;
   if (installed) {
+    assertMatchingFeatureMode(feature, installed, testingMode);
     return {
       alreadyInstalled: true,
       createdFiles: installed.createdFiles.map(file => file.path),
@@ -109,7 +111,7 @@ export async function installProjectFeature(
   }
 
   if (feature === "tests") {
-    const testing = resolveTestingMode(flags);
+    const testing = testingMode || "unit";
     const packageManager = readPackageManager(packageJson.packageManager);
     const devCommand = packageManager === "pnpm" || packageManager === "yarn"
       ? `${packageManager} dev`
@@ -236,7 +238,7 @@ export function normalizeFeature(value: string): InstallableFeature {
     testing: "tests",
     tests: "tests"
   };
-  const feature = aliases[normalized];
+  const feature = Object.hasOwn(aliases, normalized) ? aliases[normalized] : undefined;
 
   if (!feature) {
     throw new Error(
@@ -317,10 +319,24 @@ function ensureNamedImport(
   return source.replace(anchor, value => `${value}\n${importLine}`);
 }
 
-/** Selects a real test layer; unit is the small default. */
+/** Refuses changing an installed user's test plan through an idempotent add. */
+export function assertMatchingFeatureMode(
+  feature: InstallableFeature,
+  installed: FeatureManifestEntry,
+  mode: string | undefined
+) {
+  if (feature === "tests" && mode && installed.options.mode !== mode) {
+    throw new Error(
+      `Tests are already installed in ${installed.options.mode || "unknown"} mode; requested ${mode}. `
+      + "Review vd features and remove tests safely before adding a different mode."
+    );
+  }
+}
+
+/** Selects an explicit test layer; omission preserves an existing plan. */
 function resolveTestingMode(
   flags: Set<string>
-): Exclude<ScaffoldTesting, "none"> {
+): Exclude<ScaffoldTesting, "none"> | undefined {
   const selected = [
     flags.has("unit") || flags.has("test-unit") ? "unit" : null,
     flags.has("e2e") || flags.has("test-e2e") ? "e2e" : null,
@@ -329,7 +345,7 @@ function resolveTestingMode(
 
   if (selected.length > 1) throw new Error("Choose only one tests mode.");
 
-  return selected[0] || "unit";
+  return selected[0];
 }
 
 /** Adds one script/dependency without replacing a conflicting user value. */

@@ -3,7 +3,7 @@
 <!-- lessons:generated:start -->
 ## Related educational lessons
 
-- [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
+- [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and checked; legacy data-vd-* remains compatible.
 - [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells; layout/page styles…
 - [Routing](lessons/features/routing.md) — Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
 - [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
@@ -113,6 +113,12 @@ ternaries, and calls to functions exposed in the current context.
 <button vd-on:click="select(item.id)">Select</button>
 ```
 
+A continuous optional chain such as `user?.profile.name` returns `undefined`
+when `user` is nullish and skips subsequent keys and call arguments. If `user`
+exists but `profile` is nullish, use `user?.profile?.name`. Parentheses end
+the chain (`(user?.profile).name` can throw); optional chains are not update
+targets. Calls preserve their receiver and blocked members remain blocked.
+
 Statements, declarations, arrow functions, `new`, arbitrary browser globals,
 `eval`, and `new Function` do not belong in expressions. Put complex behavior
 in `script.js` or `script.ts`.
@@ -131,6 +137,16 @@ Recommended equivalents:
 ```
 
 Both produce safe text content. VeloDom does not treat the value as HTML.
+HTML entities in directive values and interpolation expressions decode once
+(`&lt;`, `&amp;&amp;`, `&quot;`); quote-aware interpolation permits comparisons
+and quoted closing braces. Escaped interpolation keeps quoted tags as literal
+text; malformed interpolation rescans are bounded with a compiler diagnostic.
+`vd-pre` preserves its full nested contents.
+Interpolation inside `textarea`/`title` remains literal (warning); bind
+`textarea` with `vd-model` or `title` with `vd-text`. Duplicate aliases,
+unsupported directive modifiers, malformed loop declarations and model paths
+receive advisory diagnostics; use the supported spelling rather than relying
+on duplicate attributes or ignored modifiers.
 
 ```html
 <p>Write \{{ title }} to keep one expression literal.</p>
@@ -375,7 +391,10 @@ export default {
 
 `data.js|ts` may export a page loader and optional cache policy. Build-time
 prerender/SEO entries remain in page config and are stripped from browser
-runtime output by the Vite plugin.
+runtime output by the Vite plugin. Folder config JS/TS and their local imports
+are evaluated in a fresh build-scoped Vite module graph on each SEO pass;
+external Node/package modules retain their normal caching. Keep build-only
+hooks free of browser-only side effects.
 
 ```js
 // src/pages/catalog/data.js — uncached unless a public cache policy is exported

@@ -705,7 +705,10 @@ entries stop the operation. `vd upgrade` removes/reinstalls clean features
 through current generators and restores its snapshot on failure.
 `vd preset export` writes versioned JSON with only first-party feature names and
 bounded options; `vd preset apply <file>` validates that data and reuses the
-normal conflict-safe installer. Presets contain no source, credentials,
+normal conflict-safe installer. Export refuses unrelated existing files; apply
+checks installed test-mode conflicts before any writes. Omitted test mode
+retains the current mode, explicit mismatch requires safe remove/add. Unknown
+options and extra arguments fail before writes. Presets contain no source, credentials,
 third-party packages, or executable hooks.
 `vd test` is a thin selector for tests already owned by the application. With
 no filter (or `all`) it runs `test`; `unit`, `browser`, `compiler`, `route`,
@@ -4812,10 +4815,12 @@ intelligence, and scaffolding. New package modules are included automatically.
 None of this requires application authors to convert Vanilla JavaScript pages
 to TypeScript.
 
-`config.ts` is compiled only by build tooling and requires `typescript` as an
-application dev dependency. Keep it self-contained and use type-only imports;
-runtime imports belong in `script.ts` or application API modules. Vanilla
-projects using `config.js` do not install or execute TypeScript.
+`config.ts` participates in Vite build tooling; install TypeScript for typed
+application checks. The SEO pass loads folder `config.js`/`config.ts` and local
+JS/TS imports in a fresh build-scoped Vite graph, including hook-time dynamic
+imports. External modules use ordinary caching. Keep browser-only behavior in
+`script.ts`; inline `.vd` config retains its existing contract. Vanilla
+projects using `config.js` do not require TypeScript.
 
 ```bash
 npm install --save-dev typescript

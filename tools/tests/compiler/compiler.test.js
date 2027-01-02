@@ -556,3 +556,138 @@ test("compiler rejects executable static form links and direct URL request direc
   assert.equal(result.diagnostics.filter(d => d.code === "VD_SECURITY_JAVASCRIPT_URL").length, 3);
   assert.equal(result.diagnostics.filter(d => d.code === "VD_SECURITY_REQUEST_ROUTE_URL").length, 2);
 });
+
+test("HTML entities in directive values are decoded exactly once for runtime-equivalent expressions", () => {
+  const source = `<p vd-if="count &lt; 5 &amp;&amp; active" vd-text="user?.name || &quot;Guest &copy; &#x1f600; &amp;lt;&quot;"></p><button vd-on:click="say(&apos;hi&apos;)"></button>`;
+  const result = compileTemplate(source);
+  assert.deepEqual(result.diagnostics, []);
+  assert.equal(result.metadata[0].expression, "count < 5 && active");
+  assert.equal(result.metadata[1].expression, 'user?.name || "Guest © 😀 &lt;"');
+  assert.equal(result.metadata[2].expression, "say('hi')");
+  assert.match(result.html, /data-vd-text="user\?\.name \|\| &quot;Guest &copy; &#x1f600; &amp;lt;&quot;"/);
+});
+
+test("decoded expression errors retain original source coordinates, including vd-for source offsets", () => {
+  const source = '<p vd-if="count &lt; 5 &amp;&amp; window"></p>\n<li vd-for="item in list &amp;&amp; window"></li>\n<p>{{ count &lt; 5 &amp;&amp; window }}</p>';
+  const result = compileTemplate(source);
+  const offsets = [...source.matchAll(/window/g)].map(match => match.index);
+  assert.deepEqual(result.diagnostics.map(item => item.code), Array(3).fill("VD_EXPRESSION_IDENTIFIER_BLOCKED"));
+  assert.deepEqual(result.diagnostics.map(item => item.offset), offsets);
+  assert.deepEqual(result.diagnostics.map(item => item.location.line), [1, 2, 3]);
+});
+
+test("interpolations support comparisons, object braces, quotations and HTML escapes", () => {
+  const source = '<p>{{ count < 5 ? "small" : "large" }} {{ count &lt; 5 ? &quot;}}&quot; : \'{{\' }} {{ { text: "}}" }.text }} {{ `x${ "a`b" }}}` }} {{ "&amp;lt; &copy;" }}</p>';
+  const result = compileTemplate(source);
+  assert.deepEqual(result.diagnostics, []);
+  assert.deepEqual(result.metadata.map(item => item.expression), [
+    'count < 5 ? "small" : "large"',
+    'count < 5 ? "}}" : \'{{\'',
+    '{ text: "}}" }.text',
+    '`x${ "a`b" }}}`',
+    '"&lt; ©"'
+  ]);
+  assert.match(result.html, /data-vd-text="count &lt; 5/);
+  assert.match(result.html, /&amp;lt; ©/);
+});
+
+test("literal text less-than signs and unmatched interpolation do not consume HTML tags", () => {
+  const source = '<p>5 < 10; x < y; {{ unfinished</p><p vd-text="name"></p>';
+  const result = compileTemplate(source);
+  assert.equal(result.html, '<p>5 < 10; x < y; {{ unfinished</p><p data-vd-text="name"></p>');
+  assert.deepEqual(result.diagnostics, []);
+});
+
+test("vd-pre preserves nested same-name elements, comments and raw text without losing following compilation", () => {
+  const source = '<div vd-pre><div>{{ inside }}</div><!-- </div> --><script>const x = "</div>";</script><div title="</div>"><i vd-if="raw">{{ nested }}</i></div>{{ outer }}</div><p>{{ after }}</p>';
+  const result = compileTemplate(source);
+  assert.equal(result.html, source.replace('vd-pre', 'data-vd-pre').replace('{{ after }}', '<span data-vd-text="after"></span>'));
+  assert.deepEqual(result.metadata.map(item => item.expression), ["", "after"]);
+  assert.deepEqual(result.diagnostics, []);
+});
+
+test("raw-text and RCDATA do not receive generated span markup", () => {
+  const source = '<textarea aria-label="Message">{{ message }}</textarea><title>{{ pageTitle }}</title><script>const x = "</scripted>";</script><p>{{ after }}</p>';
+  const result = compileTemplate(source);
+  assert.equal(result.html, source.replace('{{ after }}', '<span data-vd-text="after"></span>'));
+  assert.deepEqual(result.metadata.map(item => item.expression), ["after"]);
+  assert.deepEqual(result.diagnostics.map(item => [item.code, item.severity]), [
+    ["VD_COMPILER_RCDATA_INTERPOLATION", "warning"],
+    ["VD_COMPILER_RCDATA_INTERPOLATION", "warning"]
+  ]);
+});
+
+test("duplicate normalized aliases and unsupported modifiers get warning-first diagnostics", () => {
+  const source = '<button vd-text="first" vd-bind:value="value" data-vd-value="other" vd-on:click.prevet="save()" vd-if.typo="true"></button>';
+  const result = compileTemplate(source);
+  assert.deepEqual(result.diagnostics.map(item => [item.code, item.severity]), [
+    ["VD_COMPILER_DUPLICATE_DIRECTIVE", "warning"],
+    ["VD_COMPILER_UNSUPPORTED_MODIFIER", "warning"],
+    ["VD_COMPILER_UNSUPPORTED_MODIFIER", "warning"]
+  ]);
+  assert.match(result.html, /data-vd-value="value" data-vd-value="other"/);
+});
+
+test("RCDATA escaped examples stay literal without warnings; vd-pre opt-out also stays literal", () => {
+  const source = '<textarea aria-label="example">\\{{ example }}</textarea><title vd-pre>{{ title }}</title>';
+  const result = compileTemplate(source);
+  assert.equal(result.html, source.replace("vd-pre", "data-vd-pre"));
+  assert.deepEqual(result.diagnostics, []);
+});
+
+test("raw text closing tag offsets remain correct after Unicode which expands on lowercasing", () => {
+  const source = '<p>İstanbul</p><SCRIPT>var text = "{{ literal }}";</SCRIPT><div vd-pre><div>{{ preserved }}</div></div><p>{{ value }}</p>';
+  const result = compileTemplate(source);
+  assert.equal(result.html, source.replace("vd-pre", "data-vd-pre").replace("{{ value }}", '<span data-vd-text="value"></span>'));
+  assert.deepEqual(result.metadata.map(item => item.expression), ["", "value"]);
+});
+
+test("malformed quoted interpolations still emit expression diagnostics", () => {
+  const source = '<p>{{ "unfinished }}</p>';
+  const result = compileTemplate(source);
+  assert.equal(result.diagnostics[0].code, "VD_EXPRESSION_SYNTAX");
+  assert.equal(result.diagnostics[0].offset, source.indexOf('"'));
+});
+
+test("preserving a nested vd-pre subtree cannot skip executable static URL validation", () => {
+  const source = '<div vd-pre><div>literal</div><a href="&#106;avascript&colon;alert(1)">unsafe</a></div>';
+  const result = compileTemplate(source);
+  assert.equal(result.diagnostics[0].code, "VD_SECURITY_JAVASCRIPT_URL");
+  assert.equal(result.diagnostics[0].severity, "error");
+});
+
+test("malformed loop, key and model syntax gets an advisory without rewriting runtime attributes", () => {
+  const source = '<ul><li vd-for="item of items" vd-key="item +">Bad</li></ul><input aria-label="Label" vd-model="compute()">';
+  const result = compileTemplate(source);
+  assert.deepEqual(result.diagnostics.map(item => [item.code, item.severity]), [
+    ["VD_COMPILER_INVALID_FOR", "warning"],
+    ["VD_EXPRESSION_SYNTAX", "warning"],
+    ["VD_COMPILER_MODEL_PATH", "warning"]
+  ]);
+  assert.match(result.html, /data-vd-model="compute\(\)"/);
+});
+
+test("escaped interpolation with quoted HTML remains plain text and cannot hide active markup", () => {
+  const source = `<p>\\{{ '<a href="javascript:alert(1)">click</a>' }}</p><a href="javascript:alert(2)">real unsafe link</a>`;
+  const result = compileTemplate(source);
+  assert.match(result.html, /{{ '&lt;a href="javascript:alert\(1\)">click&lt;\/a>' }}/);
+  assert.equal((result.html.match(/<a href=/g) || []).length, 1);
+  assert.deepEqual(result.diagnostics.map(item => item.code), ["VD_SECURITY_JAVASCRIPT_URL"]);
+});
+
+test("many unmatched interpolation openers stay linear and a following valid interpolation still compiles", () => {
+  const malformed = "{{ ".repeat(50_000);
+  const result = compileTemplate(`<p>${malformed}</p><p>{{ value }}</p>`);
+  assert.equal(result.html, `<p>${malformed}</p><p><span data-vd-text="value"></span></p>`);
+  assert.deepEqual(result.diagnostics, []);
+  const noClosing = compileTemplate(`<p>${malformed}</p>`);
+  assert.equal(noClosing.html, `<p>${malformed}</p>`);
+  assert.deepEqual(noClosing.diagnostics, []);
+});
+
+test("escaped arbitrary examples still suppress nested malformed interpolation syntax", () => {
+  const result = compileTemplate('<p>\\{{ {{ example }} }} and {{ value }}</p>');
+  assert.equal(result.html, '<p>{{ {{ example }} }} and <span data-vd-text="value"></span></p>');
+  assert.deepEqual(result.metadata.map(item => item.expression), ["value"]);
+  assert.deepEqual(result.diagnostics, []);
+});

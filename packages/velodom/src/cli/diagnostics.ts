@@ -60,6 +60,36 @@ const DIAGNOSTIC_CATALOG: Record<string, DiagnosticCatalogEntry> = {
     summary: "A template uses an unrecognized directive.",
     details: ["Correct the spelling using the documented vd-* syntax, or remove the attribute."]
   },
+  VD_COMPILER_INTERPOLATION_LIMIT: {
+    category: "compiler",
+    summary: "Malformed interpolation caused excessive scanning.",
+    details: ["Close incomplete interpolations or escape literal delimiters with vd-pre or a backslash."]
+  },
+  VD_COMPILER_RCDATA_INTERPOLATION: {
+    category: "compiler",
+    summary: "Raw text elements do not accept generated interpolation spans.",
+    details: ["Bind a textarea value through vd-model, or use vd-text on title. Keep literal examples inside vd-pre."]
+  },
+  VD_COMPILER_DUPLICATE_DIRECTIVE: {
+    category: "compiler",
+    summary: "Multiple attributes normalize to the same VeloDom directive.",
+    details: ["Keep one preferred vd-* spelling. Do not rely on browser duplicate-attribute ordering."]
+  },
+  VD_COMPILER_UNSUPPORTED_MODIFIER: {
+    category: "compiler",
+    summary: "A directive uses an unsupported modifier.",
+    details: ["Check the directive and supported event modifiers in the syntax reference. Correct or remove the modifier."]
+  },
+  VD_COMPILER_INVALID_FOR: {
+    category: "compiler",
+    summary: "A vd-for declaration does not match the loop syntax.",
+    details: ['Use vd-for="item in items" or vd-for="(item, index) in items" and a stable vd-key.']
+  },
+  VD_COMPILER_MODEL_PATH: {
+    category: "compiler",
+    summary: "A model binding needs a writable state path.",
+    details: ["Bind vd-model to writable state (such as draft.title), not a call or computed value. Use script functions for transformations."]
+  },
   VD_PROJECT_COMPONENT_MISSING: {
     category: "component",
     summary: "A template references a component that project discovery cannot find.",

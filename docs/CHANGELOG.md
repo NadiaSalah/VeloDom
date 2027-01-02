@@ -8,6 +8,27 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Decode HTML entities once with original source locations, scan interpolation
+  through comparisons and quoted delimiters, keep escaped tags literal, bound
+  malformed interpolation rescans, preserve nested literal blocks,
+  and warn instead of injecting spans in textarea/title. Warn on duplicate
+  aliases, unsupported modifiers, malformed loop/model syntax; report physical
+  Vite locations and enforce errors in virtual `.vd` template imports.
+
+- Refresh local JS/TS folder-config dependency graphs for each SEO build;
+  replace balanced nested app-shell content and discard deleted Lab records.
+  Keep detailed compiler records out of production and non-Lab sessions.
+
+- Reject ignored command options and surplus arguments before dispatch, report
+  test-mode/preset conflicts before writing, protect unrelated preset targets
+  and render safe scaffold next-step paths.
+
+- Preserve continuous optional-chain short-circuiting, grouping boundaries,
+  method receivers and blocked-member rules; reject optional-chain update targets.
+  Evaluate a postfix update's computed key and getter only once.
+- Consolidate request throttle/debounce delay parsing with identical priority,
+  validation, diagnostics and legacy aliases.
+
 - Reserve app mount ownership before plugin setup; fence stale page navigation
   and invalid paths; unsubscribe a failed initial effect. Bind request routes,
   auth, middleware and hooks to the app that owns the active page.

@@ -219,7 +219,9 @@ Optional plugin cleanup runs in reverse even on failure; pending setup cannot
 resume a destroyed app, and late cleanup runs when setup settles. Retry mount
 after pending plugin work settles. Plugin authors still own I/O and partial setup failures.
 Page SEO replaces conflicting shell metadata, canonical and matching
-locale alternates, preserving unrelated metadata. The runtime prepares only
+locale alternates, preserving unrelated metadata. Each SEO build uses a fresh
+local folder-config JS/TS dependency graph; external module caching is unchanged.
+Nested app-shell content replacement preserves the outer document. The runtime prepares only
 selected directive features before new page markup is inserted.
 
 The Vite plugin's [experimental route-document preload option](docs/ROUTE_PRELOAD_EXPERIMENT.md)
@@ -261,7 +263,11 @@ repeating the write.
 | `velodom/scaffolder` | Node-only reusable project creation engine |
 | `velodom/package.json` | Package metadata for compatible tooling |
 
-Do not import from `velodom/lib/*` or repository source paths.
+Do not import from `velodom/lib/*` or repository source paths. The compiler
+decodes HTML entities using a pinned build/tooling dependency; it is not
+imported by the browser runtime. `vd explain` provides source-backed warning
+guidance for duplicate aliases, unsupported modifiers, malformed loops and
+model paths, and interpolation inside raw-text elements.
 
 ## CLI
 
@@ -317,7 +323,9 @@ machine-readable and never include the logo. Below 64 columns the wordmark
 becomes a compact title. `--no-color`/`NO_COLOR` override explicit color.
 `vd <command> --help` or `-h` is read-only, including create/init/remove/fix.
 Presentation flags work during creation; invalid arguments and asynchronous
-failures use a concise error message and exit code 1.
+failures use a concise error message and exit code 1. Unknown command-specific
+options and surplus arguments fail before writes. Errors go to stderr, leaving
+JSON stdout uncontaminated.
 `vd build-report` reads the versioned metadata emitted by the Vite plugin to
 attribute initial, route, component, shared, and lazy-feature chunks. Duplicate
 dependency cost is shown only from Rollup rendered-module measurements; a
@@ -325,11 +333,14 @@ missing production artifact is reported as unavailable rather than guessed.
 `vd add i18n|tests|lab|pwa` is an idempotent existing-project installer. It refuses
 conflicting user files or scripts, records generated-file ownership in
 `.velodom/features.json`, and leaves dependency installation explicit. Tests
-default to unit; `--e2e` and `--all` select real Playwright layers.
+default to unit; `--e2e` and `--all` select real Playwright layers. Omission
+retains the installed mode; an explicit different mode requires safe removal
+before installation. Preset apply preflights the same mismatch.
 `vd features` reports clean, missing, modified, and reversible ownership.
 `vd remove` deletes only unchanged generated files and restores only exact
 controlled mutations; `vd upgrade` rolls back if regeneration fails. Preset
-export/apply uses versioned JSON containing allowlisted feature options only.
+export/apply uses versioned JSON containing allowlisted feature options only;
+export refuses unrelated existing files.
 `vd test` delegates to one real package script already owned by the project.
 Focused layers fail when their script is missing; browser accepts
 `test:browser` or `test:e2e`, and no filter runs `test`. The explicit

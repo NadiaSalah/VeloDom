@@ -81,7 +81,7 @@ import {
   applyProjectFixPlan,
   createProjectFixPlan
 } from "./cli/fixes.ts";
-import { installProjectFeature } from "./cli/feature-installer.ts";
+import { installProjectFeature, normalizeFeature } from "./cli/feature-installer.ts";
 import {
   applyFeaturePreset,
   exportFeaturePreset,
@@ -224,7 +224,7 @@ Advanced usage:
   vd features [--json] [--root <dir>]
   vd remove i18n|pwa|tests|lab|all [--root <dir>]
   vd upgrade i18n|pwa|tests|lab|all [--root <dir>]
-  vd preset export [--out <file>] [--root <dir>]
+  vd preset export [--out <file>] [--root <dir>] (new file or existing VeloDom preset)
   vd preset apply <file> [--root <dir>]
   vd test [all|unit|browser|compiler|route|request|component|a11y] [--root <dir>]
   vd i18n extract|check [--json] [--root <dir>]
@@ -253,6 +253,7 @@ Project options:
   --package-manager npm|pnpm|yarn|bun
   --color | --no-color
   --no-logo
+  --  (end options before a name starting with a dash)
 
 Examples:
   vd lab
@@ -318,6 +319,7 @@ export async function runVeloDomCli(
       return 0;
     }
 
+    validateCommandArgs(command, values, parsed);
     switch (command) {
       case undefined:
       case "help":
@@ -2865,6 +2867,84 @@ async function findConfigFile(root: string, folder: string) {
     || null;
 }
 
+/** Rejects ignored arguments before dispatching any command that can read or write a project. */
+function validateCommandArgs(command: string | undefined, values: string[], parsed: ParsedArgs) {
+  let max = 0;
+  let flags = "";
+  let optionNames = "";
+  let project = false;
+  const [subject] = values;
+
+  switch (command) {
+    case "create": {
+      const resource = RESOURCE_TYPES.has(subject || "") ? subject : "project";
+      project = resource === "project" || resource === "init";
+      max = resource === "middleware" || !RESOURCE_TYPES.has(subject || "") ? 1 : 2;
+      if (resource === "page" || resource === "component") flags = "ts single-file";
+      if (resource === "page") optionNames = "demo";
+      if (resource === "feature") flags = "blog";
+      break;
+    }
+    case "init": project = true; max = 1; break;
+    case "docs":
+      max = 1;
+      flags = "json";
+      if (subject && !["agent-status", "agent-sync"].includes(subject)) {
+        throw new Error(`Unknown docs command "${subject}". Use vd docs, agent-status or agent-sync.`);
+      }
+      break;
+    case "preset":
+      max = subject === "apply" ? 2 : 1;
+      flags = "json";
+      if (subject === "export") optionNames = "out";
+      break;
+    case "add":
+      max = 1;
+      flags = normalizeFeature(subject || "") === "tests"
+        ? "json unit e2e all test-unit test-e2e test-all" : "json";
+      break;
+    case "inspect":
+    case "remove":
+    case "upgrade":
+    case "i18n": max = 1; flags = "json"; break;
+    case "explain": max = Infinity; flags = "json"; break;
+    case "test": max = 1; flags = "all unit browser compiler route request component a11y"; break;
+    case "graph": flags = "json mermaid"; break;
+    case "fix": flags = "json write"; break;
+    case "health": flags = "json"; optionNames = "min-score"; break;
+    case "types": optionNames = "out"; break;
+    case "lab": flags = "check debug"; break;
+    case "doctor":
+    case "check":
+    case "stats":
+    case "routes":
+    case "features":
+    case "build-report": flags = "json"; break;
+    case "benchmark":
+    case "help":
+    case "version":
+    case undefined: break;
+    default: return; // The dispatcher reports an unknown command.
+  }
+
+  if (values.length > max) {
+    throw new Error(`Unexpected argument "${values[max]}" for vd ${command || "help"}.`);
+  }
+  if (project) {
+    // The shared scaffolder validates its own flags and conflicting choices.
+    optionNames = "template package-manager";
+  } else {
+    const allowed = new Set(["color", "no-color", "no-logo", ...flags.split(" ")]);
+    for (const flag of parsed.flags) {
+      if (!allowed.has(flag)) throw new Error(`Unknown option "--${flag}" for vd ${command || "help"}.`);
+    }
+  }
+  const allowedOptions = new Set(["root", ...optionNames.split(" ")]);
+  for (const option of Object.keys(parsed.options)) {
+    if (!allowedOptions.has(option)) throw new Error(`Unknown option "--${option}" for vd ${command || "help"}.`);
+  }
+}
+
 /** Separates positional arguments, value options, and supported short aliases. */
 function parseArgs(args: string[]): ParsedArgs {
   const flags = new Set<string>();
@@ -2883,6 +2963,10 @@ function parseArgs(args: string[]): ParsedArgs {
     const arg = args[index];
 
     if (!arg) continue;
+    if (arg === "--") {
+      values.push(...args.slice(index + 1));
+      break;
+    }
 
     if (arg === "-h" || arg === "-v") {
       flags.add(arg === "-h" ? "help" : "version");
@@ -2890,6 +2974,7 @@ function parseArgs(args: string[]): ParsedArgs {
     }
 
     if (!arg.startsWith("--")) {
+      if (arg.startsWith("-")) throw new Error(`Unknown option "${arg}".`);
       values.push(arg);
       continue;
     }
@@ -2899,10 +2984,11 @@ function parseArgs(args: string[]): ParsedArgs {
     if (valueOptions.has(name)) {
       const value = args[index + 1];
 
-      if (!value || value.startsWith("--")) {
+      if (!value || value.startsWith("--") || value === "-h" || value === "-v") {
         throw new Error(`--${name} requires a value.`);
       }
 
+      if (name in options) throw new Error(`--${name} may only be specified once.`);
       options[name] = value;
       index += 1;
       continue;

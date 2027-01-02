@@ -1,0 +1,15 @@
+{
+  "browser": "158.0.8127.0",
+  "actual": {
+    "condition": "Guest",
+    "interpolation": "small|}}|&lt; ©",
+    "preserved": "{{ inner }}{{ outer }}",
+    "literalTextarea": "{{ message }}",
+    "boundTextarea": "hello",
+    "boundSpans": 0,
+    "expression": "count < 5 && active"
+  },
+  "reactiveUpdate": "pass",
+  "editableModel": "pass",
+  "errors": []
+}

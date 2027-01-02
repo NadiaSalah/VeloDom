@@ -203,3 +203,67 @@ async function writeProjectFile(root, file, source) {
   await mkdir(join(target, ".."), { recursive: true });
   await writeFile(target, source, "utf8");
 }
+
+test("explicit mismatched test mode and preset fail before any project mutation", async () => {
+  const root = await createProject();
+  const errors = [];
+  const results = [];
+  const cli = args => runVeloDomCli(args, {
+    cwd: root,
+    stdout: message => results.push(message),
+    stderr: message => errors.push(message)
+  });
+  try {
+    assert.equal(await cli(["add", "tests", "--unit"]), 0);
+    const paths = ["package.json", "vite.config.js", ".velodom/features.json", "tests/unit/project.test.js"];
+    const before = await Promise.all(paths.map(path => readFile(join(root, path), "utf8")));
+    assert.equal(await cli(["add", "tests"]), 0);
+    assert.equal(await cli(["add", "test", "--test-unit", "--json"]), 0);
+    assert.equal(JSON.parse(results.at(-1)).alreadyInstalled, true);
+    results.length = 0;
+    assert.equal(await cli(["add", "tests", "--e2e", "--json"]), 1);
+    assert.match(errors.at(-1), /unit.*e2e/);
+    assert.deepEqual(results, []);
+    assert.equal(await cli(["add", "tests", "--unit", "--e2e"]), 1);
+    await writeProjectFile(root, "other-preset.json", JSON.stringify({
+      version: 1,
+      features: [{ name: "i18n", options: {} }, { name: "tests", options: { mode: "e2e" } }]
+    }));
+    assert.equal(await cli(["preset", "apply", "other-preset.json", "--json"]), 1);
+    assert.match(errors.at(-1), /unit.*e2e/);
+    assert.deepEqual(await Promise.all(paths.map(path => readFile(join(root, path), "utf8"))), before);
+    await assert.rejects(access(join(root, "src")), { code: "ENOENT" });
+    await assert.rejects(access(join(root, "tests/e2e")), { code: "ENOENT" });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("preset export refuses user files but refreshes recognized presets safely", async () => {
+  const root = await createProject();
+  const errors = [];
+  const output = [];
+  const cli = args => runVeloDomCli(args, {
+    cwd: root,
+    stdout: message => output.push(message),
+    stderr: message => errors.push(message)
+  });
+  try {
+    const original = await readFile(join(root, "package.json"), "utf8");
+    assert.equal(await cli(["preset", "export", "--out", "package.json", "--json"]), 1);
+    assert.match(errors.at(-1), /refus.*overwrite/i);
+    assert.deepEqual(output, []);
+    assert.equal(await readFile(join(root, "package.json"), "utf8"), original);
+    const unrelated = JSON.stringify({ version: 1, features: [], name: "user data" });
+    await writeProjectFile(root, "user.json", unrelated);
+    assert.equal(await cli(["preset", "export", "--out", "user.json"]), 1);
+    assert.equal(await readFile(join(root, "user.json"), "utf8"), unrelated);
+    assert.equal(await cli(["preset", "export", "--json"]), 0);
+    assert.deepEqual(JSON.parse(output.at(-1)).preset.features, []);
+    assert.equal(await cli(["add", "tests", "--e2e"]), 0);
+    assert.equal(await cli(["preset", "export", "--json"]), 0);
+    assert.deepEqual(JSON.parse(output.at(-1)).preset.features, [{ name: "tests", options: { mode: "e2e" } }]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

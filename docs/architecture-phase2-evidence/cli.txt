@@ -1,0 +1,18 @@
+0 weird;echo_QA --template empty --javascript --no-git --no-install --no-logo ✓ Created VeloDom project in weird;echo_QA
+0 add tests --unit Added VeloDom feature "tests".
+1 add tests --e2e --json Tests are already installed in unit mode; requested e2e. Review vd features and remove tests safely before adding a different mode.
+1 add tests --test-e22 Unknown option "--test-e22" for vd add.
+1 docs agent-sttaus --json Unknown docs command "agent-sttaus". Use vd docs, agent-status or agent-sync.
+1 preset export --out package.json Refusing to overwrite non-preset file "package.json". Choose a new --out path.
+0 preset export --json {
+all actual bin assertions passed
+
+✔ agent-sync refuses edited, missing, added or unmanaged docs and unsafe paths (462.536683ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6859.351115

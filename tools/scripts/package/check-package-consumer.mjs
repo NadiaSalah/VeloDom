@@ -15,6 +15,7 @@ import {
   mkdtemp,
   readFile,
   readdir,
+  realpath,
   rm,
   symlink,
   writeFile
@@ -31,6 +32,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { Window } from "happy-dom";
+import { assertInstalledCompilerDependency, readLockedCompilerDependency } from "./compiler-dependency.mjs";
 import { measureBuildChunks, readJavaScriptPayloads } from "../performance/build-chunk-stats.mjs";
 
 const workspaceRoot = resolve(
@@ -79,10 +81,13 @@ try {
     `${JSON.stringify(consumerManifest, null, 2)}\n`
   );
   const tarballPath = await resolveConsumerTarball();
+  const compilerDependency = await readLockedCompilerDependency(workspaceRoot);
+  const compilerTarball = await packLocalPackage(compilerDependency.root);
   await run(npmCommand, [
     ...npmArguments,
     "install",
     tarballPath,
+    compilerTarball,
     "--ignore-scripts",
     "--no-audit",
     "--no-fund",
@@ -96,6 +101,30 @@ try {
       npm_config_cache: cacheRoot
     }
   });
+
+  // The offline fixture intentionally installs only the framework and its
+  // compiler dependency. The Vite CLI is already the workspace build tool;
+  // expose the same integrity-locked peer to the installed plugin's loader,
+  // just as for generated starters. Never link the framework or compiler.
+  const viteRoot = join(workspaceRoot, "node_modules", "vite");
+  const viteManifest = JSON.parse(await readFile(join(viteRoot, "package.json"), "utf8"));
+  const lock = JSON.parse(await readFile(join(workspaceRoot, "package-lock.json"), "utf8"));
+  const lockedVite = lock.packages?.["node_modules/vite"];
+  if (viteManifest.name !== "vite" || viteManifest.version !== lockedVite?.version || !lockedVite.integrity) {
+    throw new Error("Offline consumer requires the integrity-locked workspace Vite peer");
+  }
+  const consumerModules = await realpath(join(consumerRoot, "node_modules"));
+  const consumerVite = join(consumerModules, "vite");
+  await symlink(viteRoot, consumerVite, process.platform === "win32" ? "junction" : "dir");
+  if (await realpath(consumerVite) !== await realpath(viteRoot)) {
+    throw new Error("Offline consumer Vite peer does not match the workspace build tool");
+  }
+  for (const name of ["velodom", compilerDependency.name]) {
+    const packagePath = join(consumerModules, name);
+    if (await realpath(packagePath) !== packagePath) {
+      throw new Error(`Offline dependency ${name} must be installed from its tarball, not linked`);
+    }
+  }
 
   await run(process.execPath, [
     join(workspaceRoot, "node_modules", "typescript", "bin", "tsc"),
@@ -153,6 +182,13 @@ try {
     "node_modules",
     "velodom"
   );
+
+  await assertInstalledCompilerDependency(installedPackageRoot, compilerDependency);
+  const { compileTemplate } = await import(pathToFileURL(join(installedPackageRoot, "lib", "compiler", "index.js")).href);
+  const compiledEntities = compileTemplate('<p vd-if="count &lt; 5">{{ &quot;}}&quot; }}</p>');
+  if (compiledEntities.diagnostics.length || !compiledEntities.html.includes('data-vd-text="&quot;}}&quot;"')) {
+    throw new Error("Installed compiler did not decode and safely emit HTML entities");
+  }
 
   for (const file of [
     "AI_CONTEXT.md",
@@ -335,20 +371,21 @@ async function linkStarterDependencies(starterRoot, installedPackageRoot) {
   const linkType = process.platform === "win32" ? "junction" : "dir";
 
   await mkdir(starterModules, { recursive: true });
-  for (const name of ["velodom", "vite", "typescript", "tailwindcss", "daisyui"]) {
-    const source = name === "velodom"
-      ? installedPackageRoot
+  for (const name of ["velodom", "entities", "vite", "typescript", "tailwindcss", "daisyui"]) {
+    const packed = name === "velodom" || name === "entities";
+    const source = packed
+      ? join(dirname(installedPackageRoot), name)
       : join(workspaceRoot, "node_modules", name);
 
     try {
       await access(source);
-      if (name === "velodom") {
+      if (packed) {
         await cp(source, join(starterModules, name), { recursive: true });
       } else {
         await symlink(source, join(starterModules, name), linkType);
       }
     } catch (error) {
-      if (error?.code !== "ENOENT") throw error;
+      if (packed || error?.code !== "ENOENT") throw error;
     }
   }
 
@@ -754,9 +791,11 @@ async function resolveConsumerTarball() {
     return snapshot;
   }
 
-+  await mkdir(artifactsRoot, {
-    recursive: true
-  });
+  return packLocalPackage(packageRoot);
+}
+
+async function packLocalPackage(root) {
+  await mkdir(artifactsRoot, { recursive: true });
 
   const packOutput = await run(npmCommand, [
     ...npmArguments,
@@ -765,7 +804,7 @@ async function resolveConsumerTarball() {
     "--pack-destination",
     artifactsRoot
   ], {
-    cwd: packageRoot,
+    cwd: root,
     env: {
       ...process.env,
       npm_config_dry_run: "false",

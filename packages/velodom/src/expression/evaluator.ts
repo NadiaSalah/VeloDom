@@ -15,6 +15,7 @@ import {
 } from "./parser.ts";
 
 const expressionCache = new Map<string, ExpressionNode>();
+const SHORT_CIRCUIT = Symbol();
 
 const safeGlobals: Readonly<Record<string, unknown>> = Object.freeze({
   Array,
@@ -56,7 +57,6 @@ type WritableNode = Extract<
 interface ResolvedReference {
   value: unknown;
   receiver: unknown;
-  optional?: boolean;
 }
 
 interface WritableReference {
@@ -89,6 +89,11 @@ export function evaluateAst(
   ast: ExpressionNode,
   scope: EvaluationScope
 ): unknown {
+  return evaluate(ast, scope);
+}
+
+/** The sentinel is visible only within a continuous member/call chain. */
+function evaluate(ast: ExpressionNode, scope: EvaluationScope, chain = false): unknown {
   switch (ast.type) {
     case "Literal":
       return ast.value;
@@ -97,14 +102,14 @@ export function evaluateAst(
       return resolveIdentifier(ast.name, scope).value;
 
     case "ArrayExpression":
-      return ast.elements.map(element => evaluateAst(element, scope));
+      return ast.elements.map(element => evaluate(element, scope));
 
     case "ObjectExpression": {
       const object: Record<string, unknown> = {};
 
       ast.properties.forEach(property => {
         assertSafeMember(property.key);
-        object[property.key] = evaluateAst(property.value, scope);
+        object[property.key] = evaluate(property.value, scope);
       });
 
       return object;
@@ -115,7 +120,7 @@ export function evaluateAst(
         const expression = ast.expressions[index];
 
         return expression
-          ? output + quasi + String(evaluateAst(expression, scope))
+          ? output + quasi + String(evaluate(expression, scope))
           : output + quasi;
       }, "");
 
@@ -128,23 +133,27 @@ export function evaluateAst(
     case "BinaryExpression":
       return evaluateBinary(
         ast.operator,
-        evaluateAst(ast.left, scope),
-        evaluateAst(ast.right, scope)
+        evaluate(ast.left, scope),
+        evaluate(ast.right, scope)
       );
 
     case "LogicalExpression":
       return evaluateLogical(ast, scope);
 
     case "ConditionalExpression":
-      return evaluateAst(ast.test, scope)
-        ? evaluateAst(ast.consequent, scope)
-        : evaluateAst(ast.alternate, scope);
+      return evaluate(ast.test, scope)
+        ? evaluate(ast.consequent, scope)
+        : evaluate(ast.alternate, scope);
 
     case "MemberExpression":
-      return resolveMember(ast, scope).value;
-
-    case "CallExpression":
-      return evaluateCall(ast, scope);
+    case "CallExpression": {
+      const value = ast.type === "MemberExpression"
+        ? resolveMember(ast, scope).value
+        : evaluateCall(ast, scope);
+      return value === SHORT_CIRCUIT && (!chain || ast.parenthesized)
+        ? undefined
+        : value;
+    }
 
     default:
       throw new TypeError("Unsupported expression node");
@@ -163,7 +172,7 @@ function evaluateUnary(ast: UnaryNode, scope: EvaluationScope): unknown {
     return typeof reference.value;
   }
 
-  const value = evaluateAst(ast.argument, scope);
+  const value = evaluate(ast.argument, scope);
 
   switch (ast.operator) {
     case "!":
@@ -232,19 +241,19 @@ function evaluateUpdate(ast: UpdateNode, scope: EvaluationScope): unknown {
 
 /** Evaluates the logical. */
 function evaluateLogical(ast: LogicalNode, scope: EvaluationScope): unknown {
-  const left = evaluateAst(ast.left, scope);
+  const left = evaluate(ast.left, scope);
 
   if (ast.operator === "&&") {
-    return left ? evaluateAst(ast.right, scope) : left;
+    return left ? evaluate(ast.right, scope) : left;
   }
 
   if (ast.operator === "||") {
-    return left ? left : evaluateAst(ast.right, scope);
+    return left ? left : evaluate(ast.right, scope);
   }
 
   if (ast.operator === "??") {
     return left === null || left === undefined
-      ? evaluateAst(ast.right, scope)
+      ? evaluate(ast.right, scope)
       : left;
   }
 
@@ -253,31 +262,32 @@ function evaluateLogical(ast: LogicalNode, scope: EvaluationScope): unknown {
 
 /** Evaluates the call. */
 function evaluateCall(ast: CallNode, scope: EvaluationScope): unknown {
-  const reference: ResolvedReference = ast.callee.type === "MemberExpression"
+  const { value, receiver }: ResolvedReference = ast.callee.type === "MemberExpression"
     ? resolveMember(ast.callee, scope)
     : ast.callee.type === "Identifier"
       ? resolveIdentifier(ast.callee.name, scope)
       : {
-        value: evaluateAst(ast.callee, scope),
+        value: evaluate(ast.callee, scope, true),
         receiver: undefined
       };
 
   if (
-    (reference.value === null || reference.value === undefined)
-    && (ast.optional || reference.optional)
+    value === SHORT_CIRCUIT
+      ? !ast.callee.parenthesized || ast.optional
+      : ast.optional && (value === null || value === undefined)
   ) {
-    return undefined;
+    return SHORT_CIRCUIT;
   }
 
-  if (typeof reference.value !== "function") {
+  if (typeof value !== "function") {
     throw new TypeError("Expression target is not callable");
   }
 
-  const args = ast.arguments.map(argument => evaluateAst(argument, scope));
+  const args = ast.arguments.map(argument => evaluate(argument, scope));
 
   return Reflect.apply(
-    reference.value,
-    reference.receiver,
+    value,
+    receiver,
     args
   );
 }
@@ -287,34 +297,31 @@ function resolveMember(
   ast: MemberNode,
   scope: EvaluationScope
 ): ResolvedReference {
-  const object = evaluateAst(ast.object, scope);
+  const object = evaluate(ast.object, scope, true);
 
-  if (object === null || object === undefined) {
-    if (ast.optional) {
-      return {
-        value: undefined,
-        receiver: undefined,
-        optional: true
-      };
+  if (object === SHORT_CIRCUIT || object === null || object === undefined) {
+    if (object === SHORT_CIRCUIT || ast.optional) {
+      return { value: SHORT_CIRCUIT, receiver: undefined };
     }
 
     throw new TypeError("Cannot read a property from null or undefined");
   }
 
-  const key = ast.computed
-    ? evaluateAst(ast.property, scope)
+  return {
+    value: Reflect.get(Object(object), resolveMemberKey(ast, scope)),
+    receiver: object
+  };
+}
+
+/** Resolves a computed or static member key once and checks the member policy. */
+function resolveMemberKey(ast: MemberNode, scope: EvaluationScope): string {
+  const key = String(ast.computed
+    ? evaluate(ast.property, scope)
     : ast.property.type === "Identifier"
       ? ast.property.name
-      : "";
-  const normalizedKey = String(key);
-
-  assertSafeMember(normalizedKey);
-
-  return {
-    value: Reflect.get(Object(object), normalizedKey),
-    receiver: object,
-    optional: false
-  };
+      : "");
+  assertSafeMember(key);
+  return key;
 }
 
 /** Resolves the identifier. */
@@ -387,28 +394,15 @@ function resolveWritableStateReference(
     };
   }
 
-  const reference = resolveMember(ast, scope);
-
-  if (
-    reference.optional
-    || !reference.receiver
-    || typeof reference.receiver !== "object"
-  ) {
+  const receiver = evaluate(ast.object, scope);
+  if (receiver === null || receiver === undefined) {
+    throw new TypeError("Cannot read a property from null or undefined");
+  }
+  const key = resolveMemberKey(ast, scope);
+  if (typeof receiver !== "object") {
     throw new TypeError("Optional state members cannot be updated");
   }
-
-  const key = ast.computed
-    ? evaluateAst(ast.property, scope)
-    : ast.property.type === "Identifier"
-      ? ast.property.name
-      : "";
-
-  assertSafeMember(String(key));
-
-  return {
-    receiver: reference.receiver as Record<string, unknown>,
-    key: String(key)
-  };
+  return { receiver: receiver as Record<string, unknown>, key };
 }
 
 /** Evaluates the `isStateExpression()` condition for the supplied input. */

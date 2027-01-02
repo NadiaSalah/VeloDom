@@ -229,6 +229,9 @@ Inspect that ownership with `npx vd features`. Clean managed features can be
 removed or regenerated with `npx vd remove <feature>` and
 `npx vd upgrade <feature>`. Share only the data-only choices with
 `npx vd preset export`; review the JSON before applying it in another project.
+Export refuses unrelated existing files. An omitted test mode keeps the installed
+mode; a different explicit `--unit`, `--e2e` or `--all` requires safe removal
+before adding the new mode. Unknown options and extra arguments fail before writes.
 
 If the project selected Lab, use `npm run lab`. Otherwise `npx vd lab` can
 temporarily enable it through the existing Vite development command without

@@ -9,7 +9,7 @@ eyebrow: "03 · templates"
 ## Directives add behavior without replacing HTML.
 
 
-Preferred `vd-*` syntax is compiled and source-checked. Text interpolation is ideal for inline text; use `vd-text` when an element owns the whole value. Legacy `data-vd-*` input remains compatible for older templates.
+Preferred `vd-*` syntax is compiled and checked; legacy `data-vd-*` remains compatible.
 
 
 <!-- code-meta: {"title":"conditions and loops","label":"safe expressions"} -->
@@ -44,4 +44,4 @@ URL bindings allow relative/HTTP(S) URLs, mail/phone/SMS links, image data URLs,
 <!-- /vd-html -->
 
 
-Use `{{ title }}` inside a sentence and `vd-text="title"` for an element's whole text. Use `vd-nav` for app navigation and `vd-bind:href` to compute the link attribute; combine them for a dynamic app link. Move arrow functions and multi-step logic into the script's `init()`.
+Use `{{ title }}` inline, `vd-text="title"` for whole-element text, and `vd-nav` with `vd-bind:href` for dynamic app links. `user?.profile.name` stops for a nullish user; `(user?.profile).name` ends that chain. Guard nullable profile separately. Put complex logic in `init()`.

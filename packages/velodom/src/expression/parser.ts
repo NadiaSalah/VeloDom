@@ -458,7 +458,7 @@ class Parser {
 
         if (
           expression.type !== "Identifier"
-          && (expression.type !== "MemberExpression" || expression.optional)
+          && (expression.type !== "MemberExpression" || isOptionalChain(expression))
         ) {
           throw new ExpressionSyntaxError(
             `Update target for "${operator.value}" must be a state value`,
@@ -943,6 +943,17 @@ function createLiteral(value: unknown, token: TokenBase): LiteralNode {
     start: token.start,
     end: token.end
   };
+}
+
+/** Optional chains cannot be assignment targets unless grouped as an operand. */
+function isOptionalChain(expression: ExpressionNode): boolean {
+  while (expression.type === "MemberExpression" || expression.type === "CallExpression") {
+    if (expression.optional) return true;
+    expression = expression.type === "MemberExpression" ? expression.object : expression.callee;
+    if (expression.parenthesized) break;
+  }
+
+  return false;
 }
 
 /** Creates the member expression. */

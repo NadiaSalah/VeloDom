@@ -1,0 +1,3 @@
+Local exact tarball SHA256
+675332e549383779e62e7528dff6eb2f16e7ad2ab5e5a9578705697b6ba29cd4
+VeloDom 1.0.1; Chromium 158.0.8127.0; no npm publication

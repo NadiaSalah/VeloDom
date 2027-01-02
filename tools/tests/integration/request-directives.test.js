@@ -900,6 +900,88 @@ test("invalid request throttle reports a configuration error", async () => {
   });
 });
 
+test("request delay precedence preserves explicit zero and first configured alias", async () => {
+  const root = createRoot(`
+    <button id="explicit" data-vd-request="posts.save" data-vd-target="result"
+      data-vd-request-config="{ throttleMs: 60000, debounceMs: 60000 }"
+      data-vd-throttle="0" data-vd-debounce=""
+    >Save</button>
+    <button id="aliases" data-vd-request="posts.save" data-vd-target="result"
+      data-vd-request-config="{ throttleMs: 0, throttle: 60000, debounceMs: 0, debounce: 60000 }"
+    >Save</button>
+    <button id="legacy" data-vd-request="posts.save" data-vd-target="result"
+      data-vd-request-config="{ throttle: 0, debounce: 0 }"
+    >Save</button>
+  `);
+  let calls = 0;
+  configureRequestRuntime({ routes: { "posts.save": () => ++calls } });
+  const cleanup = await applyDirectives(root, createState({ result: null }));
+  try {
+    for (const id of ["explicit", "aliases", "legacy"]) {
+      const prior = calls;
+      const button = root.querySelector("#" + id);
+      button.click();
+      await waitFor(() => assert.equal(calls, prior + 1));
+      button.click();
+      await waitFor(() => assert.equal(calls, prior + 2));
+    }
+  } finally {
+    await cleanup();
+  }
+});
+
+test("request delay parsing preserves expression order and exact configuration diagnostics", async () => {
+  const root = createRoot(`
+    <button data-vd-request="posts.save" data-vd-target="result"
+      data-vd-throttle="readThrottle()" data-vd-debounce="readDebounce()"
+    >Save</button>
+  `);
+  let calls = 0;
+  let throttle = -1;
+  let debounce = -1;
+  const order = [];
+  const errors = [];
+  configureRequestRuntime({ routes: { "posts.save": () => ++calls } });
+  const events = createPageEventHub();
+  events.on(VD_REQUEST.EVENTS.ERROR, error => errors.push(error));
+  const state = createState({
+    emit: events.emit, result: null,
+    readThrottle() { order.push("throttle"); return throttle; },
+    readDebounce() { order.push("debounce"); return debounce; }
+  });
+  await withoutConsoleError(async messages => {
+    const cleanup = await applyDirectives(root, state);
+    try {
+      const button = root.querySelector("button");
+      button.click();
+      assert.deepEqual(order, ["throttle"]);
+      assert.equal(errors[0].error.message, "Request throttle must be a non-negative number");
+      assert.equal(errors[0].binding, "data-vd-throttle");
+      assert.match(messages[0], /Invalid Request Throttle/);
+      assert.match(messages[0], /Example: vd-throttle="1000"/);
+
+      throttle = 0;
+      button.click();
+      assert.deepEqual(order, ["throttle", "throttle", "debounce"]);
+      assert.equal(errors[1].error.message, "Request debounce must be a non-negative number");
+      assert.equal(errors[1].binding, "data-vd-debounce");
+      assert.match(messages[1], /Invalid Request Debounce/);
+      assert.match(messages[1], /Example: vd-debounce="300"/);
+      assert.equal(calls, 0);
+      assert.ok(errors.every(error => error.stage === VD_REQUEST.STAGES.CONFIG
+        && error.code === VD_REQUEST.CODES.INVALID_CONFIG));
+
+      debounce = 0;
+      button.click();
+      await waitFor(() => assert.equal(calls, 1));
+      assert.deepEqual(order, ["throttle", "throttle", "debounce", "throttle", "debounce"]);
+      assert.equal(errors.length, 2);
+    } finally {
+      await cleanup();
+    }
+  });
+});
+
 test("request config retry repeats transient request failures", async () => {
   const root = createRoot(`
     <button

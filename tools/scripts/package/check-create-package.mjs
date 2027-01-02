@@ -21,6 +21,7 @@ import {
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertInstalledCompilerDependency, readLockedCompilerDependency } from "./compiler-dependency.mjs";
 
 const workspaceRoot = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const velodomRoot = join(workspaceRoot, "packages", "velodom");
@@ -39,6 +40,8 @@ try {
   await mkdir(consumerRoot, { recursive: true });
   const velodomTarball = await pack(velodomRoot);
   const createTarball = await pack(createRoot);
+  const compilerDependency = await readLockedCompilerDependency(workspaceRoot);
+  const compilerTarball = await pack(compilerDependency.root);
 
   await writeFile(join(consumerRoot, "package.json"), `${JSON.stringify({
     name: "create-velodom-consumer",
@@ -50,6 +53,7 @@ try {
     "install",
     velodomTarball,
     createTarball,
+    compilerTarball,
     "--ignore-scripts",
     "--no-audit",
     "--no-fund",
@@ -59,6 +63,8 @@ try {
     cwd: consumerRoot,
     env: { ...process.env, npm_config_cache: cacheRoot }
   });
+
+  await assertInstalledCompilerDependency(join(consumerRoot, "node_modules", "velodom"), compilerDependency);
 
   const generatedName = "generated-empty";
   await run(process.execPath, [

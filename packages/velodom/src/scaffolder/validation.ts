@@ -29,7 +29,7 @@ const SCAFFOLD_FLAGS = new Set([
 export function resolveProjectDestination(cwd: string, input: string) {
   const trimmed = input.trim();
 
-  if (!trimmed || trimmed === "." || trimmed.includes("\0")) {
+  if (!trimmed || trimmed === "." || [...trimmed].some(char => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)) {
     throw new Error("Project name must identify a new directory.");
   }
 

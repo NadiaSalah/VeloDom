@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import {
   access,
   mkdir,
@@ -1596,3 +1597,81 @@ async function removeFixture(root) {
     force: true
   });
 }
+
+test("CLI rejects unknown options, subcommands and ignored positionals before writes", async () => {
+  const root = await mkdtemp(join(tmpdir(), "velodom-cli-arguments-"));
+  try {
+    await writeFile(join(root, "package.json"), '{"name":"untouched","scripts":{}}\n');
+    const before = await readFile(join(root, "package.json"), "utf8");
+    const cases = [
+      [["add", "tests", "--test-e22"], /test-e22/],
+      [["docs", "agent-sttaus", "--json"], /agent-sttaus/],
+      [["add", "lab", "--e2e"], /e2e/],
+      [["add", "constructor"], /constructor/],
+      [["create", "page", "oops", "extra"], /extra/],
+      [["create", "component", "oops", "--demo", "counter"], /demo/],
+      [["init", "oops", "extra", "--no-install"], /extra/],
+      [["preset", "export", "extra"], /extra/],
+      [["preset", "apply", "preset.json", "--out", "oops"], /out/],
+      [["types", "--out", "one", "--out", "two"], /out/],
+      [["doctor", "--typo"], /typo/],
+      [["test", "-x"], /-x/],
+      [["docs", "agent-sync", "extra"], /extra/]
+    ];
+    for (const [args, expected] of cases) {
+      const errors = [];
+      assert.equal(await runVeloDomCli(args, {
+        cwd: root, stdout: message => assert.fail(message), stderr: message => errors.push(message)
+      }), 1, args.join(" "));
+      assert.match(errors.join("\n"), expected);
+    }
+    assert.equal(await readFile(join(root, "package.json"), "utf8"), before);
+    await assert.rejects(access(join(root, ".velodom")), { code: "ENOENT" });
+    await assert.rejects(access(join(root, "src")), { code: "ENOENT" });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("generated POSIX cd next step treats shell metacharacters as literal directory names", {
+  skip: process.platform === "win32"
+}, async () => {
+  const root = await mkdtemp(join(tmpdir(), "velodom-shell-path-"));
+  try {
+    for (const name of ["weird;echo_QA", "site$(printf injected)", "site's name", "-site"]) {
+      const output = [];
+      assert.equal(await runVeloDomCli([
+        "create", "project", "--template", "empty", "--javascript", "--no-git", "--no-install",
+        "--no-logo", ...(name.startsWith("-") ? ["--"] : []), name
+      ], {
+        cwd: root, stdout: message => output.push(message), stderr: message => assert.fail(message)
+      }), 0);
+      const cd = output.join("\n").split("\n").find(line => line.startsWith("  cd "));
+      assert.ok(cd, name);
+      const shell = spawnSync("sh", ["-c", cd + "\npwd"], { cwd: root, encoding: "utf8" });
+      assert.equal(shell.status, 0, shell.stderr);
+      assert.equal(shell.stdout.trim(), join(root, name));
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+
+test("CLI explains new compiler warnings with local remediation", async () => {
+  const cases = [
+    ["VD_COMPILER_INTERPOLATION_LIMIT", /Close incomplete/],
+    ["VD_COMPILER_RCDATA_INTERPOLATION", /vd-model/],
+    ["VD_COMPILER_DUPLICATE_DIRECTIVE", /one preferred/],
+    ["VD_COMPILER_UNSUPPORTED_MODIFIER", /modifier/],
+    ["VD_COMPILER_INVALID_FOR", /item in items/],
+    ["VD_COMPILER_MODEL_PATH", /draft.title/]
+  ];
+  for (const [code, detail] of cases) {
+    const output = [];
+    assert.equal(await runVeloDomCli(["explain", code, "--json"], {
+      stdout: value => output.push(value), stderr: assert.fail
+    }), 0);
+    assert.match(output.join("\n"), detail);
+  }
+});

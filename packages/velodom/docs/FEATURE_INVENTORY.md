@@ -26,7 +26,7 @@ before use.
 | One-file components | Components | Stable | `src/components/badge.vd` | folder component | Vite plugin | Yes |
 | Layouts | Authoring | Stable | `src/layouts/default.vd` | folder layout | adapter | Yes |
 | Text binding | Directives | Stable | `{{ value }}`, `vd-text` | `data-vd-text` legacy | compiler/runtime | Yes |
-| Literal interpolation | Directives | Stable | `\{{ value }}`, `vd-pre` | none | compiler | Yes |
+| Literal interpolation | Directives | Stable | `\{{ value }}`, `vd-pre` | nested literal content, RCDATA stays literal | compiler | Yes |
 | Conditions | Directives | Stable | `vd-if/elseif/else` | `data-vd-*` legacy | compiler/runtime | Yes |
 | Visibility | Directives | Stable | `vd-show` | `data-vd-show` legacy | compiler/runtime | Yes |
 | Lists | Directives | Stable | `vd-for`, stable `vd-key` reconciliation | `$index`, conservative unkeyed rebuild | compiler/runtime | Yes |
@@ -66,7 +66,7 @@ before use.
 | Plugin conformance | Extension | Supported | `inspectPluginConformance` / `assertPluginConformance` | shape-only diagnostics; no marketplace or third-party execution | public APIs | Yes |
 | Structured error diagnosis | Resilience | Stable | app error handler, optional `velodom/devtools` overlay | stable IDs, grouped bounded source stacks, hierarchical ownership | public types + devtools helper | Yes |
 | Error boundary hook | Resilience | Stable | app error handler | application-owned fallback/retry UI | public types | Yes |
-| SEO metadata | Build | Stable | page `seo` config; page-specific values replace conflicting shell metadata | dynamic entries | Vite plugin | Yes |
+| SEO metadata | Build | Stable | page `seo` config; replace conflicting shell metadata; fresh local config graph per SEO build | dynamic entries | Vite plugin | Yes |
 | Static SEO route output | Build | Stable | SEO entries/prerender | summary shell | Vite plugin | Yes |
 | Sitemap/robots output | Build | Stable | SEO build config | custom hosting files | Vite plugin | Yes |
 | Content collections | Build | Supported | `velodom/content` | external loader | content APIs | Yes |
@@ -79,7 +79,7 @@ before use.
 | CSS build intelligence | DX | Supported | `vd inspect css` | route attribution, repeated declarations, possible unused selectors, logical-property advice | package binary | Yes |
 | Optional PWA build | Build | Supported | `velodom/pwa`, `--pwa`, `vd add pwa` | validated manifest, anonymous precache, private/nonretainable response exclusion, explicit offline fallback/registration | public build API + scaffolder | Yes |
 | Devtools inspector | DX | Supported | `velodom/devtools` | read-only inspector and grouped error overlay | public helper | Yes |
-| VeloDom Lab | DX | Experimental | `vd lab`, optional `--lab` starter choice | ownership tree, state diffs, request waterfall, route timeline, source diagnostics | `velodom/devtools`, Vite plugin | Yes |
+| VeloDom Lab | DX | Experimental | `vd lab`, optional `--lab` starter choice | ownership tree, state diffs, request waterfall, route timeline, current source diagnostics | `velodom/devtools`, Vite plugin | Yes |
 | Deterministic explain | DX | Supported | `vd explain <file|topic|diagnostic-code>` | compiler analysis and stable diagnostic catalog | package binary | Yes |
 | Testing helpers | Testing | Stable | `velodom/testing` | compiler/route/request/event/a11y fixtures plus page/component mounts | public helpers | Yes |
 | Project test dispatcher | DX | Supported | `vd test [layer]` | existing application package scripts only | package binary | Yes |
@@ -93,7 +93,7 @@ before use.
 | Static check composition | DX | Supported | `vd check` | existing project diagnostics and in-memory type generation | package binary | Yes |
 | Safe syntax fixes | DX | Supported | `vd fix [--write]` | Project Index and fixed alias allowlist | package binary | Yes |
 | Type generation | DX | Supported | `vd types` | Project Index routes, requests, static props, and explicit Props contracts | package binary | Yes |
-| Optional feature lifecycle | DX | Supported | `vd add/features/remove/upgrade/preset` | hash-guarded generated ownership and data-only presets | package binary | Yes |
+| Optional feature lifecycle | DX | Supported | `vd add/features/remove/upgrade/preset` | hash-guarded ownership, explicit test mode conflict checks, data-only presets | package binary | Yes |
 
 ## Compatibility Inputs
 

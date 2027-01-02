@@ -8,11 +8,12 @@
  * ----------------------------------------
  */
 
+import { DecodingMode, EntityDecoder, htmlDecodeTree } from "entities/decode";
 import {
   BINDING_DIRECTIVES,
   isPreferredDirective
 } from "../shared/directives.ts";
-import { VD, VD_ACCESSIBILITY, VD_SECURITY } from "../constants.ts";
+import { VD, VD_ACCESSIBILITY, VD_EVENT_KEY_MODIFIERS, VD_SECURITY } from "../constants.ts";
 import {
   ExpressionSyntaxError,
   parseExpression
@@ -96,7 +97,14 @@ interface CompiledStartTag {
   ast: ElementStartAst;
 }
 
+interface InterpolationScanBudget {
+  lastClose: number;
+  remaining: number;
+  reportedLimit: boolean;
+}
+
 interface CompiledTextSegment {
+  end: number;
   html: string;
   diagnostics: CompilerDiagnostic[];
   metadata: DirectiveMetadata[];
@@ -138,6 +146,11 @@ export type {
   VeloDomLanguageAnalysis,
   VeloDomLanguageDocument
 } from "../language-service.ts";
+
+const RAW_TEXT_TAGS = new Set(["script", "style", "xmp", "iframe", "noembed", "noframes"]);
+const RCDATA_TAGS = new Set(["textarea", "title"]);
+const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+const EVENT_MODIFIERS = new Set(["prevent", "stop", "once", ...VD_EVENT_KEY_MODIFIERS]);
 
 const EXPRESSION_DIRECTIVES = new Set([
   "data-vd-alt",
@@ -184,34 +197,24 @@ export function compileTemplate(
   diagnostics.push(...createSecurityDiagnostics(source, filename));
   let output = "";
   let cursor = 0;
+  // HTML tag names are ASCII case-insensitive. Unicode lowercasing can change source length.
+  const lowerSource = source.replace(/[A-Z]/g, letter => letter.toLowerCase());
+  // Valid expressions consume adjacent, disjoint source ranges. Bound rescans
+  // of malformed openers/quotes without limiting the length of a valid one.
+  const interpolationBudget: InterpolationScanBudget = {
+    lastClose: source.lastIndexOf("}}"),
+    remaining: source.length * 4,
+    reportedLimit: false
+  };
 
   while (cursor < source.length) {
-    const open = source.indexOf("<", cursor);
-
-    if (open === -1) {
-      const compiledText = compileTextSegment(
-        source.slice(cursor),
-        cursor,
-        source,
-        filename
-      );
-
-      output += compiledText.html;
-      diagnostics.push(...compiledText.diagnostics);
-      metadata.push(...compiledText.metadata);
-      break;
-    }
-
-    const compiledText = compileTextSegment(
-      source.slice(cursor, open),
-      cursor,
-      source,
-      filename
-    );
-
+    const compiledText = compileTextSegment(source, cursor, filename, interpolationBudget);
     output += compiledText.html;
     diagnostics.push(...compiledText.diagnostics);
     metadata.push(...compiledText.metadata);
+
+    const open = compiledText.end;
+    if (open === source.length) break;
 
     if (source.startsWith("<!--", open)) {
       const commentEnd = source.indexOf("-->", open + 4);
@@ -271,15 +274,32 @@ export function compileTemplate(
     ast.children.push(compiledTag.ast);
     cursor = end + 1;
 
-    if (shouldPreserveTextContent(compiledTag.ast)) {
-      const closeStart = source
-        .toLowerCase()
-        .indexOf(`</${compiledTag.ast.tagName}`, cursor);
+    const { tagName, preserveText, selfClosing } = compiledTag.ast;
 
-      if (closeStart !== -1) {
-        output += source.slice(cursor, closeStart);
-        cursor = closeStart;
+    if (tagName === "plaintext" || RAW_TEXT_TAGS.has(tagName) || RCDATA_TAGS.has(tagName)) {
+      const closeStart = tagName === "plaintext"
+        ? source.length
+        : findRawTextEnd(lowerSource, tagName, cursor);
+
+      if (RCDATA_TAGS.has(tagName) && !preserveText) {
+        const interpolation = findUnescapedInterpolation(source, cursor, closeStart);
+        if (interpolation !== -1) {
+          diagnostics.push(createDiagnostic(
+            source, filename, interpolation, "warning",
+            "VD_COMPILER_RCDATA_INTERPOLATION",
+            tagName === "textarea"
+              ? "Interpolation in textarea stays literal; bind editable content with vd-model"
+              : "Interpolation in title stays literal; use vd-text for a dynamic title"
+          ));
+        }
       }
+
+      output += source.slice(cursor, closeStart);
+      cursor = closeStart;
+    } else if (preserveText && !selfClosing && !VOID_TAGS.has(tagName)) {
+      const closeStart = findPreservedContentEnd(source, lowerSource, tagName, cursor, filename, diagnostics);
+      output += source.slice(cursor, closeStart);
+      cursor = closeStart;
     }
   }
 
@@ -318,6 +338,7 @@ function compileStartTag(
   const diagnostics: CompilerDiagnostic[] = [];
   const metadata: DirectiveMetadata[] = [];
   const replacements: AttributeReplacement[] = [];
+  const seenDirectives = new Set<string>();
 
   diagnostics.push(...createAccessibilityDiagnostics(
     parsed,
@@ -327,15 +348,7 @@ function compileStartTag(
   ));
 
   parsed.attributes.forEach(attribute => {
-    const name = attribute.name.toLowerCase();
-    if (/^(?:href|xlink:href|src|action|formaction)$/.test(name)
-      && isExecutableStaticUrl(attribute.value)) {
-      diagnostics.push(createDiagnostic(
-        fullSource, filename, attribute.start, "error",
-        VD_SECURITY.CODES.JAVASCRIPT_URL,
-        "Executable URL schemes are blocked because they can execute injected script"
-      ));
-    }
+    validateStaticUrl(attribute, fullSource, filename, diagnostics);
 
     const compiled = compileDirectiveName(attribute.name);
 
@@ -353,7 +366,31 @@ function compileStartTag(
       return;
     }
 
-    if (compiled.name === VD.REQUEST && !isNamedRequestRoute(attribute.value.trim())) {
+    const decoded = decodeHtmlValue(attribute.value);
+    const value = decoded.value;
+    const normalizedName = compiled.name.toLowerCase().replace(/^data-vd-auto-state(?=\.|$)/, "data-vd-request-state");
+    if (seenDirectives.has(normalizedName)) {
+      diagnostics.push(createDiagnostic(
+        fullSource, filename, attribute.start, "warning",
+        "VD_COMPILER_DUPLICATE_DIRECTIVE",
+        `Duplicate directive "${attribute.name}" normalizes to "${normalizedName}"; keep only one spelling`
+      ));
+    }
+    seenDirectives.add(normalizedName);
+
+    const baseName = compiled.name.split(".")[0]?.slice("data-vd-".length) || "";
+    const unsupported = compiled.modifiers.find(modifier => (
+      baseName.startsWith("on") ? !EVENT_MODIFIERS.has(modifier.toLowerCase()) : isPreferredDirective(baseName)
+    ));
+    if (unsupported !== undefined) {
+      diagnostics.push(createDiagnostic(
+        fullSource, filename, attribute.start, "warning",
+        "VD_COMPILER_UNSUPPORTED_MODIFIER",
+        `Unsupported modifier ".${unsupported}" on "${attribute.name}"`
+      ));
+    }
+
+    if (compiled.name === VD.REQUEST && !isNamedRequestRoute(value.trim())) {
       diagnostics.push(createDiagnostic(
         fullSource, filename, attribute.start, "error",
         VD_SECURITY.CODES.REQUEST_ROUTE_URL,
@@ -361,30 +398,29 @@ function compileStartTag(
       ));
     }
 
-    const expression = getDirectiveExpression(
-      compiled.name,
-      attribute.value
-    );
+    const expression = getDirectiveExpression(compiled.name, value);
+    if (compiled.name === VD.FOR && expression === null) {
+      diagnostics.push(createDiagnostic(
+        fullSource, filename, attribute.valueStart, "warning",
+        "VD_COMPILER_INVALID_FOR",
+        'vd-for requires "item in items" or "(item, index) in items"'
+      ));
+    }
+    if (compiled.name === VD.MODEL && (!value.trim() || /[()?!+*/=&|]/.test(value))) {
+      diagnostics.push(createDiagnostic(
+        fullSource, filename, attribute.valueStart, "warning",
+        "VD_COMPILER_MODEL_PATH",
+        "vd-model requires a writable state path"
+      ));
+    }
 
     if (expression !== null) {
-      try {
-        parseExpression(expression);
-      } catch (error) {
-        const syntaxError = error instanceof ExpressionSyntaxError
-          ? error
-          : new ExpressionSyntaxError(
-            getThrownString(error, "message", "Invalid directive expression")
-          );
-
-        diagnostics.push(createDiagnostic(
-          fullSource,
-          filename,
-          attribute.valueStart + syntaxError.offset,
-          "error",
-          syntaxError.code,
-          syntaxError.message
-        ));
-      }
+      validateExpression(
+        expression.value,
+        offset => attribute.valueStart + decoded.offsetAt(expression.start + offset),
+        fullSource, filename, diagnostics,
+        compiled.name === VD.KEY ? "warning" : "error"
+      );
     }
 
     replacements.push({
@@ -398,7 +434,7 @@ function compileStartTag(
       originalName: attribute.name,
       argument: compiled.argument || "",
       modifiers: compiled.modifiers,
-      expression: attribute.value,
+      expression: value,
       offset: attribute.start,
       location: getSourceLocation(fullSource, attribute.start)
     });
@@ -439,106 +475,297 @@ function compileStartTag(
   };
 }
 
-/** Compiles the text segment. */
+/** Compiles character data up to the next actual markup token. */
 function compileTextSegment(
-  text: string,
+  source: string,
   sourceOffset: number,
-  fullSource: string,
-  filename: string
+  filename: string,
+  budget: InterpolationScanBudget
 ): CompiledTextSegment {
   const diagnostics: CompilerDiagnostic[] = [];
   const metadata: DirectiveMetadata[] = [];
   let html = "";
-  let cursor = 0;
-  const pattern = /(\\)?{{([\s\S]*?)}}/g;
-  let match = pattern.exec(text);
+  let cursor = sourceOffset;
+  const tokens = /{{|<(?:[A-Za-z!?]|\/[A-Za-z])/g;
+  tokens.lastIndex = sourceOffset;
+  let match: RegExpExecArray | null;
 
-  while (match) {
-    if (match[1]) {
-      html += text.slice(cursor, match.index);
-      html += match[0].slice(1);
-      cursor = match.index + match[0].length;
-      match = pattern.exec(text);
+  while ((match = tokens.exec(source)) !== null) {
+    const start = match.index;
+    if (match[0] !== "{{") {
+      return { html: html + source.slice(cursor, start), diagnostics, metadata, end: start };
+    }
+
+    const escaped = start > cursor && source[start - 1] === "\\";
+    if (start >= budget.lastClose) continue;
+    const literalEnd = escaped ? findLiteralInterpolationEnd(source, start + 2, budget) : -1;
+    const interpolation = literalEnd === -1
+      ? readInterpolation(source, start + 2, budget)
+      : { value: "", offsets: [], end: literalEnd + 2 };
+    if (!interpolation) {
+      if (budget.remaining <= 0 && !budget.reportedLimit) {
+        budget.reportedLimit = true;
+        diagnostics.push(createDiagnostic(
+          source, filename, start, "error", "VD_COMPILER_INTERPOLATION_LIMIT",
+          "Too many rescans of malformed interpolation; close or escape literal delimiters"
+        ));
+      }
       continue;
     }
 
-    const expressionSource = match[2] || "";
-    const expression = expressionSource.trim();
-    const interpolationStart = sourceOffset + match.index;
-    const expressionOffset = interpolationStart
-      + 2
-      + expressionSource.indexOf(expression);
+    const { value, offsets, end } = interpolation;
+    html += source.slice(cursor, escaped ? start - 1 : start);
+    cursor = end;
+    tokens.lastIndex = end;
 
-    html += text.slice(cursor, match.index);
-
-    if (!expression) {
-      diagnostics.push(createDiagnostic(
-        fullSource,
-        filename,
-        interpolationStart,
-        "error",
-        "VD_COMPILER_EMPTY_INTERPOLATION",
-        "Text interpolation requires an expression"
-      ));
-      html += match[0];
-    } else {
-      try {
-        parseExpression(expression);
-      } catch (error) {
-        const syntaxError = error instanceof ExpressionSyntaxError
-          ? error
-          : new ExpressionSyntaxError(
-            getThrownString(
-              error,
-              "message",
-              "Invalid text interpolation expression"
-            )
-          );
-
-        diagnostics.push(createDiagnostic(
-          fullSource,
-          filename,
-          expressionOffset + syntaxError.offset,
-          "error",
-          syntaxError.code,
-          syntaxError.message
-        ));
-      }
-
-      html += `<span ${VD.TEXT}="${escapeAttribute(expression)}"></span>`;
-      metadata.push({
-        type: "interpolation",
-        name: VD.TEXT,
-        originalName: "{{ }}",
-        argument: "",
-        modifiers: [],
-        expression,
-        offset: interpolationStart,
-        location: getSourceLocation(fullSource, interpolationStart)
-      });
+    if (escaped) {
+      // A quoted tag in an escaped interpolation is text, not active markup.
+      // Preserve authored character references; escape only literal tag opens.
+      html += source.slice(start, end).replace(/</g, "&lt;");
+      continue;
     }
 
-    cursor = match.index + match[0].length;
-    match = pattern.exec(text);
+    const expression = value.trim();
+    const expressionStart = value.indexOf(expression);
+    if (!expression) {
+      diagnostics.push(createDiagnostic(
+        source, filename, start, "error", "VD_COMPILER_EMPTY_INTERPOLATION",
+        "Text interpolation requires an expression"
+      ));
+      html += source.slice(start, end);
+      continue;
+    }
+
+    validateExpression(
+      expression,
+      offset => offsets[expressionStart + Math.min(offset, expression.length)] ?? end - 2,
+      source, filename, diagnostics, "error"
+    );
+    html += `<span ${VD.TEXT}="${escapeAttribute(expression)}"></span>`;
+    metadata.push({
+      type: "interpolation",
+      name: VD.TEXT,
+      originalName: "{{ }}",
+      argument: "",
+      modifiers: [],
+      expression,
+      offset: start,
+      location: getSourceLocation(source, start)
+    });
   }
 
-  html += text.slice(cursor);
+  return { html: html + source.slice(cursor), diagnostics, metadata, end: source.length };
+}
 
-  return {
-    html,
-    diagnostics,
-    metadata
+/** Decodes HTML's character references and input newline/null normalization once. */
+function createCharacterReader(source: string, mode: DecodingMode) {
+  let value = "";
+  const decoder = new EntityDecoder(htmlDecodeTree, point => {
+    value += String.fromCodePoint(point);
+  });
+
+  return (index: number): { value: string; end: number } => {
+    const character = source.charAt(index);
+    if (character === "&") {
+      value = "";
+      decoder.startEntity(mode);
+      let consumed = decoder.write(source, index + 1);
+      if (consumed === -1) consumed = decoder.end();
+      if (consumed > 0) return { value, end: index + consumed };
+    }
+    if (character === "\r") {
+      return { value: "\n", end: index + (source[index + 1] === "\n" ? 2 : 1) };
+    }
+    return { value: character === "\0" ? "\uFFFD" : character, end: index + 1 };
   };
 }
 
-/** Evaluates the `shouldPreserveTextContent()` condition for the supplied input. */
-function shouldPreserveTextContent(ast: ElementStartAst): boolean {
-  return (
-    !ast.selfClosing
-    && (ast.tagName === "script"
-    || ast.tagName === "style"
-    || ast.preserveText)
-  );
+/** Keeps decoded expression offsets mapped to the author-owned HTML source. */
+function decodeHtmlValue(source: string, mode = DecodingMode.Attribute) {
+  if (!/[&\r\0]/.test(source)) return { value: source, offsetAt: (offset: number) => offset };
+  const read = createCharacterReader(source, mode);
+  const offsets: number[] = [];
+  let value = "";
+  let index = 0;
+
+  while (index < source.length) {
+    const decoded = read(index);
+    for (let i = 0; i < decoded.value.length; i += 1) offsets.push(index);
+    value += decoded.value;
+    index = decoded.end;
+  }
+  return { value, offsetAt: (offset: number) => offsets[offset] ?? source.length };
+}
+
+/** Reads an interpolation without mistaking comparisons or quoted braces for HTML/delimiters. */
+function readInterpolation(source: string, start: number, budget: InterpolationScanBudget) {
+  const read = createCharacterReader(source, DecodingMode.Legacy);
+  const offsets: number[] = [];
+  // A template literal may contain a nested expression with its own string quotes.
+  const frames = [{ quote: "", braces: 0, escaped: false, dollar: false }];
+  let value = "";
+  let index = start;
+
+  while (index <= budget.lastClose && budget.remaining > 0) {
+    const frame = frames[frames.length - 1];
+    if (!frame) break;
+    if (frames.length === 1 && !frame.quote && frame.braces === 0 && source.startsWith("}}", index)) {
+      offsets.push(index);
+      return { value, offsets, end: index + 2 };
+    }
+    // Adjacent openers outside a quote cannot form a valid expression.
+    // Leave this unmatched opener literal and let the next candidate be read.
+    if (!frame.quote && source.startsWith("{{", index)) return null;
+    // A closing tag outside a string cannot be part of a valid expression.
+    if (!frame.quote && source.startsWith("</", index)) break;
+
+    const decoded = read(index);
+    budget.remaining -= decoded.end - index;
+    for (const character of decoded.value) {
+      const current = frames[frames.length - 1];
+      if (!current) break;
+      if (current.quote) {
+        if (current.escaped) {
+          current.escaped = false;
+        } else if (character === "\\") {
+          current.escaped = true;
+          current.dollar = false;
+        } else if (character === current.quote) {
+          current.quote = "";
+          current.dollar = false;
+        } else if (current.quote === "`" && character === "{" && current.dollar) {
+          current.dollar = false;
+          frames.push({ quote: "", braces: 1, escaped: false, dollar: false });
+        } else {
+          current.dollar = character === "$";
+        }
+      } else if (character === "'" || character === '"' || character === "`") {
+        current.quote = character;
+      } else if (character === "{") {
+        current.braces += 1;
+      } else if (character === "}") {
+        current.braces = Math.max(0, current.braces - 1);
+        if (frames.length > 1 && current.braces === 0) frames.pop();
+      }
+    }
+    for (let i = 0; i < decoded.value.length; i += 1) offsets.push(index);
+    value += decoded.value;
+    index = decoded.end;
+  }
+
+  // Retain source diagnostics for a syntactically incomplete expression with
+  // a literal closing delimiter in the same text node (for example {{ "bad }}).
+  // An unmatched opener without a delimiter stays literal as before.
+  if (budget.remaining <= 0) return null;
+  const literalEnd = findLiteralInterpolationEnd(source, start, budget);
+  if (literalEnd !== -1) {
+    const decoded = decodeHtmlValue(source.slice(start, literalEnd), DecodingMode.Legacy);
+    return {
+      value: decoded.value,
+      offsets: Array.from({ length: decoded.value.length + 1 }, (_, offset) => start + decoded.offsetAt(offset)),
+      end: literalEnd + 2
+    };
+  }
+
+  return null;
+}
+
+/** Finds the first literal closer before markup; explicit escapes need no grammar. */
+function findLiteralInterpolationEnd(source: string, start: number, budget: InterpolationScanBudget): number {
+  if (budget.remaining <= 0) return -1;
+  const tokens = /}}|<(?:[A-Za-z!?]|\/[A-Za-z])/g;
+  tokens.lastIndex = start;
+  const match = tokens.exec(source);
+  budget.remaining -= (match?.index ?? source.length) - start + 1;
+  return budget.remaining > 0 && match?.[0] === "}}" ? match.index : -1;
+}
+
+/** Finds literal, unescaped interpolation delimiters in an RCDATA element. */
+function findUnescapedInterpolation(source: string, start: number, end: number): number {
+  let index = source.indexOf("{{", start);
+  while (index !== -1 && index < end) {
+    if (index === start || source[index - 1] !== "\\") return index;
+    index = source.indexOf("{{", index + 2);
+  }
+  return -1;
+}
+
+/** Validates one decoded expression while reporting errors on original HTML. */
+function validateExpression(
+  expression: string,
+  sourceOffset: (offset: number) => number,
+  source: string,
+  filename: string,
+  diagnostics: CompilerDiagnostic[],
+  severity: CompilerDiagnostic["severity"]
+) {
+  try {
+    parseExpression(expression);
+  } catch (error) {
+    const syntaxError = error instanceof ExpressionSyntaxError
+      ? error
+      : new ExpressionSyntaxError(getThrownString(error, "message", "Invalid directive expression"));
+
+    diagnostics.push(createDiagnostic(
+      source, filename, sourceOffset(syntaxError.offset), severity,
+      syntaxError.code, syntaxError.message
+    ));
+  }
+}
+
+/** Finds a real raw-text/RCDATA closing tag, not a longer name with the same prefix. */
+function findRawTextEnd(lowerSource: string, tagName: string, start: number): number {
+  const closing = `</${tagName}`;
+  let index = lowerSource.indexOf(closing, start);
+  while (index !== -1) {
+    if (/[\s/>]/.test(lowerSource.charAt(index + closing.length))) return index;
+    index = lowerSource.indexOf(closing, index + closing.length);
+  }
+  return lowerSource.length;
+}
+
+/** Preserves the entire vd-pre subtree, including nested elements of the same name. */
+function findPreservedContentEnd(
+  source: string,
+  lowerSource: string,
+  tagName: string,
+  start: number,
+  filename: string,
+  diagnostics: CompilerDiagnostic[]
+): number {
+  const tags = /<(?:[A-Za-z!?]|\/[A-Za-z])/g;
+  tags.lastIndex = start;
+  let depth = 1;
+  let match: RegExpExecArray | null;
+
+  while ((match = tags.exec(source)) !== null) {
+    const open = match.index;
+    if (source.startsWith("<!--", open)) {
+      const end = source.indexOf("-->", open + 4);
+      if (end === -1) return source.length;
+      tags.lastIndex = end + 3;
+      continue;
+    }
+
+    const end = findTagEnd(source, open);
+    if (end === -1) return source.length;
+    tags.lastIndex = end + 1;
+    if (source.startsWith("</", open)) {
+      const name = lowerSource.slice(open + 2, end).split(/[\s/]/)[0];
+      if (name === tagName && --depth === 0) return open;
+    } else if (/[A-Za-z]/.test(source.charAt(open + 1))) {
+      const parsed = parseStartTag(source.slice(open, end + 1), open);
+      // vd-pre suppresses directive compilation, not validation of executable static URLs.
+      parsed.attributes.forEach(attribute => validateStaticUrl(attribute, source, filename, diagnostics));
+      if (parsed.tagName === "plaintext") return source.length;
+      if (RAW_TEXT_TAGS.has(parsed.tagName) || RCDATA_TAGS.has(parsed.tagName)) {
+        tags.lastIndex = findRawTextEnd(lowerSource, parsed.tagName, end + 1);
+      } else if (parsed.tagName === tagName && !parsed.selfClosing) {
+        depth += 1;
+      }
+    }
+  }
+  return source.length;
 }
 
 /** Evaluates the `hasPreservedTextAttribute()` condition for the supplied input. */
@@ -843,15 +1070,22 @@ function createAccessibilityDiagnostics(
   return diagnostics;
 }
 
-/** Handles ASCII numeric entities and URL-scheme whitespace in literal attributes. */
-function isExecutableStaticUrl(value: string): boolean {
-  let decoded = value.replace(/&#(?:x([\da-f]+)|(\d+));?/gi, (all, hex, decimal) => {
-    const point = Number.parseInt(hex || decimal, hex ? 16 : 10);
-    return point <= 127 ? String.fromCharCode(point) : all;
-  }).replace(/&colon;/g, ":").replace(/&Tab;|&NewLine;/g, "")
-    .replace(/[\t\r\n]/g, "").trimStart();
+/** Checks a literal URL against the browser-decoded attribute value. */
+function validateStaticUrl(
+  attribute: ParsedAttribute,
+  source: string,
+  filename: string,
+  diagnostics: CompilerDiagnostic[]
+) {
+  if (!/^(?:href|xlink:href|src|action|formaction)$/i.test(attribute.name)) return;
+  let decoded = decodeHtmlValue(attribute.value).value.replace(/[\t\r\n]/g, "").trimStart();
   while (decoded[0] && decoded[0] <= " ") decoded = decoded.slice(1);
-  return /^(?:javascript|vbscript):/i.test(decoded);
+  if (!/^(?:javascript|vbscript):/i.test(decoded)) return;
+
+  diagnostics.push(createDiagnostic(
+    source, filename, attribute.start, "error", VD_SECURITY.CODES.JAVASCRIPT_URL,
+    "Executable URL schemes are blocked because they can execute injected script"
+  ));
 }
 
 /** Creates the security diagnostics. */
@@ -1049,22 +1283,18 @@ function getHeadingLevel(tagName: string): number {
   return Number(tagName.slice(1));
 }
 
-/** Returns the directive expression. */
-function getDirectiveExpression(name: string, value: string): string | null {
-  if (name === "data-vd-for") {
-    const match = String(value || "").match(
-      /^\s*(?:\(\s*[\w$]+\s*,\s*[\w$]+\s*\)|[\w$]+)\s+in\s+(.+)\s*$/
+/** Returns the expression and its offset in the decoded directive value. */
+function getDirectiveExpression(name: string, value: string): { value: string; start: number } | null {
+  if (name === VD.FOR) {
+    const match = value.match(
+      /^(\s*(?:\(\s*[\w$]+\s*,\s*[\w$]+\s*\)|[\w$]+)\s+in\s+)(.+)\s*$/
     );
-
-    return match?.[1] || null;
+    if (!match?.[1] || !match[2]?.trim()) return null;
+    return { value: match[2], start: match[1].length };
   }
 
-  if (name.startsWith("data-vd-on")) {
-    return String(value || "");
-  }
-
-  return EXPRESSION_DIRECTIVES.has(name)
-    ? String(value || "")
+  return name.startsWith(VD.ON) || name === VD.KEY || EXPRESSION_DIRECTIVES.has(name)
+    ? { value, start: 0 }
     : null;
 }
 
@@ -1110,7 +1340,8 @@ function escapeAttribute(value: string) {
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/\r/g, "&#13;");
 }
 
 /** Creates the diagnostic. */
