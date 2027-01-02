@@ -43,8 +43,9 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
     throw new TypeError("VeloDom request cache maxEntries must be a non-negative safe integer");
   }
   const entries = new Map<string, CacheEntry>();
-  const pending = new Map<string, PendingRead>();
+  const pending = new Map<string | symbol, PendingRead>();
   let activeScope: string | undefined;
+  let nextExpiry = Infinity;
 
   const synchronizeScope = () => {
     const scope = typeof options.scope === "function" ? options.scope() : (options.scope ?? "");
@@ -59,8 +60,12 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
   };
 
   const prune = () => {
+    const now = Date.now();
+    if (now < nextExpiry) return;
+    nextExpiry = Infinity;
     for (const [key, entry] of entries) {
-      if (entry.expiresAt <= Date.now()) entries.delete(key);
+      if (entry.expiresAt <= now) entries.delete(key);
+      else nextExpiry = Math.min(nextExpiry, entry.expiresAt);
     }
   };
 
@@ -117,7 +122,12 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
         entries.set(key, cached);
         return cached.value;
       }
-      let read = pending.get(key);
+      // Cookies may change between otherwise identical reads. Only a response
+      // explicitly marked public proves retention is safe; do not coalesce cold reads.
+      const needsPublic = !scoped && jsonOptions.credentials !== "omit"
+        && typeof window !== "undefined" && resolvedUrl.origin === window.location.origin;
+      const pendingKey = needsPublic ? Symbol() : key;
+      let read = pending.get(pendingKey);
 
       if (!read) {
         // Saturated tracking bypasses the cache, not the application request.
@@ -127,13 +137,13 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
           baseKey, controller, consumers: 0,
           promise: Promise.resolve(undefined)
         };
-        pending.set(key, task);
+        pending.set(pendingKey, task);
         task.promise = requestJsonWithResponse(url, { ...jsonOptions, signal: controller.signal })
           .then(({ value, response }) => {
             synchronizeScope();
             // Identity, not a reusable key, fences clear() and scope switch-back.
-            if (pending.get(key) === task && !controller.signal.aborted) {
-              const expiresAt = cacheExpiry(response.headers, ttlMs, scoped);
+            if (pending.get(pendingKey) === task && !controller.signal.aborted) {
+              const expiresAt = cacheExpiry(response.headers, ttlMs, scoped, needsPublic);
               if (expiresAt <= Date.now()) {
                 invalidate(baseKey);
                 return value;
@@ -141,6 +151,7 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
               prune();
               entries.delete(key);
               entries.set(key, { baseKey, value, expiresAt });
+              nextExpiry = Math.min(nextExpiry, expiresAt);
               while (entries.size > maxEntries) {
                 const oldest = entries.keys().next().value;
                 if (oldest === undefined) break;
@@ -149,12 +160,12 @@ export function createRequestCache(options: RequestCacheOptions = {}): RequestCa
             }
             return value;
           }).finally(() => {
-            if (pending.get(key) === task) pending.delete(key);
+            if (pending.get(pendingKey) === task) pending.delete(pendingKey);
           });
         read = task;
       }
       return joinSharedRead(read, signal, () => {
-        if (pending.get(key) === read) pending.delete(key);
+        if (pending.get(pendingKey) === read) pending.delete(pendingKey);
       }, createAbortError);
     },
     clear(baseKey?: string) {
@@ -183,10 +194,11 @@ function hasExplicitTransportPolicy(options: JsonRequestOptions, headers: Header
 }
 
 /** Honor retention restrictions and cap the opt-in app TTL at HTTP max-age. */
-function cacheExpiry(headers: Headers, ttlMs: number, scoped: boolean) {
+function cacheExpiry(headers: Headers, ttlMs: number, scoped: boolean, needsPublic: boolean) {
   const control = headers.get("cache-control") || "";
   const vary = (headers.get("vary") || "").split(",").map(name => name.trim().toLowerCase());
-  if (/(?:^|,)\s*(?:no-store|no-cache)\s*(?:=|,|$)/i.test(control)
+  if ((needsPublic && !/(?:^|,)\s*public\s*(?:,|$)/i.test(control))
+    || /(?:^|,)\s*(?:no-store|no-cache)\s*(?:=|,|$)/i.test(control)
     || /(?:^|,)\s*no-cache\s*(?:,|$)/i.test(headers.get("pragma") || "")
     || vary.includes("*")
     || (!scoped && (/(?:^|,)\s*private\s*(?:=|,|$)/i.test(control)

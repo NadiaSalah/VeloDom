@@ -151,3 +151,39 @@ test("relative API URLs cannot silently follow an external document base", async
     else delete globalThis.window;
   }
 });
+
+test("native Request preserves method, body, headers and transport policy", async t => {
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const actual = new Request(url, options);
+    requests.push(actual);
+    return Response.json({ body: actual.body ? await actual.text() : null });
+  });
+  const endpoint = "https://example.test/api";
+  const post = new Request(endpoint, { method: "POST", body: '{"ok":true}',
+    headers: { Authorization: "Bearer fixture", "Content-Type": "application/json" }, credentials: "omit" });
+  assert.deepEqual(await requestJson(post), { body: '{"ok":true}' });
+  assert.equal(requests[0].method, "POST");
+  assert.equal(requests[0].headers.get("authorization"), "Bearer fixture");
+  assert.equal(requests[0].headers.get("content-type"), "application/json");
+  assert.equal(requests[0].headers.get("accept"), "application/json");
+  assert.equal(requests[0].credentials, "omit");
+  assert.equal(requests[0].redirect, "error");
+  const get = new Request(endpoint, { headers: { Authorization: "Bearer fixture" } });
+  await requestJson(get);
+  assert.equal(requests[1].headers.get("authorization"), "Bearer fixture");
+  await requestJson(get, { headers: { "X-Custom": "yes" } });
+  assert.equal(requests[2].headers.get("authorization"), null);
+  assert.equal(requests[2].headers.get("x-custom"), "yes");
+});
+
+test("malformed server error fields preserve ApiError and HTTP status", async t => {
+  for (const body of [{ message: { toString: null } }, { error: { toString: null } }, { message: 2, error: "fallback" }]) {
+    const mock = t.mock.method(globalThis, "fetch", async () => Response.json(body, { status: 429 }));
+    await assert.rejects(requestJson("https://example.test/api"), error =>
+      error instanceof ApiError && error.status === 429
+      && JSON.stringify(error.body) === JSON.stringify(body)
+      && error.message === (typeof body.error === "string" ? body.error : "Request failed (429) for https://example.test/api"));
+    mock.mock.restore();
+  }
+});

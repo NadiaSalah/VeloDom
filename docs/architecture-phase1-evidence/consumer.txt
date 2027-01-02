@@ -1,0 +1,38 @@
+Pristine Minimal JavaScript baseline v24.24.0 linux x64
+Generated starter compatibility matrix
+- minimal-javascript: 137.4 KiB total JS, 60.9 KiB largest chunk
+- minimal-typescript-css: 137.4 KiB total JS, 60.9 KiB largest chunk
+- minimal-typescript-tailwind: 136.8 KiB total JS, 60.6 KiB largest chunk
+- blog-javascript: 138.6 KiB total JS, 61.2 KiB largest chunk
+- empty-javascript: 135.8 KiB total JS, 60.4 KiB largest chunk
+- empty-typescript: 135.8 KiB total JS, 60.4 KiB largest chunk
+- blog-typescript-full: 146.8 KiB total JS, 61.7 KiB largest chunk
+- installed velodom-blog: 8 routes; inspect/doctor/build passed (0 advisory findings)
+- installed velodom-store: 9 routes; inspect/doctor/build passed (8 advisory findings)
+Installed package, generated starters, and reference consumers passed.
+VeloDom package contract check passed (1.0.1).
+Pristine Minimal JavaScript baseline v24.24.0 linux x64
+{
+  "initial": {
+    "bytes": 122767,
+    "gzipBytes": 41351,
+    "rendered": {
+      "framework": 222180,
+      "application": 210,
+      "other": 4725
+    }
+  },
+  "deferred": {
+    "bytes": 17344,
+    "gzipBytes": 8784,
+    "rendered": {
+      "framework": 31793,
+      "application": 1062,
+      "other": 0
+    }
+  },
+  "javascriptSha256": "f3c64eb3c7bb3ea651e30dcb76c5403c4331cd725fea055810d296a935a43997"
+}
+Generated starter compatibility matrix
+- minimal-javascript: 137.4 KiB total JS, 60.9 KiB largest chunk
+- minimal-typescript-css: 137.4 KiB total JS, 60.9 KiB largest chunk

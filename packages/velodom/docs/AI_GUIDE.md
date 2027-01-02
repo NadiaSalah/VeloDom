@@ -116,7 +116,7 @@ verify real conventions before introducing architecture abstractions.
 For read/mutation recipes, reuse `createRequestCache` rather than inventing a
 fetch engine. Set finite TTL/capacity, clear only after successful mutation and
 explicitly refetch. In-flight deduplication isolates aborts; clearing/scope
-changes prevent late cache writes, not stale UI assignments. For permitted
+changes prevent late cache writes, not stale UI assignments. Unscoped cookie-capable same-origin cold reads do not coalesce and require explicit public responses to retain. For permitted
 private read caching, include tenant/user/session epoch in app-owned scope and
 clear/abort on auth changes. Session/no-store endpoints use direct `requestJson`
 with `cache: "no-store"` and backend no-store headers. Do not
@@ -154,11 +154,11 @@ uncached; do not generate private `page-data` imports.
 
 Forward optional `data.load({ signal })` to I/O; build/server contexts can omit
 it. Shared cached reads use a transport signal, not one subscriber's signal.
-SWR belongs to the cache and survives departure; tracked reads abort on destroy.
+SWR belongs to the cache and survives departure; all active cache-owned reads abort on destroy, even after invalidation.
 Use `ctx.signal` in async hooks and check it before direct application writes
 after awaits. Core fences stale navigation results across resources, styles,
 data, init, mounted and fallback work; it cannot undo writes from app code
-ignoring abort. Preserve destroy-before-onCleanup and normal hash/guard behavior.
+ignoring abort. Aborted page contexts cannot navigate. Preserve destroy-before-onCleanup and normal hash/guard behavior; request registries/hooks are app-owned.
 Use intent prefetch only on likely unguarded local links: it can evaluate
 public code but does not mount or load data. Global/page guards disable warming;
 legacy page mappings retain guards. Build route-document preload is a separate,

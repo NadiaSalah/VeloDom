@@ -71,6 +71,9 @@ export function createPageDataCache(
 ): PageDataCache {
   const entries = new Map<string, CachedPageData>();
   const pending = new Map<string, PendingPageData>();
+  // Lookup ownership may be invalidated or saturated while a read is still
+  // running. Keep lifecycle ownership separate until the task settles.
+  const activeTasks = new Set<PendingPageData>();
 
   /** Drops expired values without changing their original freshness timestamp. */
   function prune(): void {
@@ -97,6 +100,7 @@ export function createPageDataCache(
       controller: new AbortController(), consumers: 0,
       promise: Promise.resolve(undefined)
     };
+    activeTasks.add(task);
     if (tracked) pending.set(key, task);
     // Register coordination before app code runs, including synchronous loaders.
     task.promise = Promise.resolve().then(() => runPageDataLoader(module, {
@@ -119,6 +123,7 @@ export function createPageDataCache(
         }
         return data;
       }).finally(() => {
+        activeTasks.delete(task);
         if (pending.get(key) === task) pending.delete(key);
       });
     return task;
@@ -168,9 +173,14 @@ export function createPageDataCache(
       return join(refresh(key, module, context, policy), key, context.signal);
     },
     dispose() {
-      for (const task of pending.values()) task.controller.abort();
+      // Fence cache publication before cancellation callbacks run. All reads
+      // started by this cache belong to this application, not just those still
+      // eligible for reuse in the pending lookup.
+      const tasks = [...activeTasks];
+      activeTasks.clear();
       pending.clear();
       entries.clear();
+      for (const task of tasks) task.controller.abort();
     },
     clear(page) {
       if (page === undefined) {

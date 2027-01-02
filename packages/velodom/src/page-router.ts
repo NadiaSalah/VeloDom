@@ -130,7 +130,8 @@ export function createPageRouter(
   errorBoundary: ErrorBoundaryHook | null = null,
   appContext: {
     direction?: DirectionController;
-  } = {}
+  } = {},
+  requestRuntime?: { bind(owner: object): void }
 ): PageRouter {
   const resources = validateResourceAdapter(adapter);
   const basePath = normalizeBasePath(options.basePath);
@@ -194,6 +195,7 @@ export function createPageRouter(
     navigationId = ++latestNavigationId
   ): Promise<boolean | void> {
     path = stripBasePath(path, basePath);
+    if (!isAppRelativePath(path)) return false;
     const guardController = redirectDepth > 0 && latestGuardController
       ? latestGuardController : new AbortController();
     if (redirectDepth === 0) {
@@ -334,7 +336,7 @@ export function createPageRouter(
       const events = createPageEventHub();
       lifecycle = createLifecycleScope(createPageContext(
         state, events, runtime, route,
-        targetPath => load(targetPath, "", VD_ROUTER.HISTORY_PUSH), devtools,
+        targetPath => lifecycle?.context.signal.aborted ? false : navigate(targetPath), devtools,
         pageDataRuntime.invalidate,
         async () => {
           assertRequestActive(lifecycle?.context.signal);
@@ -344,6 +346,7 @@ export function createPageRouter(
       ), signal);
       lifecycle.context.direction = appContext.direction;
       const ctx = lifecycle.context;
+      requestRuntime?.bind(ctx.getPageState);
       let directionCleanup: (() => void) | null = null;
       let directivesCleanup: (() => unknown) | null = null;
       let componentsCleanup: PageCleanup | null = null;
@@ -459,13 +462,13 @@ export function createPageRouter(
         await applyScopedFolderStyles(
           app,
           layoutStyles,
-          `${layoutName}/`, signal
+          `${layoutName}/`, ctx.signal, true
         );
       }
       await applyScopedFolderStyles(
         app,
         pageStyles,
-        `${page}/`, signal
+        `${page}/`, ctx.signal, true
       );
 
       assertRequestActive(signal);
@@ -620,7 +623,7 @@ export function createPageRouter(
               ],
               hint: "Check page path, page module exports, and directive expressions used on the page.",
               retry: () => load(path, pagePath, VD_ROUTER.HISTORY_REPLACE),
-              navigate: targetPath => load(targetPath, "", VD_ROUTER.HISTORY_PUSH),
+              navigate: targetPath => signal.aborted ? false : navigate(targetPath),
               signal
             })
             : false;

@@ -14,7 +14,7 @@ A page data module owns initial public data before a page initializes. The compi
 Public page freshness is optional and bounded. A failed background refresh never renews stale data or creates an unhandled promise rejection; once the stale window expires, the next navigation waits for a new load. Request-cache invalidation does not clear page data. The explicit `invalidatePageData(page?)` and `refetchPageData()` controls belong to the app/page context, not the request cache.
 
 
-Forward the optional client loader `signal` to I/O, and use `ctx.signal` in async hooks. New accepted navigation cancels the pending replacement and Core fences late results; blocked guards preserve the accepted load. Same-page hash links keep the mounted scope. Cached subscribers cancel independently; SWR survives departure, while tracked reads abort on app destruction. Code ignoring abort can still write directly to state, DOM, or a backend.
+Forward the optional client loader `signal` to I/O, and use `ctx.signal` in async hooks. New accepted navigation cancels the pending replacement and Core fences late results; blocked guards preserve the accepted load. Same-page hash links keep the mounted scope. Cached subscribers cancel independently; SWR survives departure; app destruction aborts every cache-owned read. Dead page navigation is blocked; code ignoring abort can still write to state, DOM or backend.
 
 
 <!-- code-meta: {"title":"src/pages/catalog/data.js","label":"initial public data"} -->

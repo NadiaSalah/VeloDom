@@ -77,8 +77,9 @@ export async function requestJsonWithResponse(
     method: suppliedMethod,
     ...fetchOptions
   } = options;
-  const method = String(suppliedMethod || "GET").toUpperCase();
-  const headers: Record<string, string> = { ...(suppliedHeaders || {}) };
+  const source = typeof Request !== "undefined" && url instanceof Request ? url : undefined;
+  const method = String(suppliedMethod || source?.method || "GET").toUpperCase();
+  const headers: Record<string, string> = { ...(suppliedHeaders ?? (source ? Object.fromEntries(source.headers) : {})) };
   const hasHeader = (name: string) => Object.keys(headers).some(
     key => key.toLowerCase() === name.toLowerCase()
   );
@@ -157,11 +158,11 @@ export async function requestJsonWithResponse(
     const record = isPlainObject(payload)
       ? payload
       : null;
-    const message = record?.message
-      || record?.error
+    const message = (typeof record?.message === "string" && record.message)
+      || (typeof record?.error === "string" && record.error)
       || `Request failed (${response.status}) for ${requestUrl}`;
 
-    throw new ApiError(String(message), {
+    throw new ApiError(message, {
       status: response.status,
       url: requestUrl,
       body: payload

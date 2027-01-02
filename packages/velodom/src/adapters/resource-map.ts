@@ -41,23 +41,7 @@ export function indexSingleFiles<T>(
   prefix: string,
   suffix: string = VD_SINGLE_FILE.EXTENSION
 ): Record<string, T> {
-  const indexed: Record<string, T> = Object.create(null);
-
-  Object.entries(files).forEach(([filePath, value]) => {
-    if (!filePath.startsWith(prefix) || !filePath.endsWith(suffix)) {
-      return;
-    }
-
-    const name = filePath
-      .slice(prefix.length, -suffix.length)
-      .replace(/^\/+|\/+$/g, "");
-
-    if (name) {
-      indexed[name] = value;
-    }
-  });
-
-  return indexed;
+  return indexFolderFiles(files, prefix, suffix);
 }
 
 /** Creates lazy readers for named exports from discovered modules. */

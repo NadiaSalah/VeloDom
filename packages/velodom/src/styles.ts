@@ -19,7 +19,8 @@ export async function applyScopedFolderStyles(
   root: Element,
   styleModules: Record<string, () => string | Promise<string>>,
   folderPrefix: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  releaseOnAbort = false
 ): Promise<void> {
   assertRequestActive(signal);
   const entries = Object.entries(styleModules)
@@ -29,7 +30,7 @@ export async function applyScopedFolderStyles(
   if (!entries.length) return;
 
   const scopeId = `vd-scope-${++scopeIndex}`;
-  const scopeSelector = `[${VD.SCOPE}="${scopeId}"]`;
+  const scopeSelector = `[${VD.SCOPE}~="${scopeId}"]`;
 
   let cssChunks: string[];
   try {
@@ -49,7 +50,7 @@ export async function applyScopedFolderStyles(
   }
 
   assertRequestActive(signal);
-  root.setAttribute(VD.SCOPE, scopeId);
+  root.setAttribute(VD.SCOPE, `${root.getAttribute(VD.SCOPE) || ""} ${scopeId}`.trim());
   const style = document.createElement("style");
   style.textContent = cssChunks
     .map((css, index) => scopeCss(
@@ -60,6 +61,12 @@ export async function applyScopedFolderStyles(
     .join("\n");
 
   root.prepend(style);
+  if (releaseOnAbort) signal?.addEventListener("abort", () => {
+    style.remove();
+    const scopes = (root.getAttribute(VD.SCOPE) || "").split(" ").filter(id => id && id !== scopeId);
+    if (scopes.length) root.setAttribute(VD.SCOPE, scopes.join(" "));
+    else root.removeAttribute(VD.SCOPE);
+  }, { once: true });
 }
 
 /** Scopes one CSS string while preserving explicit :global(...) selectors. */

@@ -10,16 +10,12 @@
  */
 
 import {
-  mkdir,
-  writeFile
-} from "node:fs/promises";
-import {
-  dirname,
   join,
   relative
 } from "node:path";
 import {
   normalizeModuleName,
+  writeProjectFiles,
   toPosix,
   toRoutePath
 } from "./analyzer.ts";
@@ -34,33 +30,40 @@ export async function createResource(
   options: Record<string, string> = {}
 ): Promise<void> {
   const [type, rawName] = values;
+  const plan: Array<{ file: string; source: string }> = [];
+  const messages: string[] = [];
+  const resourceContext: ResourceContext = {
+    ...context,
+    stdout: message => messages.push(message),
+    writeNewFile: (file, source) => { plan.push({ file, source }); }
+  };
 
   switch (type) {
     case "page":
       await createPage(
-        context,
+        resourceContext,
         requireName(rawName, "page"),
         flags,
         options.demo
       );
       break;
     case "component":
-      await createComponent(context, requireName(rawName, "component"), flags);
+      await createComponent(resourceContext, requireName(rawName, "component"), flags);
       break;
     case "api":
-      await createApi(context, requireName(rawName, "api"));
+      await createApi(resourceContext, requireName(rawName, "api"));
       break;
     case "demo":
-      await createDemo(context, requireName(rawName, "demo"));
+      await createDemo(resourceContext, requireName(rawName, "demo"));
       break;
     case "feature":
-      await createFeature(context, requireName(rawName, "feature"), flags);
+      await createFeature(resourceContext, requireName(rawName, "feature"), flags);
       break;
     case "middleware":
-      await createMiddleware(context);
+      await createMiddleware(resourceContext);
       break;
     case "plugin":
-      await createPlugin(context, requireName(rawName, "plugin"));
+      await createPlugin(resourceContext, requireName(rawName, "plugin"));
       break;
     case "project":
       await createProject(context, rawName, flags, options);
@@ -73,11 +76,17 @@ export async function createResource(
         "Use vd create page|component|api|demo|feature|middleware|plugin|project."
       );
   }
+  if (type !== "project" && type !== "init") {
+    await writeProjectFiles(context.cwd, plan);
+    messages.forEach(message => context.stdout(message));
+  }
 }
+
+type ResourceContext = CliContext & { writeNewFile(file: string, source: string): void };
 
 /** Creates the page. */
 async function createPage(
-  context: CliContext,
+  context: ResourceContext,
   name: string,
   flags: Set<string>,
   demo?: string
@@ -94,7 +103,7 @@ async function createPage(
   if (flags.has("single-file")) {
     const file = join(context.cwd, "src", "pages", `${safeName(name)}.vd`);
 
-    await writeNewFile(file, createSingleFilePageTemplate(name));
+    context.writeNewFile(file, createSingleFilePageTemplate(name));
     context.stdout(`Created page ${relativePath(context.cwd, file)}`);
     return;
   }
@@ -104,10 +113,10 @@ async function createPage(
   const scriptName = useTypeScript ? "script.ts" : "script.js";
   const configName = useTypeScript ? "config.ts" : "config.js";
 
-  await writeNewFile(join(folder, "index.html"), createPageHtmlTemplate());
-  await writeNewFile(join(folder, scriptName), createPageScriptTemplate(name));
-  await writeNewFile(join(folder, "style.css"), createStyleTemplate());
-  await writeNewFile(
+  context.writeNewFile(join(folder, "index.html"), createPageHtmlTemplate());
+  context.writeNewFile(join(folder, scriptName), createPageScriptTemplate(name));
+  context.writeNewFile(join(folder, "style.css"), createStyleTemplate());
+  context.writeNewFile(
     join(folder, configName),
     createPageConfigTemplate(name, undefined, useTypeScript)
   );
@@ -116,7 +125,7 @@ async function createPage(
 
 /** Creates the page demo. */
 async function createPageDemo(
-  context: CliContext,
+  context: ResourceContext,
   name: string,
   kind: string,
   useTypeScript: boolean
@@ -134,11 +143,11 @@ async function createPageDemo(
   const scriptName = useTypeScript ? "script.ts" : "script.js";
   const configName = useTypeScript ? "config.ts" : "config.js";
 
-  await writeNewFile(
+  context.writeNewFile(
     join(folder, "index.html"),
     createPageDemoHtmlTemplate(name, normalizedKind)
   );
-  await writeNewFile(
+  context.writeNewFile(
     join(folder, configName),
     createPageDemoConfigTemplate(name, normalizedKind, useTypeScript)
   );
@@ -146,11 +155,11 @@ async function createPageDemo(
   const script = createPageDemoScriptTemplate(name, normalizedKind);
 
   if (script) {
-    await writeNewFile(join(folder, scriptName), script);
+    context.writeNewFile(join(folder, scriptName), script);
   }
 
   if (normalizedKind === "request") {
-    await writeNewFile(
+    context.writeNewFile(
       join(context.cwd, "src", "api", safeName(name), "get.js"),
       createPageDemoRequestHandler(name)
     );
@@ -163,14 +172,14 @@ async function createPageDemo(
 
 /** Creates the component. */
 async function createComponent(
-  context: CliContext,
+  context: ResourceContext,
   name: string,
   flags: Set<string>
 ) {
   if (flags.has("single-file")) {
     const file = join(context.cwd, "src", "components", `${safeName(name)}.vd`);
 
-    await writeNewFile(file, createSingleFileComponentTemplate(name));
+    context.writeNewFile(file, createSingleFileComponentTemplate(name));
     context.stdout(`Created component ${relativePath(context.cwd, file)}`);
     return;
   }
@@ -178,45 +187,45 @@ async function createComponent(
   const folder = join(context.cwd, "src", "components", safeName(name));
   const scriptName = flags.has("ts") ? "script.ts" : "script.js";
 
-  await writeNewFile(join(folder, "index.html"), createComponentHtmlTemplate());
-  await writeNewFile(join(folder, scriptName), createComponentScriptTemplate(name, flags.has("ts")));
-  await writeNewFile(join(folder, "style.css"), createStyleTemplate());
+  context.writeNewFile(join(folder, "index.html"), createComponentHtmlTemplate());
+  context.writeNewFile(join(folder, scriptName), createComponentScriptTemplate(name, flags.has("ts")));
+  context.writeNewFile(join(folder, "style.css"), createStyleTemplate());
   context.stdout(`Created component ${relativePath(context.cwd, folder)}`);
 }
 
 /** Creates an application-owned API route. */
-async function createApi(context: CliContext, name: string) {
+async function createApi(context: ResourceContext, name: string) {
   const file = join(context.cwd, "src", "api", `${safeName(name)}.js`);
 
-  await writeNewFile(file, createApiTemplate(name));
+  context.writeNewFile(file, createApiTemplate(name));
   context.stdout(`Created API file ${relativePath(context.cwd, file)}`);
 }
 
 /** Creates the demo. */
-async function createDemo(context: CliContext, name: string) {
+async function createDemo(context: ResourceContext, name: string) {
   const folder = join(context.cwd, "src", "pages", safeName(name));
 
-  await writeNewFile(join(folder, "index.html"), createDemoHtmlTemplate());
-  await writeNewFile(join(folder, "script.js"), createDemoScriptTemplate(name));
-  await writeNewFile(join(folder, "style.css"), createStyleTemplate());
-  await writeNewFile(join(folder, "config.js"), createPageConfigTemplate(name));
+  context.writeNewFile(join(folder, "index.html"), createDemoHtmlTemplate());
+  context.writeNewFile(join(folder, "script.js"), createDemoScriptTemplate(name));
+  context.writeNewFile(join(folder, "style.css"), createStyleTemplate());
+  context.writeNewFile(join(folder, "config.js"), createPageConfigTemplate(name));
   context.stdout(`Created demo page ${relativePath(context.cwd, folder)}`);
 }
 
 /** Creates the feature. */
 async function createFeature(
-  context: CliContext,
+  context: ResourceContext,
   name: string,
   flags: Set<string>
 ) {
   const feature = safeName(name);
   const pageFolder = join(context.cwd, "src", "pages", feature);
 
-  await writeNewFile(
+  context.writeNewFile(
     join(pageFolder, "index.html"),
     createFeaturePageTemplate(name, flags.has("blog"))
   );
-  await writeNewFile(join(pageFolder, "config.js"), createPageConfigTemplate(name));
+  context.writeNewFile(join(pageFolder, "config.js"), createPageConfigTemplate(name));
 
   if (flags.has("blog")) {
     const cardName = `${feature}/post-card`;
@@ -224,16 +233,16 @@ async function createFeature(
     const apiFile = join(context.cwd, "src", "api", `${feature}.js`);
     const testFile = join(context.cwd, "tests", `${feature.replaceAll("/", "-")}.test.js`);
 
-    await writeNewFile(
+    context.writeNewFile(
       join(pageFolder, "script.js"),
       createFeatureBlogScriptTemplate(name)
     );
-    await writeNewFile(
+    context.writeNewFile(
       join(componentFolder, "index.html"),
       createFeatureCardTemplate()
     );
-    await writeNewFile(apiFile, createFeatureApiTemplate(name));
-    await writeNewFile(testFile, createFeatureTestTemplate(name));
+    context.writeNewFile(apiFile, createFeatureApiTemplate(name));
+    context.writeNewFile(testFile, createFeatureTestTemplate(name));
   }
 
   const template = flags.has("blog") ? "blog" : "minimal";
@@ -244,18 +253,18 @@ async function createFeature(
 }
 
 /** Creates the middleware. */
-async function createMiddleware(context: CliContext) {
+async function createMiddleware(context: ResourceContext) {
   const file = join(context.cwd, "src", "api", "middleware.js");
 
-  await writeNewFile(file, createMiddlewareTemplate());
+  context.writeNewFile(file, createMiddlewareTemplate());
   context.stdout(`Created middleware file ${relativePath(context.cwd, file)}`);
 }
 
 /** Creates the plugin. */
-async function createPlugin(context: CliContext, name: string) {
+async function createPlugin(context: ResourceContext, name: string) {
   const file = join(context.cwd, "src", "plugins", `${safeName(name)}.js`);
 
-  await writeNewFile(file, createPluginTemplate(name));
+  context.writeNewFile(file, createPluginTemplate(name));
   context.stdout(`Created plugin ${relativePath(context.cwd, file)}`);
 }
 
@@ -271,16 +280,6 @@ async function createProject(
     flags,
     options,
     projectName: name
-  });
-}
-
-/** Writes the new file. */
-async function writeNewFile(file: string, source: string) {
-  await mkdir(dirname(file), {
-    recursive: true
-  });
-  await writeFile(file, source, {
-    flag: "wx"
   });
 }
 

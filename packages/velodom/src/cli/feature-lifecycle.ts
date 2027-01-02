@@ -9,6 +9,7 @@
  * ----------------------------------------
  */
 
+import { assertProjectPath } from "./analyzer.ts";
 import {
   mkdir,
   readFile,
@@ -124,7 +125,7 @@ export async function removeProjectFeature(
       await assertEntryCanBeRemoved(root, feature, entry);
 
       for (const file of entry.createdFiles) {
-        const target = resolveManagedPath(root, file.path);
+        const target = await resolveManagedPath(root, file.path);
 
         if (await readText(target) !== null) {
           await unlink(target);
@@ -223,7 +224,7 @@ export async function applyFeaturePreset(
   input: string
 ): Promise<FeatureInstallResult[]> {
   const file = normalizeProjectFile(input);
-  const source = await readText(resolveManagedPath(root, file));
+  const source = await readText(await resolveManagedPath(root, file));
 
   if (source === null) throw new Error(`Feature preset "${file}" does not exist.`);
 
@@ -311,7 +312,7 @@ async function readEntrySource(
 ) {
   if (virtualSources?.has(path)) return virtualSources.get(path) ?? null;
 
-  const source = await readText(resolveManagedPath(root, path));
+  const source = await readText(await resolveManagedPath(root, path));
   virtualSources?.set(path, source);
   return source;
 }
@@ -392,7 +393,7 @@ async function captureManagedSnapshots(
 
   return await Promise.all([...paths].map(async path => ({
     path,
-    source: await readText(resolveManagedPath(root, path))
+    source: await readText(await resolveManagedPath(root, path))
   })));
 }
 
@@ -400,7 +401,7 @@ async function captureManagedSnapshots(
 async function restoreSnapshots(root: string, snapshots: FileSnapshot[]) {
   for (const snapshot of snapshots) {
     if (snapshot.source === null) {
-      await unlinkIfPresent(resolveManagedPath(root, snapshot.path));
+      await unlinkIfPresent(await resolveManagedPath(root, snapshot.path));
     } else {
       await writeManagedText(root, snapshot.path, snapshot.source);
     }
@@ -443,7 +444,7 @@ function parseFeaturePreset(source: string): FeaturePreset {
 }
 
 /** Resolves a manifest-owned path and rejects traversal or absolute input. */
-function resolveManagedPath(root: string, path: string): string {
+async function resolveManagedPath(root: string, path: string): Promise<string> {
   const relativePath = normalizeProjectFile(path);
   const target = resolve(root, relativePath);
   const fromRoot = relative(resolve(root), target);
@@ -451,6 +452,7 @@ function resolveManagedPath(root: string, path: string): string {
   if (fromRoot.startsWith("..") || isAbsolute(fromRoot)) {
     throw new Error(`Managed path escapes the project root: ${path}.`);
   }
+  await assertProjectPath(root, target);
   return target;
 }
 
@@ -481,7 +483,7 @@ async function readText(file: string): Promise<string | null> {
 
 /** Writes a managed file after creating only its containing directory. */
 async function writeManagedText(root: string, path: string, source: string) {
-  const target = resolveManagedPath(root, path);
+  const target = await resolveManagedPath(root, path);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, source, "utf8");
 }

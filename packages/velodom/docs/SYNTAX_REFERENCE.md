@@ -4,7 +4,7 @@
 ## Related educational lessons
 
 - [Directives](lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
-- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
+- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells; layout/page styles…
 - [Routing](lessons/features/routing.md) — Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
 - [Requests and forms](lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
@@ -389,7 +389,7 @@ export async function load({ signal }) {
 The optional `PageDataContext.signal` exists on client loads; build/server
 contexts may omit it. Cached loads use a shared transport signal with independent
 subscriber cancellation; the last cancellation aborts/fences that read. SWR is
-cache-owned, not cancelled by page departure; tracked reads abort on app destroy.
+cache-owned, not cancelled by page departure; all active cache-owned reads abort on app destroy, including invalidated reads.
 Core observes ignored-abort late work but never commits its stale result.
 
 For public data only, export `cache = { maxAgeMs: 30_000,
@@ -465,7 +465,7 @@ Request directives:
 | `vd-debounce="delay"` | Delay rapidly repeated triggers |
 | `vd-throttle="delay"` | Limit trigger frequency |
 
-URL-shaped `vd-request` names and transport overrides in `vd-request-config` are rejected (see [requests](lessons/features/requests.md) and [API](lessons/features/api.md)); choose network destinations, methods and headers in registered API handlers. Prototype-sensitive top-level form/params keys are rejected. `requestJson` accepts unambiguous relative or HTTP(S) URLs without embedded credentials; redirects default to error. Use `createHttpClient` for scoped API endpoints.
+URL-shaped `vd-request` names and transport overrides in `vd-request-config` are rejected (see [requests](lessons/features/requests.md) and [API](lessons/features/api.md)); choose network destinations, methods and headers in registered API handlers. Prototype-sensitive top-level form/params keys are rejected. `requestJson` accepts unambiguous relative or HTTP(S) URLs without embedded credentials, or native Request inputs preserving method/headers unless overridden; redirects default to error. Use `createHttpClient` for scoped API endpoints.
 
 Cross-page writes must be explicitly allowed by page config. Request routes may
 declare auth, roles, named/custom middleware, and auth-failure redirects.
@@ -517,7 +517,7 @@ proxy for `/api`. Deploy a separate reverse proxy or configure CORS in productio
 ## Optional Request Cache
 
 `createRequestCache({ ttlMs: 5000, maxEntries: 40, scope: "public" })` wraps the
-existing JSON client only when explicitly used. GET reads without a body
+existing JSON client only when explicitly used. Eligible GET reads without a body
 coalesce; headers/credentials affect identity. Each caller's abort is isolated;
 the last cancellation aborts transport. Mutations remain uncached.
 
@@ -531,7 +531,7 @@ different route/account. Failed writes do not auto-invalidate.
 tracking bypasses caching. Use a finite TTL; legacy zero retains values until
 clear/eviction. Private/session/no-store endpoints should use `requestJson`
 directly with `cache: "no-store"`; the backend must also set no-store headers.
-Explicit cache/transport policies bypass memory; HTTP no-store/no-cache, max-age/Age and Vary headers constrain retention. Credential-bearing/private reads require an explicit identity scope, and HttpOnly cookie changes cannot be inferred.
+Explicit cache/transport policies bypass memory; HTTP no-store/no-cache, max-age/Age and Vary headers constrain retention. Unscoped cookie-capable same-origin cold reads do not coalesce and retain only explicit public responses. Private reads require an explicit identity scope; HttpOnly cookie changes cannot be inferred.
 For explicitly permitted private caching, supply a `scope` string or getter
 including tenant/user/session epoch and clear on auth changes. Scope changes
 fence old work, including switch-back; they do not guard page state updates.

@@ -163,31 +163,47 @@ const activeTargetRequests = new WeakMap<
 >();
 const pendingRequestTimers = new WeakMap<Element, PendingRequestTimer>();
 const requestThrottleWindows = new WeakMap<Element, number>();
-let apiRoutes: UnknownRecord = Object.create(null);
-let appRequestMiddleware: UnknownRecord = Object.create(null);
-let requestHooks: RequestHookOptions = {};
-let authRuntime = createAuthRuntime();
+interface RequestRuntime {
+  routes: UnknownRecord;
+  middleware: UnknownRecord;
+  hooks: RequestHookOptions;
+  auth: ReturnType<typeof createAuthRuntime>;
+  bind(owner: object): void;
+}
+const requestOwners = new WeakMap<object, RequestRuntime>();
+let defaultRuntime = createRequestRuntime();
 let nextRequestId = 1;
 
-/** Replaces the application-owned request routes, middleware, and auth config. */
-export function configureRequestRuntime({
+/** Creates one request registry, independent of other applications. */
+export function createRequestRuntime({
   routes = {},
   middleware = {},
   auth = {},
   hooks = {}
-}: RequestRuntimeOptions = {}) {
+}: RequestRuntimeOptions = {}): RequestRuntime {
   if (!isPlainObject(routes)) {
     throw new TypeError("VeloDom routes must be a plain object");
   }
-
   if (!isPlainObject(middleware)) {
     throw new TypeError("VeloDom middleware must be a plain object");
   }
+  return {
+    routes: Object.assign(Object.create(null), routes),
+    middleware: Object.assign(Object.create(null), middleware),
+    hooks: normalizeRequestHooks(hooks),
+    auth: createAuthRuntime(auth),
+    bind(owner) { requestOwners.set(owner, this); }
+  };
+}
 
-  apiRoutes = Object.assign(Object.create(null), routes);
-  appRequestMiddleware = Object.assign(Object.create(null), middleware);
-  requestHooks = normalizeRequestHooks(hooks);
-  authRuntime = createAuthRuntime(auth);
+/** Standalone directive configuration remains available outside an app. */
+export function configureRequestRuntime(options?: RequestRuntimeOptions) {
+  defaultRuntime = createRequestRuntime(options);
+}
+
+/** Resolves the app owning this directive, or the standalone configuration. */
+function getRuntime(context: DirectiveRuntimeContext) {
+  return (context.getPageState && requestOwners.get(context.getPageState)) || defaultRuntime;
 }
 
 /** Attaches request click/submit listeners beneath a directive root. */
@@ -248,7 +264,7 @@ function scheduleRequestDirective(
 ): void {
   const routeName = (el.getAttribute(VD.REQUEST) || "").trim();
 
-  if (!routeName || !hasApiRoute(routeName)) {
+  if (!hasApiRoute(routeName, getRuntime(context))) {
     void runRequestDirective(
       el,
       state,
@@ -343,6 +359,7 @@ async function runRequestDirective(
   evaluate: RequestEvaluate,
   writeValue: RequestWriteValue
 ): Promise<void> {
+  const runtime = getRuntime(context);
   const routeName = (el.getAttribute(VD.REQUEST) || "").trim();
 
   if (!routeName) {
@@ -365,13 +382,13 @@ async function runRequestDirective(
     return;
   }
 
-  if (!hasApiRoute(routeName)) {
+  if (!Object.hasOwn(runtime.routes, routeName)) {
     reportRequestDirectiveProblem(state, el, routeName, `Unknown API route "${routeName}"`, {
       title: "Unknown API Route",
       directive: VD.REQUEST,
       expression: routeName,
       line: 58,
-      hint: `Use one of: ${listApiRoutes().join(", ")}`
+      hint: `Use one of: ${Object.keys(runtime.routes).join(", ")}`
     });
     return;
   }
@@ -507,7 +524,7 @@ async function runRequestDirective(
   }
 
   try {
-    const routeConfig = resolveRouteConfig(routeName, state, el);
+    const routeConfig = resolveRouteConfig(routeName, state, el, runtime);
 
     if (!routeConfig) {
       return;
@@ -523,7 +540,8 @@ async function runRequestDirective(
         signal: activeRequest.controller.signal,
         state,
         el
-      }
+      },
+      runtime
     );
     const requestContext = {
       routeName,
@@ -544,13 +562,10 @@ async function runRequestDirective(
 
     afterPayload = beforePayload;
 
-    const beforeAllowed = runBeforeRequestHook(beforePayload);
-    const requestAllowed = beforeAllowed instanceof Promise
-      ? await beforeAllowed
-      : beforeAllowed;
-
-    if (!requestAllowed) {
-      await runAfterRequestHook({
+    const beforeAllowed = runtime.hooks.beforeRequest?.(beforePayload);
+    const allowed = beforeAllowed instanceof Promise ? await beforeAllowed : beforeAllowed;
+    if (allowed === false) {
+      await runtime.hooks.afterRequest?.({
         ...beforePayload,
         ok: false,
         stage: VD_REQUEST.STAGES.REQUEST
@@ -597,7 +612,7 @@ async function runRequestDirective(
       result,
       element: el
     });
-    await runAfterRequestHook(successPayload);
+    await runtime.hooks.afterRequest?.(successPayload);
     devtoolsStatus = "success";
   } catch (err) {
     if (
@@ -665,7 +680,7 @@ async function runRequestDirective(
       await context.navigate?.(authRedirectTarget);
     }
 
-    await runAfterRequestHook({
+    await runtime.hooks.afterRequest?.({
       ...afterPayload,
       route: routeName,
       routeName,
@@ -962,30 +977,6 @@ function createRequestLifecyclePayload(
     session,
     signal
   };
-}
-
-/** Runs the before request hook. */
-function runBeforeRequestHook(
-  payload: RequestLifecyclePayload
-): boolean | Promise<boolean> {
-  if (typeof requestHooks.beforeRequest !== "function") return true;
-
-  const result = requestHooks.beforeRequest(payload);
-
-  if (result instanceof Promise) {
-    return result.then(value => value !== false);
-  }
-
-  return result !== false;
-}
-
-/** Runs the after request hook. */
-async function runAfterRequestHook(
-  payload: RequestLifecyclePayload
-): Promise<void> {
-  if (typeof requestHooks.afterRequest !== "function") return;
-
-  await requestHooks.afterRequest(payload);
 }
 
 /** Runs the request success callback. */
@@ -1460,12 +1451,13 @@ function getTargetRequestMap(
 function resolveRouteConfig(
   routeName: string,
   state: RequestDirectiveState,
-  el: Element
+  el: Element,
+  runtime: RequestRuntime
 ): NormalizedRouteConfig | null {
-  const raw = apiRoutes[routeName];
+  const raw = runtime.routes[routeName];
 
   if (typeof raw === "function") {
-    const auth = normalizeRequestAuthConfig(false, authRuntime);
+    const auth = normalizeRequestAuthConfig(false, runtime.auth);
 
     if (!auth) return null;
 
@@ -1501,19 +1493,19 @@ function resolveRouteConfig(
     return null;
   }
 
-  const auth = normalizeRouteAuth(raw.auth, routeName, state, el);
+  const auth = normalizeRouteAuth(raw.auth, routeName, state, el, runtime.auth);
   if (!auth) return null;
 
   const roles = normalizeRouteRoles(raw.roles, routeName, state, el);
   if (!roles) return null;
 
-  const middleware = normalizeRouteMiddleware(raw.middleware, routeName, state, el);
+  const middleware = normalizeRouteMiddleware(raw.middleware, routeName, state, el, runtime.middleware);
   if (!middleware) return null;
   const authRedirect = normalizeRouteAuthRedirect(raw, routeName, state, el);
   if (authRedirect === null) return null;
 
   const effectiveAuth = roles.length > 0 && !auth.enabled
-    ? normalizeRequestAuthConfig(true, authRuntime)
+    ? normalizeRequestAuthConfig(true, runtime.auth)
     : auth;
 
   if (!effectiveAuth) return null;
@@ -1561,7 +1553,8 @@ function normalizeRouteAuth(
   value: unknown,
   routeName: string,
   state: RequestDirectiveState,
-  el: Element
+  el: Element,
+  authRuntime: RequestRuntime["auth"]
 ): NormalizedAuthConfig | null {
   const auth = normalizeRequestAuthConfig(value, authRuntime);
 
@@ -1625,7 +1618,8 @@ function normalizeRouteMiddleware(
   value: unknown,
   routeName: string,
   state: RequestDirectiveState,
-  el: Element
+  el: Element,
+  appRequestMiddleware: UnknownRecord
 ): unknown[] | null {
   if (value === undefined) {
     return [];
@@ -1655,14 +1649,15 @@ function normalizeRouteMiddleware(
 /** Authorizes the route request. */
 async function authorizeRouteRequest(
   routeConfig: NormalizedRouteConfig,
-  context: RequestAuthorizationContext
+  context: RequestAuthorizationContext,
+  runtime: RequestRuntime
 ): Promise<RequestSession> {
   if (!routeConfig.auth.enabled) {
     return null;
   }
 
   const session = await resolveRequestSession(routeConfig.auth, {
-    runtime: authRuntime,
+    runtime: runtime.auth,
     signal: context.signal,
     routeName: routeConfig.name,
     state: context.state,
@@ -1766,14 +1761,10 @@ function getRequestErrorTitle(error: unknown): string {
 }
 
 /** Evaluates the `hasApiRoute()` condition for the supplied input. */
-function hasApiRoute(name: string): boolean {
-  return isNamedRequestRoute(name) && Object.hasOwn(apiRoutes, name);
+function hasApiRoute(name: string, runtime: RequestRuntime): boolean {
+  return isNamedRequestRoute(name) && Object.hasOwn(runtime.routes, name);
 }
 
-/** Lists the registered API routes. */
-function listApiRoutes(): string[] {
-  return Object.keys(apiRoutes || {});
-}
 
 /** Calls the selected API route. */
 function callApiRoute(

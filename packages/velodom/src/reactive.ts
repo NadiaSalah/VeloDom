@@ -181,7 +181,7 @@ export function effect<TState extends object>(
   };
   const unsubscribe = state._subscribe(run);
 
-  run();
+  try { run(); } catch (error) { unsubscribe(); throw error; }
 
   return () => {
     unsubscribe();

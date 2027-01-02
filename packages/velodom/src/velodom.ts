@@ -11,7 +11,7 @@
 import { createPageRouter } from "./page-router.ts";
 import { VD_ERROR } from "./constants.ts";
 import { reportUserActionError } from "./errors/error-reporter.ts";
-import { configureRequestRuntime } from "./requests/request-router.ts";
+import { createRequestRuntime } from "./requests/request-router.ts";
 import { createPluginManager } from "./plugins.ts";
 import type {
   VeloDomApp,
@@ -20,7 +20,7 @@ import type {
 
 /** Creates a VeloDom application from injected resources and policies. */
 export function createApp(options: VeloDomAppOptions): VeloDomApp {
-  configureRequestRuntime({
+  const requestRuntime = createRequestRuntime({
     routes: options.routes,
     middleware: options.middleware,
     auth: options.auth,
@@ -31,7 +31,7 @@ export function createApp(options: VeloDomAppOptions): VeloDomApp {
     options.adapter,
     options.router,
     options.errorBoundary || null,
-    app
+    app, requestRuntime
   );
   const navigate: VeloDomApp["navigate"] = async (path, pagePath) => (
     router.navigate(path, pagePath)
@@ -53,15 +53,18 @@ export function createApp(options: VeloDomAppOptions): VeloDomApp {
     mount() {
       if (mounting) return mounting;
       const owner = generation;
-      const task = (async () => {
+      // Reserve the promise before invoking synchronous plugin setup, which
+      // may itself call mount(). Keep the initial setup invocation synchronous.
+      let resolveMount!: (value: unknown) => void;
+      const task = new Promise<unknown>(resolve => { resolveMount = resolve; })
+        .finally(() => { if (mounting === task) mounting = undefined; });
+      mounting = task;
+      resolveMount((async () => {
         if (destroying) await destroying;
         if (owner !== generation) return;
         await plugins.setup();
         if (owner === generation) return router.init();
-      })().finally(() => {
-        if (mounting === task) mounting = undefined;
-      });
-      if (owner === generation) mounting = task;
+      })());
       return task;
     },
 

@@ -9,14 +9,13 @@
  */
 
 import {
-  readFile,
-  readdir
+  chmod, lstat, mkdir, mkdtemp, open, readFile, readdir, rename, rm, rmdir, writeFile
 } from "node:fs/promises";
 import {
   dirname,
   extname,
   join,
-  relative
+  relative, resolve, isAbsolute, sep
 } from "node:path";
 import type { DiscoveredModule } from "./types.ts";
 import { VD_RESOURCE_ADAPTER } from "../constants.ts";
@@ -189,5 +188,140 @@ async function collectFiles(
     return nested.flat();
   } catch {
     return [];
+  }
+}
+
+
+/** Checks existing filesystem ancestors, never following links below the chosen root. */
+export async function assertProjectPath(root: string, file: string) {
+  const base = resolve(root);
+  const target = resolve(file);
+  const fromRoot = relative(base, target);
+  if (!fromRoot || fromRoot === ".." || fromRoot.startsWith(".." + sep) || isAbsolute(fromRoot)) {
+    throw new Error(`Path must stay inside the project root: ${file}`);
+  }
+  const parts = fromRoot.split(sep);
+  let current = base;
+  for (const [index, part] of parts.entries()) {
+    current = join(current, part);
+    const stat = await lstat(current).catch(error => {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+      throw error;
+    });
+    if (!stat) return null;
+    if (stat.isSymbolicLink() || (index < parts.length - 1 ? !stat.isDirectory() : !stat.isDirectory() && !stat.isFile())) {
+      throw new Error(`Refusing unsafe project path: ${current}`);
+    }
+    if (index === parts.length - 1) return stat;
+  }
+  return null;
+}
+
+interface ProjectWrite {
+  file: string;
+  source: string;
+  before?: string;
+}
+
+/** Preflight all writes; rollback only files this operation actually changed. */
+export async function writeProjectFiles(root: string, plan: ProjectWrite[]) {
+  const paths = new Set<string>();
+  const completed: ProjectWrite[] = [];
+  const createdIdentity = new Map<ProjectWrite, { dev: number; ino: number }>();
+  const written = new Set<ProjectWrite>();
+  const directories: string[] = [];
+  /** Rechecks ownership and expected bytes immediately before a write. */
+  async function check(item: ProjectWrite) {
+    const stat = await assertProjectPath(root, item.file);
+    if (item.before === undefined) {
+      if (stat) throw new Error(`Refusing to overwrite existing user file ${relative(root, item.file)}.`);
+    } else if (!stat?.isFile() || await readFile(item.file, "utf8") !== item.before) {
+      throw new Error(`Project file changed before write: ${item.file}`);
+    }
+    return stat;
+  }
+  /** Creates and records only missing parent directories. */
+  async function ensureParent(file: string) {
+    const parent = dirname(file);
+    if (resolve(parent) === resolve(root)) return;
+    const stat = await assertProjectPath(root, parent);
+    if (stat?.isDirectory()) return;
+    if (stat) throw new Error(`Not a directory: ${parent}`);
+    await ensureParent(parent);
+    try {
+      await mkdir(parent);
+      directories.push(parent);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      if (!(await assertProjectPath(root, parent))?.isDirectory()) throw error;
+    }
+  }
+  /** Replaces a verified file atomically while preserving its permission bits. */
+  async function replace(item: ProjectWrite, mode: number, committed?: () => void) {
+    const stage = await mkdtemp(join(dirname(item.file), ".vd-write-"));
+    try {
+      const staged = join(stage, "file");
+      await writeFile(staged, item.source, { mode });
+      await chmod(staged, mode & 0o7777);
+      await check(item);
+      await rename(staged, item.file);
+      committed?.();
+    } finally {
+      await rm(stage, { recursive: true, force: true });
+    }
+  }
+  for (const item of plan) {
+    const path = resolve(item.file);
+    if (paths.has(path)) throw new Error(`Duplicate project write: ${path}`);
+    paths.add(path);
+    await check(item);
+  }
+  try {
+    for (const item of plan) {
+      await ensureParent(item.file);
+      const stat = await check(item);
+      if (item.before === undefined) {
+        const handle = await open(item.file, "wx");
+        completed.push(item);
+        try {
+          createdIdentity.set(item, await handle.stat());
+          await handle.writeFile(item.source);
+          written.add(item);
+        } finally {
+          await handle.close();
+        }
+      } else {
+        await replace(item, stat!.mode, () => completed.push(item));
+      }
+    }
+  } catch (error) {
+    const failures: unknown[] = [];
+    for (const item of completed.reverse()) {
+      try {
+        const stat = await assertProjectPath(root, item.file);
+        if (!stat?.isFile()) throw new Error(`Cannot safely roll back ${item.file}`, { cause: error });
+        if (item.before === undefined) {
+          // Do not remove a replaced file or a completed file edited by another owner.
+          const identity = createdIdentity.get(item);
+          if (!identity || stat.dev !== identity.dev || stat.ino !== identity.ino
+            || (written.has(item) && await readFile(item.file, "utf8") !== item.source)) {
+            throw new Error(`Cannot safely roll back changed file ${item.file}`, { cause: error });
+          }
+          await rm(item.file);
+        } else {
+          await replace({ ...item, source: item.before, before: item.source }, stat.mode);
+        }
+      } catch (failure) {
+        failures.push(failure);
+      }
+    }
+    for (const directory of directories.reverse()) {
+      try { await rmdir(directory); }
+      catch (failure) {
+        if (!["ENOENT", "ENOTEMPTY"].includes((failure as NodeJS.ErrnoException).code || "")) failures.push(failure);
+      }
+    }
+    if (failures.length) throw new AggregateError([error, ...failures], `Project write failed and rollback was incomplete: ${String(error)}`, { cause: error });
+    throw error;
   }
 }

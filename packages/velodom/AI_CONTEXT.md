@@ -78,7 +78,7 @@ and small starter layers are shipped; repository tests and release records are n
 For an existing application, `vd add i18n|tests|lab|pwa` installs only those
 first-party optional features and records generated ownership in
 `.velodom/features.json`. Never invent other feature names or bypass a reported
-file/script conflict.
+file/script conflict. Project and resource writes reject symlinks below the chosen project root; feature and resource plans preflight before writing and roll back owned files after a failure.
 Use `vd features` before `vd remove` or `vd upgrade`. Lifecycle commands trust
 only the ownership manifest, refuse user-modified or legacy non-reversible
 mutations, and never install dependencies. `vd preset export/apply` transfers
@@ -128,12 +128,12 @@ only async check. Its reserved-name check is local teaching data, not backend
 uniqueness. No schema package or global form state is required.
 
 `createRequestCache` is optional: set finite `ttlMs`, bounded `maxEntries` and
-an explicit scope when permitted private reads are cached. It coalesces GETs,
+an explicit scope when permitted private reads are cached. Eligible GETs coalesce; unscoped same-origin cookie-capable cold reads do not, and only explicit public responses are retained. It
 isolates consumer cancellation and fences pending completions on `clear()` or
 scope changes. Clear after successful writes, then explicitly refetch UI.
 Use uncached `requestJson` with `cache: "no-store"` for session/no-store
 endpoints, and return `Cache-Control: private, no-store` from the backend.
-The JSON helper validates destinations and defaults HTTP redirects to error. Explicit cache policies bypass the request cache; response HTTP no-store/no-cache/max-age and Vary constrain retention. HttpOnly cookie identity and page-data invalidation are not inferred. See the [requests lesson](docs/lessons/features/requests.md) and [cache lesson](docs/lessons/features/cache.md) for form origin allowlists and safe API authoring.
+The JSON helper validates destinations, preserves native Request method/headers unless overridden, and defaults HTTP redirects to error. Explicit cache policies bypass the request cache; response HTTP no-store/no-cache/max-age and Vary constrain retention. HttpOnly cookie identity and page-data invalidation are not inferred. See the [requests lesson](docs/lessons/features/requests.md) and [cache lesson](docs/lessons/features/cache.md) for form origin allowlists and safe API authoring.
 Legacy `ttlMs: 0` remains retained-until-clear/eviction; default capacity is 100.
 
 Page `data.js|ts` caching is separately public-only: up to 100 LRU route/query
@@ -152,9 +152,9 @@ page data, and neither cache infers HttpOnly cookie/tenant changes.
 Client `data.load()` receives optional `signal`; build/server contexts may omit
 it. Forward it to I/O. Cached subscribers cancel independently; the final abort
 cancels/fences shared work. SWR is cache-owned, survives page departure, and
-tracked reads abort on app destruction. Do not add a controller/cache by default.
+all active cache-owned reads abort on app destruction, including invalidated reads. Do not add a controller/cache by default.
 Core prevents late resource/data/style/hook/fallback results from committing
-after replacement. Page/component `ctx.signal` follows its owner; use it in
+after replacement, including navigation from an aborted page context. Request routes, auth, middleware and hooks belong to their application. Page/component `ctx.signal` follows its owner; use it in
 async hooks and check it before direct writes after awaits. A rejected new guard
 does not cancel an accepted load; same-page hash keeps the visible scope alive.
 Destroy precedes onCleanup; application code ignoring abort can still write to
@@ -389,7 +389,7 @@ visibility are never server authorization.
 
 ## Styling, SEO, and Optional Capabilities
 
-- Folder `style.css` and `.vd` `<style>` blocks are scoped to their resource.
+- Folder `style.css` and `.vd` `<style>` blocks are scoped to their resource. Layout and page rules coexist on the shared mount; use `:scope` for the root itself.
 - Global application CSS is imported by `src/main.js`.
 - Page SEO belongs in `config.js`/`config.ts` or the `.vd` `<config>` block.
 - Static SEO, content, localization, RTL, validation, progressive forms,

@@ -8,6 +8,20 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Reserve app mount ownership before plugin setup; fence stale page navigation
+  and invalid paths; unsubscribe a failed initial effect. Bind request routes,
+  auth, middleware and hooks to the app that owns the active page.
+- Abort all active cache-owned page reads on app destroy, including invalidated
+  and saturated reads. Request caching requires explicit public responses for
+  unscoped same-origin cookie-capable reads and does not coalesce such cold reads.
+  Track the earliest expiry to avoid repeated full scans on warm cache hits.
+- Preserve native Request method/headers and structured HTTP failure status.
+- Keep layout and page style scopes together and release each owner on abort.
+- Preflight resource and feature file plans, refuse unsafe linked paths below
+  the selected project root and roll back owned writes on failure.
+- Consolidate equivalent binding lifecycle and resource indexing code without
+  changing directive order, validation or public entry points.
+
 - Offer Vanilla JavaScript or TypeScript and opt-in offline AI documentation in
   both interactive setup modes. `--agent-docs` copies versioned package context
   and lessons; `--no-agent-docs` avoids an extra copy. `vd docs agent-status`

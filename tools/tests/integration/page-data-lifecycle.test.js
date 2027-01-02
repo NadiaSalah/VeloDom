@@ -64,3 +64,50 @@ test("the public app preserves stale public data on refresh failure and recovers
     removeDom();
   }
 });
+
+test("destroy aborts a cache-owned background refresh even after page invalidation", async () => {
+  const removeDom = installDom();
+  const originalNow = Date.now;
+  let now = 0;
+  let calls = 0;
+  let backgroundSignal;
+  let finishBackground;
+  Date.now = () => now;
+  document.body.innerHTML = '<div id="app"></div>';
+  const data = {
+    cache: { maxAgeMs: 10, staleWhileRevalidateMs: 100 },
+    load({ signal }) {
+      if (++calls !== 2) return { title: `Article ${calls}` };
+      backgroundSignal = signal;
+      return new Promise(resolve => { finishBackground = resolve; });
+    }
+  };
+  const app = createApp({ adapter: { pages: {
+    html: { home: async () => '<h1 data-vd-text="data.title"></h1>' },
+    data: { home: async () => data }
+  } } });
+  try {
+    await app.mount();
+    now = 20;
+    await app.navigate("/");
+    assert.equal(document.querySelector("h1")?.textContent, "Article 1");
+    assert.equal(calls, 2);
+    app.invalidatePageData("home");
+    // Invalidation fences cache publication without revoking existing readers.
+    assert.equal(backgroundSignal.aborted, false);
+    await app.destroy();
+    assert.equal(backgroundSignal.aborted, true);
+    await app.mount();
+    assert.equal(document.querySelector("h1")?.textContent, "Article 3");
+    finishBackground({ title: "Obsolete article" });
+    await new Promise(resolve => setTimeout(resolve, 0));
+    await app.navigate("/");
+    assert.equal(calls, 3);
+    assert.equal(document.querySelector("h1")?.textContent, "Article 3");
+  } finally {
+    finishBackground?.({ title: "Obsolete article" });
+    await app.destroy();
+    Date.now = originalNow;
+    removeDom();
+  }
+});
