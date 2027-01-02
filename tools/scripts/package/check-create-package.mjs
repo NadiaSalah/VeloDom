@@ -116,7 +116,14 @@ try {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  console.log("Packed create-velodom wrapper consumer check passed (with and without offline AI documentation).");
+  const vdBin = join(installed, "bin", "vd.js");
+  const status = JSON.parse(await run(process.execPath, [vdBin, "docs", "agent-status", "--json"], { cwd: snapshotProject }));
+  if (status.state !== "current" || status.snapshotVersion !== installedVersion) {
+    throw new Error("Packed CLI could not verify its own agent documentation snapshot.");
+  }
+  const late = JSON.parse(await run(process.execPath, [vdBin, "docs", "agent-sync", "--json"], { cwd: join(consumerRoot, generatedName) }));
+  if (late.state !== "current" || !late.updated) throw new Error("Packed CLI failed to opt in after project creation.");
+  console.log("Packed create-velodom wrapper and agent docs lifecycle consumer checks passed.");
 } finally {
   assertSafeTemporaryRoot(temporaryRoot);
   await rm(temporaryRoot, { recursive: true, force: true });

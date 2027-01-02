@@ -10,7 +10,9 @@ authoritative local package version is defined in
 
 - Offer Vanilla JavaScript or TypeScript and opt-in offline AI documentation in
   both interactive setup modes. `--agent-docs` copies versioned package context
-  and lessons; `--no-agent-docs` avoids an extra copy. No browser runtime change.
+  and lessons; `--no-agent-docs` avoids an extra copy. `vd docs agent-status`
+  checks version and content; `vd docs agent-sync` updates only managed,
+  unchanged snapshots or explicitly opts in. No browser runtime change.
 
 - Observe synchronous late lifecycle cleanup failures without escaping the
   disposed owner; fence synchronous plugin reinstallation during teardown.

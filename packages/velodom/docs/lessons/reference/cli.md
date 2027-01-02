@@ -31,6 +31,8 @@ vd health --min-score 80
 vd benchmark
 vd build-report --json
 vd docs
+vd docs agent-status
+vd docs agent-sync
 vd types
 vd add i18n            # safe existing-project feature install
 vd add pwa             # explicit manifest/offline build policy

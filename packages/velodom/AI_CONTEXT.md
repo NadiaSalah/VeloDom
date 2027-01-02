@@ -58,6 +58,10 @@ See `docs/QUICK_START.md` for the full pre-release command sequence.
 For a first project, follow its Minimal/plain-CSS lesson with JavaScript or
 TypeScript. Use `vd help` for everyday commands first and advanced options later.
 
+After upgrading, run `npx vd docs agent-status` and `npx vd docs agent-sync`
+to check/refresh the optional local snapshot. Sync refuses edits and unowned
+files and never rewrites application source or AGENTS.md.
+
 The generated project is user-owned. Never edit `node_modules/velodom`.
 Use `vd --version` to identify the installed framework. The application's own
 version and internal protocol/schema numbers are independent of that release.
