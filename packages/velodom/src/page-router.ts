@@ -156,6 +156,7 @@ export function createPageRouter(
   };
   const pageDataRuntime = createPageDataRuntime(pageData, runtime.availablePages);
   let activeDataOwner: PageDataOwner | null = null;
+  const routerOrigin = "http://velodom.local";
   const routeTable = createRouteTable(
     [...runtime.availablePages],
     pageConfigs
@@ -179,7 +180,7 @@ export function createPageRouter(
   /** Reuse only a retained table route (not legacy overrides) at the same path/query. */
   function samePageHash(path: string, allowSameHash = false): RouteLocation | null {
     return hasCommittedScope && activePageCleanup && currentRoute?.matched && currentRoute.pattern
-      && activeLocationPath.split("#")[0] === path.split("#")[0]
+      && sameDocumentPath(activeLocationPath, path)
       && (activeLocationPath !== path || (allowSameHash && path.includes("#")))
       ? currentRoute : null;
   }
@@ -234,9 +235,9 @@ export function createPageRouter(
     // On popstate the address bar already points to the destination, while
     // the visible document and scroll position still belong to the old page.
     const previousScrollKey = activeLocationPath || getCurrentLocationPath();
-    const targetUrl = createRouterUrl((!historyMode || historyMode === VD_ROUTER.HISTORY_POP)
-      ? getCurrentLocationPath() : addBasePath(path, basePath));
-    const targetPath = `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
+    const targetUrl = new URL(!historyMode || historyMode === VD_ROUTER.HISTORY_POP
+      ? getCurrentLocationPath() : addBasePath(path, basePath), routerOrigin);
+    const targetPath = getCurrentLocationPath(targetUrl);
     const route = pagePath
       ? createLegacyRoute(path, pagePath)
       : resolveRouteLocation(path, routeTable);
@@ -259,7 +260,7 @@ export function createPageRouter(
         throw new Error("VeloDom requires an #app mount element");
       }
 
-      const hashRoute = !pagePath && targetUrl.origin === "http://velodom.local"
+      const hashRoute = !pagePath && targetUrl.origin === routerOrigin
         && samePageHash(targetPath, historyMode !== VD_ROUTER.HISTORY_POP);
       if (hashRoute && route.matched && hashRoute.page === route.page
         && hashRoute.pattern === route.pattern && hashRoute.path === route.path) {
@@ -423,7 +424,7 @@ export function createPageRouter(
       // Begin selected directive imports as soon as the manifest is known.
       // Keep data before page-module evaluation, but overlap both with feature
       // loading and complete preparation before inserting unbound markup.
-      const [[data, loadedModule]] = await awaitWithAbort(Promise.all([
+      const [[data, loadedModule]] = await Promise.all([
         (async () => {
           const value = initialPageData.found
             ? initialPageData.data
@@ -437,7 +438,7 @@ export function createPageRouter(
           return [value, module] as const;
         })(),
         prepareDirectiveFeatures(activeManifest?.features, ctx.signal)
-      ]), signal);
+      ]);
       pageModule = loadedModule;
       assertRequestActive(signal);
       // An explicit successful-write invalidation can race initial preparation.
@@ -1179,7 +1180,7 @@ function restoreBlockedPopStateLocation(
 function dispatchRouterHashChange(previousUrl: string): void {
   const currentUrl = window.location.href;
 
-  if (previousUrl === currentUrl || previousUrl.split("#")[0] !== currentUrl.split("#")[0]) return;
+  if (previousUrl === currentUrl || !sameDocumentPath(previousUrl, currentUrl)) return;
 
   const event = typeof window.HashChangeEvent === "function"
     ? new window.HashChangeEvent(VD_ROUTER.HASHCHANGE_EVENT, {
@@ -1209,17 +1210,14 @@ function createHashChangeFallback(oldURL: string, newURL: string): Event {
   return event;
 }
 
-/** Creates the router URL. */
-function createRouterUrl(path: string): URL {
-  return new URL(
-    String(path || "/"),
-    "http://velodom.local"
-  );
+/** Compares paths or full URLs while ignoring only the fragment. */
+function sameDocumentPath(first: string, second: string): boolean {
+  return first.split("#")[0] === second.split("#")[0];
 }
 
-/** Returns the current location path. */
-function getCurrentLocationPath(): string {
-  return `${location.pathname}${location.search}${location.hash}`;
+/** Returns the path including query and fragment. */
+function getCurrentLocationPath(url: Pick<URL, "pathname" | "search" | "hash"> = location): string {
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 /** Saves the scroll position. */

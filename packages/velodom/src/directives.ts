@@ -37,10 +37,8 @@ export async function applyDirectives(
   state: DirectiveState,
   options: DirectiveRuntimeOptions = {}
 ): Promise<DirectiveCleanup> {
-  assertRequestActive(options.signal);
+  // Preparation and the loaded applicator each fence their own boundary.
   const features = await prepareDirectiveFeatures(options.features, options.signal);
-  assertRequestActive(options.signal);
-
   return applyLoadedDirectives(
     root,
     state,
