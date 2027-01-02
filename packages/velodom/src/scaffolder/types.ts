@@ -24,6 +24,8 @@ export type ScaffoldTesting = "none" | "unit" | "e2e" | "all";
 
 /** Fully resolved, internally consistent project creation plan. */
 export interface ScaffoldPlan {
+  /** Copy versioned, package-local AI references into the generated project. */
+  agentDocs: boolean;
   destination: string;
   eslint: boolean;
   git: boolean;

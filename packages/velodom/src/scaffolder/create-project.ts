@@ -9,11 +9,17 @@
  */
 
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
+import type { CliContext } from "../cli/types.ts";
 import {
   cp,
+  lstat,
   mkdir,
+  mkdtemp,
   readdir,
   readFile,
+  realpath,
   rename,
   rm,
   writeFile
@@ -56,6 +62,7 @@ export async function createVeloDomProject(
     const version = await readPackageVersion();
     await installApplicationFeatures(plan);
     await writeProjectConfiguration(plan, version);
+    if (plan.agentDocs) await copyAgentDocumentation(plan, version);
     await writeProjectReadme(plan);
 
     if (plan.git) {
@@ -180,11 +187,228 @@ async function initializeGit(cwd: string) {
   });
 }
 
+/** Copies local package references and records exact ownership for safe updates. */
+async function copyAgentDocumentation(plan: ScaffoldPlan, version: string) {
+  const source = await readAgentDocsSource(packageDirectory(), version);
+  await installAgentDocs(plan.destination, source);
+
+  const agentsFile = join(plan.destination, "AGENTS.md");
+  const agents = await readFile(agentsFile, "utf8");
+  await writeText(agentsFile, agents.replaceAll("node_modules/velodom/", ".velodom/agent-docs/")
+    + "\nThe offline reference has `.velodom/agent-docs/VERSION`. Run `npx vd docs agent-status` before\n"
+    + "using it after an upgrade; `npx vd docs agent-sync` updates unchanged files.\n"
+    + "Prefer the installed package docs if the local copy is stale or modified.\n");
+}
+
+type AgentDocEntry = { path: string; hash: string };
+type AgentDocsSource = { version: string; entries: AgentDocEntry[]; files: Map<string, Buffer> };
+type AgentDocsStatus = {
+  state: "missing" | "current" | "outdated" | "modified" | "unmanaged";
+  sourceVersion: string;
+  snapshotVersion: string | null;
+  issues: string[];
+};
+const AGENT_MANIFEST = ".snapshot.json";
+const AGENT_DIRECTORY = "agent-docs";
+
+/** Inspects or updates opt-in documentation without changing application files. */
+export async function runAgentDocsCommand(context: CliContext, sync: boolean, json: boolean): Promise<number> {
+  const root = await realpath(context.cwd);
+  const source = await projectAgentDocsSource(root);
+  const before = await inspectAgentDocs(root, source);
+  let status = before;
+  let updated = false;
+  if (sync && (before.state === "missing" || before.state === "outdated")) {
+    await installAgentDocs(root, source);
+    status = await inspectAgentDocs(root, source);
+    updated = true;
+  }
+  if (json) context.stdout(JSON.stringify({ ...status, updated }, null, 2));
+  else {
+    context.stdout(`AI documentation: ${status.state} (snapshot ${status.snapshotVersion || "none"}; package ${status.sourceVersion})`);
+    for (const issue of status.issues) context.stdout(`- ${issue}`);
+    if (updated) context.stdout("Copied current package references to .velodom/agent-docs/. AGENTS.md and app source were not changed.");
+    else if (status.state === "missing" || status.state === "outdated") context.stdout("Run vd docs agent-sync to copy current references.");
+    else if (status.state === "modified" || status.state === "unmanaged") context.stdout("No files changed. Preserve your edits and use the installed package documentation.");
+  }
+  return status.state === "current" || (!sync && status.state === "missing") ? 0 : 1;
+}
+
+/** Finds package-local source and compiled references at the same relative depth. */
+function packageDirectory() {
+  return fileURLToPath(new URL("../../", import.meta.url));
+}
+
+/** Resolve the project's actual package rather than guessing from its semver range. */
+async function projectAgentDocsSource(root: string): Promise<AgentDocsSource> {
+  const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as {
+    dependencies?: Record<string, string>; devDependencies?: Record<string, string>;
+  };
+  if (!manifest.dependencies?.velodom && !manifest.devDependencies?.velodom) {
+    throw new Error("Run this command in a VeloDom project with a velodom dependency.");
+  }
+  let packageRoot: string;
+  try {
+    packageRoot = dirname(createRequire(join(root, "package.json")).resolve("velodom/package.json"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "MODULE_NOT_FOUND") throw error;
+    // Explicit invocation before installation uses the executing scaffolder's package.
+    packageRoot = packageDirectory();
+  }
+  const pkg = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8")) as { name?: unknown; version?: unknown };
+  if (pkg.name !== "velodom" || typeof pkg.version !== "string" || !pkg.version.trim()) {
+    throw new Error("Cannot identify the VeloDom documentation source version.");
+  }
+  return readAgentDocsSource(packageRoot, pkg.version);
+}
+
+/** Builds a deterministic snapshot and ownership manifest from the package. */
+async function readAgentDocsSource(packageRoot: string, version: string): Promise<AgentDocsSource> {
+  const files = new Map<string, Buffer>();
+  const entries: AgentDocEntry[] = [];
+  await collectAgentDocs(packageRoot, "docs", entries, files);
+  await collectAgentDocs(packageRoot, "AI_CONTEXT.md", entries, files);
+  const marker = Buffer.from(`${version}\n`);
+  files.set("VERSION", marker);
+  entries.push({ path: "VERSION", hash: hashDoc(marker) });
+  return { version, entries: sortAgentEntries(entries), files };
+}
+
+/** Never follow links or accept special files in a managed snapshot. */
+async function collectAgentDocs(root: string, path: string, entries: AgentDocEntry[], files?: Map<string, Buffer>) {
+  const target = join(root, path);
+  const stat = await lstat(target);
+  if (stat.isDirectory() && !stat.isSymbolicLink()) {
+    entries.push({ path, hash: "directory" });
+    for (const name of await readdir(target)) {
+      await collectAgentDocs(root, `${path}/${name}`, entries, files);
+    }
+  } else if (stat.isFile() && !stat.isSymbolicLink()) {
+    const bytes = await readFile(target);
+    entries.push({ path, hash: hashDoc(bytes) });
+    files?.set(path, bytes);
+  } else {
+    throw new Error(`Refusing non-regular documentation entry: ${path}`);
+  }
+}
+
+/** Hashes exact file bytes without normalizing line endings. */
+function hashDoc(bytes: Buffer) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+/** Orders entries identically across filesystems. */
+function sortAgentEntries(entries: AgentDocEntry[]) {
+  return entries.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+}
+
+/** Compares names and content hashes, including empty directories. */
+function sameEntries(left: AgentDocEntry[], right: AgentDocEntry[]) {
+  return JSON.stringify(sortAgentEntries(left)) === JSON.stringify(sortAgentEntries(right));
+}
+
+/** Reads metadata without following links, treating only absence as optional. */
+async function optionalStat(path: string) {
+  return lstat(path).catch(error => {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  });
+}
+
+/** Checks ownership and freshness without writing any files. */
+async function inspectAgentDocs(root: string, source: AgentDocsSource): Promise<AgentDocsStatus> {
+  const parent = join(root, ".velodom");
+  const destination = join(parent, AGENT_DIRECTORY);
+  const status: AgentDocsStatus = { state: "missing", sourceVersion: source.version, snapshotVersion: null, issues: [] };
+  for (const path of [parent, destination]) {
+    const stat = await optionalStat(path);
+    if (!stat) return status;
+    if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error(`Refusing unsafe documentation directory: ${path}`);
+  }
+  const manifestPath = join(destination, AGENT_MANIFEST);
+  const manifestStat = await optionalStat(manifestPath);
+  if (!manifestStat?.isFile() || manifestStat.isSymbolicLink()) {
+    return { ...status, state: "unmanaged", issues: ["Missing or unsafe ownership manifest."] };
+  }
+  let manifest: { schema?: unknown; version?: unknown; entries?: unknown };
+  try {
+    const value: unknown = JSON.parse(await readFile(manifestPath, "utf8"));
+    if (!value || typeof value !== "object") throw new Error("Invalid manifest");
+    manifest = value;
+  } catch {
+    return { ...status, state: "unmanaged", issues: ["Unreadable ownership manifest."] };
+  }
+  if (manifest.schema !== 1 || typeof manifest.version !== "string" || !Array.isArray(manifest.entries)
+    || !manifest.entries.every((entry: unknown) => entry && typeof entry === "object"
+      && typeof (entry as AgentDocEntry).path === "string" && typeof (entry as AgentDocEntry).hash === "string")) {
+    return { ...status, state: "unmanaged", issues: ["Unsupported or invalid ownership manifest."] };
+  }
+  status.snapshotVersion = manifest.version;
+  const actual: AgentDocEntry[] = [];
+  for (const name of await readdir(destination)) {
+    if (name !== AGENT_MANIFEST) await collectAgentDocs(destination, name, actual);
+  }
+  if (!sameEntries(actual, manifest.entries as AgentDocEntry[])) {
+    return { ...status, state: "modified", issues: ["Snapshot files were added, deleted or edited; no overwrite permitted."] };
+  }
+  return { ...status, state: manifest.version === source.version && sameEntries(actual, source.entries) ? "current" : "outdated" };
+}
+
+/** Stages a complete copy, rechecks ownership under a lock and rolls back on rename failure. */
+async function installAgentDocs(root: string, source: AgentDocsSource) {
+  const parent = join(root, ".velodom");
+  const destination = join(parent, AGENT_DIRECTORY);
+  const initial = await inspectAgentDocs(root, source);
+  if (initial.state === "current") return;
+  if (initial.state === "modified" || initial.state === "unmanaged") throw new Error("Refusing to overwrite unowned or modified documentation.");
+  await mkdir(parent, { recursive: true });
+  const lock = join(parent, "agent-docs.lock");
+  await mkdir(lock); // Exclusive; concurrent sync fails without touching the snapshot.
+  let staged: string | undefined;
+  let backup: string | undefined;
+  let preserveBackup = false;
+  try {
+    staged = await mkdtemp(join(parent, "agent-docs-stage-"));
+    for (const entry of source.entries) {
+      if (entry.hash === "directory") await mkdir(join(staged, entry.path), { recursive: true });
+      else {
+        const path = join(staged, entry.path);
+        await mkdir(dirname(path), { recursive: true });
+        await writeFile(path, source.files.get(entry.path)!);
+      }
+    }
+    await writeText(join(staged, AGENT_MANIFEST), `${JSON.stringify({ schema: 1, version: source.version, entries: source.entries }, null, 2)}\n`);
+    const latest = await inspectAgentDocs(root, source);
+    if (latest.state !== initial.state || latest.snapshotVersion !== initial.snapshotVersion) {
+      throw new Error("Documentation changed during update; rerun status.");
+    }
+    if (latest.state === "outdated") {
+      backup = await mkdtemp(join(parent, "agent-docs-backup-"));
+      await rename(destination, join(backup, "previous"));
+    }
+    try {
+      await rename(staged, destination);
+      staged = undefined;
+    } catch (error) {
+      if (backup) {
+        try { await rename(join(backup, "previous"), destination); }
+        catch { preserveBackup = true; throw new Error(`Update could not be rolled back; prior snapshot preserved at ${backup}`, { cause: error }); }
+      }
+      throw error;
+    }
+  } finally {
+    if (staged) await rm(staged, { recursive: true, force: true });
+    if (backup && !preserveBackup) await rm(backup, { recursive: true, force: true });
+    await rm(lock, { recursive: true, force: true });
+  }
+}
+
 /** Writes the project readme. */
 async function writeProjectReadme(plan: ScaffoldPlan) {
   const extension = plan.language === "typescript" ? "ts" : "js";
   const enabled = [
     plan.tailwind ? "Tailwind CSS" : "Plain CSS",
+    plan.agentDocs ? "offline AI agent references" : null,
     plan.eslint ? "ESLint" : null,
     plan.prettier ? "Prettier" : null,
     plan.router ? "route examples" : null,
@@ -237,6 +461,7 @@ and import framework capabilities only from public \`velodom/*\` entry points.
 
 Package-local AI guidance is available after installation at
 \`node_modules/velodom/AI_CONTEXT.md\`.
+${plan.agentDocs ? "You also selected a local snapshot in `.velodom/agent-docs/`, indexed by\n`AGENTS.md`. Use npx vd docs agent-status and npx vd docs agent-sync after an upgrade." : "No extra documentation was copied into the project; the short `AGENTS.md`\npoints to the installed package references."}
 
 Add an optional first-party capability later with \`npx vd add i18n\`,
 \`npx vd add pwa\`, \`npx vd add tests --unit\`, or \`npx vd add lab\`. The installer refuses
@@ -306,6 +531,7 @@ function printEnabledFeatures(
   gitInitialized: boolean
 ) {
   const features = [
+    plan.agentDocs ? "Offline AI agent documentation copied" : null,
     plan.eslint ? "ESLint configured" : null,
     plan.prettier ? "Prettier configured" : null,
     plan.tailwind ? "Tailwind CSS configured" : null,

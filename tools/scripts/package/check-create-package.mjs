@@ -86,7 +86,44 @@ try {
   }
   await access(join(consumerRoot, generatedName, "src", "pages", "home", "index.html"));
 
-  console.log("Packed create-velodom wrapper consumer check passed.");
+  const snapshotName = "generated-agent-docs";
+  const snapshotProject = join(consumerRoot, snapshotName);
+  await run(process.execPath, [
+    join(consumerRoot, "node_modules", "create-velodom", "bin", "create-velodom.js"),
+    snapshotName, "--template", "empty", "--typescript", "--agent-docs",
+    "--no-git", "--no-install"
+  ], { cwd: consumerRoot });
+  const snapshot = join(snapshotProject, ".velodom", "agent-docs");
+  const installed = join(consumerRoot, "node_modules", "velodom");
+  for (const path of ["AI_CONTEXT.md", "docs/LESSONS.md", "docs/lessons/features/start.md"]) {
+    const expected = await readFile(join(installed, path), "utf8");
+    if (await readFile(join(snapshot, path), "utf8") !== expected) {
+      throw new Error(`Offline documentation differs from packed source: ${path}`);
+    }
+  }
+  const installedVersion = JSON.parse(await readFile(join(installed, "package.json"), "utf8")).version;
+  if ((await readFile(join(snapshot, "VERSION"), "utf8")).trim() !== installedVersion) {
+    throw new Error("Offline documentation version does not match the packed framework.");
+  }
+  await access(join(snapshotProject, "src", "main.ts"));
+  const agents = await readFile(join(snapshotProject, "AGENTS.md"), "utf8");
+  if (!agents.includes(".velodom/agent-docs/AI_CONTEXT.md")) {
+    throw new Error("Generated AGENTS.md does not point to the offline snapshot.");
+  }
+  try {
+    await access(join(consumerRoot, generatedName, ".velodom", "agent-docs"));
+    throw new Error("Default generated project unexpectedly copied AI documentation.");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  const vdBin = join(installed, "bin", "vd.js");
+  const status = JSON.parse(await run(process.execPath, [vdBin, "docs", "agent-status", "--json"], { cwd: snapshotProject }));
+  if (status.state !== "current" || status.snapshotVersion !== installedVersion) {
+    throw new Error("Packed CLI could not verify its own agent documentation snapshot.");
+  }
+  const late = JSON.parse(await run(process.execPath, [vdBin, "docs", "agent-sync", "--json"], { cwd: join(consumerRoot, generatedName) }));
+  if (late.state !== "current" || !late.updated) throw new Error("Packed CLI failed to opt in after project creation.");
+  console.log("Packed create-velodom wrapper and agent docs lifecycle consumer checks passed.");
 } finally {
   assertSafeTemporaryRoot(temporaryRoot);
   await rm(temporaryRoot, { recursive: true, force: true });

@@ -105,6 +105,15 @@ npm run dev
 
 The generated application's own version starts at `0.0.0`; its `velodom`
 dependency uses the framework version. These are different identities.
+Both setup modes offer Vanilla JavaScript or TypeScript. Add offline AI docs
+with `--agent-docs`, or skip the copy with `--no-agent-docs` (default).
+The snapshot lives in `.velodom/agent-docs/`, outside the app runtime.
+After an upgrade, run `npx vd docs agent-status` and `npx vd docs agent-sync`.
+Sync uses locally installed package docs (or the invoking CLI before install),
+refuses modified/unowned files, and does not rewrite app source or `AGENTS.md`.
+An existing project can opt in later with `agent-sync`; add a pointer to its
+`AGENTS.md` manually if desired. Prefer installed references when a copy is stale.
+
 Minimal, Blog, and Empty are the supported starters. The full documentation
 site and Store are reference consumers, not hidden starter options.
 

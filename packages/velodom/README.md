@@ -73,6 +73,15 @@ For a first project, use the first command and follow the generated README: edit
 the home page, create one folder component, adjust ordinary CSS, then run the
 production build and preview. Optional alternatives follow that verified path.
 
+Both setup modes offer Vanilla JavaScript or TypeScript. Add offline AI docs
+with `--agent-docs`, or skip the copy with `--no-agent-docs` (default).
+The snapshot lives in `.velodom/agent-docs/`, outside the app runtime.
+After an upgrade, run `npx vd docs agent-status` and `npx vd docs agent-sync`.
+Sync uses locally installed package docs (or the invoking CLI before install),
+refuses modified/unowned files, and does not rewrite app source or `AGENTS.md`.
+An existing project can opt in later with `agent-sync`; add a pointer to its
+`AGENTS.md` manually if desired. Prefer installed references when a copy is stale.
+
 Optional layers include ESLint, Prettier, official route examples, localization,
 an explicit installable PWA build, unit/E2E testing, the local VeloDom Lab
 command, Git, dependency installation, and dev-server startup. The generator refuses non-empty destinations and never

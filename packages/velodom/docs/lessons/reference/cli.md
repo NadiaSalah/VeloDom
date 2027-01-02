@@ -31,6 +31,8 @@ vd health --min-score 80
 vd benchmark
 vd build-report --json
 vd docs
+vd docs agent-status
+vd docs agent-sync
 vd types
 vd add i18n            # safe existing-project feature install
 vd add pwa             # explicit manifest/offline build policy
@@ -41,7 +43,7 @@ vd preset export       # reviewed data-only feature choices
 vd test unit           # run the project's real test:unit script
 vd test --browser      # run test:browser or test:e2e
 vd i18n check          # missing/unused keys and locale direction
-vd init my-site
+vd init my-site --javascript --agent-docs
 vd create page account --ts
 vd version
 ```

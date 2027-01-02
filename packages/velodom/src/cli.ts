@@ -100,6 +100,7 @@ import {
   shouldUseCliColor
 } from "./cli/branding.ts";
 import { createResource } from "./cli/scaffolds.ts";
+import { runAgentDocsCommand } from "./scaffolder/create-project.ts";
 import type {
   CliContext,
   DiscoveredModule,
@@ -216,6 +217,7 @@ Advanced usage:
   vd benchmark [--root <dir>]
   vd build-report [--json] [--root <dir>]
   vd docs [--json] [--root <dir>]
+  vd docs agent-status|agent-sync [--json] [--root <dir>]
   vd types [--out <file>] [--root <dir>]
   vd add i18n|pwa|tests|lab [--unit|--e2e|--all] [--root <dir>]
   vd features [--json] [--root <dir>]
@@ -235,6 +237,7 @@ Project options:
   --template minimal|blog|empty
   --recommended | --custom | --yes
   --javascript | --typescript
+  --agent-docs | --no-agent-docs  (optional offline AI reference copy)
   --css | --tailwind
   --eslint | --no-eslint
   --prettier | --no-prettier
@@ -370,6 +373,9 @@ export async function runVeloDomCli(
         await printBuildReport(context, parsed.flags.has("json"));
         return 0;
       case "docs":
+        if (values[0] === "agent-status" || values[0] === "agent-sync") {
+          return await runAgentDocsCommand(context, values[0] === "agent-sync", parsed.flags.has("json"));
+        }
         await printGeneratedDocs(context, parsed.flags.has("json"));
         return 0;
       case "types":
