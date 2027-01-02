@@ -9,6 +9,7 @@
  */
 
 import { VD_PLUGIN } from "./constants.ts";
+import { runCleanupCallbacks } from "./lifecycle.ts";
 import type {
   PluginCapability,
   PluginConformanceOptions,
@@ -44,40 +45,53 @@ export function createPluginManager(
   }
 
   assertPluginConformance(plugins, { target: "browser" });
-  const records = plugins.map((plugin, index) => normalizePlugin(plugin, index));
+  const records = plugins.map(normalizePlugin);
   const cleanups: PluginCallback<PluginContext>[] = [];
   let installed = false;
+  let pending: Promise<void> | undefined;
+  let teardown: Promise<void> | undefined;
+
+  /** Releases captured plugin callbacks, aggregating any setup or cleanup failure. */
+  function dispose(errors?: unknown[]) {
+    return runCleanupCallbacks(cleanups.splice(0).reverse().map(
+      cleanup => () => cleanup(getContext())
+    ), "Plugin lifecycle failed", false, errors);
+  }
 
   return {
     async setup() {
-      if (installed) return;
+      if (installed) return pending;
+      if (pending || teardown) throw new Error("Previous plugin lifecycle is still pending");
 
       installed = true;
-
-      for (const record of records) {
-        const result = await record.setup(getContext());
-        const cleanup = typeof result === "function"
-          ? (context: PluginContext) => Reflect.apply(
-            result,
-            undefined,
-            [context]
-          )
-          : record.cleanup;
-
-        if (typeof cleanup === "function") {
-          cleanups.push(cleanup);
+      return pending = (async () => {
+        try {
+          for (const record of records) {
+            if (!installed) return;
+            const result = await record.setup(getContext());
+            const cleanup = typeof result === "function"
+              ? result as PluginCallback<PluginContext> : record.cleanup;
+            if (!installed) {
+              await cleanup?.(getContext());
+              return;
+            }
+            if (cleanup) cleanups.push(cleanup);
+          }
+        } catch (error) {
+          if (installed) {
+            installed = false;
+            await dispose([error]);
+          }
+          throw error;
         }
-      }
+      })().finally(() => { pending = undefined; });
     },
 
     async destroy() {
-      if (!installed) return;
+      if (!installed) return teardown;
 
       installed = false;
-
-      for (const cleanup of cleanups.splice(0).reverse()) {
-        await cleanup(getContext());
-      }
+      return teardown = dispose().finally(() => { teardown = undefined; });
     }
   };
 }
@@ -179,40 +193,18 @@ export function inspectPluginConformance(
 }
 
 /** Normalizes the plugin. */
-function normalizePlugin(
-  plugin: unknown,
-  index: number
-): NormalizedPlugin<PluginContext> {
+function normalizePlugin(plugin: VeloDomPlugin): NormalizedPlugin<PluginContext> {
   if (typeof plugin === "function") {
-    return {
-      setup: context => Reflect.apply(plugin, undefined, [context]),
-      cleanup: null
-    };
+    return { setup: context => plugin(context), cleanup: null };
   }
-
-  if (
-    plugin
-    && typeof plugin === "object"
-    && "setup" in plugin
-    && typeof plugin.setup === "function"
-  ) {
-    const setup = plugin.setup;
-    const cleanup = "cleanup" in plugin
-      && typeof plugin.cleanup === "function"
-      ? plugin.cleanup
-      : null;
-
-    return {
-      setup: context => Reflect.apply(setup, plugin, [context]),
-      cleanup: cleanup
-        ? context => Reflect.apply(cleanup, plugin, [context])
-        : null
-    };
-  }
-
-  throw new TypeError(
-    `Plugin at index ${index} must be a function or an object with setup()`
-  );
+  // Static conformance already validated setup; capture callbacks once.
+  const { setup, cleanup } = plugin;
+  return {
+    setup: context => Reflect.apply(setup, plugin, [context]),
+    cleanup: typeof cleanup === "function"
+      ? context => Reflect.apply(cleanup, plugin, [context])
+      : null
+  };
 }
 
 /** Checks the executable shape without invoking application code. */
