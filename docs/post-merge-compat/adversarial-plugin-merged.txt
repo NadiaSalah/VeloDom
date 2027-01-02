@@ -1,0 +1,68 @@
+✖ destroy racing pending setup must dispose a late cleanup exactly once (56.607295ms)
+✖ one rejected cleanup must not skip another registered plugin cleanup (7.208966ms)
+✖ app destroy while plugin setup is pending must not mount old page later (123.177978ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3282.795027
+
+✖ failing tests:
+
+test at adversarial-plugin-races.mjs:10:1
+✖ destroy racing pending setup must dispose a late cleanup exactly once (56.607295ms)
+  AssertionError [ERR_ASSERTION]: late setup cleanup orphaned after destroy
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8fa1f2484380/velodom-compat/adversarial-plugin-races.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at adversarial-plugin-races.mjs:18:1
+✖ one rejected cleanup must not skip another registered plugin cleanup (7.208966ms)
+  AssertionError [ERR_ASSERTION]: remaining cleanup skipped
+  + actual - expected
+  
+    [
+      'second',
+  -   'first'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8fa1f2484380/velodom-compat/adversarial-plugin-races.mjs:26:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'second' ],
+    expected: [ 'second', 'first' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at adversarial-plugin-races.mjs:28:1
+✖ app destroy while plugin setup is pending must not mount old page later (123.177978ms)
+  AssertionError [ERR_ASSERTION]: destroyed app resumed router.init
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8fa1f2484380/velodom-compat/adversarial-plugin-races.mjs:38:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

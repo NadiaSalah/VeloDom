@@ -1,0 +1,14 @@
+✔ idle and non-opted links do not prefetch; hover/focus/touch deduplicate unfinished and completed public intent (201.757893ms)
+✔ explicit public code prefetch warms a real ESM module once; accepted activation calls loader again but data/init only on navigation (19.291127ms)
+✔ documented intent behavior: guarded route code may evaluate, but rejected route never loads data or mounts (13.184947ms)
+✔ direct guarded rejection without intent starts no template, module or data (10.617275ms)
+✔ prefetch load failure retries on later intent, destroy removes listeners, late completion never mounts (15.088335ms)
+✔ known compatibility edge: protocol-relative opt-in href may resolve and warm a local route, not fetch external data (11.204013ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3243.623426

@@ -1,0 +1,140 @@
+323ee3c45c8e449c5e00b26c0b16cd9ab0a697d1065e7b740f2e3208b94032c9  /workspace/scratch/8fa1f2484380/velodom-compat/artifacts/baseline/velodom-1.0.1.tgz
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 16 packages in 12s
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 93 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.45 kB │ gzip:  0.28 kB
+dist/velodom-build-meta.json            20.92 kB │ gzip:  1.93 kB
+dist/assets/card-VLy3yQZY.js             0.12 kB │ gzip:  0.12 kB
+dist/assets/script-DS2joL_1.js           0.15 kB │ gzip:  0.12 kB
+dist/assets/data-BvwkHqvp.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-V4iv18FD.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-BPpWU0Is.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-DjzOY2yp.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-m0bAu9Hp.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-BRUvMz27.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/script-CcnO_XFr.js           0.17 kB │ gzip:  0.14 kB
+dist/assets/script-Cqrc3hcg.js           0.17 kB │ gzip:  0.14 kB
+dist/assets/script-BV9f8DC_.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/script-bjYK5d1H.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/script-CjBufaaM.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/script-3S7KtmdY.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/data-Br__jj6f.js             0.19 kB │ gzip:  0.15 kB
+dist/assets/script-Ch1T5B1r.js           0.20 kB │ gzip:  0.14 kB
+dist/assets/focus-Cv2HBusI.js            0.25 kB │ gzip:  0.19 kB
+dist/assets/touch-BML-NQGW.js            0.25 kB │ gzip:  0.19 kB
+dist/assets/likely-Bpsq-3YW.js           0.25 kB │ gzip:  0.19 kB
+dist/assets/private-C1d4k3tZ.js          0.25 kB │ gzip:  0.19 kB
+dist/assets/private-intent-Cg-13Q5t.js   0.26 kB │ gzip:  0.20 kB
+dist/assets/requests-ceTOxKYw.js         0.29 kB │ gzip:  0.24 kB
+dist/assets/lazy-YI9xVNz-.js             0.30 kB │ gzip:  0.22 kB
+dist/assets/text-K4z0poEF.js             0.38 kB │ gzip:  0.29 kB
+dist/assets/visibility-BOEmrXhw.js       0.40 kB │ gzip:  0.30 kB
+dist/assets/model-DqC2jOFU.js            0.75 kB │ gzip:  0.48 kB
+dist/assets/home-Dt9Pzgia.js             1.21 kB │ gzip:  0.53 kB
+dist/assets/events-FpDtpu03.js           1.69 kB │ gzip:  0.88 kB
+dist/assets/conditionals-DNME3TsM.js     1.94 kB │ gzip:  0.97 kB
+dist/assets/runtime-DpBtou3G.js          2.63 kB │ gzip:  1.24 kB
+dist/assets/bindings-scBKvngS.js         4.02 kB │ gzip:  1.59 kB
+dist/assets/loops-Cv_wRNBU.js            5.23 kB │ gzip:  2.30 kB
+dist/assets/request-router-CgLg7mYO.js  29.52 kB │ gzip:  9.35 kB
+dist/assets/path-C7kH7ZQ7.js            31.38 kB │ gzip: 11.40 kB
+dist/assets/index-Cp6bOilN.js           83.28 kB │ gzip: 27.06 kB
+
+✓ built in 250ms
+29bb7b253b91c9e90eb3a2fc937c8d93101e407735e3f2d98e59cdb1de6603d3  /workspace/scratch/8fa1f2484380/velodom-compat/artifacts/main/velodom-1.0.1.tgz
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 16 packages in 3s
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 93 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.45 kB │ gzip:  0.29 kB
+dist/velodom-build-meta.json            20.92 kB │ gzip:  1.93 kB
+dist/assets/card-VLy3yQZY.js             0.12 kB │ gzip:  0.12 kB
+dist/assets/script-DS2joL_1.js           0.15 kB │ gzip:  0.12 kB
+dist/assets/data-BvwkHqvp.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-V4iv18FD.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-BPpWU0Is.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-DjzOY2yp.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-m0bAu9Hp.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/data-BRUvMz27.js             0.17 kB │ gzip:  0.15 kB
+dist/assets/script-CcnO_XFr.js           0.17 kB │ gzip:  0.14 kB
+dist/assets/script-Cqrc3hcg.js           0.17 kB │ gzip:  0.14 kB
+dist/assets/script-BV9f8DC_.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/script-bjYK5d1H.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/script-CjBufaaM.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/script-3S7KtmdY.js           0.18 kB │ gzip:  0.14 kB
+dist/assets/data-Br__jj6f.js             0.19 kB │ gzip:  0.15 kB
+dist/assets/script-Ch1T5B1r.js           0.20 kB │ gzip:  0.14 kB
+dist/assets/focus-Cv2HBusI.js            0.25 kB │ gzip:  0.19 kB
+dist/assets/touch-BML-NQGW.js            0.25 kB │ gzip:  0.19 kB
+dist/assets/likely-Bpsq-3YW.js           0.25 kB │ gzip:  0.19 kB
+dist/assets/private-C1d4k3tZ.js          0.25 kB │ gzip:  0.19 kB
+dist/assets/private-intent-Cg-13Q5t.js   0.26 kB │ gzip:  0.20 kB
+dist/assets/requests-ceTOxKYw.js         0.29 kB │ gzip:  0.24 kB
+dist/assets/lazy-YI9xVNz-.js             0.30 kB │ gzip:  0.22 kB
+dist/assets/text-K4z0poEF.js             0.38 kB │ gzip:  0.29 kB
+dist/assets/visibility-BOEmrXhw.js       0.40 kB │ gzip:  0.30 kB
+dist/assets/model-DqC2jOFU.js            0.75 kB │ gzip:  0.48 kB
+dist/assets/home-Dt9Pzgia.js             1.21 kB │ gzip:  0.53 kB
+dist/assets/events-FpDtpu03.js           1.69 kB │ gzip:  0.88 kB
+dist/assets/conditionals-DNME3TsM.js     1.94 kB │ gzip:  0.97 kB
+dist/assets/runtime-DpBtou3G.js          2.63 kB │ gzip:  1.24 kB
+dist/assets/bindings-scBKvngS.js         4.02 kB │ gzip:  1.59 kB
+dist/assets/loops-Cv_wRNBU.js            5.23 kB │ gzip:  2.30 kB
+dist/assets/request-router-CgLg7mYO.js  29.52 kB │ gzip:  9.35 kB
+dist/assets/path-C7kH7ZQ7.js            31.38 kB │ gzip: 11.40 kB
+dist/assets/index-rc5bvVm3.js           84.03 kB │ gzip: 27.32 kB
+
+✓ built in 494ms
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 93 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-preload/index.html                          0.45 kB │ gzip:  0.29 kB
+dist-preload/velodom-build-meta.json            20.92 kB │ gzip:  1.93 kB
+dist-preload/assets/card-VLy3yQZY.js             0.12 kB │ gzip:  0.12 kB
+dist-preload/assets/script-DS2joL_1.js           0.15 kB │ gzip:  0.12 kB
+dist-preload/assets/data-BvwkHqvp.js             0.17 kB │ gzip:  0.15 kB
+dist-preload/assets/data-V4iv18FD.js             0.17 kB │ gzip:  0.15 kB
+dist-preload/assets/data-BPpWU0Is.js             0.17 kB │ gzip:  0.15 kB
+dist-preload/assets/data-DjzOY2yp.js             0.17 kB │ gzip:  0.15 kB
+dist-preload/assets/data-m0bAu9Hp.js             0.17 kB │ gzip:  0.15 kB
+dist-preload/assets/data-BRUvMz27.js             0.17 kB │ gzip:  0.15 kB
+dist-preload/assets/script-CcnO_XFr.js           0.17 kB │ gzip:  0.14 kB
+dist-preload/assets/script-Cqrc3hcg.js           0.17 kB │ gzip:  0.14 kB
+dist-preload/assets/script-BV9f8DC_.js           0.18 kB │ gzip:  0.14 kB
+dist-preload/assets/script-bjYK5d1H.js           0.18 kB │ gzip:  0.14 kB
+dist-preload/assets/script-CjBufaaM.js           0.18 kB │ gzip:  0.14 kB
+dist-preload/assets/script-3S7KtmdY.js           0.18 kB │ gzip:  0.14 kB
+dist-preload/assets/data-Br__jj6f.js             0.19 kB │ gzip:  0.15 kB
+dist-preload/assets/script-Ch1T5B1r.js           0.20 kB │ gzip:  0.14 kB
+dist-preload/assets/focus-Cv2HBusI.js            0.25 kB │ gzip:  0.19 kB
+dist-preload/assets/touch-BML-NQGW.js            0.25 kB │ gzip:  0.19 kB
+dist-preload/assets/likely-Bpsq-3YW.js           0.25 kB │ gzip:  0.19 kB
+dist-preload/assets/private-C1d4k3tZ.js          0.25 kB │ gzip:  0.19 kB
+dist-preload/assets/private-intent-Cg-13Q5t.js   0.26 kB │ gzip:  0.20 kB
+dist-preload/assets/requests-ceTOxKYw.js         0.29 kB │ gzip:  0.24 kB
+dist-preload/assets/lazy-YI9xVNz-.js             0.30 kB │ gzip:  0.22 kB
+dist-preload/assets/text-K4z0poEF.js             0.38 kB │ gzip:  0.29 kB
+dist-preload/assets/visibility-BOEmrXhw.js       0.40 kB │ gzip:  0.30 kB
+dist-preload/assets/model-DqC2jOFU.js            0.75 kB │ gzip:  0.48 kB
+dist-preload/assets/home-Dt9Pzgia.js             1.21 kB │ gzip:  0.53 kB
+dist-preload/assets/events-FpDtpu03.js           1.69 kB │ gzip:  0.88 kB
+dist-preload/assets/conditionals-DNME3TsM.js     1.94 kB │ gzip:  0.97 kB
+dist-preload/assets/runtime-DpBtou3G.js          2.63 kB │ gzip:  1.24 kB
+dist-preload/assets/bindings-scBKvngS.js         4.02 kB │ gzip:  1.59 kB
+dist-preload/assets/loops-Cv_wRNBU.js            5.23 kB │ gzip:  2.30 kB
+dist-preload/assets/request-router-CgLg7mYO.js  29.52 kB │ gzip:  9.35 kB
+dist-preload/assets/path-C7kH7ZQ7.js            31.38 kB │ gzip: 11.40 kB
+dist-preload/assets/index-rc5bvVm3.js           84.03 kB │ gzip: 27.32 kB
+
+✓ built in 576ms
