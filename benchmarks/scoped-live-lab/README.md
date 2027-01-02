@@ -25,7 +25,7 @@ node qa/backend-independent.mjs
 (cd apps/velodom && npm test)
 ```
 
-The browser runner uses the exact package dependencies and production dist for each framework. It starts fresh local SQLite/auth fixture per test; server mutations are direct harness calls, not exposed HTTP mutation endpoints. No real account or production data is used. Timing tests run serially to avoid independent build/test CPU contention. See QA runner instructions/results for exact browser setup and measurement conditions.
+The browser runner uses the exact package dependencies and production dist for each framework. It starts fresh local SQLite/auth fixture per test; server mutations are direct harness calls, not exposed HTTP mutation endpoints. No real account or production data is used. Timing tests run serially to avoid independent build/test CPU contention. See [QA runner instructions](qa/README.md) and [results](qa/RESULTS.md) for exact browser setup and measurement conditions. The [Arabic executive report](REPORT-AR.md) explains the decision and limitations.
 
 ## Security and deployment boundaries
 

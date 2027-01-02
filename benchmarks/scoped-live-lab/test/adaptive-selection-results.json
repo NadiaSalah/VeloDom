@@ -1,0 +1,42 @@
+{
+  "note": "Separate post-comparison proof: measured authorized candidates from server and compared serialized bodies, not a deployed adaptive server policy. With compression choose using actual encoding or conservative threshold and measure CPU.",
+  "results": [
+    {
+      "name": "sparse one row",
+      "baseRevision": 1,
+      "revision": 2,
+      "deltaKind": "delta",
+      "deltaBytes": 195,
+      "resetBytes": 2262,
+      "chosenKind": "delta",
+      "chosenBytes": 195,
+      "correct": true
+    },
+    {
+      "name": "dense all 24 rows",
+      "baseRevision": 2,
+      "revision": 26,
+      "deltaKind": "delta",
+      "deltaBytes": 2309,
+      "resetBytes": 2286,
+      "chosenKind": "reset",
+      "chosenBytes": 2286,
+      "correct": true
+    },
+    {
+      "name": "noop unchanged projection",
+      "baseRevision": 26,
+      "revision": 26,
+      "deltaKind": "delta",
+      "deltaBytes": 109,
+      "resetBytes": 2286,
+      "chosenKind": "delta",
+      "chosenBytes": 109,
+      "correct": true
+    },
+    {
+      "name": "cross-scope and mismatched revision rejected",
+      "correct": true
+    }
+  ]
+}

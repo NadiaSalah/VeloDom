@@ -1,0 +1,26 @@
+{
+  "note": "Actual server responses; adaptive selection illustrated, not implemented or re-benchmarked",
+  "rows": [
+    {
+      "batch": 1,
+      "typedDeltaBytes": 195,
+      "fullSnapshotBytes": 2247,
+      "authorizedResetEnvelopeBytes": 2262,
+      "chosenSmallerEnvelope": "delta"
+    },
+    {
+      "batch": 24,
+      "typedDeltaBytes": 2309,
+      "fullSnapshotBytes": 2271,
+      "authorizedResetEnvelopeBytes": 2286,
+      "chosenSmallerEnvelope": "reset"
+    },
+    {
+      "batch": 1200,
+      "typedDeltaBytes": 2334,
+      "fullSnapshotBytes": 2295,
+      "authorizedResetEnvelopeBytes": 2310,
+      "chosenSmallerEnvelope": "reset"
+    }
+  ]
+}

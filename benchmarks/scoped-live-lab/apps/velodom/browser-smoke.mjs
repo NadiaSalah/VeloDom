@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import {chromium} from '../../../repo/node_modules/playwright/index.mjs';
+const {chromium}=await import('../../qa/node_modules/playwright/index.mjs').catch(()=>import('../../../repo/node_modules/playwright/index.mjs'));
 import {createLiveServer} from '../../server.mjs';
 import {fileURLToPath} from 'node:url';
 const backend=createLiveServer({dist:fileURLToPath(new URL('./dist',import.meta.url))});
 await new Promise(resolve=>backend.server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+backend.server.address().port;
-const browser=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+const binary=await import('../../qa/node_modules/@sparticuz/chromium/build/index.js').catch(()=>null);
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(binary?await binary.default.executablePath():'/tmp/chromium'),args:binary?binary.default.args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
 const context=await browser.newContext({viewport:{width:390,height:844}});
 await context.addCookies([{name:'live_session',value:'alice',url:base}]);
 const page=await context.newPage(), errors=[],consoleErrors=[],requests=[];

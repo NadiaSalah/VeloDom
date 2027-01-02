@@ -1,0 +1,2942 @@
+{
+  "startedAt": "2027-01-02T00:11:13.604Z",
+  "environment": {
+    "node": "v24.24.0",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "cpu": 4,
+      "latencyMs": 150,
+      "downloadBps": 200000,
+      "uploadBps": 93750
+    },
+    "samples": 3,
+    "chromium": "158.0.8127.0"
+  },
+  "variants": {
+    "velodom:snapshot": {
+      "framework": "velodom",
+      "arm": "snapshot",
+      "dist": "apps/velodom/dist",
+      "artifact": {
+        "jsBytes": 156709,
+        "jsGzipBytes": 55399,
+        "allBytes": 171795,
+        "files": [
+          {
+            "file": "assets/bindings-DojelcgA.js",
+            "bytes": 4026,
+            "sha": "1dea295d60fdb922df3e18b988671f9ebe74c49565ac9bab744a0f0fe56b0932"
+          },
+          {
+            "file": "assets/conditionals-C1ZszKDj.js",
+            "bytes": 1941,
+            "sha": "32b1c66a23cae27b3a833991659ff77dafaa2a21912f9332e70a086494359ce2"
+          },
+          {
+            "file": "assets/events-BatNYdgF.js",
+            "bytes": 1696,
+            "sha": "36bf72c1628cd5b8d2beb0d059bce0539d313ec463dd06bb07754f2094536fd5"
+          },
+          {
+            "file": "assets/home-DvSZ9I5m.js",
+            "bytes": 2402,
+            "sha": "24ab83dd8acdf1ace18086dd6dbd7b6d7303256ae5eee2cfe3c12c066e77b009"
+          },
+          {
+            "file": "assets/inactive-BsY1LyFI.js",
+            "bytes": 280,
+            "sha": "6e4c75795d2eb4674db1635e10f8eb44555a55f6b5cdf34b4ce4e3844e77e568"
+          },
+          {
+            "file": "assets/index-DaSpteJd.js",
+            "bytes": 62255,
+            "sha": "a9d3ffae448c8916451b47bea256778082a4fc1b0c83bc3fe4fe75da8bf029fc"
+          },
+          {
+            "file": "assets/index-xM8W_BnL.css",
+            "bytes": 1356,
+            "sha": "a140ead0b17d1ee78e90ac6ce2793db9083cef26d04fa488faf2121173e3a975"
+          },
+          {
+            "file": "assets/loops-pgvFNPat.js",
+            "bytes": 5238,
+            "sha": "dc3ac45fa6860aa2bc1225e4e7e1f642ca9cd67565d33694785100e9e7fca47e"
+          },
+          {
+            "file": "assets/model-n_Cv6bRK.js",
+            "bytes": 755,
+            "sha": "eea61b2bb9fdf4f65e2e0b311f8d8b9d86a9dcd8e09f24dd3c784073e0d01c96"
+          },
+          {
+            "file": "assets/path-CaqLq3Ix.js",
+            "bytes": 31356,
+            "sha": "cbf711a3cfe234354a74e5354135b55aacfef58a073a17f782b6f5687d5a770d"
+          },
+          {
+            "file": "assets/request-router-ZeN5n2JN.js",
+            "bytes": 29297,
+            "sha": "9fc3cc4d3e9e3196a6ddd286ee3cdeca05622e9a6d732d50a09fd9dc043de16e"
+          },
+          {
+            "file": "assets/requests-BZDNvZPt.js",
+            "bytes": 297,
+            "sha": "08f93211d36a13ff0195133491af55f256b91143939bd8f19b33a792cfbaf18d"
+          },
+          {
+            "file": "assets/runtime-C9cfi1Nw.js",
+            "bytes": 2636,
+            "sha": "b5c28b6776e7217a0c07752b3f4f8db4f2cfd0448c8e6c6118390bb1568fdff5"
+          },
+          {
+            "file": "assets/script-B2nCWf7P.js",
+            "bytes": 81,
+            "sha": "13a0f7d800beb4a099cfd5f347dc0459b22ba0ffd814821a742a79b632311293"
+          },
+          {
+            "file": "assets/script-D5raXfsc.js",
+            "bytes": 13664,
+            "sha": "86140cdd7e3fee90d16aefcd7753302087ddfbe5c7306ffd7df8c2218f74572e"
+          },
+          {
+            "file": "assets/text-CPMPGLnS.js",
+            "bytes": 380,
+            "sha": "67bb4f6a5b5262bc90f1592d086235a9efd90b570b2cdd48d11f87196fac5c6f"
+          },
+          {
+            "file": "assets/visibility-D902uLGx.js",
+            "bytes": 405,
+            "sha": "de9e7daaeecf0f15377d00d914a5edf89a35930d0d439385f10446e2e48fac1b"
+          },
+          {
+            "file": "index.html",
+            "bytes": 1038,
+            "sha": "83d894b530cb4cba5a3aa26a7769037edd23b8f432453736bc6502e828f50da8"
+          },
+          {
+            "file": "velodom-build-meta.json",
+            "bytes": 12692,
+            "sha": "607bee78542b64891a001b96b9ae9abe9317b5d345a26d1f3e9a60f90e88f7c2"
+          }
+        ],
+        "sha": "b4b27e7c00938de542dc8ca1f12ad2ab7ea0a49fe618fd39f192ffa4808d308a"
+      },
+      "functional": {
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cases": [
+            {
+              "name": "F01 authorized coherent 24 rows total200, single active stream, responsive",
+              "status": "pass",
+              "evidence": {
+                "revision": 1,
+                "ids": [
+                  1,
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139
+                ],
+                "size": {
+                  "width": 1440,
+                  "scroll": 1440
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 2080.64266,
+                      "headersMs": 2084.501159
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=1",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 2107.958029,
+                      "headersMs": 2135.394061
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity",
+              "status": "pass",
+              "evidence": {
+                "identity": {
+                  "same": true,
+                  "sameFocus": true,
+                  "addedRows": 0,
+                  "removedRows": 0
+                },
+                "before": {
+                  "scroll": 0,
+                  "focus": "row-draft",
+                  "selection": [
+                    2,
+                    6
+                  ]
+                },
+                "after": {
+                  "stock": 77,
+                  "scroll": 0,
+                  "focus": "row-draft"
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 3173.75923,
+                      "headersMs": 3180.537731
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 0
+                },
+                "sseEventBytes": 69,
+                "commitToObservedMs": 111.103
+              }
+            },
+            {
+              "name": "F03 non-visible and tenant B updates no active traffic or DOM change",
+              "status": "pass",
+              "evidence": {
+                "noNewRequests": true,
+                "revision": 2
+              }
+            },
+            {
+              "name": "F04 membership update removes first, refills, unchanged keys preserved",
+              "status": "pass",
+              "evidence": {
+                "total": 199,
+                "ids": [
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139,
+                  145
+                ],
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 3554.971443,
+                      "headersMs": 3558.954902
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 0
+                }
+              }
+            },
+            {
+              "name": "F05 delete+insert exact membership and total",
+              "status": "pass",
+              "evidence": {
+                "deleted": 198,
+                "restored": 199
+              }
+            },
+            {
+              "name": "F06 scope switch Office/Home and obsolete scope quiet",
+              "status": "pass",
+              "evidence": {
+                "officeTotal": 201,
+                "homeTotal": 199
+              }
+            },
+            {
+              "name": "F07 authorized detail and all 1200-row projection, return home",
+              "status": "pass",
+              "evidence": {
+                "detailCount": 1,
+                "allTotal": 1200
+              }
+            },
+            {
+              "name": "F08 simulated hidden clears private rows and stream, resume authorized snapshot",
+              "status": "pass",
+              "evidence": {
+                "simulation": true,
+                "before": 6,
+                "after": 7,
+                "resume": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 4944.502155,
+                      "headersMs": 4947.15357
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=7",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 4960.493159,
+                      "headersMs": 4975.856143
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F09 disconnect/missed updates, private clear and full authorized reconnection",
+              "status": "pass",
+              "evidence": {
+                "revision": 9,
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 5287.539056,
+                      "headersMs": 5291.555733
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=9",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 5316.66181,
+                      "headersMs": 5329.570757
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F10 inactive/actual guarded route/leave and return lifecycle",
+              "status": "pass",
+              "evidence": {
+                "inactiveRows": 0,
+                "returnRevision": 11
+              }
+            },
+            {
+              "name": "F11 ten active/inactive cycles bounded streams",
+              "status": "pass",
+              "evidence": {
+                "cycles": 10,
+                "peak": 1
+              }
+            },
+            {
+              "name": "F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated",
+              "status": "pass",
+              "evidence": {
+                "bobRows": 24,
+                "connections": [
+                  {
+                    "tenant": "B",
+                    "scope": "catalog-home",
+                    "token": "bob"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "F13 no page runtime errors",
+              "status": "pass",
+              "evidence": null
+            }
+          ],
+          "requests": [
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 2080.64266,
+              "headersMs": 2084.501159
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 2107.958029,
+              "headersMs": 2135.394061
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 3173.75923,
+              "headersMs": 3180.537731
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 3554.971443,
+              "headersMs": 3558.954902
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2247,
+              "startMs": 3617.222402,
+              "headersMs": 3624.095241
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 3680.099664,
+              "headersMs": 3689.142533
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-office",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2384,
+              "startMs": 3794.147329,
+              "headersMs": 3796.224968
+            },
+            {
+              "path": "/api/live/events?scope=catalog-office&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 3806.598373,
+              "headersMs": 3827.293798
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 4097.823299,
+              "headersMs": 4119.729009
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 4137.390778,
+              "headersMs": 4159.760262
+            },
+            {
+              "path": "/api/live/snapshot?scope=detail-1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 234,
+              "startMs": 4353.535067,
+              "headersMs": 4386.194941
+            },
+            {
+              "path": "/api/live/events?scope=detail-1&after=3",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 4386.363857,
+              "headersMs": 4387.756706
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2274,
+              "startMs": 4493.095005,
+              "headersMs": 4501.76928
+            },
+            {
+              "path": "/api/live/events?scope=catalog&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 4519.550726,
+              "headersMs": 4548.428549
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 4636.963543,
+              "headersMs": 4647.785901
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 4661.305624,
+              "headersMs": 4683.47928
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 4944.502155,
+              "headersMs": 4947.15357
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=7",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 4960.493159,
+              "headersMs": 4975.856143
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 5287.539056,
+              "headersMs": 5291.555733
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=9",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 5316.66181,
+              "headersMs": 5329.570757
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 5610.659688,
+              "headersMs": 5618.661875
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=10",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 5639.061996,
+              "headersMs": 5650.675892
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 6576.90573,
+              "headersMs": 6578.098717
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 6622.531259,
+              "headersMs": 6731.782989
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 7268.307714,
+              "headersMs": 7276.347999
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 7295.632882,
+              "headersMs": 7311.808706
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 7634.24146,
+              "headersMs": 7643.393274
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 7651.271969,
+              "headersMs": 7660.185647
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 7835.821895,
+              "headersMs": 7854.329761
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 7862.493352,
+              "headersMs": 7878.573883
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 8040.103089,
+              "headersMs": 8049.922208
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 8052.939917,
+              "headersMs": 8070.075169
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 8269.266411,
+              "headersMs": 8278.110332
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 8290.8048,
+              "headersMs": 8319.994636
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 8466.295783,
+              "headersMs": 8467.116435
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 8504.348209,
+              "headersMs": 8518.244216
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 8672.712956,
+              "headersMs": 8683.495102
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 8701.831388,
+              "headersMs": 8718.492358
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 8853.093989,
+              "headersMs": 8856.072689
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 8871.432448,
+              "headersMs": 8889.601
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 9048.82815,
+              "headersMs": 9059.721366
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 9069.509888,
+              "headersMs": 9093.258734
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 9271.833106,
+              "headersMs": 9289.201737
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 9299.567483,
+              "headersMs": 9356.61996
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 401,
+              "bodyBytes": 35,
+              "startMs": 9650.071165,
+              "headersMs": 9653.626849
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2486,
+              "startMs": 9819.726742,
+              "headersMs": 9843.118924
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 9875.659624,
+              "headersMs": 9892.27235
+            }
+          ],
+          "errors": [],
+          "finalDiagnostics": {
+            "activeConnections": 0,
+            "totalConnections": 21,
+            "totalEvents": 25,
+            "totalEventBytes": 1742,
+            "connections": []
+          }
+        },
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "cases": [
+            {
+              "name": "F01 authorized coherent 24 rows total200, single active stream, responsive",
+              "status": "pass",
+              "evidence": {
+                "revision": 1,
+                "ids": [
+                  1,
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139
+                ],
+                "size": {
+                  "width": 390,
+                  "scroll": 390
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 10278.31062,
+                      "headersMs": 10279.511738
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=1",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 10293.312957,
+                      "headersMs": 10309.561852
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity",
+              "status": "pass",
+              "evidence": {
+                "identity": {
+                  "same": true,
+                  "sameFocus": true,
+                  "addedRows": 0,
+                  "removedRows": 0
+                },
+                "before": {
+                  "scroll": 0,
+                  "focus": "row-draft",
+                  "selection": [
+                    2,
+                    6
+                  ]
+                },
+                "after": {
+                  "stock": 77,
+                  "scroll": 0,
+                  "focus": "row-draft"
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 10529.230872,
+                      "headersMs": 10530.821791
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 0
+                },
+                "sseEventBytes": 69,
+                "commitToObservedMs": 38.065
+              }
+            },
+            {
+              "name": "F03 non-visible and tenant B updates no active traffic or DOM change",
+              "status": "pass",
+              "evidence": {
+                "noNewRequests": true,
+                "revision": 2
+              }
+            },
+            {
+              "name": "F04 membership update removes first, refills, unchanged keys preserved",
+              "status": "pass",
+              "evidence": {
+                "total": 199,
+                "ids": [
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139,
+                  145
+                ],
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 10807.946829,
+                      "headersMs": 10809.621495
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 0
+                }
+              }
+            },
+            {
+              "name": "F05 delete+insert exact membership and total",
+              "status": "pass",
+              "evidence": {
+                "deleted": 198,
+                "restored": 199
+              }
+            },
+            {
+              "name": "F06 scope switch Office/Home and obsolete scope quiet",
+              "status": "pass",
+              "evidence": {
+                "officeTotal": 201,
+                "homeTotal": 199
+              }
+            },
+            {
+              "name": "F07 authorized detail and all 1200-row projection, return home",
+              "status": "pass",
+              "evidence": {
+                "detailCount": 1,
+                "allTotal": 1200
+              }
+            },
+            {
+              "name": "F08 simulated hidden clears private rows and stream, resume authorized snapshot",
+              "status": "pass",
+              "evidence": {
+                "simulation": true,
+                "before": 6,
+                "after": 7,
+                "resume": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 11634.237729,
+                      "headersMs": 11638.518451
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=7",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 11644.892448,
+                      "headersMs": 11652.953734
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F09 disconnect/missed updates, private clear and full authorized reconnection",
+              "status": "pass",
+              "evidence": {
+                "revision": 9,
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 11939.011278,
+                      "headersMs": 11945.790391
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=9",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 11958.712777,
+                      "headersMs": 11970.32426
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F10 inactive/actual guarded route/leave and return lifecycle",
+              "status": "pass",
+              "evidence": {
+                "inactiveRows": 0,
+                "returnRevision": 11
+              }
+            },
+            {
+              "name": "F11 ten active/inactive cycles bounded streams",
+              "status": "pass",
+              "evidence": {
+                "cycles": 10,
+                "peak": 1
+              }
+            },
+            {
+              "name": "F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated",
+              "status": "fail",
+              "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n45 !== 44\n\n    at file:///workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/run.mjs:59:319\n    at async record (file:///workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/run.mjs:36:57)\n    at async functional (file:///workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/run.mjs:59:2)\n    at async file:///workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/run.mjs:100:296"
+            },
+            {
+              "name": "F13 no page runtime errors",
+              "status": "pass",
+              "evidence": null
+            }
+          ],
+          "requests": [
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 10278.31062,
+              "headersMs": 10279.511738
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 10293.312957,
+              "headersMs": 10309.561852
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 10529.230872,
+              "headersMs": 10530.821791
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 10807.946829,
+              "headersMs": 10809.621495
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2247,
+              "startMs": 10847.687526,
+              "headersMs": 10853.898767
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 10891.504286,
+              "headersMs": 10893.960611
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-office",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2384,
+              "startMs": 10947.486542,
+              "headersMs": 10948.315848
+            },
+            {
+              "path": "/api/live/events?scope=catalog-office&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 10954.789651,
+              "headersMs": 10955.342258
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 11163.271356,
+              "headersMs": 11163.807297
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 11170.464458,
+              "headersMs": 11170.769209
+            },
+            {
+              "path": "/api/live/snapshot?scope=detail-1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 234,
+              "startMs": 11271.997695,
+              "headersMs": 11273.865754
+            },
+            {
+              "path": "/api/live/events?scope=detail-1&after=3",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 11276.397813,
+              "headersMs": 11278.705788
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2274,
+              "startMs": 11329.394479,
+              "headersMs": 11330.447493
+            },
+            {
+              "path": "/api/live/events?scope=catalog&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 11335.84752,
+              "headersMs": 11336.447258
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 11396.697242,
+              "headersMs": 11397.872502
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 11408.470614,
+              "headersMs": 11416.690071
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 11634.237729,
+              "headersMs": 11638.518451
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=7",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 11644.892448,
+              "headersMs": 11652.953734
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 11939.011278,
+              "headersMs": 11945.790391
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=9",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 11958.712777,
+              "headersMs": 11970.32426
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 12300.755107,
+              "headersMs": 12303.379928
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=10",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 12313.876138,
+              "headersMs": 12318.497792
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 12709.80632,
+              "headersMs": 12718.298587
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 12719.924898,
+              "headersMs": 12732.950307
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 12865.578608,
+              "headersMs": 12875.903501
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 12882.83247,
+              "headersMs": 12888.954937
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13016.880588,
+              "headersMs": 13036.121272
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13054.584294,
+              "headersMs": 13056.973151
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13178.566859,
+              "headersMs": 13181.999393
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13190.078503,
+              "headersMs": 13190.650993
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13311.355546,
+              "headersMs": 13314.233257
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13320.422986,
+              "headersMs": 13326.338007
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13451.323663,
+              "headersMs": 13457.106425
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13464.907699,
+              "headersMs": 13476.136579
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13581.83175,
+              "headersMs": 13588.446301
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13603.212193,
+              "headersMs": 13620.298267
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13783.461221,
+              "headersMs": 13784.245809
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13792.358085,
+              "headersMs": 13792.928797
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 13953.606715,
+              "headersMs": 13956.323694
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 13975.64531,
+              "headersMs": 13996.42074
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 14244.662614,
+              "headersMs": 14251.770056
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 14256.050683,
+              "headersMs": 14257.229383
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 14381.860226,
+              "headersMs": 14386.795026
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 14400.164584,
+              "headersMs": 14407.508691
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 401,
+              "bodyBytes": 35,
+              "startMs": 14696.736612,
+              "headersMs": 14699.36926
+            }
+          ],
+          "errors": [],
+          "finalDiagnostics": {
+            "activeConnections": 0,
+            "totalConnections": 20,
+            "totalEvents": 24,
+            "totalEventBytes": 1673,
+            "connections": []
+          }
+        }
+      },
+      "functionalTotals": {
+        "pass": 25,
+        "fail": 1,
+        "skip": 0
+      },
+      "status": "blocked"
+    },
+    "velodom:delta": {
+      "framework": "velodom",
+      "arm": "delta",
+      "dist": "apps/velodom/dist",
+      "artifact": {
+        "jsBytes": 156709,
+        "jsGzipBytes": 55399,
+        "allBytes": 171795,
+        "files": [
+          {
+            "file": "assets/bindings-DojelcgA.js",
+            "bytes": 4026,
+            "sha": "1dea295d60fdb922df3e18b988671f9ebe74c49565ac9bab744a0f0fe56b0932"
+          },
+          {
+            "file": "assets/conditionals-C1ZszKDj.js",
+            "bytes": 1941,
+            "sha": "32b1c66a23cae27b3a833991659ff77dafaa2a21912f9332e70a086494359ce2"
+          },
+          {
+            "file": "assets/events-BatNYdgF.js",
+            "bytes": 1696,
+            "sha": "36bf72c1628cd5b8d2beb0d059bce0539d313ec463dd06bb07754f2094536fd5"
+          },
+          {
+            "file": "assets/home-DvSZ9I5m.js",
+            "bytes": 2402,
+            "sha": "24ab83dd8acdf1ace18086dd6dbd7b6d7303256ae5eee2cfe3c12c066e77b009"
+          },
+          {
+            "file": "assets/inactive-BsY1LyFI.js",
+            "bytes": 280,
+            "sha": "6e4c75795d2eb4674db1635e10f8eb44555a55f6b5cdf34b4ce4e3844e77e568"
+          },
+          {
+            "file": "assets/index-DaSpteJd.js",
+            "bytes": 62255,
+            "sha": "a9d3ffae448c8916451b47bea256778082a4fc1b0c83bc3fe4fe75da8bf029fc"
+          },
+          {
+            "file": "assets/index-xM8W_BnL.css",
+            "bytes": 1356,
+            "sha": "a140ead0b17d1ee78e90ac6ce2793db9083cef26d04fa488faf2121173e3a975"
+          },
+          {
+            "file": "assets/loops-pgvFNPat.js",
+            "bytes": 5238,
+            "sha": "dc3ac45fa6860aa2bc1225e4e7e1f642ca9cd67565d33694785100e9e7fca47e"
+          },
+          {
+            "file": "assets/model-n_Cv6bRK.js",
+            "bytes": 755,
+            "sha": "eea61b2bb9fdf4f65e2e0b311f8d8b9d86a9dcd8e09f24dd3c784073e0d01c96"
+          },
+          {
+            "file": "assets/path-CaqLq3Ix.js",
+            "bytes": 31356,
+            "sha": "cbf711a3cfe234354a74e5354135b55aacfef58a073a17f782b6f5687d5a770d"
+          },
+          {
+            "file": "assets/request-router-ZeN5n2JN.js",
+            "bytes": 29297,
+            "sha": "9fc3cc4d3e9e3196a6ddd286ee3cdeca05622e9a6d732d50a09fd9dc043de16e"
+          },
+          {
+            "file": "assets/requests-BZDNvZPt.js",
+            "bytes": 297,
+            "sha": "08f93211d36a13ff0195133491af55f256b91143939bd8f19b33a792cfbaf18d"
+          },
+          {
+            "file": "assets/runtime-C9cfi1Nw.js",
+            "bytes": 2636,
+            "sha": "b5c28b6776e7217a0c07752b3f4f8db4f2cfd0448c8e6c6118390bb1568fdff5"
+          },
+          {
+            "file": "assets/script-B2nCWf7P.js",
+            "bytes": 81,
+            "sha": "13a0f7d800beb4a099cfd5f347dc0459b22ba0ffd814821a742a79b632311293"
+          },
+          {
+            "file": "assets/script-D5raXfsc.js",
+            "bytes": 13664,
+            "sha": "86140cdd7e3fee90d16aefcd7753302087ddfbe5c7306ffd7df8c2218f74572e"
+          },
+          {
+            "file": "assets/text-CPMPGLnS.js",
+            "bytes": 380,
+            "sha": "67bb4f6a5b5262bc90f1592d086235a9efd90b570b2cdd48d11f87196fac5c6f"
+          },
+          {
+            "file": "assets/visibility-D902uLGx.js",
+            "bytes": 405,
+            "sha": "de9e7daaeecf0f15377d00d914a5edf89a35930d0d439385f10446e2e48fac1b"
+          },
+          {
+            "file": "index.html",
+            "bytes": 1038,
+            "sha": "83d894b530cb4cba5a3aa26a7769037edd23b8f432453736bc6502e828f50da8"
+          },
+          {
+            "file": "velodom-build-meta.json",
+            "bytes": 12692,
+            "sha": "607bee78542b64891a001b96b9ae9abe9317b5d345a26d1f3e9a60f90e88f7c2"
+          }
+        ],
+        "sha": "b4b27e7c00938de542dc8ca1f12ad2ab7ea0a49fe618fd39f192ffa4808d308a"
+      },
+      "functional": {
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cases": [
+            {
+              "name": "F01 authorized coherent 24 rows total200, single active stream, responsive",
+              "status": "pass",
+              "evidence": {
+                "revision": 1,
+                "ids": [
+                  1,
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139
+                ],
+                "size": {
+                  "width": 1440,
+                  "scroll": 1440
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 15015.762702,
+                      "headersMs": 15023.919222
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=1",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 15041.551859,
+                      "headersMs": 15053.908654
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity",
+              "status": "pass",
+              "evidence": {
+                "identity": {
+                  "same": true,
+                  "sameFocus": true,
+                  "addedRows": 0,
+                  "removedRows": 0
+                },
+                "before": {
+                  "scroll": 0,
+                  "focus": "row-draft",
+                  "selection": [
+                    2,
+                    6
+                  ]
+                },
+                "after": {
+                  "stock": 77,
+                  "scroll": 0,
+                  "focus": "row-draft"
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/delta?scope=catalog-home&after=1",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 194,
+                      "startMs": 15393.574868,
+                      "headersMs": 15396.763982
+                    }
+                  ],
+                  "entityBytes": 194,
+                  "snapshot": 0,
+                  "delta": 1,
+                  "stream": 0
+                },
+                "sseEventBytes": 69,
+                "commitToObservedMs": 51.096
+              }
+            },
+            {
+              "name": "F03 non-visible and tenant B updates no active traffic or DOM change",
+              "status": "pass",
+              "evidence": {
+                "noNewRequests": true,
+                "revision": 2
+              }
+            },
+            {
+              "name": "F04 membership update removes first, refills, unchanged keys preserved",
+              "status": "pass",
+              "evidence": {
+                "total": 199,
+                "ids": [
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139,
+                  145
+                ],
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/delta?scope=catalog-home&after=2",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 195,
+                      "startMs": 15689.133517,
+                      "headersMs": 15691.173303
+                    }
+                  ],
+                  "entityBytes": 195,
+                  "snapshot": 0,
+                  "delta": 1,
+                  "stream": 0
+                }
+              }
+            },
+            {
+              "name": "F05 delete+insert exact membership and total",
+              "status": "pass",
+              "evidence": {
+                "deleted": 198,
+                "restored": 199
+              }
+            },
+            {
+              "name": "F06 scope switch Office/Home and obsolete scope quiet",
+              "status": "pass",
+              "evidence": {
+                "officeTotal": 201,
+                "homeTotal": 199
+              }
+            },
+            {
+              "name": "F07 authorized detail and all 1200-row projection, return home",
+              "status": "pass",
+              "evidence": {
+                "detailCount": 1,
+                "allTotal": 1200
+              }
+            },
+            {
+              "name": "F08 simulated hidden clears private rows and stream, resume authorized snapshot",
+              "status": "pass",
+              "evidence": {
+                "simulation": true,
+                "before": 6,
+                "after": 7,
+                "resume": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 16722.859278,
+                      "headersMs": 16725.972489
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=7",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 16736.052058,
+                      "headersMs": 16743.716634
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F09 disconnect/missed updates, private clear and full authorized reconnection",
+              "status": "pass",
+              "evidence": {
+                "revision": 9,
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 17020.142167,
+                      "headersMs": 17022.439212
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=9",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 17027.581101,
+                      "headersMs": 17037.78897
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F10 inactive/actual guarded route/leave and return lifecycle",
+              "status": "pass",
+              "evidence": {
+                "inactiveRows": 0,
+                "returnRevision": 11
+              }
+            },
+            {
+              "name": "F11 ten active/inactive cycles bounded streams",
+              "status": "pass",
+              "evidence": {
+                "cycles": 10,
+                "peak": 1
+              }
+            },
+            {
+              "name": "F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated",
+              "status": "pass",
+              "evidence": {
+                "bobRows": 24,
+                "connections": [
+                  {
+                    "tenant": "B",
+                    "scope": "catalog-home",
+                    "token": "bob"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "F13 no page runtime errors",
+              "status": "pass",
+              "evidence": null
+            }
+          ],
+          "requests": [
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 15015.762702,
+              "headersMs": 15023.919222
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 15041.551859,
+              "headersMs": 15053.908654
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 194,
+              "startMs": 15393.574868,
+              "headersMs": 15396.763982
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 195,
+              "startMs": 15689.133517,
+              "headersMs": 15691.173303
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=3",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 197,
+              "startMs": 15744.708856,
+              "headersMs": 15746.771772
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=4",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 197,
+              "startMs": 15793.828072,
+              "headersMs": 15794.753632
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-office",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2384,
+              "startMs": 15876.139155,
+              "headersMs": 15877.45089
+            },
+            {
+              "path": "/api/live/events?scope=catalog-office&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 15887.407494,
+              "headersMs": 15893.881624
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 16256.840017,
+              "headersMs": 16258.492843
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 16267.161969,
+              "headersMs": 16277.97588
+            },
+            {
+              "path": "/api/live/snapshot?scope=detail-1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 234,
+              "startMs": 16330.593624,
+              "headersMs": 16335.930799
+            },
+            {
+              "path": "/api/live/events?scope=detail-1&after=3",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 16343.674825,
+              "headersMs": 16344.176304
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2274,
+              "startMs": 16399.321166,
+              "headersMs": 16405.468227
+            },
+            {
+              "path": "/api/live/events?scope=catalog&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 16409.754231,
+              "headersMs": 16417.763549
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 16485.604409,
+              "headersMs": 16488.477386
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 16495.900733,
+              "headersMs": 16506.155859
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 16722.859278,
+              "headersMs": 16725.972489
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=7",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 16736.052058,
+              "headersMs": 16743.716634
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 17020.142167,
+              "headersMs": 17022.439212
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=9",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 17027.581101,
+              "headersMs": 17037.78897
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 17306.070471,
+              "headersMs": 17307.948392
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=10",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 17318.519716,
+              "headersMs": 17331.180677
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 17694.256011,
+              "headersMs": 17694.707684
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 17703.477883,
+              "headersMs": 17710.367472
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 17845.671441,
+              "headersMs": 17849.03481
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 17857.774262,
+              "headersMs": 17859.902803
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 18054.383164,
+              "headersMs": 18055.738985
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 18079.332802,
+              "headersMs": 18098.625782
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 18247.642343,
+              "headersMs": 18251.736032
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 18265.304555,
+              "headersMs": 18289.375584
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 18450.237513,
+              "headersMs": 18452.422168
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 18459.296649,
+              "headersMs": 18475.637301
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 18611.359433,
+              "headersMs": 18613.83912
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 18622.090689,
+              "headersMs": 18622.1702
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 18744.534036,
+              "headersMs": 18747.865722
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 18754.83773,
+              "headersMs": 18755.348448
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 18913.183061,
+              "headersMs": 18926.765811
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 18933.576406,
+              "headersMs": 18953.756327
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 19178.63242,
+              "headersMs": 19191.681773
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 19204.084518,
+              "headersMs": 19224.235111
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 19462.032469,
+              "headersMs": 19470.084462
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 19490.078738,
+              "headersMs": 19499.762709
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 19689.119799,
+              "headersMs": 19763.876408
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 19821.572535,
+              "headersMs": 19858.097401
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 401,
+              "bodyBytes": 35,
+              "startMs": 20139.784935,
+              "headersMs": 20140.52627
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2486,
+              "startMs": 20367.639165,
+              "headersMs": 20368.263675
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 20402.577118,
+              "headersMs": 20443.516173
+            }
+          ],
+          "errors": [],
+          "finalDiagnostics": {
+            "activeConnections": 0,
+            "totalConnections": 21,
+            "totalEvents": 25,
+            "totalEventBytes": 1742,
+            "connections": []
+          }
+        },
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "cases": [
+            {
+              "name": "F01 authorized coherent 24 rows total200, single active stream, responsive",
+              "status": "pass",
+              "evidence": {
+                "revision": 1,
+                "ids": [
+                  1,
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139
+                ],
+                "size": {
+                  "width": 390,
+                  "scroll": 390
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2246,
+                      "startMs": 21339.26271,
+                      "headersMs": 21340.843545
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=1",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 21360.769013,
+                      "headersMs": 21396.357055
+                    }
+                  ],
+                  "entityBytes": 2246,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity",
+              "status": "pass",
+              "evidence": {
+                "identity": {
+                  "same": true,
+                  "sameFocus": true,
+                  "addedRows": 0,
+                  "removedRows": 0
+                },
+                "before": {
+                  "scroll": 0,
+                  "focus": "row-draft",
+                  "selection": [
+                    2,
+                    6
+                  ]
+                },
+                "after": {
+                  "stock": 77,
+                  "scroll": 0,
+                  "focus": "row-draft"
+                },
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/delta?scope=catalog-home&after=1",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 194,
+                      "startMs": 21793.629908,
+                      "headersMs": 21795.639903
+                    }
+                  ],
+                  "entityBytes": 194,
+                  "snapshot": 0,
+                  "delta": 1,
+                  "stream": 0
+                },
+                "sseEventBytes": 69,
+                "commitToObservedMs": 59.935
+              }
+            },
+            {
+              "name": "F03 non-visible and tenant B updates no active traffic or DOM change",
+              "status": "pass",
+              "evidence": {
+                "noNewRequests": true,
+                "revision": 2
+              }
+            },
+            {
+              "name": "F04 membership update removes first, refills, unchanged keys preserved",
+              "status": "pass",
+              "evidence": {
+                "total": 199,
+                "ids": [
+                  7,
+                  13,
+                  19,
+                  25,
+                  31,
+                  37,
+                  43,
+                  49,
+                  55,
+                  61,
+                  67,
+                  73,
+                  79,
+                  85,
+                  91,
+                  97,
+                  103,
+                  109,
+                  115,
+                  121,
+                  127,
+                  133,
+                  139,
+                  145
+                ],
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/delta?scope=catalog-home&after=2",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 195,
+                      "startMs": 22108.121791,
+                      "headersMs": 22301.309857
+                    }
+                  ],
+                  "entityBytes": 195,
+                  "snapshot": 0,
+                  "delta": 1,
+                  "stream": 0
+                }
+              }
+            },
+            {
+              "name": "F05 delete+insert exact membership and total",
+              "status": "pass",
+              "evidence": {
+                "deleted": 198,
+                "restored": 199
+              }
+            },
+            {
+              "name": "F06 scope switch Office/Home and obsolete scope quiet",
+              "status": "pass",
+              "evidence": {
+                "officeTotal": 201,
+                "homeTotal": 199
+              }
+            },
+            {
+              "name": "F07 authorized detail and all 1200-row projection, return home",
+              "status": "pass",
+              "evidence": {
+                "detailCount": 1,
+                "allTotal": 1200
+              }
+            },
+            {
+              "name": "F08 simulated hidden clears private rows and stream, resume authorized snapshot",
+              "status": "pass",
+              "evidence": {
+                "simulation": true,
+                "before": 6,
+                "after": 7,
+                "resume": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 23589.610125,
+                      "headersMs": 23595.93864
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=7",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 23607.062155,
+                      "headersMs": 23611.273083
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F09 disconnect/missed updates, private clear and full authorized reconnection",
+              "status": "pass",
+              "evidence": {
+                "revision": 9,
+                "network": {
+                  "requests": [
+                    {
+                      "path": "/api/live/snapshot?scope=catalog-home",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": 2245,
+                      "startMs": 23902.372291,
+                      "headersMs": 23903.544684
+                    },
+                    {
+                      "path": "/api/live/events?scope=catalog-home&after=9",
+                      "method": "GET",
+                      "status": 200,
+                      "bodyBytes": null,
+                      "startMs": 23911.239961,
+                      "headersMs": 23917.470948
+                    }
+                  ],
+                  "entityBytes": 2245,
+                  "snapshot": 1,
+                  "delta": 0,
+                  "stream": 1
+                }
+              }
+            },
+            {
+              "name": "F10 inactive/actual guarded route/leave and return lifecycle",
+              "status": "pass",
+              "evidence": {
+                "inactiveRows": 0,
+                "returnRevision": 11
+              }
+            },
+            {
+              "name": "F11 ten active/inactive cycles bounded streams",
+              "status": "pass",
+              "evidence": {
+                "cycles": 10,
+                "peak": 1
+              }
+            },
+            {
+              "name": "F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated",
+              "status": "pass",
+              "evidence": {
+                "bobRows": 24,
+                "connections": [
+                  {
+                    "tenant": "B",
+                    "scope": "catalog-home",
+                    "token": "bob"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "F13 no page runtime errors",
+              "status": "pass",
+              "evidence": null
+            }
+          ],
+          "requests": [
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 21339.26271,
+              "headersMs": 21340.843545
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 21360.769013,
+              "headersMs": 21396.357055
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 194,
+              "startMs": 21793.629908,
+              "headersMs": 21795.639903
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 195,
+              "startMs": 22108.121791,
+              "headersMs": 22301.309857
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=3",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 197,
+              "startMs": 22476.044144,
+              "headersMs": 22478.709515
+            },
+            {
+              "path": "/api/live/delta?scope=catalog-home&after=4",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 197,
+              "startMs": 22553.649555,
+              "headersMs": 22570.600557
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-office",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2384,
+              "startMs": 22703.539204,
+              "headersMs": 22712.302255
+            },
+            {
+              "path": "/api/live/events?scope=catalog-office&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 22739.767396,
+              "headersMs": 22746.837567
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 22964.994808,
+              "headersMs": 22972.084519
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 22983.405943,
+              "headersMs": 22996.748864
+            },
+            {
+              "path": "/api/live/snapshot?scope=detail-1",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 234,
+              "startMs": 23097.961292,
+              "headersMs": 23101.423217
+            },
+            {
+              "path": "/api/live/events?scope=detail-1&after=3",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 23108.064595,
+              "headersMs": 23118.304724
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2274,
+              "startMs": 23194.839781,
+              "headersMs": 23198.895003
+            },
+            {
+              "path": "/api/live/events?scope=catalog&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 23216.757794,
+              "headersMs": 23230.051311
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 23337.038521,
+              "headersMs": 23337.096729
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=6",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 23352.415293,
+              "headersMs": 23367.535241
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 23589.610125,
+              "headersMs": 23595.93864
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=7",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 23607.062155,
+              "headersMs": 23611.273083
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2245,
+              "startMs": 23902.372291,
+              "headersMs": 23903.544684
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=9",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 23911.239961,
+              "headersMs": 23917.470948
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 24128.553084,
+              "headersMs": 24136.720534
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=10",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 24152.804851,
+              "headersMs": 24161.343673
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 24560.173921,
+              "headersMs": 24564.217015
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 24589.397517,
+              "headersMs": 24597.859362
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 24770.919824,
+              "headersMs": 24772.296676
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 24782.323208,
+              "headersMs": 24787.388638
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 24911.602767,
+              "headersMs": 24915.527091
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 24923.948195,
+              "headersMs": 24927.484532
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 25050.51335,
+              "headersMs": 25060.22094
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 25064.864822,
+              "headersMs": 25083.694174
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 25381.946769,
+              "headersMs": 25389.282281
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 25404.693816,
+              "headersMs": 25419.930276
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 25560.509356,
+              "headersMs": 25567.039722
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 25572.656194,
+              "headersMs": 25574.717682
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 25695.166517,
+              "headersMs": 25700.48223
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 25707.983719,
+              "headersMs": 25710.248975
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 25848.83787,
+              "headersMs": 25859.410799
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 25867.345071,
+              "headersMs": 25876.129009
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 26000.90986,
+              "headersMs": 26011.314182
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 26030.074401,
+              "headersMs": 26044.315916
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 26203.165189,
+              "headersMs": 26206.119747
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 26213.841483,
+              "headersMs": 26220.504819
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2246,
+              "startMs": 26343.902624,
+              "headersMs": 26353.821548
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=11",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 26363.931701,
+              "headersMs": 26382.26272
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 401,
+              "bodyBytes": 35,
+              "startMs": 26661.340456,
+              "headersMs": 26673.589337
+            },
+            {
+              "path": "/api/live/snapshot?scope=catalog-home",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": 2486,
+              "startMs": 26782.909285,
+              "headersMs": 26788.104075
+            },
+            {
+              "path": "/api/live/events?scope=catalog-home&after=2",
+              "method": "GET",
+              "status": 200,
+              "bodyBytes": null,
+              "startMs": 26810.257494,
+              "headersMs": 26835.409518
+            }
+          ],
+          "errors": [],
+          "finalDiagnostics": {
+            "activeConnections": 0,
+            "totalConnections": 21,
+            "totalEvents": 25,
+            "totalEventBytes": 1742,
+            "connections": []
+          }
+        }
+      },
+      "functionalTotals": {
+        "pass": 26,
+        "fail": 0,
+        "skip": 0
+      },
+      "status": "eligible"
+    }
+  },
+  "runOrder": []
+}

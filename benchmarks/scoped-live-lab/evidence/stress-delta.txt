@@ -1,0 +1,5 @@
+PASS RES01 fifty actual route leave/return cycles, zero inactive streams
+PASS RES02 fifty scope switches, single authorized active stream
+PASS RES03 twenty disconnect/reconnect cycles restore latest snapshot
+PASS RES04 sixty second idle and simulated hidden 100 commits no traffic
+PASS RES05 no uncaught runtime error

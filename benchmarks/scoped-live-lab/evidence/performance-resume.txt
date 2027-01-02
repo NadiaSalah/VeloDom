@@ -1,0 +1,51 @@
+resume preserve velodom:snapshot 1
+resume preserve velodom:delta 1
+resume preserve react:snapshot 1
+resume preserve react:delta 1
+resume preserve vue:snapshot 1
+resume preserve vue:delta 1
+resume preserve svelte:snapshot 1
+resume preserve svelte:delta 1
+resume preserve angular:snapshot 1
+sample angular:delta 1
+pass {"ready":1729.793,"batches":[[1,309.723,195,69],[24,330.609,2309,1690],[1200,2407.995,2334,1704]]}
+sample velodom:delta 2
+pass {"ready":2470.988,"batches":[[1,313.978,195,69],[24,430.948,2309,1690],[1200,1704.806,2334,1704]]}
+sample react:snapshot 2
+pass {"ready":2264.09,"batches":[[1,333.621,2247,69],[24,315.952,2271,1690],[1200,2245.823,2295,1704]]}
+sample react:delta 2
+pass {"ready":2220.297,"batches":[[1,284.112,195,69],[24,340.05,2309,1690],[1200,1913.104,2334,1704]]}
+sample vue:snapshot 2
+pass {"ready":1349.037,"batches":[[1,241.691,2247,69],[24,287.886,2271,1690],[1200,1300.111,2295,1704]]}
+sample vue:delta 2
+pass {"ready":1246.818,"batches":[[1,233.313,195,69],[24,253.335,2309,1690],[1200,1057.462,2334,1704]]}
+sample svelte:snapshot 2
+pass {"ready":1226.61,"batches":[[1,303.945,2247,69],[24,337.84,2271,1690],[1200,1641.546,2295,1704]]}
+sample svelte:delta 2
+pass {"ready":1330.605,"batches":[[1,286.457,195,69],[24,322.387,2309,1690],[1200,1492.584,2334,1704]]}
+sample angular:snapshot 2
+pass {"ready":1653.655,"batches":[[1,280.512,2247,69],[24,386.793,2271,1690],[1200,1679.018,2295,1704]]}
+sample angular:delta 2
+pass {"ready":1647.153,"batches":[[1,223.948,195,69],[24,360.668,2309,1690],[1200,1803.432,2334,1704]]}
+sample velodom:snapshot 2
+pass {"ready":2337.177,"batches":[[1,354.8,2247,69],[24,282.89,2271,1690],[1200,1902.196,2295,1704]]}
+sample react:snapshot 3
+pass {"ready":2218.263,"batches":[[1,349.766,2247,69],[24,419.09,2271,1690],[1200,1918.115,2295,1704]]}
+sample react:delta 3
+pass {"ready":2112.815,"batches":[[1,407.1,195,69],[24,432.202,2309,1690],[1200,1399.61,2334,1704]]}
+sample vue:snapshot 3
+pass {"ready":1302.904,"batches":[[1,288.547,2247,69],[24,384.377,2271,1690],[1200,1742.223,2295,1704]]}
+sample vue:delta 3
+pass {"ready":1396.83,"batches":[[1,387.074,195,69],[24,423.585,2309,1690],[1200,2394.089,2334,1704]]}
+sample svelte:snapshot 3
+pass {"ready":1101.224,"batches":[[1,246.106,2247,69],[24,336.884,2271,1690],[1200,1517.794,2295,1704]]}
+sample svelte:delta 3
+pass {"ready":1232.817,"batches":[[1,329.754,195,69],[24,311.236,2309,1690],[1200,1313.229,2334,1704]]}
+sample angular:snapshot 3
+pass {"ready":1673.219,"batches":[[1,255.262,2247,69],[24,340.83,2271,1690],[1200,1970.784,2295,1704]]}
+sample angular:delta 3
+pass {"ready":1679.512,"batches":[[1,356.461,195,69],[24,295.884,2309,1690],[1200,1847.724,2334,1704]]}
+sample velodom:snapshot 3
+pass {"ready":2319.592,"batches":[[1,334.529,2247,69],[24,334.63,2271,1690],[1200,1978.504,2295,1704]]}
+sample velodom:delta 3
+pass {"ready":2271.856,"batches":[[1,272.731,195,69],[24,396.479,2309,1690],[1200,1513.781,2334,1704]]}

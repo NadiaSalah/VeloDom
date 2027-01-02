@@ -1,0 +1,5 @@
+# Benchmark environment interruption
+
+The original measurement process was disconnected by the execution environment unexpectedly entering reconnecting/offline status. It was not a browser/application assertion failure. Before disconnect, nine completed first-repetition samples were persisted in results.json and their log. The tenth (Angular delta) had begun but had no finalized raw record; it is not counted as a pass or failure.
+
+After reattachment of the same environment, copied exact checkpoint to interruption-checkpoint-results.json and interruption-checkpoint.log. Resume mode checks existing artifact manifest hash against frozen functional artifacts and skips only finalized iterations. Resumed Angular delta trial 1 and all remaining planned rotations; no earlier samples were discarded or replayed. Both timing logs retained. Unavoidable interruption/system scheduling and fresh browser launch introduce additional run-to-run environmental noise; record raw times/ranges, do not claim population p95 or universal ranking. No measured app/helper/server/CSS changed.
