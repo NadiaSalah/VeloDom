@@ -54,8 +54,8 @@ export function prepareDirectiveFeatures(features?: string[], signal?: AbortSign
   return awaitWithAbort(Promise.all(selectDirectiveFeatures(features).map(loadDirectiveFeature)), signal);
 }
 
-/** Applies the loaded directives. */
-function applyLoadedDirectives(
+/** Applies a prepared feature set within the current owner, fencing cancellation again. */
+export function applyLoadedDirectives(
   root: DirectiveRoot,
   state: DirectiveState,
   options: DirectiveRuntimeOptions,

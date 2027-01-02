@@ -12,20 +12,50 @@ import { VD } from "./constants.ts";
 import { reportUserActionError } from "./errors/error-reporter.ts";
 import { assertRequestActive, awaitWithAbort } from "./shared/cancellation.ts";
 
+type StyleLoader = () => string | Promise<string>;
+type StyleMap = Record<string, StyleLoader>;
+type StyleEntry = [string, StyleLoader];
+const styleSelections = new WeakMap<StyleMap, {
+  html: Record<string, StyleLoader>;
+  folders: Map<string, StyleEntry[]>;
+}>();
+
 let scopeIndex = 0;
+
+/** Registers a private validated adapter snapshot; mutable direct maps stay uncached. */
+export function registerScopedStyleMap(styleModules: StyleMap, html: Record<string, StyleLoader>) {
+  styleSelections.set(styleModules, { html, folders: new Map() });
+  return styleModules;
+}
+
+/** Selects styles once per discovered folder, preserving nested prefixes and cascade order. */
+function selectFolderStyles(styleModules: StyleMap, folderPrefix: string): StyleEntry[] {
+  const selection = styleSelections.get(styleModules);
+  const cache = selection && folderPrefix.endsWith("/")
+    && Object.hasOwn(selection.html, folderPrefix.slice(0, -1))
+    ? selection.folders : undefined;
+  let entries = cache?.get(folderPrefix);
+
+  if (!entries) {
+    entries = Object.entries(styleModules)
+      .filter(([filePath]) => filePath.startsWith(folderPrefix))
+      .sort(([a], [b]) => a.localeCompare(b));
+    cache?.set(folderPrefix, entries);
+  }
+
+  return entries;
+}
 
 /** Loads and scopes every stylesheet belonging to one resource folder. */
 export async function applyScopedFolderStyles(
   root: Element,
-  styleModules: Record<string, () => string | Promise<string>>,
+  styleModules: StyleMap,
   folderPrefix: string,
   signal?: AbortSignal,
   releaseOnAbort = false
 ): Promise<void> {
   assertRequestActive(signal);
-  const entries = Object.entries(styleModules)
-    .filter(([filePath]) => filePath.startsWith(folderPrefix))
-    .sort(([a], [b]) => a.localeCompare(b));
+  const entries = selectFolderStyles(styleModules, folderPrefix);
 
   if (!entries.length) return;
 

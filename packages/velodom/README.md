@@ -5,7 +5,7 @@
 
 - [Start here](docs/lessons/features/start.md) — VeloDom builds web applications with HTML, small vd-* directives and optional JavaScript or TypeScript behavior. Start with a page and add routing, requests or shared layouts as your app grows; no backend language or AI service is required.
 - [Pages and state](docs/lessons/features/pages.md) — Folder mode is the default. Optional .vd co-locates template, script, style and config; both modes share compiler/runtime contracts.
-- [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells; layout/page styles…
+- [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells; each scope keeps…
 - [Requests and forms](docs/lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
 
@@ -211,11 +211,13 @@ are intentionally not included in the npm tarball.
 ## Application-owned delivery and production loading
 
 Native and router-driven fragment-only navigation at the same committed
-path/query retains its matched page and data. Real path/query changes still run
+path/query retains its matched page and data. Top scroll stores no redundant
+entry; non-zero history restoration and drafts remain unchanged. Real path/query changes still run
 guards. Runtime `vd-prefetch` warms only explicitly opted-in, unguarded local
 page code and resources (not data or mounting). Global/page guards disable
 intent warming without running guards; legacy page mappings retain guard order.
-Optional plugin cleanup runs in reverse even on failure; pending setup cannot
+Validated style maps reuse bounded folder selections without sharing CSS
+content, loader results or per-instance scope. Optional plugin cleanup runs in reverse even on failure; pending setup cannot
 resume a destroyed app, and late cleanup runs when setup settles. Retry mount
 after pending plugin work settles. Plugin authors still own I/O and partial setup failures.
 Page SEO replaces conflicting shell metadata, canonical and matching
@@ -229,6 +231,11 @@ is explicit and off by default; hints may fetch public emitted module bytes befo
 a runtime guard, but do not evaluate page modules or prefetch protected data.
 This is not SSR/hydration or a confidentiality boundary. Reserve loading geometry in application
 CSS and use an explicit coherent initial data projection where useful.
+
+For many rarely used API handlers, the [optional lazy-handler recipe](https://github.com/NadiaSalah/VeloDom/tree/main/examples/lazy-api-delivery)
+uses the existing static registry and dynamic imports outside nested eager
+`src/api`. It trades smaller startup for first-call loading; code is public and
+server authorization remains required.
 
 The repository's [scoped live delivery example](https://github.com/NadiaSalah/VeloDom/tree/main/examples/scoped-live-delivery)
 is optional application/backend code. It illustrates authorized revision

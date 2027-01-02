@@ -67,8 +67,8 @@ export function createIncrementalCompilerCache<TResult>(
       invalidate(sourceFile);
     }
 
-    const key = createCompilerCacheKey(
-      input.source,
+    const key = fingerprintKey(
+      sourceFingerprint,
       input.options,
       sourceFile
     );
@@ -190,11 +190,16 @@ export function createCompilerCacheKey(
   options: unknown,
   sourceFile = ""
 ) {
-  return hashValue([
-    normalizeCompilerFilename(sourceFile),
-    normalizeCompilerSource(source),
-    stableSerialize(options)
-  ].join("\u0000"));
+  return fingerprintKey(
+    hashValue(normalizeCompilerSource(source)),
+    options,
+    normalizeCompilerFilename(sourceFile)
+  );
+}
+
+/** Reuses the normalized source fingerprint for cache identity. */
+function fingerprintKey(fingerprint: string, options: unknown, sourceFile: string) {
+  return hashValue([sourceFile, fingerprint, stableSerialize(options)].join("\u0000"));
 }
 
 /** Normalizes source only for cache identity, never for compiler input. */

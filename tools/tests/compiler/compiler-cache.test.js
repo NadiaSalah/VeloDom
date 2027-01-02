@@ -9,6 +9,7 @@
  */
 
 import assert from "node:assert/strict";
+import { Hash } from "node:crypto";
 import test from "node:test";
 import {
   createCompilerCacheKey,
@@ -108,4 +109,35 @@ test("compiler cache evicts the least recently used entry", () => {
 
   assert.equal(compilations, 4);
   assert.equal(cache.getStats().evictions, 2);
+});
+
+
+test("compiler cache hashes each large source only once while isolating normalized variants", () => {
+  const cache = createIncrementalCompilerCache(4);
+  const source = "<main>\r\n" + "<p>large source</p>\r\n".repeat(3000) + "</main>";
+  const file = "src/pages/large/index.html";
+  const update = Hash.prototype.update;
+  let sourceFeeds = 0;
+  Hash.prototype.update = function(value, ...args) {
+    if (Buffer.byteLength(value) > 50000) sourceFeeds += 1;
+    return update.call(this, value, ...args);
+  };
+  try {
+    let calls = 0;
+    const compile = (text, mode) => cache.getOrCompile({
+      source: text, sourceFile: file, options: { mode }
+    }, () => ++calls);
+    assert.equal(compile(source, "development"), 1);
+    assert.equal(compile(source, "development"), 1);
+    assert.equal(compile(source, "production"), 2);
+    // Same normalized identity but distinct physical source offsets.
+    assert.equal(compile(source.replaceAll("\r\n", "\n"), "development"), 3);
+    assert.equal(compile(source, "production"), 2);
+    assert.equal(compile(source + "changed", "development"), 4);
+    assert.equal(cache.getStats().entries, 1);
+    assert.equal(cache.getStats().invalidations, 1);
+    assert.equal(sourceFeeds, 6);
+  } finally {
+    Hash.prototype.update = update;
+  }
 });

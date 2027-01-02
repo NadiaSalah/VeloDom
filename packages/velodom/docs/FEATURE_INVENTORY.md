@@ -39,7 +39,7 @@ before use.
 | Component props | Components | Stable | `vd-prop-*`, `vd-props` | none | component context | Yes |
 | Component expose | Components | Stable | `init` expose result | refs | component context | Yes |
 | Named children/slots | Components | Stable | `vd-child/get-child` | default child | component runtime | Yes |
-| Scoped styles | Styling | Stable | resource `style.css` / `<style>` | global imported CSS | Vite adapter | Yes |
+| Scoped styles | Styling | Stable | resource `style.css` / `<style>` | bounded folder selection, independent scopes and global imported CSS | Vite adapter | Yes |
 | Client routing | Routing | Stable | `vd-nav` | `app.navigate()` | `createApp` | Yes |
 | Params/query/meta | Routing | Stable | `ctx.params/query/meta` | route object | public contexts | Yes |
 | Same-route hash navigation | Routing | Stable | native or `vd-nav` fragment change; committed same-path/query scope retained | path/query change still guarded | router | Yes |

@@ -11,6 +11,7 @@
 import { isPlainObject } from "./shared/object.ts";
 import { VD_ADAPTER, VD_RESOURCE_ADAPTER } from "./constants.ts";
 import { normalizeSeoConfig } from "./seo.ts";
+import { registerScopedStyleMap } from "./styles.ts";
 import type {
   RuntimeFeatureManifest
 } from "./compiler/types.ts";
@@ -202,7 +203,7 @@ function validateResourceGroup(
     html,
     modules,
     data,
-    styles,
+    styles: registerScopedStyleMap(styles, html),
     configs,
     manifests
   };

@@ -6,7 +6,7 @@
 - [Architecture](docs/lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Directives](docs/lessons/features/directives.md) — Preferred vd-* syntax is compiled and checked; legacy data-vd-* remains compatible.
 - [Routing](docs/lessons/features/routing.md) — Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
-- [API and middleware](docs/lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.
+- [API and middleware](docs/lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain helpers; routes.js declares middleware, roles and custom names.
 - [Requests and forms](docs/lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 - [Authentication](docs/lessons/features/auth.md) — Register providers at bootstrap, then declare route policy. The built-in server-session provider validates its HTTP(S) URL, uses no-store and rejects HTTP redirects. The localStorage provider is for demos only.
 - [Cache and resilience](docs/lessons/features/cache.md) — Public page data may use memory cache. Request cache/retry are explicit; mutations bypass it. Keep sessions/private/no-store reads uncached.
@@ -321,7 +321,7 @@ conservatively; do not rely on positional instance reuse.
 ```
 
 Use app-relative paths. Dynamic folders use `[id]`. Route context exposes
-`ctx.params`, `ctx.query`, `ctx.meta`, and `ctx.route`. Native or router-driven same-path/query fragment changes (including clearing) retain the committed matched page, state and data; actual path/query changes still run guards. Guards return `true`/`undefined`, `false`, or an
+`ctx.params`, `ctx.query`, `ctx.meta`, and `ctx.route`. Native or router-driven same-path/query fragment changes (including clearing) retain the committed matched page, state and data; top scroll needs no retained entry; actual path/query changes still run guards. Guards return `true`/`undefined`, `false`, or an
 absolute app path redirect. Legacy page mappings preserve the mapped guard,
 metadata and query. Runtime `vd-prefetch` is opt-in unguarded local resource
 warming (including module evaluation, not data or mount); global/page guards
@@ -362,7 +362,9 @@ Application request routes live in `src/api`. Trigger them declaratively:
 server boundary. Keep credentials, authorization, CSRF/session policy,
 authoritative pricing/inventory/tax, and sensitive state transitions on a real
 backend. Browser guards and route `roles` improve UX but never replace server
-checks. Retry writes only when the backend defines safe idempotency semantics.
+checks. Retry writes only with safe backend idempotency. Nested API discovery is
+eager; for rare handlers use static policy in `routes.js` with a dynamic import
+outside nested `src/api` and recheck abort after loading, not data-derived imports.
 
 Use optional `createHttpClient({ baseUrl })` for a scoped HTTP boundary to any
 backend language. Configure public `VITE_API_BASE_URL` in the application; never

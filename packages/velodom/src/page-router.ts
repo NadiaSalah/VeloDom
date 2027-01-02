@@ -9,7 +9,7 @@
  */
 
 import { disposeTree, mount } from "./mount.ts";
-import { applyDirectives, prepareDirectiveFeatures } from "./directives.ts";
+import { applyLoadedDirectives, prepareDirectiveFeatures } from "./directives.ts";
 import { getRefs } from "./refs.ts";
 import { createState, mergeState } from "./reactive.ts";
 import { applyScopedFolderStyles } from "./styles.ts";
@@ -422,7 +422,7 @@ export function createPageRouter(
       // Begin selected directive imports as soon as the manifest is known.
       // Keep data before page-module evaluation, but overlap both with feature
       // loading and complete preparation before inserting unbound markup.
-      const [[data, loadedModule]] = await Promise.all([
+      const [[data, loadedModule], directiveFeatures] = await Promise.all([
         (async () => {
           const value = initialPageData.found
             ? initialPageData.data
@@ -516,7 +516,7 @@ export function createPageRouter(
 
       }
 
-      directivesCleanup = await applyDirectives(app, state, {
+      directivesCleanup = await applyLoadedDirectives(app, state, {
         signal: ctx.signal,
         el: app,
         props: {},
@@ -533,7 +533,7 @@ export function createPageRouter(
           componentResources,
           errorBoundary
         )
-      });
+      }, directiveFeatures);
 
       assertRequestActive(signal);
       componentsCleanup = shouldMountComponents(activeManifest)
@@ -1213,10 +1213,12 @@ function saveScrollPosition(
   positions: Map<string, ScrollPosition>,
   key: string
 ): void {
-  positions.set(key, {
-    x: Number(window.scrollX || 0),
-    y: Number(window.scrollY || 0)
-  });
+  const x = Number(window.scrollX || 0);
+  const y = Number(window.scrollY || 0);
+  // Missing positions restore to the top, so storing (0, 0) retains a
+  // redundant URL and coordinate object. Forget any older non-zero value.
+  if (x === 0 && y === 0) positions.delete(key);
+  else positions.set(key, { x, y });
 }
 
 /** Restores the scroll position. */
