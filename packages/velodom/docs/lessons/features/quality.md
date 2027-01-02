@@ -56,7 +56,7 @@ await mountVeloDom({
 ```
 
 
-Runtime failures carry a stable diagnostic ID, a compiler/router/ request/component/runtime group, a bounded normalized source stack, and an ownership trail. The optional development overlay observes the same reports; it never chooses the fallback or performs the retry.
+Failures carry diagnostic IDs, bounded source stacks and ownership. Late cleanup errors are reported too; the optional overlay observes, not retries or chooses fallback.
 
 
 <!-- code-meta: {"title":"safe navigation and assets","label":"compiler + browser defaults"} -->
@@ -76,5 +76,5 @@ Runtime failures carry a stable diagnostic ID, a compiler/router/ request/compon
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Guardrails, not guesses:</strong> compiler diagnostics identify common missing image descriptions, dimensions, form labels, unsafe URLs, and non-semantic click targets. Fix the source; do not suppress a useful warning. Intent prefetch warms only unguarded local routes (no guard execution); keep private data out of static output.</div>
+<div class="callout"><strong>Guardrails, not guesses:</strong> fix compiler accessibility and unsafe-URL warnings. Intent prefetch warms only unguarded local routes (no guard execution), coalesces reentrant calls and allows later retry after loader failure. Keep private data out of static output.</div>
 <!-- /vd-html -->

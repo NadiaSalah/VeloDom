@@ -48,7 +48,7 @@ inspectPluginConformance(integration, { target: "browser" });
 ```
 
 
-Plugin `version` is independent of its compatible `velodom` range. Setup failure rolls back completed plugins; destroy cancels mounting and cleans up late results. Retry only after pending setup settles. Plugins must cancel their own I/O.
+Plugin `version` is separate from its `velodom` range. Setup failure rolls back completed plugins; destroy cancels mounting and cleans late results. Do not start setup during teardown; retry after it settles. Cancel plugin-owned I/O.
 
 ### Grow by feature ownership, not another module system.
 

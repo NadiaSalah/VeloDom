@@ -1,0 +1,34 @@
+Pinned consumer tarball: velodom-1.0.1.tgz 58c5cad1d1efdd0e90e8b9316297192bf664d4e244569f39420fd4b9269f1998
+Pristine Minimal JavaScript baseline v24.24.0 linux x64
+{
+  "initial": {
+    "bytes": 122516,
+    "gzipBytes": 41220,
+    "rendered": {
+      "framework": 221784,
+      "application": 210,
+      "other": 4725
+    }
+  },
+  "deferred": {
+    "bytes": 18281,
+    "gzipBytes": 8945,
+    "rendered": {
+      "framework": 33547,
+      "application": 1062,
+      "other": 0
+    }
+  },
+  "javascriptSha256": "86ea17ce72aa3aca57347036dee5ef2f2e2cb301a421a2426f54c0cf2e5be15f"
+}
+Generated starter compatibility matrix
+- minimal-javascript: 138.1 KiB total JS, 60.7 KiB largest chunk
+- minimal-typescript-css: 138.1 KiB total JS, 60.7 KiB largest chunk
+- minimal-typescript-tailwind: 137.5 KiB total JS, 60.4 KiB largest chunk
+- blog-javascript: 139.3 KiB total JS, 61.0 KiB largest chunk
+- empty-javascript: 136.5 KiB total JS, 60.2 KiB largest chunk
+- empty-typescript: 136.5 KiB total JS, 60.2 KiB largest chunk
+- blog-typescript-full: 147.5 KiB total JS, 61.4 KiB largest chunk
+- installed velodom-blog: 8 routes; inspect/doctor/build passed (0 advisory findings)
+- installed velodom-store: 9 routes; inspect/doctor/build passed (8 advisory findings)
+Installed package, generated starters, and reference consumers passed.

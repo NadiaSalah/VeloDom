@@ -174,8 +174,8 @@ export function createPageRouter(
   let navigationController: AbortController | null = null;
   let removeRouterListeners: (() => void) | null = null;
   const scrollPositions = new Map<string, ScrollPosition>();
+  // One marker covers pending and successfully warmed routes.
   const prefetchedPages = new Set<string>();
-  const prefetchPromises = new Map<string, Promise<void>>();
 
   /** Reuse only a retained table route (not legacy overrides) at the same path/query. */
   function samePageHash(path: string, allowSameHash = false): RouteLocation | null {
@@ -797,9 +797,7 @@ export function createPageRouter(
       : resolveRouteLocation(localPath, routeTable);
 
     if (!route.matched || route.beforeEnter || route.page === currentRoute?.page) return;
-    if (prefetchedPages.has(route.page) || prefetchPromises.has(route.page)) {
-      return;
-    }
+    if (prefetchedPages.has(route.page)) return;
 
     const loadHtml = pageHtml[route.page];
 
@@ -809,21 +807,16 @@ export function createPageRouter(
       pageConfigs[route.page],
       layoutHtml
     );
-    const promise = Promise.all([
-      loadHtml(),
-      pageManifests[route.page]?.() ?? null,
-      pageModules[route.page]?.() ?? null,
-      layoutName ? layoutHtml[layoutName]?.() ?? null : null,
-      layoutName ? layoutManifests[layoutName]?.() ?? null : null
-    ])
-      .then(() => {
-        prefetchedPages.add(route.page);
-      })
-      .catch(() => {
-        prefetchPromises.delete(route.page);
-      });
-
-    prefetchPromises.set(route.page, promise);
+    // Claim before invoking loaders: one may synchronously dispatch more intent.
+    // Async wrappers observe synchronous throws and all started sibling work.
+    prefetchedPages.add(route.page);
+    void Promise.all([
+      loadHtml,
+      pageManifests[route.page],
+      pageModules[route.page],
+      layoutName ? layoutHtml[layoutName] : undefined,
+      layoutName ? layoutManifests[layoutName] : undefined
+    ].map(async load => load?.())).catch(() => prefetchedPages.delete(route.page));
   }
 
   /** Releases resources owned by this module instance. */

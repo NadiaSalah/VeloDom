@@ -1,3 +1,6 @@
 /previous/
 /current/
 /browser/node_modules/
+
+/results.json
+/results.json.*.tmp

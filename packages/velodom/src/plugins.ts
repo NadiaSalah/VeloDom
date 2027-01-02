@@ -92,6 +92,8 @@ export function createPluginManager(
       if (!installed) return teardown;
 
       installed = false;
+      // Claim teardown before invoking synchronous user cleanup callbacks.
+      teardown = Promise.resolve();
       return teardown = dispose().finally(() => { teardown = undefined; });
     }
   };

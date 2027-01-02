@@ -46,6 +46,15 @@ jobs:
     runs-on: ubuntu-24.04
     needs: build
     steps:
+      - name: Confirm the tested revision is still main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_main="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "$current_main" != "$GITHUB_SHA" ]]; then
+            echo "::error::Refusing to publish an outdated main revision."
+            exit 1
+          fi
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

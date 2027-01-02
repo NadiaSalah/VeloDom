@@ -1,5 +1,7 @@
 # Verified improvements, Request/Form/CRUD release gate
 
+Historical PR #8 promotion evidence at `a975999`. Later lifecycle/prefetch repairs are recorded separately in [post-merge repair evidence](post-merge-compat/REPAIRS-AR.md). These results do not verify later source or authorize an npm release.
+
 The promotion branch starts from main cf715496f728242062f12fe62336358d6c38fe46; it does not merge the stacked experimental branches wholesale. See the prior [comparison](https://github.com/NadiaSalah/VeloDom/pull/3), [progressive route experiment](https://github.com/NadiaSalah/VeloDom/pull/4), [priority/reuse lab](https://github.com/NadiaSalah/VeloDom/pull/5), [scoped-live lab](https://github.com/NadiaSalah/VeloDom/pull/6) and [adaptive delivery lab](https://github.com/NadiaSalah/VeloDom/pull/7) for their exact original evidence.
 
 ## Selected candidate

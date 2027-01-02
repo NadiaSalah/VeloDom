@@ -1,6 +1,6 @@
 # Plugin compatibility security / lifecycle verification
 
-Merged HEAD: a975999. Baseline: cf71549 (before promotion).
+**Historical PR #9 evidence (before lifecycle/prefetch repairs).** Merged HEAD tested: a975999. Baseline: cf71549 (before promotion). The issues below were subsequently addressed by the verified repairs merged at `8f30f1f`; see [repair evidence](REPAIRS-AR.md) and current [plugin contract](../README.md#adapter-and-plugin-contract).
 No core changes or remote writes. Third-party plugins are trusted executable
 application code, not sandboxed by a manifest or browser route guard.
 
@@ -25,7 +25,7 @@ CSRF, safe URLs, duplicate forms, request state and navigation cancellation.
 
 ## Separately reproduced baseline defects (not a promotion regression)
 
-Exploratory tests intentionally remain **outside passing repository CI**:
+At the time of this comparison, exploratory tests intentionally remained **outside passing repository CI**:
 `adversarial-plugin-races.mjs` and logs `adversarial-plugin-baseline.txt` /
 `adversarial-plugin-merged.txt`. All three fail identically in both exact versions:
 
@@ -51,8 +51,8 @@ claim covers these failing race paths. Route guard does not make emitted public
 assets confidential; explicit modulepreload fetches without executing guarded
 app code, as expected.
 
-Reproduce from repository root (these exploratory assertions intentionally fail in both versions):
+Reproduce historical failures from the current repository root by explicitly selecting the two old source checkouts. Do not run the old oracle against current main as a release gate; the maintained plugin lifecycle regressions are under `tools/tests/`.
 ```sh
-node --test docs/post-merge-compat/adversarial-plugin-races.mjs
+PROBE_SOURCE=/path/to/a975999-checkout/packages/velodom/src node --test docs/post-merge-compat/adversarial-plugin-races.mjs
 PROBE_SOURCE=/path/to/cf71549-checkout/packages/velodom/src node --test docs/post-merge-compat/adversarial-plugin-races.mjs
 ```

@@ -1,3 +1,4 @@
 /main/
 /candidate/
 /results.json
+/results.json.*.tmp

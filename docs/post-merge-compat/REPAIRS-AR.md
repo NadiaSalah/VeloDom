@@ -4,7 +4,7 @@
 
 فرع `fix/plugin-lifecycle-safe-prefetch` مبني على main عند
 `a975999b2dbdd37ef5614ade1b08e3ba76ebbad5`، ويضم اختبارات PR #9 التاريخية
-مع تعديل التوقعات للنتائج الآمنة. لا نشر npm ولا دمج تلقائي هنا.
+مع تعديل التوقعات للنتائج الآمنة. دُمجت الإصلاحات في main عند `8f30f1f184561ba40fa98d09154f1e4192796679`. القياسات والبصمات أدناه تخص الحزم التي اختُبرت وقت الإصلاح، وليست شهادة لأي حزمة لاحقة أو دليلاً على نشر npm.
 
 ## النتائج الوظيفية
 
@@ -60,11 +60,19 @@ SHA256 المرشح: `27d39efdb78d4beba2340c968dcf8d2ec7bd426d6f474a3e7960db8da8
 [بيانات المتصفح الخام](../../tools/qa/prefetch-lazy-plugins/evidence/repaired-results.json)
 و[سجل التحقق](../../tools/qa/prefetch-lazy-plugins/evidence/repaired-run.txt).
 التقرير التاريخي [REPORT-AR.md](REPORT-AR.md) يمثل حالة PR #9 قبل هذه الإصلاحات.
-نجح فحص الحزمة المثبّتة و7 starters، مع المدونة (8 مسارات) والمتجر (9 مسارات). راجع [سجل الحزمة](../../tools/qa/prefetch-lazy-plugins/evidence/repaired-consumer.txt). GitHub Actions النهائي شرط الاعتماد، وليس ناجحًا بالافتراض.
+نجح فحص الحزمة المثبّتة و7 starters، مع المدونة (8 مسارات) والمتجر (9 مسارات). راجع [سجل الحزمة](../../tools/qa/prefetch-lazy-plugins/evidence/repaired-consumer.txt). GitHub Actions للحزمة المختارة شرط الاعتماد؛ لا تُستنتج نتيجة تشغيل لاحق من هذا التقرير.
 
-إعادة التجربة:
+التحقق الحالي الصارم (64 مجموعة، الإعداد الافتراضي ثم preload الاختياري):
 ```bash
 cd tools/qa/prefetch-lazy-plugins
-PREVIOUS_TARBALL=/absolute/main.tgz CURRENT_TARBALL=/absolute/fixed.tgz bash build.sh
-node run-repaired.mjs
+CURRENT_TARBALL=/absolute/current.tgz ./build.sh && node run.mjs
 ```
+
+لإعادة المقارنة التاريخية الصريحة (96 مجموعة):
+```bash
+QA_PAIR=1 PREVIOUS_TARBALL=/absolute/prior.tgz CURRENT_TARBALL=/absolute/current.tgz ./build.sh
+QA_PAIR=1 node run.mjs
+```
+
+تُكتب النتائج الجديدة في `results.json` المحلي غير المتتبّع أو المسار المحدد
+بـ `QA_OUTPUT`، دون تعديل ملفات الأدلة التاريخية.

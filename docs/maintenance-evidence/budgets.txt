@@ -1,0 +1,8 @@
+VeloDom performance budget check passed.
+  ok dist initial JavaScript: 132.1 kB / 133.0 kB
+  ok dist total JavaScript: 266.2 kB / 267.0 kB
+  ok dist largest JavaScript chunk: 68.8 kB / 120.0 kB
+  ok dist largest gzipped JavaScript chunk: 22.8 kB / 45.0 kB
+  ok package runtime JavaScript: 388.7 kB / 389.0 kB
+  ok package largest runtime JavaScript module: 39.5 kB / 40.0 kB
+  info dist total CSS: not enforced (set VELODOM_CSS_BUDGET_KB to opt in)

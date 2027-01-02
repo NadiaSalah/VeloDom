@@ -1,0 +1,138 @@
+BEFORE API http://127.0.0.1:42311/VeloDom/features#routing /VeloDom/reference
+AFTER API http://127.0.0.1:42311/VeloDom/features#routing
+{
+  "browser": "158.0.8127.0",
+  "cases": [
+    {
+      "name": "home user entry, all primary links base-prefixed",
+      "pass": true
+    },
+    {
+      "name": "Guide navigation, canonical feature lesson anchors and key content",
+      "pass": true
+    },
+    {
+      "name": "sidebar fragment nav and history retain real lesson nodes",
+      "pass": true
+    },
+    {
+      "name": "API navigation, reference anchors and reload under base path",
+      "pass": true
+    },
+    {
+      "name": "Playground named requests and state",
+      "pass": true
+    },
+    {
+      "name": "Forms direct page and real step progression",
+      "pass": true
+    },
+    {
+      "name": "single-file route from native navigation",
+      "pass": true
+    },
+    {
+      "name": "dynamic article direct load and recovery link",
+      "pass": true
+    },
+    {
+      "name": "GitHub Pages 404 fallback retains base and return navigation",
+      "pass": true
+    },
+    {
+      "name": "mobile menu and base navigation",
+      "pass": true
+    },
+    {
+      "name": "all generated documents resolve and JS ceiling",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "expectedDiagnostics": [
+    "[VeloDom] API Request Failed\nDiagnostic: VD_REQUEST_FAILED (request)\nMessage: Article list is temporarily unavailable.\nLocation: /VeloDom/assets/posts-D64P20Ov.js:21:143\nOwnership: request:articles.list\nSource stack:\n  at Object.t [as handler] (/VeloDom/assets/posts-D64P20Ov.js:21:143)\n  at cn (/VeloDom/assets/request-router-ZeN5n2JN.js:1:29206)\n  at handler (/VeloDom/assets/request-router-ZeN5n2JN.js:1:23913)\n  at o (/VeloDom/assets/request-router-ZeN5n2JN.js:1:5921)\n  at j (/VeloDom/assets/request-router-ZeN5n2JN.js:1:6904)\n  at at (/VeloDom/assets/request-router-ZeN5n2JN.js:1:23856)\n  at ue (/VeloDom/assets/request-router-ZeN5n2JN.js:1:18623)\nDirective: data-vd-request\nExpression: articles.list\nElement: <button data-demo-action=\"list-error\" data-vd-request=\"articles.list\" data-vd-params=\"{ mode: 'error' }\" data-vd-target=\"articleListResult\" data-vd-request-state=\"\" class=\"btn btn-outline rounded-xl\">Show error state</bu\nHint: Verify the route config, auth mode, application middleware, and request params.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "badRequests": [],
+  "routes": [
+    {
+      "route": "404/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/404"
+    },
+    {
+      "route": "blog/posts/compiler-first/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/blog/posts/compiler-first"
+    },
+    {
+      "route": "blog/posts/developer-experience/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/blog/posts/developer-experience"
+    },
+    {
+      "route": "blog/posts/html-first/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/blog/posts/html-first"
+    },
+    {
+      "route": "blog/posts/runtime-lightweight/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/blog/posts/runtime-lightweight"
+    },
+    {
+      "route": "features/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/features"
+    },
+    {
+      "route": "forms/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/forms"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/"
+    },
+    {
+      "route": "playground/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/playground"
+    },
+    {
+      "route": "reference/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/reference"
+    },
+    {
+      "route": "single-file/",
+      "status": 200,
+      "prefixedAssets": true,
+      "rootAssets": false,
+      "canonical": "https://nadiasalah.github.io/VeloDom/single-file"
+    }
+  ],
+  "totalJsBytes": 272620,
+  "budgetBytes": 273408
+}

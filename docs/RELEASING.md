@@ -207,12 +207,18 @@ a wider browser-support promise.
 Its successful run is the required replacement for an unavailable local
 Firefox compositor.
 
-The release workflow also runs a separate Request/Form/CRUD CI job. On
+The release workflow also runs a separate Request/Form/CRUD CI job, including
+strict packed Prefetch/Lazy/Plugin compatibility on the same exact tarball. On
 `main`, the reusable learning-site deployment workflow may run only after
 both that job and the strict browser matrix succeed. Pull requests run the
 test gates without deploying. For a manual rerun, dispatch the release
 workflow on `main`; there is no direct deployment dispatch that bypasses
-the gates. The candidate must still pass these CI checks; local evidence does
+the gates. Superseded release attempts for the same ref are canceled, and the
+deploy job checks that the tested SHA still matches main. The Pages artifact
+check verifies every generated HTML route, local asset, canonical, sitemap and
+404 fallback. Release CI also builds the prefixed Pages site and runs the
+real-browser learning-site smoke via `node tools/scripts/browser/check-learning-pages.mjs`.
+The candidate must still pass these CI checks; local evidence does
 not assert a successful hosted deployment or npm publication.
 
 Desktop and mobile Chromium are the default required local targets. Firefox,
@@ -224,7 +230,9 @@ VeloDom does not ship browser polyfills by default.
 
 ## Current Release Decision
 
-The second security PR head `a233e88` passed 499 regression tests, package and build gates. Its [strict browser run](https://github.com/NadiaSalah/VeloDom/actions/runs/53204984877) passed 8/9 targets: one Firefox iteration timed out in the native form lesson at step 2; cause not confirmed. Add focused input/validity checks and verify the new head without relaxing the gate.
+Historical second-security PR head `a233e88` passed 499 regression tests, package and build gates. Its [strict browser run](https://github.com/NadiaSalah/VeloDom/actions/runs/53204984877) passed 8/9 targets: one Firefox iteration timed out in the native form lesson at step 2; cause not confirmed. Focused input/validity checks were subsequently added; retain that earlier failure as evidence without inferring root cause.
+
+PR #8's [promotion evidence](PROMOTION.md) and the later [post-merge repair evidence](post-merge-compat/REPAIRS-AR.md) record Request/Form/CRUD, plugin lifecycle, guarded prefetch, and exact artifact checks for their tested revisions. They do not select or verify any later release candidate; require the exact selected commit to pass both CI gates.
 
 ### Verification of candidate 84b0986
 

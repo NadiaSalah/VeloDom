@@ -1,39 +1,48 @@
 import assert from 'node:assert/strict';
-import {writeFile,readFile,mkdtemp,rm} from 'node:fs/promises';
+import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
+import {verifyArtifact,writeQaResults} from '../verify-artifact.mjs';
 const {createCrudServer}=await import(process.env.QA_BACKEND_MODULE||new URL('../../../examples/backend-contract/crud-node/server.mjs',import.meta.url));
 const cwd=fileURLToPath(new URL('.',import.meta.url));
 const out={date:new Date().toISOString(),browser:null,artifacts:{},cases:[]};
+const save=()=>writeQaResults(resolve(cwd,process.env.QA_OUTPUT||'results.json'),out);
+await save();
 const sha=buf=>createHash('sha256').update(buf).digest('hex');
 const variants=(process.env.QA_MAIN_ONLY==='1'?['main']:process.env.QA_PAIR==='1'?['main','candidate','preload']:['candidate','preload']);
-for(const arm of variants){const folder=arm==='preload'?'candidate':arm;const m=JSON.parse(await readFile(resolve(cwd,folder,'package.json'),'utf8'));const pkg=JSON.parse(await readFile(resolve(cwd,folder,'node_modules/velodom/package.json'),'utf8'));const dist=resolve(cwd,folder,arm==='preload'?'dist-preload':'dist');const meta=JSON.parse(await readFile(resolve(dist,'velodom-build-meta.json'),'utf8'));const js={};for(const chunk of meta.chunks.filter(c=>c.fileName.endsWith('.js')))js[chunk.fileName]=sha(await readFile(resolve(dist,chunk.fileName)));out.artifacts[arm]={version:pkg.version,tarballSha256:sha(await readFile(m.dependencies.velodom.slice(5))),js};}
+for(const arm of variants){const folder=arm==='preload'?'candidate':arm;const artifact=await verifyArtifact(resolve(cwd,folder));const dist=resolve(cwd,folder,arm==='preload'?'dist-preload':'dist');const meta=JSON.parse(await readFile(resolve(dist,'velodom-build-meta.json'),'utf8'));const js={};for(const chunk of meta.chunks.filter(c=>c.fileName.endsWith('.js')))js[chunk.fileName]=sha(await readFile(resolve(dist,chunk.fileName)));out.artifacts[arm]={...artifact,js};}
 if(out.artifacts.preload)assert.deepEqual(out.artifacts.preload.js,out.artifacts.candidate.js,'opt-in preload must not change JS assets');
+await save();
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
 out.browser=browser.version();
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const heldReady=async held=>{let timer;try{return await Promise.race([held.reached,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('held request was never received')),8000);})]);}finally{clearTimeout(timer);}};
-const save=()=>writeFile(resolve(cwd,'results.json'),JSON.stringify(out,null,2));
+
+const historical=arm=>arm==='main'&&out.artifacts[arm].tarballSha256==='323ee3c45c8e449c5e00b26c0b16cd9ab0a697d1065e7b740f2e3208b94032c9';
 const tests=async(arm,mobile)=>{
- const dist=resolve(cwd,arm==='preload'?'candidate/dist-preload':arm+'/dist');const meta=JSON.parse(await readFile(resolve(dist,'velodom-build-meta.json'),'utf8'));const routeFiles=name=>meta.chunks.filter(c=>c.modules.some(m=>m.id.includes('src/pages/'+name+'/'))).map(c=>c.fileName);const dbDir=await mkdtemp(resolve(tmpdir(),'vd-promotion-crud-'));const dbPath=resolve(dbDir,'test.sqlite');const instance=await createCrudServer({dist,dbPath});
+ const test=async(id,fn)=>{try{const evidence=await fn();out.cases.push({arm,mobile,id,status:'pass',evidence});console.log(arm,mobile,id,'PASS');}catch(e){out.cases.push({arm,mobile,id,status:'fail',error:e.stack});console.error(arm,mobile,id,'FAIL',e.message);}await save();};
+ let csrf,id,revision;
+ const dist=resolve(cwd,arm==='preload'?'candidate/dist-preload':arm+'/dist');const meta=JSON.parse(await readFile(resolve(dist,'velodom-build-meta.json'),'utf8'));const routeFiles=name=>meta.chunks.filter(c=>c.modules.some(m=>m.id.includes('src/pages/'+name+'/'))).map(c=>c.fileName);const dbDir=await mkdtemp(resolve(tmpdir(),'vd-promotion-crud-'));const dbPath=resolve(dbDir,'test.sqlite');let instance,context;
+ try {
+ instance=await createCrudServer({dist,dbPath});
+ try {
  if(!instance.server.listening)await new Promise(r=>instance.server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+instance.server.address().port;
- const context=await browser.newContext(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1280,height:800}});
+ context=await browser.newContext(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1280,height:800}});
  await context.addCookies([{name:'crud_session',value:'alice',url:origin}]);
  const page=await context.newPage(), requests=[], errors=[];
  page.on('request',r=>requests.push({url:r.url(),method:r.method(),body:r.postData()}));
  page.on('pageerror',e=>errors.push(e.message));
- const test=async(id,fn)=>{try{const evidence=await fn();out.cases.push({arm,mobile,id,status:'pass',evidence});console.log(arm,mobile,id,'PASS');}catch(e){out.cases.push({arm,mobile,id,status:'fail',error:e.stack});console.error(arm,mobile,id,'FAIL',e.message);}await save();};
+
  const loc=s=>page.locator(s);
  const read=async()=>{await Promise.all([page.waitForResponse(r=>r.url().includes('/api/items?')&&r.request().method()==='GET'),loc('#read').click()]);};
  const waitText=async(sel,str)=>page.waitForFunction(({sel,str})=>document.querySelector(sel)?.textContent.includes(str),{sel,str});
  const api=async(path,method='GET',data,headers={})=>{const result=await context.request.fetch(origin+path,{method,data,headers});return {status:result.status(),json:await result.json()};};
- let csrf,id,revision;
- try{
+
  await page.goto(origin); await loc('#name').waitFor();
  const session=await api('/api/session');assert.equal(session.status,200);csrf=session.json.csrf;assert.ok(csrf);
  await loc('#csrf').fill(csrf);
@@ -46,8 +55,8 @@ const tests=async(arm,mobile)=>{
  await test('CSRF and anonymous/readonly denial',async()=>{await loc('#revision').fill(String(revision));await loc('#csrf').fill('bad');let [r]=await Promise.all([page.waitForResponse(r=>r.request().method()==='PATCH'),loc('#update').click()]);assert.equal(r.status(),403);await loc('#csrf').fill(csrf);const stranger=await browser.newContext();for(const token of [null,'viewer','bob']){await stranger.clearCookies();if(token)await stranger.addCookies([{name:'crud_session',value:token,url:origin}]);const result=await stranger.request.get(origin+'/api/items/'+id);assert.equal(result.status(),token==='viewer'?200:token==='bob'?404:401);if(token==='viewer'){const viewer=(await (await stranger.request.get(origin+'/api/session')).json());const denied=await stranger.request.patch(origin+'/api/items/'+id,{data:{name:'forbidden',quantity:1,expectedRevision:revision},headers:{'x-csrf-token':viewer.csrf}});assert.equal(denied.status(),403);}}await stranger.close();assert.equal((await api('/api/items/'+id)).json.item.name,'QA updated item');});
  await test('real delete + authoritative absence',async()=>{const [r]=await Promise.all([page.waitForResponse(r=>r.request().method()==='DELETE'),loc('#delete').click()]);assert.equal(r.status(),200);assert.equal((await api('/api/items/'+id)).status,404);await loc('#query').fill('QA updated item');await read();await page.waitForFunction(()=>!document.querySelector('ul').textContent.includes('QA updated item'));});
  await test('progressive 422 field error keeps draft',async()=>{await loc('#p-name').fill('x');const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/forms/items')),loc('#p-submit').click()]);assert.equal(r.status(),422);await loc('#progressive[data-vd-form-state=error]').waitFor();assert.equal(await loc('#p-name').inputValue(),'x');assert.equal(await loc('#p-name').getAttribute('aria-invalid'),'true');});
- await test('progressive double event exactly one POST',async()=>{await loc('#p-name').fill('QA progressive');const n=requests.length;const before=instance.diagnostics().acceptedWrites;const held=instance.holdNextResponse({method:'POST',path:'/forms/items'});await page.evaluate(()=>document.querySelector('#progressive').requestSubmit());await heldReady(held);try{await page.evaluate(()=>document.querySelector('#progressive').requestSubmit());await pause(150);}finally{held.release();}if(arm!=='main')await loc('#progressive[data-vd-form-state=success]').waitFor({timeout:10000});else await pause(400);const writes=requests.slice(n).filter(r=>r.method==='POST'&&r.url.endsWith('/forms/items'));const listed=await api('/api/items?q=QA%20progressive');const evidence={posts:writes.length,accepted:instance.diagnostics().acceptedWrites-before,rows:listed.json.items.length,formState:await loc('#progressive').getAttribute('data-vd-form-state').catch(()=>null)};assert.deepEqual(evidence,{posts:1,accepted:1,rows:1,formState:'success'},JSON.stringify(evidence));return evidence;});
- await test('native hash/back/forward preserve scope & draft',async()=>{await loc('#name').fill('scope draft');await loc('#name').focus();await page.evaluate(()=>{window.qaNode=document.querySelector('#name');window.qaBefore=window.qaMounts;document.querySelector('#name').setSelectionRange(1,4);});const n=requests.length;await page.evaluate(()=>document.querySelector('#hash').click());await page.waitForURL('**/#target');await page.goBack();await page.waitForURL(origin+'/');await page.goForward();await page.waitForURL('**/#target');await pause(250);const state=await page.evaluate(()=>({same:window.qaNode===document.querySelector('#name'),mounts:window.qaMounts,before:window.qaBefore,value:document.querySelector('#name').value,focused:document.activeElement===document.querySelector('#name'),selection:[document.querySelector('#name').selectionStart,document.querySelector('#name').selectionEnd]}));assert.equal(state.same,true);assert.equal(state.mounts,state.before);assert.equal(state.value,'scope draft');assert.deepEqual(state.selection,[1,4]);// The browser may legitimately focus a native fragment target; record, do not override native focus semantics.
+ await test('progressive double event exactly one POST',async()=>{await loc('#p-name').fill('QA progressive');const n=requests.length;const before=instance.diagnostics().acceptedWrites;const held=instance.holdNextResponse({method:'POST',path:'/forms/items'});await page.evaluate(()=>document.querySelector('#progressive').requestSubmit());await heldReady(held);try{await page.evaluate(()=>document.querySelector('#progressive').requestSubmit());await pause(150);}finally{held.release();}if(!historical(arm))await loc('#progressive[data-vd-form-state=success]').waitFor({timeout:10000});else await pause(400);const writes=requests.slice(n).filter(r=>r.method==='POST'&&r.url.endsWith('/forms/items'));const listed=await api('/api/items?q=QA%20progressive');const evidence={posts:writes.length,accepted:instance.diagnostics().acceptedWrites-before,rows:listed.json.items.length,formState:await loc('#progressive').getAttribute('data-vd-form-state').catch(()=>null)};assert.deepEqual(evidence,{posts:1,accepted:1,rows:1,formState:'success'},JSON.stringify(evidence));return evidence;});
+ await test('native hash/back/forward preserve scope & draft',async()=>{await loc('#name').fill('scope draft');await loc('#name').focus();await page.evaluate(()=>{window.qaNode=document.querySelector('#name');window.qaBefore=window.qaMounts;document.querySelector('#name').setSelectionRange(1,4);});const n=requests.length;await page.evaluate(()=>document.querySelector('#hash').click());await page.waitForURL('**/#target');await page.goBack();await page.waitForURL(origin+'/');await page.goForward();await page.waitForURL('**/#target');await pause(250);const state=await page.evaluate(()=>({same:window.qaNode===document.querySelector('#name'),mounts:window.qaMounts,before:window.qaBefore,value:document.querySelector('#name').value,focused:document.activeElement===document.querySelector('#name'),selection:[document.querySelector('#name').selectionStart,document.querySelector('#name').selectionEnd]}));assert.equal(state.same,true,'same-hash remounted active DOM node');assert.equal(state.mounts,state.before);assert.equal(state.value,'scope draft');assert.deepEqual(state.selection,[1,4]);// The browser may legitimately focus a native fragment target; record, do not override native focus semantics.
 assert.equal(requests.slice(n).filter(r=>r.url.includes('/api/items')).length,0);return state;});
  await test('real query navigation reloads data and scope',async()=>{const before=await page.evaluate(()=>window.qaMounts);const n=requests.length;await loc('#query-nav').click();await page.waitForURL('**/?q=Pencil');await waitText('ul','Pencil');assert.ok(!(await loc('ul').textContent()).includes('Notebook'));assert.ok(requests.slice(n).some(x=>x.url.includes('/api/items?')&&new URL(x.url).searchParams.get('q')==='Pencil'));assert.ok((await page.evaluate(()=>window.qaMounts))>before);await page.goto(origin);await loc('#name').waitFor();await loc('#csrf').fill(csrf);});
  await test('guard denial does not evaluate blocked script',async()=>{const n=requests.length;await loc('#blocked').click();await pause(200);assert.equal(await loc('h1').textContent(),'CRUD QA');assert.ok(!(await page.evaluate(()=>window.qaEvaluations)).includes('blocked'));return requests.slice(n).filter(r=>r.url.endsWith('.js'));});
@@ -56,9 +65,21 @@ assert.equal(requests.slice(n).filter(r=>r.url.includes('/api/items')).length,0)
  await test('native form fallback 303 with scripting disabled',async()=>{const native=await browser.newContext({javaScriptEnabled:false});try{await native.addCookies([{name:'crud_session',value:'alice',url:origin}]);const np=await native.newPage();await np.goto(origin);await np.setContent('<form method="post" action="/forms/items"><input name="name" value="Native fallback"><input name="quantity" value="2"><input name="csrf" value="'+csrf+'"><button>Submit native</button></form>');const [r]=await Promise.all([np.waitForResponse(r=>r.url().endsWith('/forms/items')),np.getByRole('button',{name:'Submit native'}).click()]);assert.equal(r.status(),303);await np.waitForURL(origin+'/');assert.equal((await api('/api/items?q=Native%20fallback')).json.items.length,1);}finally{await native.close();}});
  await test('direct guarded document preload never evaluates denied module',async()=>{const direct=await browser.newContext();try{const dp=await direct.newPage();const seen=[];dp.on('request',r=>seen.push(r.url()));await dp.goto(origin+'/blocked');await dp.getByRole('heading',{name:'CRUD QA'}).waitFor();assert.equal(new URL(dp.url()).pathname,'/');assert.ok(!(await dp.evaluate(()=>window.qaEvaluations)).includes('blocked'));if(arm==='preload'){const html=await (await direct.request.get(origin+'/blocked')).text();const blocked=routeFiles('blocked').filter(f=>!routeFiles('home').includes(f));assert.ok(blocked.some(f=>html.includes(f)), 'guarded document expected mapped public modulepreload');assert.ok(blocked.some(f=>seen.some(u=>u.endsWith('/'+f))), 'guarded route hinted module must be fetched but not evaluated');}return seen.filter(u=>u.endsWith('.js'));}finally{await direct.close();}});
  await test('no viewport overflow or uncaught exceptions',async()=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);assert.deepEqual(errors,[]);});
- }finally{await context.close();await instance.close();}
- await test('file SQLite persists expected accepted/deleted records after close',async()=>{const db=new DatabaseSync(dbPath);try{assert.equal(db.prepare('SELECT COUNT(*) AS n FROM crud_items WHERE tenant=? AND name=?').get('A','Accepted before leave').n,1);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM crud_items WHERE tenant=? AND name=?').get('A','Native fallback').n,1);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM crud_items WHERE tenant=? AND id=?').get('A',id).n,0);}finally{db.close();await rm(dbDir,{recursive:true,force:true});}});
+ }finally{try{await context?.close();}finally{await instance.close();}}
+ await test('file SQLite persists expected accepted/deleted records after close',async()=>{const db=new DatabaseSync(dbPath);try{assert.equal(db.prepare('SELECT COUNT(*) AS n FROM crud_items WHERE tenant=? AND name=?').get('A','Accepted before leave').n,1);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM crud_items WHERE tenant=? AND name=?').get('A','Native fallback').n,1);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM crud_items WHERE tenant=? AND id=?').get('A',id).n,0);}finally{db.close();}});
+ }finally{await rm(dbDir,{recursive:true,force:true});}
 };
 try{for(const arm of variants)for(const mobile of [false,true])try{await tests(arm,mobile);}catch(e){out.cases.push({arm,mobile,id:'harness setup',status:'fail',error:e.stack});await save();console.error(e);}}finally{await browser.close();await save();}
 
-const failed=out.cases.filter(x=>x.status==='fail'&&x.arm!=='main');if(failed.length||(process.env.QA_MAIN_ONLY!=='1'&&out.cases.filter(x=>x.arm!=='main').length!==76))process.exitCode=1;
+const expectedHistoricalFailures=['native hash/back/forward preserve scope & draft','progressive double event exactly one POST'];
+for(const arm of variants)for(const mobile of [false,true]){
+ const group=out.cases.filter(x=>x.arm===arm&&x.mobile===mobile);
+ const failed=group.filter(x=>x.status==='fail').map(x=>x.id).sort();
+ const expected=historical(arm)?expectedHistoricalFailures:[];
+ const expectedCause=id=>group.find(x=>x.id===id)?.error||'';
+ const historicalCauses=!historical(arm)||(
+   expectedCause(expectedHistoricalFailures[0]).includes('same-hash remounted active DOM node')
+   &&expectedCause(expectedHistoricalFailures[1]).includes('"posts":2,"accepted":2,"rows":2,"formState":null')
+ );
+ if(!historicalCauses||group.length!==19||new Set(group.map(x=>x.id)).size!==19||JSON.stringify(failed)!==JSON.stringify(expected))process.exitCode=1;
+}

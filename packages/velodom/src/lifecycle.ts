@@ -39,7 +39,7 @@ export function createLifecycleScope<
       if (disposed) {
         // A hook may ignore abort and register after disposal. Release immediately
         // and observe asynchronous failure because no dispose caller owns it now.
-        void Promise.resolve(callback()).catch(error => reportUserActionError(error, {
+        void (async () => callback())().catch(error => reportUserActionError(error, {
           title: "Late Lifecycle Cleanup Failed",
           file: "velodom/lifecycle.ts",
           hint: "Check ctx.signal before continuing an async hook after navigation."

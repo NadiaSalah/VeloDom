@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Keep only the latest release attempt for a branch/PR. An older main run
+# must not outlive a newer release and subsequently publish stale lessons.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser-matrix:
     name: Playwright release matrix
@@ -50,6 +56,16 @@ jobs:
           VELODOM_BROWSER_TARGETS: chromium,mobile-chromium,firefox,firefox,firefox,webkit,webkit,webkit,mobile-webkit
         run: npm run browser:check
 
+      - name: Verify prefixed learning site before deployment
+        env:
+          VELODOM_PAGES: "1"
+        run: |
+          npm run build --workspace @velodom/velodom-blog
+          cp examples/velodom-blog/dist/404/index.html examples/velodom-blog/dist/404.html
+          touch examples/velodom-blog/dist/.nojekyll
+          node tools/scripts/quality/check-pages-build.mjs
+          node tools/scripts/browser/check-learning-pages.mjs
+
   request-form-crud:
     name: Request, Form and CRUD integration
     runs-on: ubuntu-24.04
@@ -82,6 +98,17 @@ jobs:
         run: |
           bash tools/qa/request-form-crud/build.sh
           node tools/qa/request-form-crud/run.mjs
+      - name: Verify packed Prefetch, Lazy and Plugin compatibility
+        run: |
+          CURRENT_TARBALL="$VELODOM_TEST_TARBALL" bash tools/qa/prefetch-lazy-plugins/build.sh
+          node tools/qa/prefetch-lazy-plugins/run.mjs
+      - name: Upload independent Prefetch, Lazy and Plugin evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prefetch-lazy-plugins-results
+          path: tools/qa/prefetch-lazy-plugins/results.json
+          if-no-files-found: warn
       - name: Upload independent CRUD evidence
         if: always()
         uses: actions/upload-artifact@v4
