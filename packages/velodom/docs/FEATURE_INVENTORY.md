@@ -55,7 +55,7 @@ before use.
 | Configured HTTP client | Requests | Supported | `createHttpClient({ baseUrl })` | direct `requestJson` | public helper; opt-in CSRF header and cookie policy | Yes |
 | Request middleware | Requests | Stable | `src/api/middleware.js` | inline function | middleware APIs | Yes |
 | Request auth providers | Auth | Stable | app provider registry | server/local demo providers | auth APIs | Yes |
-| Request cache/retry | Requests | Supported | helper wrappers; bounded GET cache with HTTP retention limits, independent cancellation, explicit scope/clear fencing; abortable retry waits and no AbortError retry | application-owned; no automatic write refresh, rollback or private page caching | public helpers + cache/retry options | Yes |
+| Request cache/retry | Requests | Supported | helper wrappers; bounded eligible GET cache with HTTP retention limits, independent cancellation, explicit scope/clear fencing; abortable retry waits and no AbortError retry | application-owned; no automatic write refresh, rollback or private page caching | public helpers + cache/retry options | Yes |
 | Native form requests | Forms | Stable | `vd-form` | ordinary submit handler | request runtime | Yes |
 | Validation plugin | Forms | Supported | `vd-validate` | browser constraints | `createValidationPlugin` | Yes |
 | Progressive forms | Forms | Supported | plugin opt-in; native GET/POST/multipart FormData, accessible errors, detached-request abort, pending duplicate submit blocked | declarative `vd-request` is separate; no upload progress/resume or server rollback | public plugin | Yes |

@@ -115,9 +115,9 @@ test("identical pending GETs coalesce with independently abortable consumers", a
   };
   const cache = createRequestCache();
   const controller = new AbortController();
-  const first = cache.requestJson("/catalog", { signal: controller.signal });
+  const first = cache.requestJson("/catalog", { signal: controller.signal, credentials: "omit" });
   const rejected = assert.rejects(first, { name: "AbortError" });
-  const second = cache.requestJson("/catalog");
+  const second = cache.requestJson("/catalog", { credentials: "omit" });
 
   controller.abort();
   assert.equal(calls, 1);
@@ -342,7 +342,7 @@ test("request cache bounds memory using LRU and rejects aborted cache hits", asy
 
 function jsonResponse(value) {
   return new Response(JSON.stringify(value), {
-    headers: { "Content-Type": "application/json" }
+    headers: { "Content-Type": "application/json", "Cache-Control": "public" }
   });
 }
 
@@ -582,4 +582,66 @@ test("devtools bridge installs only through its plugin", async () => {
   await manager.destroy();
 
   assert.equal(window.__VD_TEST_DEVTOOLS__, undefined);
+});
+
+test("unscoped same-origin cookie-capable requests require a public response and never coalesce cold reads", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const completions = [];
+  globalThis.fetch = () => new Promise(resolve => { completions.push(resolve); });
+  const cache = createRequestCache();
+  const url = new URL("/profile", window.location.href).href;
+  const first = cache.requestJson(url);
+  const second = cache.requestJson(url);
+  assert.equal(completions.length, 2);
+  completions[0](Response.json({ user: "alice" }));
+  completions[1](Response.json({ user: "bob" }));
+  assert.deepEqual(await first, { user: "alice" });
+  assert.deepEqual(await second, { user: "bob" });
+  assert.equal(cache.size, 0);
+  const third = cache.requestJson(url, { credentials: "same-origin" });
+  completions[2](Response.json({ user: "current" }));
+  assert.deepEqual(await third, { user: "current" });
+  assert.equal(cache.size, 0);
+  const publicRead = cache.requestJson(url);
+  completions[3](jsonResponse({ public: true }));
+  assert.deepEqual(await publicRead, { public: true });
+  assert.deepEqual(await cache.requestJson(url), { public: true });
+  assert.equal(completions.length, 4);
+});
+
+test("anonymous or explicitly scoped reads retain unmarked responses", async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  let calls = 0;
+  globalThis.fetch = async () => Response.json({ calls: ++calls });
+  const cache = createRequestCache();
+  for (const url of ["/profile", "https://other.example/profile"]) {
+    const first = await cache.requestJson(url, { credentials: "omit" });
+    assert.deepEqual(await cache.requestJson(url, { credentials: "omit" }), first);
+  }
+  const scoped = createRequestCache({ scope: "user.session" });
+  const first = await scoped.requestJson("/profile");
+  assert.deepEqual(await scoped.requestJson("/profile"), first);
+  assert.equal(calls, 3);
+});
+
+test("warm cache hits avoid repeated full expiry scans and still respect freshness", async t => {
+  const originalFetch = globalThis.fetch;
+  const originalNow = Date.now;
+  t.after(() => { globalThis.fetch = originalFetch; Date.now = originalNow; });
+  let now = 0;
+  let calls = 0;
+  let clockReads = 0;
+  Date.now = () => { clockReads++; return now; };
+  globalThis.fetch = async () => jsonResponse({ calls: ++calls });
+  const cache = createRequestCache({ ttlMs: 100, maxEntries: 100 });
+  for (let i = 0; i < 100; i++) await cache.requestJson(`/probe/${i}`, { credentials: "omit" });
+  clockReads = 0;
+  for (let i = 0; i < 1000; i++) assert.deepEqual(await cache.requestJson("/probe/0", { credentials: "omit" }), { calls: 1 });
+  assert.equal(calls, 100);
+  assert.ok(clockReads <= 1000, `warm hits read the clock ${clockReads} times`);
+  now = 100;
+  assert.equal(cache.size, 0);
+  assert.deepEqual(await cache.requestJson("/probe/0", { credentials: "omit" }), { calls: 101 });
 });

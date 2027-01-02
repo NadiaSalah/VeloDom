@@ -8,6 +8,7 @@
  * ----------------------------------------
  */
 
+import { assertProjectPath } from "../cli/analyzer.ts";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -46,6 +47,7 @@ export async function createVeloDomProject(
   request: ScaffoldRequest
 ): Promise<ScaffoldResult> {
   const plan = await resolveScaffoldPlan(request);
+  await assertProjectPath(request.context.cwd, plan.destination);
   const destinationState = await inspectDestination(plan.destination);
   let generated = false;
   let gitInitialized = false;

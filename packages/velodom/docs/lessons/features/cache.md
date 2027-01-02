@@ -10,7 +10,7 @@ eyebrow: "09 · cache and resilience"
 
 Public page data may use memory cache. Request cache/retry are explicit; mutations bypass it. Keep sessions/private/no-store reads uncached.
 
-Page cache: 100 LRU route/query values, 100 pending reads. Identical cached reads coalesce; uncached reads are independent. SWR refreshes next visit, not mounted UI. Failed refresh retains stale age; cold/expired failures reach boundary. Destroy clears cache. After confirmed write, invalidate logical page and refetch mounted data.
+Page cache: 100 LRU route/query values, 100 pending reads. Identical cached reads coalesce; uncached reads are independent. SWR refreshes next visit, not mounted UI. Failed refresh retains stale age; cold/expired failures reach boundary. Destroy aborts all active cache-owned reads, even invalidated ones. After confirmed write, invalidate logical page and refetch mounted data.
 
 
 <!-- code-meta: {"title":"src/pages/catalog/data.js","label":"page data cache"} -->
@@ -63,14 +63,14 @@ export function init({ state, ctx }) {
 ```
 
 
-Request cache coalesces GETs with independent cancellation and bounded LRU (100). `clear()` fences older writes. Clear only on confirmed mutation, then explicitly reload UI; failed writes retain last good data.
+Eligible GETs coalesce with independent cancellation and bounded LRU (100). `clear()` fences older writes. Clear only on confirmed mutation, then explicitly reload UI; failed writes retain last good data.
 
 
 Retries wait abortably and never repeat aborted requests. Middleware stops before its next step. Forward `context.signal` to I/O; ignoring it cannot be forcibly stopped. Disposed bindings suppress late completion notifications. Abort cannot undo accepted writes/state; recover using status and idempotency.
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Privacy and freshness:</strong> explicit cache/transport policies bypass memory. HTTP no-store/no-cache and Vary:* prevent retention; max-age/Age cap freshness. Unscoped credential-bearing/private reads bypass retention. Use direct no-store requests for sessions; cached hits cannot infer changing HTTP headers or HttpOnly identity. Permitted private caching requires a tenant/user/session scope and clearing on auth changes. Page data is public-only; prefer a finite TTL. TTL is not proof of unchanged data: browser ETag validation may return a bodyless 304 (still a request).</div>
+<div class="callout"><strong>Privacy and freshness:</strong> explicit cache/transport policies bypass memory. HTTP no-store/no-cache and Vary:* prevent retention; max-age/Age cap freshness. Unscoped cookie-capable same-origin cold reads never coalesce and retain only explicit public responses. Use direct no-store requests for sessions; cached hits cannot infer changing HTTP headers or HttpOnly identity. Permitted private caching requires a tenant/user/session scope and clearing on auth changes. Page data is public-only; prefer a finite TTL. TTL is not proof of unchanged data: browser ETag validation may return a bodyless 304 (still a request).</div>
 <!-- /vd-html -->
 
 ### Application-owned scoped live delivery

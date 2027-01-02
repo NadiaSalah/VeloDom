@@ -1778,3 +1778,56 @@ test("native DOM ref names are own values without prototype mutation", () => {
   assert.deepEqual(refs["__proto__"], [...root.querySelectorAll("span")]);
   assert.equal(refs.constructor, root.querySelector("b"));
 });
+
+test("shared binding lifecycle keeps applied keys and conditional updates isolated per element", async () => {
+  const root = document.createElement("main");
+  root.innerHTML = `
+    <a id="one" class="static" data-vd-if="shown" data-vd-href="first.href"
+      data-vd-class="first.classes" data-vd-style="first.styles" data-vd-attr="first.attrs"></a>
+    <a id="two" class="static" data-vd-href="second.href"
+      data-vd-class="second.classes" data-vd-style="second.styles" data-vd-attr="second.attrs"></a>
+  `;
+  document.body.append(root);
+  const state = createState({
+    shown: false,
+    first: { href: "/a", classes: "first", styles: { color: "red" }, attrs: { title: "A" } },
+    second: { href: "/b", classes: "second", styles: { fontSize: "12px" }, attrs: { "data-kind": "B" } }
+  });
+  const cleanup = await applyDirectives(root, state, { features: ["conditionals", "bindings"] });
+  const one = root.querySelector("#one");
+  const two = root.querySelector("#two");
+  try {
+    assert.equal(one.hasAttribute("href"), false);
+    assert.equal(two.getAttribute("href"), "/b");
+    state.shown = true;
+    assert.equal(one.getAttribute("href"), "/a");
+    assert.equal(one.classList.contains("first"), true);
+    state.first = { href: "javascript:alert(1)", classes: "replacement", styles: { backgroundColor: "blue" }, attrs: { "aria-hidden": false, onclick: "bad()" } };
+    assert.equal(one.hasAttribute("href"), false);
+    assert.equal(one.classList.contains("first"), false);
+    assert.equal(one.classList.contains("replacement"), true);
+    assert.equal(one.classList.contains("static"), true);
+    assert.equal(one.style.color, "");
+    assert.equal(one.style.backgroundColor, "blue");
+    assert.equal(one.hasAttribute("title"), false);
+    assert.equal(one.getAttribute("aria-hidden"), "false");
+    assert.equal(one.hasAttribute("onclick"), false);
+    assert.equal(two.classList.contains("second"), true);
+    assert.equal(two.style.fontSize, "12px");
+    assert.equal(two.dataset.kind, "B");
+    state.shown = false;
+    state.first = { href: "/later", classes: null, styles: null, attrs: null };
+    assert.equal(one.classList.contains("replacement"), true);
+    state.shown = true;
+    assert.equal(one.getAttribute("href"), "/later");
+    assert.equal(one.classList.contains("replacement"), false);
+    assert.equal(one.hasAttribute("style"), false);
+    assert.equal(one.hasAttribute("aria-hidden"), false);
+  } finally {
+    await cleanup();
+  }
+  state.second = { href: "/after-cleanup", classes: null, styles: null, attrs: null };
+  assert.equal(two.getAttribute("href"), "/b");
+  assert.equal(two.classList.contains("second"), true);
+  root.remove();
+});

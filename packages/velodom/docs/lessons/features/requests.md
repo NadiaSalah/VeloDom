@@ -8,7 +8,7 @@ eyebrow: "06 · data and forms"
 
 ## Keep common request UX declarative; keep business rules in src/api.
 
-File routes and explicit registries produce named handlers. `vd-request` accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON transport rejects ambiguous URLs, embedded credentials and automatic HTTP redirects by default. Middleware, auth, retry, cache and validation remain opt-in.
+File routes and explicit registries produce named handlers. `vd-request` accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON transport rejects ambiguous URLs and credentials in URLs, preserves native Request inputs, and rejects redirects by default. Routes, auth, middleware and hooks belong to the app. Retry/cache/validation are opt-in.
 
 
 <!-- code-meta: {"title":"list request","label":"loading + error + empty + success","recipe":"request-list"} -->

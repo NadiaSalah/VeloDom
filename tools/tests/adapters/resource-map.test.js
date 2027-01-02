@@ -185,3 +185,25 @@ test("named middleware files become middleware registry entries", () => {
     "security.csrf": csrf
   });
 });
+
+test("single-file indexing uses the same canonical normalization, ordering and lazy identity as folder indexing", () => {
+  const first = () => { throw new Error("loader must remain lazy"); };
+  const last = () => "last";
+  const files = {
+    "/src/pages/01.vd": first,
+    "/src/pages//nested/.vd": first,
+    "/src/pages/nested.vd": last,
+    "/src/pages/__proto__.vd": first,
+    "/src/pages/.vd": last,
+    "/src/components/ignored.vd": last
+  };
+  const folder = indexFolderFiles(files, "/src/pages/", ".vd");
+  const single = indexSingleFiles(files, "/src/pages/");
+  assert.deepEqual(single, folder);
+  assert.equal(Object.getPrototypeOf(single), null);
+  assert.deepEqual(Object.keys(single), ["01", "nested", "__proto__"]);
+  assert.equal(single.nested, last);
+  assert.equal(single.__proto__, first);
+  assert.deepEqual(indexSingleFiles({ "/src/pages/custom.foo": first }, "/src/pages/", ".foo"),
+    indexFolderFiles({ "/src/pages/custom.foo": first }, "/src/pages/", ".foo"));
+});

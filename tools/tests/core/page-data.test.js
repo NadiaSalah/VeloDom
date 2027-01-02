@@ -413,3 +413,31 @@ function createRoute() {
     }
   };
 }
+
+test("dispose aborts all active reads including invalidated and saturated bypasses", async () => {
+  const cache = createPageDataCache();
+  const pendingRead = deferred();
+  const signals = [];
+  const module = { cache: { maxAgeMs: 500 }, load({ signal }) {
+    signals.push(signal);
+    return pendingRead.promise;
+  } };
+  const context = index => ({ ...createContext(), query: { page: String(index) } });
+  const reads = Array.from({ length: 102 }, (_, index) => cache.load(module, context(index)));
+  // Observe rejections before dispose, including on the unfixed implementation.
+  const outcomes = Promise.allSettled(reads);
+  try {
+    await Promise.resolve();
+    assert.equal(signals.length, 102);
+    cache.clear();
+    assert.ok(signals.every(signal => !signal.aborted));
+    cache.dispose();
+    assert.ok(signals.every(signal => signal.aborted));
+    assert.ok((await outcomes).every(result =>
+      result.status === "rejected" && result.reason.name === "AbortError"));
+  } finally {
+    pendingRead.resolve("late");
+    await outcomes;
+    cache.dispose();
+  }
+});

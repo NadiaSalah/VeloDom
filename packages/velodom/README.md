@@ -5,7 +5,7 @@
 
 - [Start here](docs/lessons/features/start.md) — VeloDom builds web applications with HTML, small vd-* directives and optional JavaScript or TypeScript behavior. Start with a page and add routing, requests or shared layouts as your app grows; no backend language or AI service is required.
 - [Pages and state](docs/lessons/features/pages.md) — Folder mode is the default. Optional .vd co-locates template, script, style and config; both modes share compiler/runtime contracts.
-- [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
+- [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells; layout/page styles…
 - [Requests and forms](docs/lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
 
@@ -157,7 +157,7 @@ no separate copy of the lessons needs editing.
 
 Optional `createRequestCache` coordinates only explicitly cached GET reads:
 finite `ttlMs`, bounded `maxEntries`, independent cancellation and app-owned
-`scope`/`clear()` invalidation. Session/no-store endpoints stay uncached;
+`scope`/`clear()` invalidation. Unscoped cookie-capable same-origin cold reads do not coalesce and only explicit public responses are retained. Session/no-store endpoints stay uncached;
 post-write UI refresh is explicit and separate from page-data caching. See the
 syntax guide for exact options and compatibility behavior.
 
@@ -175,8 +175,8 @@ rather than repeating the write. Private/session loaders remain uncached.
 Client page loaders receive optional `signal` (build/server may omit it).
 Forward it to I/O, and use `ctx.signal` in async page/component hooks. Core
 fences cancelled navigation results across data/resources/styles/hooks/fallbacks.
-Cached subscribers cancel independently; SWR survives departure but tracked
-reads abort on app destruction. No setup option or controller is required.
+Cached subscribers cancel independently; SWR survives departure but all active
+cache-owned reads abort on app destruction, even after invalidation. No setup option or controller is required.
 Cancellation cannot undo direct application state/DOM writes or accepted backend
 writes; check the signal before direct writes after an await.
 

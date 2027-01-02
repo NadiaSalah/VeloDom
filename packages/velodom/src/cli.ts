@@ -56,6 +56,7 @@ import {
   isAppRelativePath
 } from "./shared/path.ts";
 import {
+  assertProjectPath,
   discoverFiles,
   normalizeModuleName,
   pageConfigPaths,
@@ -1410,6 +1411,7 @@ async function writeApplicationDeclarations(
     throw new Error("vd types output must be a file inside the project root.");
   }
 
+  await assertProjectPath(context.cwd, output);
   const inspection = await inspectProject(context.cwd);
   const componentProps = await discoverComponentProps(context.cwd, inspection);
 

@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 pack:report
+> node tools/scripts/package/check-pack-dry-run.mjs
+
+velodom: 400 files; 777.1 KiB packed; 3214.3 KiB installed.
+  AI_CONTEXT.md: 24.0 KiB
+  LICENSE: 1.1 KiB
+  README.md: 20.4 KiB
+  bin: 0.8 KiB
+  docs: 136.9 KiB
+  lib: 861.3 KiB
+  lib source maps: 1948.6 KiB
+  package.json: 4.1 KiB
+  templates: 11.8 KiB
+  types: 205.3 KiB
+create-velodom: 4 files; 2.1 KiB packed; 3.8 KiB installed.
+  LICENSE: 1.1 KiB
+  README.md: 1.7 KiB
+  bin: 0.3 KiB
+  package.json: 0.8 KiB
+Both package content and size gates passed (no publication).

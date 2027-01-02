@@ -5,7 +5,7 @@
 
 - [Start here](lessons/features/start.md) — VeloDom builds web applications with HTML, small vd-* directives and optional JavaScript or TypeScript behavior. Start with a page and add routing, requests or shared layouts as your app grows; no backend language or AI service is required.
 - [Pages and state](lessons/features/pages.md) — Folder mode is the default. Optional .vd co-locates template, script, style and config; both modes share compiler/runtime contracts.
-- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
+- [Components](lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells; layout/page styles…
 <!-- lessons:generated:end -->
 
 ## Recommended Beginner Journey
@@ -45,7 +45,7 @@ that would try to resolve `velodom` from the registry. Installing the local
 tarball replaces the generated dependency with a local file reference for
 this pre-release test; do not commit that file reference as a portable app.
 
-The generator refuses non-empty destinations and composes Minimal, Blog, or
+The generator refuses non-empty destinations and symlinked paths below the chosen project root. It composes Minimal, Blog, or
 Empty with optional JavaScript/TypeScript, Tailwind, ESLint, Prettier, route
 examples, English/Arabic localization, an optional PWA build, testing, Git,
 install, and startup. Customize mode can also add the optional local VeloDom Lab command; selecting
@@ -219,7 +219,7 @@ After adding localization, `npx vd i18n extract` lists statically quoted keys
 and `npx vd i18n check` verifies dictionary parity, usage, and locale direction.
 The generated page demonstrates named parameters and native plural rules.
 
-The installer checks conflicts before writing and records only its generated
+The installer checks conflicts before writing, rolls back owned changes on failure and records only its generated
 files in `.velodom/features.json`; it never overwrites application-owned work.
 PWA setup writes `src/pwa.js|ts` plus visible public icon/offline files and
 updates the Vite plugin list. No worker is registered in projects that do not

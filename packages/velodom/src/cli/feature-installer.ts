@@ -10,10 +10,10 @@
  */
 
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { VD_FEATURE_INSTALLER } from "../constants.ts";
-import { readOptionalText } from "./analyzer.ts";
+import { assertProjectPath, readOptionalText, writeProjectFiles } from "./analyzer.ts";
 import {
   createLocalizationFeatureFiles,
   createPwaFeatureFiles,
@@ -70,6 +70,9 @@ export async function installProjectFeature(
   flags: Set<string>
 ): Promise<FeatureInstallResult> {
   const feature = normalizeFeature(requestedFeature);
+  const manifestFile = join(root, VD_FEATURE_INSTALLER.MANIFEST_FILE);
+  const manifestStat = await assertProjectPath(root, manifestFile);
+  const manifestBefore = manifestStat ? await readFile(manifestFile, "utf8") : undefined;
   const ownership = await readFeatureManifest(root);
   const installed = ownership.features[feature];
 
@@ -84,6 +87,7 @@ export async function installProjectFeature(
   }
 
   const packagePath = join(root, "package.json");
+  await assertProjectPath(root, packagePath);
   const packageSource = await readOptionalText(packagePath);
 
   if (!packageSource) {
@@ -190,15 +194,6 @@ export async function installProjectFeature(
     });
   }
 
-  await Promise.all(generated.created.map(async file => {
-    const target = join(root, file.path);
-    await mkdir(dirname(target), { recursive: true });
-    await writeFile(target, file.source, "utf8");
-  }));
-  await Promise.all([...modifiedSources].map(async ([file, source]) => {
-    await writeFile(join(root, file), source.after, "utf8");
-  }));
-
   ownership.features[feature] = {
     createdFiles: generated.created.map(file => ({
       hash: hashSource(file.source),
@@ -214,7 +209,11 @@ export async function installProjectFeature(
     })),
     options
   };
-  await writeFeatureManifest(root, ownership);
+  await writeProjectFiles(root, [
+    ...generated.created.map(file => ({ file: join(root, file.path), source: file.source })),
+    ...[...modifiedSources].map(([file, source]) => ({ file: join(root, file), source: source.after, before: source.before })),
+    { file: manifestFile, source: `${JSON.stringify(ownership, null, 2)}\n`, before: manifestBefore }
+  ]);
 
   return {
     alreadyInstalled: false,
@@ -408,9 +407,11 @@ async function preflightGeneratedFiles(
   const existing: string[] = [];
 
   for (const [path, source] of Object.entries(files)) {
-    const current = await readOptionalText(join(root, path));
+    const target = join(root, path);
+    const stat = await assertProjectPath(root, target);
+    const current = stat ? await readFile(target, "utf8") : null;
 
-    if (current === "") {
+    if (current === null) {
       created.push({ path, source });
     } else if (current === source) {
       existing.push(path);
@@ -462,9 +463,9 @@ function readPackageManager(value: string | undefined) {
 
 /** Reads the feature ownership file or creates its initial contract. */
 export async function readFeatureManifest(root: string): Promise<FeatureManifest> {
-  const source = await readOptionalText(
-    join(root, VD_FEATURE_INSTALLER.MANIFEST_FILE)
-  );
+  const target = join(root, VD_FEATURE_INSTALLER.MANIFEST_FILE);
+  await assertProjectPath(root, target);
+  const source = await readOptionalText(target);
 
   if (!source) {
     return {
@@ -537,8 +538,9 @@ function isFeatureManifest(value: Partial<FeatureManifest>): value is FeatureMan
 /** Writes a stable ownership manifest after all feature writes succeed. */
 export async function writeFeatureManifest(root: string, manifest: FeatureManifest) {
   const file = join(root, VD_FEATURE_INSTALLER.MANIFEST_FILE);
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  const stat = await assertProjectPath(root, file);
+  const before = stat ? await readFile(file, "utf8") : undefined;
+  await writeProjectFiles(root, [{ file, source: `${JSON.stringify(manifest, null, 2)}\n`, before }]);
 }
 
 /** Creates a stable source hash used by future safe lifecycle commands. */

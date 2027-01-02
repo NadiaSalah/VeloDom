@@ -15,26 +15,13 @@ import {
   isConditionallyInactive,
   isInsideForTemplate
 } from "../runtime.ts";
-import type {
-  DirectiveCleanup,
-  DirectiveFeatureRuntime,
-  DirectiveRoot,
-  DirectiveRuntimeContext,
-  DirectiveState
-} from "../runtime.ts";
+import type { DirectiveFeatureRuntime } from "../runtime.ts";
 
 /** Applies every normalized binding directive in one runtime subtree. */
 export function applyBindings(runtime: DirectiveFeatureRuntime) {
-  const {
-    root,
-    state,
-    cleanups,
-    context
-  } = runtime;
-
-  applyAttributeBinding(root, state, cleanups, context, VD.SRC, "src");
-  applyAttributeBinding(root, state, cleanups, context, VD.HREF, "href");
-  applyAttributeBinding(root, state, cleanups, context, VD.ALT, "alt");
+  applyAttributeBinding(runtime, VD.SRC, "src");
+  applyAttributeBinding(runtime, VD.HREF, "href");
+  applyAttributeBinding(runtime, VD.ALT, "alt");
   applyValueBinding(runtime);
   applyBooleanBinding(runtime, VD.DISABLED, "disabled");
   applyBooleanBinding(runtime, VD.CHECKED, "checked");
@@ -43,32 +30,20 @@ export function applyBindings(runtime: DirectiveFeatureRuntime) {
   applyAttrBinding(runtime);
 }
 
-/** Applies the attribute binding. */
-function applyAttributeBinding(
-  root: DirectiveRoot,
-  state: DirectiveState,
-  cleanups: DirectiveCleanup[],
-  context: DirectiveRuntimeContext,
+/** Shares the reactive binding lifecycle while each handler owns its per-element state. */
+function bind(
+  { root, state, cleanups, context }: DirectiveFeatureRuntime,
   directive: string,
-  attrName: string
+  createApply: (el: Element) => (value: unknown) => void
 ) {
   findAll(root, directive).forEach(el => {
     if (isInsideForTemplate(el, VD.FOR)) return;
 
     const expression = el.getAttribute(directive) ?? "";
+    const apply = createApply(el);
     const update = () => {
       if (isConditionallyInactive(el)) return;
-
-      const value = evaluate(expression, state, null, el, context.props, {
-        directive
-      });
-
-      if (value === null || value === undefined || value === false) {
-        removeAttributeIfPresent(el, attrName);
-        return;
-      }
-
-      setAttributeIfChanged(el, attrName, String(value));
+      apply(evaluate(expression, state, null, el, context.props, { directive }));
     };
 
     update();
@@ -76,35 +51,29 @@ function applyAttributeBinding(
   });
 }
 
+/** Applies the attribute binding. */
+function applyAttributeBinding(runtime: DirectiveFeatureRuntime, directive: string, attrName: string) {
+  bind(runtime, directive, el => value => {
+    if (value === null || value === undefined || value === false) {
+      removeAttributeIfPresent(el, attrName);
+      return;
+    }
+
+    setAttributeIfChanged(el, attrName, String(value));
+  });
+}
+
 /** Applies the value binding. */
-function applyValueBinding({
-  root,
-  state,
-  cleanups,
-  context
-}: DirectiveFeatureRuntime) {
-  findAll(root, VD.VALUE).forEach(el => {
-    if (isInsideForTemplate(el, VD.FOR)) return;
+function applyValueBinding(runtime: DirectiveFeatureRuntime) {
+  bind(runtime, VD.VALUE, el => value => {
+    const input = el as HTMLInputElement;
+    const nextValue = String(value ?? "");
 
-    const expression = el.getAttribute(VD.VALUE) ?? "";
-    const update = () => {
-      if (isConditionallyInactive(el)) return;
+    if (input.value !== nextValue) {
+      input.value = nextValue;
+    }
 
-      const value = evaluate(expression, state, null, el, context.props, {
-        directive: VD.VALUE
-      });
-      const input = el as HTMLInputElement;
-      const nextValue = String(value ?? "");
-
-      if (input.value !== nextValue) {
-        input.value = nextValue;
-      }
-
-      setAttributeIfChanged(input, "value", nextValue);
-    };
-
-    update();
-    cleanups.push(state._subscribe(update));
+    setAttributeIfChanged(input, "value", nextValue);
   });
 }
 
@@ -114,66 +83,28 @@ function applyBooleanBinding(
   directive: string,
   attrName: "checked" | "disabled"
 ) {
-  const {
-    root,
-    state,
-    cleanups,
-    context
-  } = runtime;
+  bind(runtime, directive, el => raw => {
+    const value = Boolean(raw);
+    const input = el as HTMLInputElement;
 
-  findAll(root, directive).forEach(el => {
-    if (isInsideForTemplate(el, VD.FOR)) return;
+    if (input[attrName] !== value) {
+      input[attrName] = value;
+    }
 
-    const expression = el.getAttribute(directive) ?? "";
-    const update = () => {
-      if (isConditionallyInactive(el)) return;
-
-      const value = Boolean(
-        evaluate(expression, state, null, el, context.props, {
-          directive
-        })
-      );
-      const input = el as HTMLInputElement;
-
-      if (input[attrName] !== value) {
-        input[attrName] = value;
-      }
-
-      if (value) {
-        setAttributeIfChanged(input, attrName, "");
-      } else {
-        removeAttributeIfPresent(input, attrName);
-      }
-    };
-
-    update();
-    cleanups.push(state._subscribe(update));
+    if (value) {
+      setAttributeIfChanged(input, attrName, "");
+    } else {
+      removeAttributeIfPresent(input, attrName);
+    }
   });
 }
 
 /** Applies the class binding. */
 function applyClassBinding(runtime: DirectiveFeatureRuntime) {
-  const {
-    root,
-    state,
-    cleanups,
-    context
-  } = runtime;
-
-  findAll(root, VD.CLASS).forEach(el => {
-    if (isInsideForTemplate(el, VD.FOR)) return;
-
-    const expression = el.getAttribute(VD.CLASS) ?? "";
+  bind(runtime, VD.CLASS, el => {
     let applied = new Set<string>();
-    const update = () => {
-      if (isConditionallyInactive(el)) return;
-
-      const next = normalizeClassValue(
-        evaluate(expression, state, null, el, context.props, {
-          directive: VD.CLASS
-        })
-      );
-
+    return value => {
+      const next = normalizeClassValue(value);
       applied.forEach(name => {
         if (!next.has(name)) {
           el.classList.remove(name);
@@ -186,39 +117,14 @@ function applyClassBinding(runtime: DirectiveFeatureRuntime) {
       });
       applied = next;
     };
-
-    update();
-    cleanups.push(state._subscribe(update));
   });
 }
 
 /** Applies the style binding. */
 function applyStyleBinding(runtime: DirectiveFeatureRuntime) {
-  const {
-    root,
-    state,
-    cleanups,
-    context
-  } = runtime;
-
-  findAll(root, VD.STYLE).forEach(el => {
-    if (isInsideForTemplate(el, VD.FOR)) return;
-
-    const expression = el.getAttribute(VD.STYLE) ?? "";
+  bind(runtime, VD.STYLE, el => {
     let appliedKeys: string[] = [];
-    const update = () => {
-      if (isConditionallyInactive(el)) return;
-
-      const value = evaluate(
-        expression,
-        state,
-        null,
-        el,
-        context.props,
-        {
-          directive: VD.STYLE
-        }
-      );
+    return value => {
       const style = (el as HTMLElement).style;
 
       if (typeof value === "string") {
@@ -251,33 +157,14 @@ function applyStyleBinding(runtime: DirectiveFeatureRuntime) {
 
       appliedKeys = Object.keys(styles);
     };
-
-    update();
-    cleanups.push(state._subscribe(update));
   });
 }
 
 /** Applies the attr binding. */
 function applyAttrBinding(runtime: DirectiveFeatureRuntime) {
-  const {
-    root,
-    state,
-    cleanups,
-    context
-  } = runtime;
-
-  findAll(root, VD.ATTR).forEach(el => {
-    if (isInsideForTemplate(el, VD.FOR)) return;
-
-    const expression = el.getAttribute(VD.ATTR) ?? "";
+  bind(runtime, VD.ATTR, el => {
     let appliedKeys: string[] = [];
-    const update = () => {
-      if (isConditionallyInactive(el)) return;
-
-      const value = evaluate(expression, state, null, el, context.props, {
-        directive: VD.ATTR
-      });
-
+    return value => {
       if (!value || typeof value !== "object") {
         appliedKeys.forEach(key => removeAttributeIfPresent(el, key));
         appliedKeys = [];
@@ -303,9 +190,6 @@ function applyAttrBinding(runtime: DirectiveFeatureRuntime) {
 
       appliedKeys = entries.map(([key]) => key);
     };
-
-    update();
-    cleanups.push(state._subscribe(update));
   });
 }
 

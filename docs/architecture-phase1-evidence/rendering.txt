@@ -1,0 +1,30 @@
+VeloDom rendering benchmark
+==========================
+Environment: happy-dom, local Node process
+Values: milliseconds per full mount/update/cleanup sample
+
+page bindings: 100 text/class/style/value updates
+  samples: 80
+  median:  73.260ms
+  min:     15.837ms
+  max:     1231.668ms
+  p95:     293.916ms
+
+loop rendering: 120 items updated to 180 items
+  samples: 60
+  median:  230.175ms
+  min:     80.836ms
+  max:     860.365ms
+  p95:     651.094ms
+
+stable loop update: 160 items with unchanged structure
+  samples: 80
+  median:  56.950ms
+  min:     29.041ms
+  max:     374.816ms
+  p95:     179.377ms
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 benchmark:large
+> node tools/scripts/performance/benchmark-large-project.mjs
