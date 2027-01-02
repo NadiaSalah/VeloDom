@@ -203,13 +203,20 @@ are intentionally not included in the npm tarball.
 
 Native and router-driven fragment-only navigation at the same committed
 path/query retains its matched page and data. Real path/query changes still run
-guards. Page SEO replaces conflicting shell metadata, canonical and matching
+guards. Runtime `vd-prefetch` warms only explicitly opted-in, unguarded local
+page code and resources (not data or mounting). Global/page guards disable
+intent warming without running guards; legacy page mappings retain guard order.
+Optional plugin cleanup runs in reverse even on failure; pending setup cannot
+resume a destroyed app, and late cleanup runs when setup settles. Retry mount
+after pending plugin work settles. Plugin authors still own I/O and partial setup failures.
+Page SEO replaces conflicting shell metadata, canonical and matching
 locale alternates, preserving unrelated metadata. The runtime prepares only
 selected directive features before new page markup is inserted.
 
 The Vite plugin's [experimental route-document preload option](docs/ROUTE_PRELOAD_EXPERIMENT.md)
-is explicit and off by default; it does not prefetch protected data, evaluate
-page modules or provide SSR/hydration. Reserve loading geometry in application
+is explicit and off by default; hints may fetch public emitted module bytes before
+a runtime guard, but do not evaluate page modules or prefetch protected data.
+This is not SSR/hydration or a confidentiality boundary. Reserve loading geometry in application
 CSS and use an explicit coherent initial data projection where useful.
 
 The repository's [scoped live delivery example](https://github.com/NadiaSalah/VeloDom/tree/main/examples/scoped-live-delivery)

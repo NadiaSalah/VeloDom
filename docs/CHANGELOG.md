@@ -8,6 +8,15 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Observe synchronous late lifecycle cleanup failures without escaping the
+  disposed owner; fence synchronous plugin reinstallation during teardown.
+- Deduplicate reentrant prefetch intent before invoking loaders; observe
+  synchronous and asynchronous failures and allow retry without touching data.
+- Keep historical QA runs separate from strict current tests, verify freshly
+  installed packed artifacts, gate packed Prefetch/Lazy/Plugins in CI, and
+  refuse stale release-site deployments. Verify
+  every generated Pages route, referenced assets, sitemap and 404 fallback.
+
 - Fence asynchronous plugin setup against destroy/remount, roll back completed
   plugins on setup rejection, and run every registered cleanup despite failures.
 

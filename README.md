@@ -31,6 +31,7 @@ are separate operations requiring owner approval.
 - [Syntax reference](packages/velodom/docs/SYNTAX_REFERENCE.md)
 - [Optional scoped live delivery recipe](examples/scoped-live-delivery/README.md) — application/backend-owned, fixed scheduling and optional smaller authorized envelopes, not a Core feature.
 - [Feature inventory and limitations](packages/velodom/docs/FEATURE_INVENTORY.md)
+- [Post-merge compatibility and repair evidence](docs/post-merge-compat/REPAIRS-AR.md) — exact tested artifacts, historical comparisons, and verification limits.
 - [AI context](packages/velodom/AI_CONTEXT.md) and [AI guide](packages/velodom/docs/AI_GUIDE.md)
 - [Current TODO](docs/TODO.md), [release checklist](docs/RELEASING.md),
   [engineering decisions](docs/NOTES.md), and [change history](docs/CHANGELOG.md)

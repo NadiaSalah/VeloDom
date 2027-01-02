@@ -44,9 +44,9 @@ before use.
 | Params/query/meta | Routing | Stable | `ctx.params/query/meta` | route object | public contexts | Yes |
 | Same-route hash navigation | Routing | Stable | native or `vd-nav` fragment change; committed same-path/query scope retained | path/query change still guarded | router | Yes |
 | Scroll/focus restoration | Routing | Stable | automatic | `data-vd-focus` | router | Yes |
-| Route prefetch | Routing | Supported | `vd-prefetch` | none | router | Yes |
+| Route prefetch | Routing | Supported | `vd-prefetch`: opted-in unguarded local route code on intent | no guarded/global-guard or external warming; no data or mount | router | Yes |
 | Explicit route-document preload | Build | Experimental | `velodom({ routePreload: { routes } })` | off by default; distinct documents only; no automatic route/data prefetch | Vite plugin | Yes |
-| Global/page guards | Routing | Stable | `beforeEach`, `beforeEnter` | async arrays | public guard types | Yes |
+| Global/page guards | Routing | Stable | `beforeEach` then mapped `beforeEnter`, including legacy routes | async arrays; server authorization remains mandatory | public guard types | Yes |
 | Page data loader | Data | Stable | page `data.js|ts`, optional client `signal`; cancelled navigation results fenced | build/server may omit signal | public loader types | Yes |
 | Page data cache policy | Data | Supported | public-only `maxAgeMs`, SWR; bounded LRU/coalescing and background-failure age preserved | none | cache policy type | Yes |
 | Explicit page data freshness | Data | Supported | `app`/page or component `ctx`: `invalidatePageData(page?)`, `refetchPageData()` | no automatic post-write refetch or private cache | public app/context types | Yes |
@@ -58,11 +58,11 @@ before use.
 | Request cache/retry | Requests | Supported | helper wrappers; bounded GET cache with HTTP retention limits, independent cancellation, explicit scope/clear fencing; abortable retry waits and no AbortError retry | application-owned; no automatic write refresh, rollback or private page caching | public helpers + cache/retry options | Yes |
 | Native form requests | Forms | Stable | `vd-form` | ordinary submit handler | request runtime | Yes |
 | Validation plugin | Forms | Supported | `vd-validate` | browser constraints | `createValidationPlugin` | Yes |
-| Progressive forms | Forms | Supported | plugin opt-in; native GET/POST/multipart FormData, accessible server-field errors, detached-request abort | declarative `vd-request` path; no upload progress/resume | public plugin | Yes |
+| Progressive forms | Forms | Supported | plugin opt-in; native GET/POST/multipart FormData, accessible errors, detached-request abort, pending duplicate submit blocked | declarative `vd-request` is separate; no upload progress/resume or server rollback | public plugin | Yes |
 | Scoped live delivery / smaller authorized envelope | Application recipe | Not provided by Core | repository example: authenticated revision invalidation, delta/reset, fixed scheduling | private no-store; no default adaptive scheduler | application/backend code | See example |
 | Shared state | State | Supported | `createSharedState` | page-local state | public helper | Yes |
 | Computed/effect/watch | State | Supported | functions from `velodom` | direct state | public helpers | Yes |
-| Plugin system | Extension | Stable | `definePlugin` / `createPluginManager` | simple function plugin or optional static compatibility/capability/conflict manifest | public APIs | Yes |
+| Plugin system | Extension | Stable | `definePlugin` / `createPluginManager`; reverse rollback/cleanup, late setup fenced | simple function or optional static manifest; app owns partial setup and I/O cancellation | public APIs | Yes |
 | Plugin conformance | Extension | Supported | `inspectPluginConformance` / `assertPluginConformance` | shape-only diagnostics; no marketplace or third-party execution | public APIs | Yes |
 | Structured error diagnosis | Resilience | Stable | app error handler, optional `velodom/devtools` overlay | stable IDs, grouped bounded source stacks, hierarchical ownership | public types + devtools helper | Yes |
 | Error boundary hook | Resilience | Stable | app error handler | application-owned fallback/retry UI | public types | Yes |

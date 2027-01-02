@@ -308,12 +308,16 @@ conservatively; do not rely on positional instance reuse.
 
 Use app-relative paths. Dynamic folders use `[id]`. Route context exposes
 `ctx.params`, `ctx.query`, `ctx.meta`, and `ctx.route`. Native or router-driven same-path/query fragment changes (including clearing) retain the committed matched page, state and data; actual path/query changes still run guards. Guards return `true`/`undefined`, `false`, or an
-absolute app path redirect.
+absolute app path redirect. Legacy page mappings preserve the mapped guard,
+metadata and query. Runtime `vd-prefetch` is opt-in unguarded local resource
+warming (including module evaluation, not data or mount); global/page guards
+disable warming without executing guards. External or ambiguous links are ignored.
 
 Route-document modulepreload is an explicit off-by-default experimental Vite
 build option: see `docs/ROUTE_PRELOAD_EXPERIMENT.md`. Do not annotate a
 shared fallback for unrelated routes, infer private data prefetch, or invent
-SSR/hydration. Page SEO overrides matching shell metadata/canonical/locale
+SSR/hydration. Build hints may fetch public emitted bytes before a guard; they
+do not evaluate a page or guarantee confidentiality. Page SEO overrides matching shell metadata/canonical/locale
 alternate keys and preserves unrelated entries. Core prepares only selected
 directive features ahead of page insertion.
 
@@ -407,9 +411,10 @@ visibility are never server authorization.
   request doubles, DOM event dispatch, accessibility smoke diagnostics, and
   page/component mounts. It is not an application runtime service.
 - Use only capabilities marked implemented in `docs/FEATURE_INVENTORY.md`.
-- Intent prefetch skips guarded and external routes; legacy page overrides also
-  respect page guards. Plugin destroy fences pending mounts; late cleanups run
-  once, and remount must wait for pending plugin work.
+- Plugin setup rejection rolls back completed plugins; every registered cleanup
+  is attempted in reverse even on error. Destroy fences pending mounts; late
+  cleanups run once when setup settles. Retry mount after pending plugin work
+  settles. Plugins own cancellation of their I/O and partial setup failures.
 - Keep ordinary application plugins manifest-free unless metadata solves a
   real integration problem. Published integrations may declare a static
   manifest with `name`, exact `version`, VeloDom range, capabilities, and

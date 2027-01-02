@@ -327,7 +327,7 @@ Only app-relative paths are router targets. `vd-prefetch` warms unguarded local
 page resources on intent (including module evaluation), not data or mounting.
 A global/page guard disables intent prefetch without executing the guard;
 external or ambiguous URLs are ignored. Legacy `vd-path` mappings still run
-global then mapped-page guards and retain the page metadata. Fragment-only navigation on a committed matched route (native or router-driven, including clearing the fragment) retains the mounted page, state and data at the same path/query. Router-driven fragment changes dispatch `hashchange`; native events are not duplicated. Actual path/query changes still run guards. Initial mounting without a hash preserves
+global then mapped-page guards and retain the mapped page metadata and query. Fragment-only navigation on a committed matched route (native or router-driven, including clearing the fragment) retains the mounted page, state and data at the same path/query. Router-driven fragment changes dispatch `hashchange`; native events are not duplicated. Actual path/query changes still run guards. Initial mounting without a hash preserves
 existing scroll, including scrolling before async mounting finishes. Subsequent
 route changes reset to the top; Back/Forward restores saved positions unless a matching anchor takes priority. Initial
 hash URLs still scroll to their target. Route context exposes:

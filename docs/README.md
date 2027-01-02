@@ -1593,7 +1593,8 @@ It warms unguarded, matched app-relative page resources (including page-module
 evaluation). A global or page guard disables intent prefetch without running
 any guard. External, protocol-relative and ambiguous URLs are ignored. Prefetch
 does not mount, load page data, run `init()`, or navigate; module top-level
-side effects remain application-owned. Legacy `vd-path` page mappings still
+side effects remain application-owned. Failed intent warming can retry;
+reentrant intent during a loader does not duplicate resource work. Legacy `vd-path` page mappings still
 run global guards then the resolved page's guard and metadata, never bypassing
 authorization. Server authorization is still required.
 
@@ -4588,8 +4589,10 @@ The reporter stores no history. Only the explicitly mounted overlay keeps a
 bounded local list, and the normal `velodom` import neither mounts nor styles
 it. The overlay has no state mutation, retry, or recovery controls.
 
-Plugins set up in registration order and clean up in reverse order. Future
-devtools should remain optional plugins rather than mandatory runtime behavior.
+Plugins set up in registration order and clean up in reverse order. Setup
+rejection rolls back completed plugins; destroy fences pending mounts and late
+setup cleanup. See the [adapter and plugin contract](#adapter-and-plugin-contract)
+for cancellation limits. Devtools remains optional, not mandatory runtime behavior.
 
 ## Compiler and Vite Integration
 
@@ -4987,7 +4990,8 @@ objects with `setup()` and optional `cleanup()`; setup order is preserved and
 cleanup runs in reverse order, including when another cleanup fails. Setup failure
 rolls back completed plugins. Destroy fences pending mounts and disposes a late
 cleanup when setup settles; retry mount after pending work settles. Plugins must
-manage their own I/O cancellation and partial setup failure.
+manage their own I/O cancellation and partial setup failure. Reinstallation
+is rejected while teardown is pending, including synchronous reentrant setup.
 
 ### Browser policy and real-browser verification
 

@@ -25,11 +25,14 @@ an instruction to split runtime code without evidence.
 Backend contract checks can run locally; do not wait for external pilots.
 Independent developer studies (P1, APP1, DX6) and release gates R1–R4 are
 separate tracks, not blockers for continued local development. Run release
-gates only for an explicitly selected release candidate.
+manual release gates against an explicitly selected candidate; GitHub Actions
+also verifies changes and gates the learning-site deployment.
 Do not carry an old R1 result across later implementation changes. Include
 the reactive URL/attribute security regressions and the expression trust
 boundary in the next release review; the [directives lesson](../packages/velodom/docs/lessons/features/directives.md)
-describes the supported policy. Repeat the request/form URL, private cache, PWA and prototype-key regressions on the selected release commit.
+describes the supported policy. Repeat request/form URL, private cache, PWA, prototype-key, guarded prefetch,
+legacy navigation and exceptional plugin lifecycle regressions on the selected
+release commit. Preserve the separate Request/Form/CRUD backend/browser gate.
 
 When independent participants or backend access are unavailable, mark that task
 blocked and continue independent local work. Never invent participant results,
@@ -212,9 +215,10 @@ Local checks and previous deployments are evidence, not substitutes for these ga
   `npm test`, `npm run build`, `npm run pack:check`, and the strict
   Chromium/mobile Chromium/Firefox/WebKit/mobile WebKit workflow on the exact
   candidate commit. Record the SHA and results in the release record.
-  Candidate `84b0986` passed GitHub's strict browser matrix, build, regression
-  and package checks; see RELEASING for evidence. This record-only change
-  requires its own CI confirmation before selecting the final release SHA.
+  Historical candidate `84b0986` passed GitHub's strict browser matrix, build, regression
+  and package checks; see RELEASING for evidence. More recent [repair evidence](post-merge-compat/REPAIRS-AR.md)
+  records exact local artifacts and passing comparisons after PR #9. Verify the
+  final selected release SHA, not earlier reports.
   Local verification of `e1f67b7` passed install, 450 tests, build and packing;
   one Firefox checkout run failed, and the dependency audit needs remediation.
   See [candidate evidence](RELEASING.md#local-candidate-verification--2026-12-30).

@@ -127,8 +127,9 @@ progressive plugin preserves `action`/GET/POST/`FormData`; `vd-request` is a
 different submit path and should not be placed on the same form. Server field
 errors are linked/focused by the plugin. Multipart upload needs native
 `enctype="multipart/form-data"` and a server; there is no built-in progress or
-resume. Pending enhanced forms abort on removal or teardown, but abort does
-not roll back a server-accepted write. For unsaved edits, compose the existing
+resume. Pending enhanced forms cancel duplicate submit events including native
+fallback and abort on removal or teardown, but abort does not roll back a
+server-accepted write. For unsaved edits, compose the existing
 global router guard and a page-owned dirty baseline, plus a best-effort native
 unload prompt. Do not generate a global form store or claim native dialogs are
 guaranteed.
@@ -158,6 +159,10 @@ Use `ctx.signal` in async hooks and check it before direct application writes
 after awaits. Core fences stale navigation results across resources, styles,
 data, init, mounted and fallback work; it cannot undo writes from app code
 ignoring abort. Preserve destroy-before-onCleanup and normal hash/guard behavior.
+Use intent prefetch only on likely unguarded local links: it can evaluate
+public code but does not mount or load data. Global/page guards disable warming;
+legacy page mappings retain guards. Build route-document preload is a separate,
+off-by-default experimental fetch hint, not authorization.
 
 Retry only safe operations. `withRequestRetry` and declarative retries exclude
 AbortError/aborted contexts, stop waiting on abort and clean up listeners/timers.
@@ -263,7 +268,11 @@ host-capability, or conflict metadata. The public fields are `name`, exact
 capabilities are `browser`, `build`, and `node`. Run
 `inspectPluginConformance()` or `assertPluginConformance()` statically. Do not
 execute third-party setup while validating it, fetch remote catalogs, or infer
-that conformance means security approval.
+that conformance means security approval. Plugin setup failures roll back
+completed plugins; destroy fences pending mounts and disposes a late cleanup
+once it is returned. Retry mount after pending work settles. All registered
+cleanups are attempted in reverse even when one fails; plugin code remains
+responsible for its own I/O and partial setup failures.
 
 ## Choose Canonical Versus Legacy Syntax
 

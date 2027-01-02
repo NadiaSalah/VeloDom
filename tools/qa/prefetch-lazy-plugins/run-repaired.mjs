@@ -1,23 +1,28 @@
 import assert from 'node:assert/strict';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
 import {createStaticServer} from '../../scripts/browser/static-server.mjs';
+import {verifyArtifact,writeQaResults} from '../verify-artifact.mjs';
 const cwd=fileURLToPath(new URL('.',import.meta.url));
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const arms=process.env.QA_ARM?[process.env.QA_ARM]:['previous','current','preload'];
+const arms=process.env.QA_ARM?[process.env.QA_ARM]:process.env.QA_PAIR==='1'?['previous','current','preload']:['current','preload'];
+assert.ok(arms.every(arm=>['previous','current','preload'].includes(arm)),'Unknown QA_ARM');
 const out={date:new Date().toISOString(),browser:null,artifacts:{},cases:[]};
-for(const arm of arms){const folder=arm==='preload'?'current':arm,dist=resolve(cwd,folder,arm==='preload'?'dist-preload':'dist');const meta=JSON.parse(await readFile(resolve(dist,'velodom-build-meta.json'),'utf8'));const pkg=JSON.parse(await readFile(resolve(cwd,folder,'package.json'),'utf8'));const hashes={};for(const c of meta.chunks.filter(c=>c.fileName.endsWith('.js')))hashes[c.fileName]=hash(await readFile(resolve(dist,c.fileName)));out.artifacts[arm]={tarballSha256:hash(await readFile(pkg.dependencies.velodom.slice(5))),js:hashes,meta};}
+const save=()=>writeQaResults(resolve(cwd,process.env.QA_OUTPUT||'results.json'),out);
+await save();
+for(const arm of arms){const folder=arm==='preload'?'current':arm,dist=resolve(cwd,folder,arm==='preload'?'dist-preload':'dist');const meta=JSON.parse(await readFile(resolve(dist,'velodom-build-meta.json'),'utf8'));const artifact=await verifyArtifact(resolve(cwd,folder));const hashes={};for(const c of meta.chunks.filter(c=>c.fileName.endsWith('.js')))hashes[c.fileName]=hash(await readFile(resolve(dist,c.fileName)));out.artifacts[arm]={...artifact,js:hashes,meta};}
 if(arms.includes('preload')&&arms.includes('current'))assert.deepEqual(out.artifacts.preload.js,out.artifacts.current.js);
+await save();
 let launch={headless:true,args:['--no-sandbox','--disable-dev-shm-usage']};
 if(process.env.CHROMIUM_PATH)launch.executablePath=process.env.CHROMIUM_PATH;else if(process.env.QA_SPARTICUZ==='1'){const sp=(await import('./browser/node_modules/@sparticuz/chromium/build/index.js')).default;launch={...launch,executablePath:await sp.executablePath(),args:sp.args};}
 const browser=await chromium.launch(launch);out.browser=browser.version();
-const save=()=>writeFile(resolve(cwd,process.env.QA_OUTPUT || 'evidence/repaired-results.json'),JSON.stringify(out,null,2));
+
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(arm,mobile){
- const fixed=arm!=='previous';
+ const fixed=arm!=='previous'||!['29bb7b253b91c9e90eb3a2fc937c8d93101e407735e3f2d98e59cdb1de6603d3','323ee3c45c8e449c5e00b26c0b16cd9ab0a697d1065e7b740f2e3208b94032c9'].includes(out.artifacts[arm].tarballSha256);
  const dist=resolve(cwd,arm==='preload'?'current/dist-preload':arm+'/dist');
  const meta=out.artifacts[arm].meta;
  const chunks=(name,kind='pages')=>meta.chunks.filter(c=>c.modules.some(m=>m.id.includes('src/'+kind+'/'+name+'/')&&!m.id.endsWith('/config.js'))).map(c=>c.fileName);
@@ -25,7 +30,9 @@ async function run(arm,mobile){
  const owned=(name,kind='pages')=>chunks(name,kind).filter(f=>!entry.includes(f));
  const wire=[];
  const server=await createStaticServer(dist,{notFoundPage:'other-notfound.html',requestHandler:async(req,res)=>{const u=new URL(req.url,'http://local');if(!u.pathname.startsWith('/api/'))return false;let body='';for await(const chunk of req)body+=chunk;wire.push({path:u.pathname,method:req.method,body});let status=200,result={value:u.pathname.split('/').at(-1)};if(u.pathname.startsWith('/api/data/private')){status=403;result={error:'denied'};}else if(u.pathname==='/api/form'){const form=new URLSearchParams(body);if(form.get('message')==='reject'){status=422;result={message:'Invalid message',errors:{message:'Server rejected'}};}else{status=201;result={message:'Saved '+form.get('message')};}}res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify(result));return true;}});
- const context=await browser.newContext(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1280,height:800}});
+ let context;
+ try {
+ context=await browser.newContext(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1280,height:800}});
  const page=await context.newPage(),net=[],errors=[];
  page.on('request',r=>net.push({url:r.url(),method:r.method(),type:r.resourceType()}));
  page.on('pageerror',e=>errors.push(e.message));
@@ -36,7 +43,6 @@ async function run(arm,mobile){
  const count=(arr,m)=>arr.filter(x=>x===m).length;
  const seen=(files,arr=net)=>arr.filter(r=>files.some(f=>r.url.endsWith('/'+f)));
  const test=async(id,fn)=>{try{const evidence=await fn();out.cases.push({arm,mobile,id,status:'pass',evidence});console.log(arm,mobile,id,'PASS');}catch(e){out.cases.push({arm,mobile,id,status:'fail',error:e.stack});console.error(arm,mobile,id,'FAIL',e.message);}await save();};
- try{
  await page.goto(server.origin);await waitMarker('app:ready');
  await test('initial idle no implicit route/component prefetch',async()=>{await pause(500);const t=await trace();assert.deepEqual(t.filter(x=>x.startsWith('eval:')),['eval:home']);assert.deepEqual(wire.filter(x=>x.path.startsWith('/api/data/')).map(x=>x.path),['/api/data/home']);for(const name of ['likely','focus','touch','lazy','private','private-intent'])assert.equal(seen(owned(name)).length,0,name);assert.equal(seen(owned('card','components')).length,0);assert.equal(net.filter(r=>r.url.endsWith('/pixel.svg')).length,0);if(arm==='preload'){const hints=await loc('link[rel=modulepreload]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));assert.ok(owned('home').some(f=>hints.some(h=>h.endsWith(f))));}return {trace:t,requests:net.slice(),wire:wire.slice()};});
  await test('hover explicit public prefetch fetch/evaluate but no mount/data',async()=>{const n=net.length;await loc('#likely').hover();await waitMarker('eval:likely');await pause(150);const t=await trace();assert.equal(count(t,'eval:likely'),1);assert.equal(count(t,'init:likely'),0);assert.equal(count(t,'load:likely'),0);assert.equal(wire.filter(x=>x.path==='/api/data/likely').length,0);await heading('Home');assert.ok(seen(owned('likely'),net.slice(n)).length>0);return {trace:t,newRequests:net.slice(n)};});
@@ -65,7 +71,7 @@ async function run(arm,mobile){
  }finally{await other.close();}
  });
  await test('no runtime page errors',async()=>{assert.deepEqual(errors,[]);return {errors};});
- }finally{await context.close();await server.close();}
+ }finally{try{await context?.close();}finally{await server.close();}}
 }
 try{for(const arm of arms)for(const mobile of [false,true])try{await run(arm,mobile);}catch(e){out.cases.push({arm,mobile,id:'setup',status:'fail',error:e.stack});console.error(e);await save();}}finally{await browser.close();await save();}
-if(out.cases.length!==32*arms.length||out.cases.some(c=>c.status==='fail'))process.exitCode=1;
+for(const arm of arms)for(const mobile of [false,true]){const group=out.cases.filter(c=>c.arm===arm&&c.mobile===mobile);if(group.length!==16||new Set(group.map(c=>c.id)).size!==16||group.some(c=>c.status!=='pass'))process.exitCode=1;}
