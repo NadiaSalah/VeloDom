@@ -9,6 +9,7 @@
  */
 
 import { VD_PLUGIN } from "./constants.ts";
+import { runCleanupCallbacks } from "./lifecycle.ts";
 import type {
   PluginCapability,
   PluginConformanceOptions,
@@ -18,6 +19,8 @@ import type {
   PluginManifestDiagnostic,
   VeloDomPlugin
 } from "./types.ts";
+
+const codes = VD_PLUGIN.CODES;
 
 type PluginCallback<TContext> = (
   context: TContext
@@ -44,40 +47,52 @@ export function createPluginManager(
   }
 
   assertPluginConformance(plugins, { target: "browser" });
-  const records = plugins.map((plugin, index) => normalizePlugin(plugin, index));
+  const records = plugins.map(normalizePlugin);
   const cleanups: PluginCallback<PluginContext>[] = [];
   let installed = false;
+  let pending: Promise<void> | undefined;
+  let teardown: Promise<void> | undefined;
+
+  /** Releases captured plugin callbacks, aggregating any setup or cleanup failure. */
+  function dispose(errors?: unknown[]) {
+    return runCleanupCallbacks(cleanups.splice(0).reverse().map(
+      cleanup => () => cleanup(getContext())
+    ), "Plugin lifecycle failed", false, errors);
+  }
 
   return {
     async setup() {
-      if (installed) return;
+      if (installed) return pending;
+      if (pending || teardown) throw new Error("Previous plugin lifecycle is still pending");
 
       installed = true;
-
-      for (const record of records) {
-        const result = await record.setup(getContext());
-        const cleanup = typeof result === "function"
-          ? (context: PluginContext) => Reflect.apply(
-            result,
-            undefined,
-            [context]
-          )
-          : record.cleanup;
-
-        if (typeof cleanup === "function") {
-          cleanups.push(cleanup);
+      return pending = (async () => {
+        try {
+          for (const record of records) {
+            const result = await record.setup(getContext());
+            const cleanup = typeof result === "function"
+              ? result as PluginCallback<PluginContext> : record.cleanup;
+            if (!installed) {
+              await cleanup?.(getContext());
+              return;
+            }
+            if (cleanup) cleanups.push(cleanup);
+          }
+        } catch (error) {
+          if (installed) {
+            installed = false;
+            await dispose([error]);
+          }
+          throw error;
         }
-      }
+      })().finally(() => { pending = undefined; });
     },
 
     async destroy() {
-      if (!installed) return;
+      if (!installed) return teardown;
 
       installed = false;
-
-      for (const cleanup of cleanups.splice(0).reverse()) {
-        await cleanup(getContext());
-      }
+      return teardown = dispose().finally(() => { teardown = undefined; });
     }
   };
 }
@@ -110,31 +125,32 @@ export function inspectPluginConformance(
 ): PluginConformanceReport {
   const diagnostics: PluginManifestDiagnostic[] = [];
   const manifests: PluginManifest[] = [];
+  const report = (code: string, message: string, plugin?: string) => diagnostics.push(createDiagnostic(code, message, plugin));
   const plugins = Array.isArray(plugin) ? plugin : [plugin];
   const frameworkVersion = options.frameworkVersion || VD_PLUGIN.FRAMEWORK_VERSION;
 
   if (!parseVersion(frameworkVersion)) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.COMPATIBILITY,
+    report(
+      codes.COMPATIBILITY,
       `Invalid VeloDom version ${JSON.stringify(frameworkVersion)}.`
-    ));
+    );
   }
   if (
     options.target !== undefined
     && !isPluginCapability(options.target)
   ) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.CAPABILITY,
+    report(
+      codes.CAPABILITY,
       `Unsupported plugin target ${JSON.stringify(options.target)}.`
-    ));
+    );
   }
 
   plugins.forEach((candidate, index) => {
     if (!hasPluginShape(candidate)) {
-      diagnostics.push(createDiagnostic(
-        VD_PLUGIN.CODES.SHAPE,
+      report(
+        codes.SHAPE,
         `Plugin ${index} must be a function or object with setup().`
-      ));
+      );
       return;
     }
     if (typeof candidate === "function" || candidate.manifest === undefined) {
@@ -147,25 +163,18 @@ export function inspectPluginConformance(
     manifests.push(manifest);
     const compatibility = satisfiesVersion(frameworkVersion, manifest.velodom);
 
-    if (compatibility === null) {
-      diagnostics.push(createDiagnostic(
-        VD_PLUGIN.CODES.COMPATIBILITY,
-        `${manifest.name} has invalid VeloDom range ${JSON.stringify(manifest.velodom)}.`,
-        manifest.name
-      ));
-    } else if (!compatibility) {
-      diagnostics.push(createDiagnostic(
-        VD_PLUGIN.CODES.COMPATIBILITY,
-        `${manifest.name} requires VeloDom ${manifest.velodom}; found ${frameworkVersion}.`,
-        manifest.name
-      ));
+    if (!compatibility) {
+      report(codes.COMPATIBILITY, compatibility === null
+        ? `${manifest.name} has invalid VeloDom range ${JSON.stringify(manifest.velodom)}.`
+        : `${manifest.name} requires VeloDom ${manifest.velodom}; found ${frameworkVersion}.`,
+      manifest.name);
     }
     if (options.target && !manifest.capabilities.includes(options.target)) {
-      diagnostics.push(createDiagnostic(
-        VD_PLUGIN.CODES.CAPABILITY,
+      report(
+        codes.CAPABILITY,
         `${manifest.name} does not declare ${options.target}.`,
         manifest.name
-      ));
+      );
     }
   });
 
@@ -179,40 +188,18 @@ export function inspectPluginConformance(
 }
 
 /** Normalizes the plugin. */
-function normalizePlugin(
-  plugin: unknown,
-  index: number
-): NormalizedPlugin<PluginContext> {
+function normalizePlugin(plugin: VeloDomPlugin): NormalizedPlugin<PluginContext> {
   if (typeof plugin === "function") {
-    return {
-      setup: context => Reflect.apply(plugin, undefined, [context]),
-      cleanup: null
-    };
+    return { setup: context => plugin(context), cleanup: null };
   }
-
-  if (
-    plugin
-    && typeof plugin === "object"
-    && "setup" in plugin
-    && typeof plugin.setup === "function"
-  ) {
-    const setup = plugin.setup;
-    const cleanup = "cleanup" in plugin
-      && typeof plugin.cleanup === "function"
-      ? plugin.cleanup
-      : null;
-
-    return {
-      setup: context => Reflect.apply(setup, plugin, [context]),
-      cleanup: cleanup
-        ? context => Reflect.apply(cleanup, plugin, [context])
-        : null
-    };
-  }
-
-  throw new TypeError(
-    `Plugin at index ${index} must be a function or an object with setup()`
-  );
+  // Static conformance already validated setup; capture callbacks once.
+  const { setup, cleanup } = plugin;
+  return {
+    setup: context => Reflect.apply(setup, plugin, [context]),
+    cleanup: typeof cleanup === "function"
+      ? context => Reflect.apply(cleanup, plugin, [context])
+      : null
+  };
 }
 
 /** Checks the executable shape without invoking application code. */
@@ -232,20 +219,17 @@ function inspectManifest(
 ): PluginManifest | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.MANIFEST,
+      codes.MANIFEST,
       "Plugin manifest must be an object."
     ));
     return null;
   }
 
   const candidate = value as Partial<PluginManifest>;
-  const name = typeof candidate.name === "string" ? candidate.name.trim() : "";
-  const version = typeof candidate.version === "string"
-    ? candidate.version.trim()
-    : "";
-  const velodom = typeof candidate.velodom === "string"
-    ? candidate.velodom.trim()
-    : "";
+  const text = (value: unknown) => typeof value === "string" ? value.trim() : "";
+  const name = text(candidate.name);
+  const version = text(candidate.version);
+  const velodom = text(candidate.velodom);
   const capabilities = Array.isArray(candidate.capabilities)
     ? [...candidate.capabilities]
     : [];
@@ -254,59 +238,33 @@ function inspectManifest(
     : Array.isArray(candidate.conflicts)
       ? [...candidate.conflicts]
       : null;
-  const manifestPlugin = name || undefined;
-  let valid = true;
-
+  const count = diagnostics.length;
+  const invalid = (code: string, message: string) => diagnostics.push(createDiagnostic(code, message, name));
   if (!isPluginName(name)) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.MANIFEST,
-      "Plugin name must be lowercase and package-style.",
-      manifestPlugin
-    ));
-    valid = false;
+    invalid(codes.MANIFEST, "Plugin name must be lowercase and package-style.");
   }
   if (!parseVersion(version)) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.MANIFEST,
-      `${name || "Plugin"} needs an exact semantic version.`,
-      manifestPlugin
-    ));
-    valid = false;
+    invalid(codes.MANIFEST, `${name || "Plugin"} needs an exact semantic version.`);
   }
   if (!velodom) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.COMPATIBILITY,
-      `${name || "Plugin"} needs a VeloDom range.`,
-      manifestPlugin
-    ));
-    valid = false;
+    invalid(codes.COMPATIBILITY, `${name || "Plugin"} needs a VeloDom range.`);
   }
   if (
     capabilities.length === 0
     || capabilities.some(item => !isPluginCapability(item))
     || new Set(capabilities).size !== capabilities.length
   ) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.CAPABILITY,
-      `${name || "Plugin"} needs unique browser, build, or node capabilities.`,
-      manifestPlugin
-    ));
-    valid = false;
+    invalid(codes.CAPABILITY, `${name || "Plugin"} needs unique browser, build, or node capabilities.`);
   }
   if (
     conflicts === null
     || conflicts.some(item => !isPluginName(item) || item === name)
     || new Set(conflicts).size !== conflicts.length
   ) {
-    diagnostics.push(createDiagnostic(
-      VD_PLUGIN.CODES.CONFLICT,
-      `${name || "Plugin"} has invalid conflicts.`,
-      manifestPlugin
-    ));
-    valid = false;
+    invalid(codes.CONFLICT, `${name || "Plugin"} has invalid conflicts.`);
   }
 
-  return valid && conflicts
+  return count === diagnostics.length && conflicts
     ? {
       name,
       version,
@@ -323,14 +281,15 @@ function inspectManifestRelationships(
   diagnostics: PluginManifestDiagnostic[]
 ) {
   const names = new Set<string>();
+  const report = (code: string, message: string, name: string) => diagnostics.push(createDiagnostic(code, message, name));
 
   manifests.forEach(manifest => {
     if (names.has(manifest.name)) {
-      diagnostics.push(createDiagnostic(
-        VD_PLUGIN.CODES.DUPLICATE,
+      report(
+        codes.DUPLICATE,
         `${manifest.name} is duplicated.`,
         manifest.name
-      ));
+      );
     }
     names.add(manifest.name);
   });
@@ -344,11 +303,11 @@ function inspectManifestRelationships(
 
       if (reportedPairs.has(pair)) return;
       reportedPairs.add(pair);
-      diagnostics.push(createDiagnostic(
-        VD_PLUGIN.CODES.CONFLICT,
+      report(
+        codes.CONFLICT,
         `${manifest.name} conflicts with ${conflict}.`,
         manifest.name
-      ));
+      );
     });
   });
 }
@@ -385,7 +344,7 @@ function parseVersion(value: string): ParsedVersion | null {
     /^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/
   );
 
-  return match?.[1] && match[2] && match[3]
+  return match
     ? {
       major: Number(match[1]),
       minor: Number(match[2]),

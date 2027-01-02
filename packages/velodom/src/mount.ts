@@ -31,7 +31,7 @@ import {
   runModuleInit
 } from "./init-runner.ts";
 import type { ModuleHookArguments } from "./init-runner.ts";
-import { createLifecycleScope } from "./lifecycle.ts";
+import { createLifecycleScope, runCleanupCallbacks } from "./lifecycle.ts";
 import type { PageEventHub } from "./events.ts";
 import { evaluateExpression } from "./expression/index.ts";
 import { isPlainObject } from "./shared/object.ts";
@@ -773,12 +773,7 @@ export async function disposeTree(root: ComponentRoot | null): Promise<void> {
 
 /** Attempts every captured owner even if one application's cleanup fails. */
 async function disposeCallbacks(callbacks: Iterable<ComponentCleanup>): Promise<void> {
-  const errors: unknown[] = [];
-  await Promise.all([...callbacks].map(async callback => {
-    try { await callback(); } catch (error) { errors.push(error); }
-  }));
-  if (errors.length === 1) throw errors[0];
-  if (errors.length > 1) throw new AggregateError(errors, "Multiple VeloDom component cleanups failed");
+  await runCleanupCallbacks(callbacks, "Multiple VeloDom component cleanups failed", true);
 }
 
 /** Performs the internal `once()` operation. */

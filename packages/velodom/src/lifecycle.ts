@@ -72,26 +72,31 @@ export function createLifecycleScope<
       controller.abort();
       parentSignal?.removeEventListener("abort", abort);
 
-      const errors = [];
-
-      for (const callback of callbacks.splice(0).reverse()) {
-        try {
-          await callback();
-        } catch (error) {
-          errors.push(error);
-        }
-      }
-
-      if (errors.length === 1) {
-        throw errors[0];
-      }
-
-      if (errors.length > 1) {
-        throw new AggregateError(
-          errors,
-          "Multiple VeloDom lifecycle cleanup callbacks failed"
-        );
-      }
+      await runCleanupCallbacks(
+        callbacks.splice(0).reverse(),
+        "Multiple VeloDom lifecycle cleanup callbacks failed"
+      );
     }
   };
+}
+
+
+/** Attempts every cleanup, preserving sequential order unless owners are independent. */
+export async function runCleanupCallbacks(
+  callbacks: Iterable<() => unknown>,
+  message: string,
+  parallel = false,
+  errors: unknown[] = []
+): Promise<void> {
+  const attempt = async (callback: () => unknown) => {
+    try { await callback(); } catch (error) { errors.push(error); }
+  };
+  if (parallel) await Promise.all(Array.from(callbacks, attempt));
+  else for (const callback of callbacks) await attempt(callback);
+  throwCleanupErrors(errors, message);
+}
+
+/** Preserve a sole thrown value; aggregate multiple failures. */
+export function throwCleanupErrors(errors: unknown[], message: string): void {
+  if (errors.length) throw errors.length === 1 ? errors[0] : new AggregateError(errors, message);
 }

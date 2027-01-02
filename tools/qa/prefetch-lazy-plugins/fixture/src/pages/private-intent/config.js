@@ -1,0 +1,1 @@
+export default {path:'/private-intent',layout:false,beforeEnter:()=>{if(typeof window!=='undefined'){window.qa??=[];window.qa.push('guard:private-intent');}return '/';},seo:{title:'private-intent QA',description:'Public guard test document (no private data)',canonical:'/private-intent',lang:'en'}};

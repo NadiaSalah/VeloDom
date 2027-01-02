@@ -33,7 +33,7 @@ import {
   runModuleInit
 } from "./init-runner.ts";
 import type { ModuleHookArguments } from "./init-runner.ts";
-import { createLifecycleScope } from "./lifecycle.ts";
+import { createLifecycleScope, runCleanupCallbacks } from "./lifecycle.ts";
 import {
   createRouteTable,
   resolveRouteLocation,
@@ -239,7 +239,7 @@ export function createPageRouter(
       ? getCurrentLocationPath() : addBasePath(path, basePath), routerOrigin);
     const targetPath = getCurrentLocationPath(targetUrl);
     const route = pagePath
-      ? createLegacyRoute(path, pagePath)
+      ? createLegacyRoute(path, pagePath, routeTable, pageConfigs)
       : resolveRouteLocation(path, routeTable);
     const page = route.matched
       ? route.page
@@ -354,7 +354,6 @@ export function createPageRouter(
         lifecycle?.abort();
         dataOwner?.dispose();
         if (activeDataOwner === dataOwner) activeDataOwner = null;
-        const errors: unknown[] = [];
         const attempts: PageCleanup[] = [
           () => directionCleanup?.(),
           () => { pageScopeCleanup?.(); pageScopeCleanup = null; },
@@ -369,11 +368,7 @@ export function createPageRouter(
           }
         ];
         // Start every release even when an application callback rejects or hangs.
-        await Promise.all(attempts.map(async cleanup => {
-          try { await cleanup(); } catch (error) { errors.push(error); }
-        }));
-        if (errors.length === 1) throw errors[0];
-        if (errors.length > 1) throw new AggregateError(errors, "Multiple VeloDom page cleanups failed");
+        await runCleanupCallbacks(attempts, "Multiple VeloDom page cleanups failed", true);
       });
 
       const loadHtml = pageHtml[page];
@@ -791,9 +786,17 @@ export function createPageRouter(
 
   /** Prefetches the route. */
   function prefetchRoute(path: string | null, pagePath = ""): void {
-    const route = resolvePrefetchRoute(path, pagePath);
+    // Intent is not authorization: do not run guards or evaluate guarded
+    // modules, and use the same path boundary as actual navigation.
+    if (globalGuards.length || !isAppRelativePath(path)
+      || new URL(document.baseURI).origin !== window.location.origin) return;
+    const localPath = stripBasePath(path, basePath);
+    if (!isAppRelativePath(localPath)) return;
+    const route = pagePath
+      ? createLegacyRoute(localPath, pagePath, routeTable, pageConfigs)
+      : resolveRouteLocation(localPath, routeTable);
 
-    if (!route?.matched || route.page === currentRoute?.page) return;
+    if (!route.matched || route.beforeEnter || route.page === currentRoute?.page) return;
     if (prefetchedPages.has(route.page) || prefetchPromises.has(route.page)) {
       return;
     }
@@ -821,20 +824,6 @@ export function createPageRouter(
       });
 
     prefetchPromises.set(route.page, promise);
-  }
-
-  /** Resolves the prefetch route. */
-  function resolvePrefetchRoute(
-    path: string | null,
-    pagePath = ""
-  ): RouteLocation | null {
-    if (!path || typeof path !== "string" || !path.startsWith("/")) {
-      return null;
-    }
-
-    return pagePath
-      ? createLegacyRoute(path, pagePath)
-      : resolveRouteLocation(stripBasePath(path, basePath), routeTable);
   }
 
   /** Releases resources owned by this module instance. */
@@ -1113,23 +1102,26 @@ function normalizeGuards(
   return guards as NavigationGuard[];
 }
 
-/** Creates the legacy route. */
-function createLegacyRoute(path: string, pagePath: string): RouteLocation {
-  const url = new URL(
-    String(path || "/"),
-    "http://velodom.local"
-  );
+/** Resolves the legacy resource override without dropping its page guard. */
+function createLegacyRoute(
+  path: string,
+  pagePath: string,
+  routeTable: ReturnType<typeof createRouteTable>,
+  pageConfigs: Record<string, PageConfig>
+): RouteLocation {
+  const url = new URL(String(path || "/"), "http://velodom.local");
+  const page = resolvePage(url.pathname, pagePath);
+  const record = routeTable.find(entry => entry.page === page);
+  const config = pageConfigs[page];
 
   return {
+    ...resolveRouteLocation(url, record ? [record] : []),
     matched: true,
-    page: resolvePage(url.pathname, pagePath),
+    page,
     path: url.pathname,
     pattern: "",
-    hash: normalizeHash(url.hash),
-    params: {},
-    query: {},
-    meta: {},
-    beforeEnter: null
+    meta: { ...(record?.meta ?? config?.meta) },
+    beforeEnter: record?.beforeEnter ?? config?.beforeEnter ?? null
   };
 }
 
@@ -1373,11 +1365,6 @@ function decodeHash(hash: string): string {
   } catch {
     return hash;
   }
-}
-
-/** Normalizes the hash. */
-function normalizeHash(hash: string): string {
-  return String(hash || "").replace(/^#/, "");
 }
 
 /** Scrolls the to position. */

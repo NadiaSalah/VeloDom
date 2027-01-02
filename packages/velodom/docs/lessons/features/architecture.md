@@ -48,7 +48,7 @@ inspectPluginConformance(integration, { target: "browser" });
 ```
 
 
-A plugin's `version` identifies the plugin itself. Its `velodom` range declares compatible framework versions; your application's own package version is independent too. Use `vd --version` to inspect the installed framework.
+Plugin `version` is independent of its compatible `velodom` range. Setup failure rolls back completed plugins; destroy cancels mounting and cleans up late results. Retry only after pending setup settles. Plugins must cancel their own I/O.
 
 ### Grow by feature ownership, not another module system.
 

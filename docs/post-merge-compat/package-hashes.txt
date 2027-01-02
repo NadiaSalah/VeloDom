@@ -1,0 +1,2 @@
+323ee3c45c8e449c5e00b26c0b16cd9ab0a697d1065e7b740f2e3208b94032c9  ../artifacts/baseline/velodom-1.0.1.tgz
+29bb7b253b91c9e90eb3a2fc937c8d93101e407735e3f2d98e59cdb1de6603d3  ../artifacts/main/velodom-1.0.1.tgz

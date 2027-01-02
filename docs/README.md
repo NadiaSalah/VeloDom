@@ -1589,8 +1589,13 @@ Route prefetch is intentionally opt-in per link. Add `vd-prefetch` beside
 
 The compiler normalizes this to `data-vd-prefetch`. The router listens for
 lightweight user intent events such as hover, keyboard focus, and touch start.
-It warms the matched page resources, but it does not mount the page, run page
-`init()`, change state, or navigate until the user actually opens the route.
+It warms unguarded, matched app-relative page resources (including page-module
+evaluation). A global or page guard disables intent prefetch without running
+any guard. External, protocol-relative and ambiguous URLs are ignored. Prefetch
+does not mount, load page data, run `init()`, or navigate; module top-level
+side effects remain application-owned. Legacy `vd-path` page mappings still
+run global guards then the resolved page's guard and metadata, never bypassing
+authorization. Server authorization is still required.
 
 ## Reactive State
 
@@ -4979,7 +4984,10 @@ Adapters must keep discovery outside the router, return lazy loaders, validate
 their own contract, and never add sessions, cookies, server rendering, or
 request-time policy to the browser runtime. Plugins are setup functions or
 objects with `setup()` and optional `cleanup()`; setup order is preserved and
-cleanup runs in reverse order.
+cleanup runs in reverse order, including when another cleanup fails. Setup failure
+rolls back completed plugins. Destroy fences pending mounts and disposes a late
+cleanup when setup settles; retry mount after pending work settles. Plugins must
+manage their own I/O cancellation and partial setup failure.
 
 ### Browser policy and real-browser verification
 

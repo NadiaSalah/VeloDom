@@ -40,7 +40,7 @@ export default {
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> precedes page <code>beforeEnter</code>. Use app-relative targets. Route dictionaries ignore prototype-sensitive keys; authorize private data server-side.</div>
+<div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> precedes page <code>beforeEnter</code>. Use local paths; page overrides keep guards. Route dictionaries reject prototype keys; authorize data server-side.</div>
 <!-- /vd-html -->
 
 

@@ -1,0 +1,1 @@
+window.qa??=[];window.qa.push('eval:private-intent');export const state={};export function init({ctx}){window.qa.push('init:private-intent');ctx.onCleanup(()=>window.qa.push('cleanup:private-intent'));}

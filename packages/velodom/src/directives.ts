@@ -8,6 +8,7 @@
  * ----------------------------------------
  */
 
+import { throwCleanupErrors } from "./lifecycle.ts";
 import {
   VD_COMPILER_FEATURES,
   VD_DIRECTIVE_RUNTIME_FEATURES
@@ -81,8 +82,7 @@ function applyLoadedDirectives(
       for (const result of results) {
         if (result.status === "rejected") errors.push(result.reason);
       }
-      if (errors.length === 1) throw errors[0];
-      if (errors.length > 1) throw new AggregateError(errors, "Multiple VeloDom directive cleanups failed");
+      throwCleanupErrors(errors, "Multiple VeloDom directive cleanups failed");
     });
     return disposal;
   };

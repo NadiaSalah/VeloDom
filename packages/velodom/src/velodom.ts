@@ -45,15 +45,31 @@ export function createApp(options: VeloDomAppOptions): VeloDomApp {
     })
   );
 
+  let generation = 0;
+  let mounting: Promise<unknown> | undefined;
+  let destroying: Promise<void> | undefined;
+
   Object.assign(app, {
-    async mount() {
-      await plugins.setup();
-      return router.init();
+    mount() {
+      if (mounting) return mounting;
+      const owner = generation;
+      const task = (async () => {
+        if (destroying) await destroying;
+        if (owner !== generation) return;
+        await plugins.setup();
+        if (owner === generation) return router.init();
+      })().finally(() => {
+        if (mounting === task) mounting = undefined;
+      });
+      if (owner === generation) mounting = task;
+      return task;
     },
 
-    async destroy() {
-      await router.destroy();
-      await plugins.destroy();
+    destroy() {
+      generation++;
+      mounting = undefined;
+      return destroying ??= router.destroy().finally(plugins.destroy)
+        .finally(() => { destroying = undefined; });
     },
     navigate,
     invalidatePageData: router.invalidatePageData,

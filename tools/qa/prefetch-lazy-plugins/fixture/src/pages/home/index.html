@@ -1,0 +1,14 @@
+<main><h1>Home</h1>
+<nav>
+<p><a id="likely" href="/likely" vd-nav vd-prefetch>Likely</a></p>
+<p><a id="focus" href="/focus" vd-nav vd-prefetch>Focus</a></p>
+<p><a id="touch" href="/touch" vd-nav vd-prefetch>Touch</a></p>
+<p><a id="lazy" href="/lazy" vd-nav>Lazy</a></p>
+<p><a id="private" href="/private" vd-nav>Protected</a></p>
+<p><a id="private-intent" href="/private-intent" vd-nav vd-prefetch>Protected intent diagnostic</a></p>
+<p><a id="external-intent" href="//outside.invalid/external-probe" vd-nav vd-prefetch>External intent</a></p>
+</nav>
+<form id="form" data-vd-form vd-validate novalidate action="/api/form" method="post">
+<label>Message <input id="message" name="message" required></label><button id="submit" type="submit">Submit</button><p data-vd-form-status id="status"></p><small data-vd-form-error="message"></small>
+</form><p id="data">{{ data?.value }}</p><img id="lazy-image" src="/pixel.svg" loading="lazy" width="50" height="50" alt="Test image" style="display:block;margin-top:10000px">
+</main>

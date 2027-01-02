@@ -323,7 +323,11 @@ for older split component/request paths; prefer a complete slash/dot name.
 <a href="/likely-next" vd-nav vd-prefetch>Prefetch on intent</a>
 ```
 
-Only app-relative paths are router targets. Fragment-only navigation on a committed matched route (native or router-driven, including clearing the fragment) retains the mounted page, state and data at the same path/query. Router-driven fragment changes dispatch `hashchange`; native events are not duplicated. Actual path/query changes still run guards. Initial mounting without a hash preserves
+Only app-relative paths are router targets. `vd-prefetch` warms unguarded local
+page resources on intent (including module evaluation), not data or mounting.
+A global/page guard disables intent prefetch without executing the guard;
+external or ambiguous URLs are ignored. Legacy `vd-path` mappings still run
+global then mapped-page guards and retain the page metadata. Fragment-only navigation on a committed matched route (native or router-driven, including clearing the fragment) retains the mounted page, state and data at the same path/query. Router-driven fragment changes dispatch `hashchange`; native events are not duplicated. Actual path/query changes still run guards. Initial mounting without a hash preserves
 existing scroll, including scrolling before async mounting finishes. Subsequent
 route changes reset to the top; Back/Forward restores saved positions unless a matching anchor takes priority. Initial
 hash URLs still scroll to their target. Route context exposes:
@@ -620,6 +624,13 @@ object form. `version` is exact; `velodom` accepts `*`, an exact version,
 `1.x`, caret, tilde, or whitespace-separated comparators. Capabilities are
 `browser`, `build`, or `node`. `inspectPluginConformance()` returns static
 diagnostics and never runs setup/cleanup; there is no built-in marketplace.
+
+Completed plugin cleanups run in reverse order even when another cleanup rejects.
+Rejected setup rolls back completed plugins. Destroy during pending setup fences
+the old mount immediately; a late returned cleanup is disposed once when setup
+settles. A new mount cannot start while that previous plugin lifecycle remains
+pending (retry after it settles). Plugin authors must still cancel their own I/O
+and handle setup failures before returning a cleanup.
 
 Additional public functionality is separated into the documented package
 subpaths. See `FEATURE_INVENTORY.md` for exact capability status and

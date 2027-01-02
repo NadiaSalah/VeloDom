@@ -76,5 +76,5 @@ Runtime failures carry a stable diagnostic ID, a compiler/router/ request/compon
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Guardrails, not guesses:</strong> compiler diagnostics identify common missing image descriptions, dimensions, form labels, unsafe URLs, and non-semantic click targets. Fix the source; do not suppress a useful warning. Prefetch only likely next routes, and never put private data in static page-data output.</div>
+<div class="callout"><strong>Guardrails, not guesses:</strong> compiler diagnostics identify common missing image descriptions, dimensions, form labels, unsafe URLs, and non-semantic click targets. Fix the source; do not suppress a useful warning. Intent prefetch warms only unguarded local routes (no guard execution); keep private data out of static output.</div>
 <!-- /vd-html -->

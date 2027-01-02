@@ -1,0 +1,1 @@
+export default {path:'/private',layout:false,beforeEnter:()=>{if(typeof window!=='undefined'){window.qa??=[];window.qa.push('guard:private');}return '/';},seo:{title:'private QA',description:'Public guard test document (no private data)',canonical:'/private',lang:'en'}};
