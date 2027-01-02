@@ -8,7 +8,7 @@ eyebrow: "05 · navigation"
 
 ## Folder paths become predictable client routes.
 
-Nested folders map to nested routes and bracket folders map to params. VeloDom also supports route config overrides, guards, query values, route metadata, focus management, scroll restoration, hashes, and opt-in link prefetch.
+Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
 
 
 <!-- code-meta: {"title":"routing by convention","label":"folders first"} -->
@@ -40,12 +40,12 @@ export default {
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> functions run before the matched page's <code>beforeEnter</code>. Guards require app-relative destinations. Route dictionaries ignore prototype-sensitive keys; private data still needs server authorization.</div>
+<div class="callout"><strong>Guard order:</strong> global <code>router.beforeEach</code> precedes page <code>beforeEnter</code>. Use app-relative targets. Route dictionaries ignore prototype-sensitive keys; authorize private data server-side.</div>
 <!-- /vd-html -->
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Same-page hashes:</strong> the router updates history, scrolls and focuses without remounting, then emits <code>hashchange</code> for route-aware UI.</div>
+<div class="callout"><strong>Same-page hashes:</strong> native or router-driven fragment-only history changes (including clearing) retain the page and data. Router-driven changes dispatch <code>hashchange</code>; native events are not duplicated. Path/query changes still run guards.</div>
 <!-- /vd-html -->
 
-Initial mounting without a hash preserves your scroll position, even when components finish loading later. Subsequent page changes reset to the top; Back/Forward restores saved positions. An initial hash URL still opens its matching section.
+Initial mounting without a hash keeps scroll; page changes reset to top. Back/Forward restores saved positions when no matching anchor takes priority. Initial hash opens its section.

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { VD } from "../../../packages/velodom/src/constants.ts";
-import { applyDirectives } from "../../../packages/velodom/src/directives.ts";
+import { VD, VD_COMPILER_FEATURES } from "../../../packages/velodom/src/constants.ts";
+import { applyDirectives, prepareDirectiveFeatures } from "../../../packages/velodom/src/directives.ts";
 import { createState } from "../../../packages/velodom/src/reactive.ts";
 
 class FakeElement {
@@ -73,4 +73,14 @@ test("bindings wait until their conditional element becomes active", async () =>
   assert.equal(element.getAttribute("href"), "/blog/posts/7");
 
   cleanup();
+});
+
+test("manifest-selected preparation loads only needed directive applicators and respects cancellation", async () => {
+  const features = await prepareDirectiveFeatures([VD_COMPILER_FEATURES.TEXT]);
+  assert.equal(features.length, 1);
+  assert.equal(features[0].name, "applyText");
+  assert.deepEqual(await prepareDirectiveFeatures([]), []);
+  const controller = new AbortController();
+  controller.abort();
+  assert.throws(() => prepareDirectiveFeatures([VD_COMPILER_FEATURES.TEXT], controller.signal), { name: "AbortError" });
 });

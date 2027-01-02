@@ -207,6 +207,14 @@ a wider browser-support promise.
 Its successful run is the required replacement for an unavailable local
 Firefox compositor.
 
+The release workflow also runs a separate Request/Form/CRUD CI job. On
+`main`, the reusable learning-site deployment workflow may run only after
+both that job and the strict browser matrix succeed. Pull requests run the
+test gates without deploying. For a manual rerun, dispatch the release
+workflow on `main`; there is no direct deployment dispatch that bypasses
+the gates. The candidate must still pass these CI checks; local evidence does
+not assert a successful hosted deployment or npm publication.
+
 Desktop and mobile Chromium are the default required local targets. Firefox,
 WebKit, and mobile WebKit run when selected through
 `VELODOM_BROWSER_TARGETS`; release CI explicitly selects all five targets in

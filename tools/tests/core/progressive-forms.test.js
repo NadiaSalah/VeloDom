@@ -10,6 +10,8 @@
  */
 
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { once } from "node:events";
 import test from "node:test";
 import { createPluginManager } from "../../../packages/velodom/src/plugins.ts";
 import { VD_FORMS } from "../../../packages/velodom/src/constants.ts";
@@ -72,6 +74,81 @@ test("progressive forms preserve native fields and expose loading and success st
   assert.equal(request.options.body.get("csrf"), "application-token");
 
   await manager.destroy();
+});
+
+test("pending enhanced form cancels duplicate native submission and sends one accepted HTTP write", async () => {
+  let acceptedWrites = 0;
+  let notifyAccepted;
+  let releaseResponse;
+  const accepted = new Promise(resolve => { notifyAccepted = resolve; });
+  const responseGate = new Promise(resolve => { releaseResponse = resolve; });
+  const server = createServer(async (request, response) => {
+    let body = "";
+    for await (const chunk of request) body += chunk;
+    if (request.method !== "POST" || request.url !== "/contact"
+      || new URLSearchParams(body).get("title") !== "Book") {
+      response.writeHead(400).end();
+      return;
+    }
+    acceptedWrites++;
+    notifyAccepted();
+    await responseGate;
+    response.writeHead(201, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({ message: "Saved" }));
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  document.body.innerHTML = `
+    <form data-vd-form action="${origin}/contact" method="post">
+      <input name="title" value="Book">
+      <button type="submit">Send</button>
+      <button type="submit" formmethod="dialog">Close</button>
+      <p data-vd-form-status></p>
+    </form>
+    <form id="ordinary" method="post"><button>Native</button></form>
+    <form id="dialog" data-vd-form method="dialog"><button>Dialog</button></form>
+  `;
+  const form = document.querySelector("form[data-vd-form]");
+  const dialog = document.querySelector("#dialog");
+  let transportCalls = 0;
+  let laterSubmitListeners = 0;
+  form.addEventListener("submit", () => { laterSubmitListeners++; });
+  const manager = createPluginManager([
+    createProgressiveFormsPlugin({
+      allowedActionOrigins: [origin],
+      fetch: (url, options) => {
+        transportCalls++;
+        return globalThis.fetch(url, options);
+      }
+    })
+  ]);
+  try {
+    await manager.setup();
+    assert.equal(submit(dialog).defaultPrevented, false, "idle dialog remains native");
+    assert.equal(submit(document.querySelector("#ordinary")).defaultPrevented, false);
+    assert.equal(submit(form).defaultPrevented, true);
+    await accepted;
+    assert.equal(form.getAttribute("data-vd-form-state"), "loading");
+    // Simulate a fresh native submit dispatch (e.g. keyboard or requestSubmit)
+    // while a fetch is pending; it must not reach the default browser action.
+    const duplicate = submit(form);
+    assert.equal(duplicate.defaultPrevented, true, "duplicate native submit must be canceled");
+    const dialogOverride = new window.SubmitEvent("submit", {
+      bubbles: true, cancelable: true, submitter: form.querySelector("[formmethod=dialog]")
+    });
+    form.dispatchEvent(dialogOverride);
+    assert.equal(dialogOverride.defaultPrevented, true, "pending owner cancels even a changed submitter");
+    assert.equal(laterSubmitListeners, 0);
+    assert.equal(acceptedWrites, 1);
+    assert.equal(transportCalls, 1);
+    releaseResponse();
+    await waitFor(() => assert.equal(form.getAttribute("data-vd-form-state"), "success"), { attempts: 100 });
+  } finally {
+    releaseResponse();
+    await manager.destroy();
+    await new Promise(resolve => { server.close(() => resolve()); server.closeAllConnections(); });
+  }
 });
 
 test("progressive forms render server field errors and delegate redirects", async () => {

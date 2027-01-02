@@ -38,10 +38,7 @@ export async function applyDirectives(
   options: DirectiveRuntimeOptions = {}
 ): Promise<DirectiveCleanup> {
   assertRequestActive(options.signal);
-  const featureNames = selectDirectiveFeatures(options.features);
-  const features = await awaitWithAbort(Promise.all(
-    featureNames.map(loadDirectiveFeature)
-  ), options.signal);
+  const features = await prepareDirectiveFeatures(options.features, options.signal);
   assertRequestActive(options.signal);
 
   return applyLoadedDirectives(
@@ -50,6 +47,12 @@ export async function applyDirectives(
     options,
     features
   );
+}
+
+/** Preloads only the manifest-selected runtime features, without touching DOM. */
+export function prepareDirectiveFeatures(features?: string[], signal?: AbortSignal) {
+  assertRequestActive(signal);
+  return awaitWithAbort(Promise.all(selectDirectiveFeatures(features).map(loadDirectiveFeature)), signal);
 }
 
 /** Applies the loaded directives. */

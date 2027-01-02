@@ -50,7 +50,7 @@ File routes and explicit registries produce named handlers. `vd-request` accepts
 ```
 
 
-Use `vd-form` for action/FormData or `vd-request` for a named route, not both. Enhanced forms honor submitter overrides, block GET passwords, and allow only same-origin HTTP(S) actions/redirects unless developer code specifies exact `allowedActionOrigins` or `allowedRedirectOrigins`. Prefer JSON redirects; `followHttpRedirects` is an explicit trusted-backend opt-in. Native fallback and server authorization/CSRF still need application policy. Multipart files and accessible server errors are supported; abort cannot undo a server write.
+Use `vd-form` for action/FormData or `vd-request` for a named route, not both. Enhanced forms honor submitter overrides, block GET passwords, and allow only same-origin HTTP(S) actions/redirects unless developer code specifies exact `allowedActionOrigins` or `allowedRedirectOrigins`. Prefer JSON redirects; `followHttpRedirects` is an explicit trusted-backend opt-in. Native fallback and server authorization/CSRF still need application policy. Multipart files and accessible server errors are supported; abort cannot undo a server write. While the enhanced request is pending, a second submit event from that same form is canceled rather than falling through to a native browser submission. This prevents that duplicate path, not all duplicate writes. Use backend idempotency where required.
 
 ### Editing shared records needs an explicit revision.
 
@@ -81,3 +81,8 @@ Use `vd-form` for action/FormData or `vd-request` for a named route, not both. E
 
 
 [Try the optional multi-step and repeatable-field lesson →](/forms)
+
+
+### CRUD: authorize each operation on the backend.
+
+Keep drafts separate. After a confirmed write, invalidate affected data and explicitly refetch. Report refresh failure separately; retry the read, not the write. Retrying mutations requires server idempotency or status recovery.

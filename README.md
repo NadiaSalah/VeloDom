@@ -29,6 +29,7 @@ are separate operations requiring owner approval.
 - [Canonical educational lessons](packages/velodom/docs/LESSONS.md) — edit
   the linked Markdown files to update the teaching site.
 - [Syntax reference](packages/velodom/docs/SYNTAX_REFERENCE.md)
+- [Optional scoped live delivery recipe](examples/scoped-live-delivery/README.md) — application/backend-owned, fixed scheduling and optional smaller authorized envelopes, not a Core feature.
 - [Feature inventory and limitations](packages/velodom/docs/FEATURE_INVENTORY.md)
 - [AI context](packages/velodom/AI_CONTEXT.md) and [AI guide](packages/velodom/docs/AI_GUIDE.md)
 - [Current TODO](docs/TODO.md), [release checklist](docs/RELEASING.md),
@@ -43,9 +44,12 @@ with OpenAI Codex. VeloDom is a human-led, AI-assisted project: Codex supported
 implementation, review, and documentation under the creator's direction. VeloDom
 is an independent project, not an official OpenAI product.
 
-The `Deploy learning site to GitHub Pages` workflow builds and deploys the blog
-from `main`. In repository **Settings → Pages → Build and deployment**, select
-**GitHub Actions**. Check **Actions** for deployment status and the published URL.
+The learning-site deployment is a reusable GitHub Pages workflow called only
+after the strict release browser matrix and separate Request/Form/CRUD CI job
+both succeed on `main`. To rerun manually, dispatch the release workflow on
+`main`, not the deployment workflow directly. In repository **Settings → Pages →
+Build and deployment**, select **GitHub Actions**. Check **Actions** for the
+gate results, deployment status and published URL.
 The generated site is uploaded as an Actions artifact, not committed to Git.
 VeloDom's SEO build writes canonical URLs and the sitemap for the deployment
 prefix; the blog does not maintain a second generator.

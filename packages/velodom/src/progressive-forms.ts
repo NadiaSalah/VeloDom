@@ -77,7 +77,16 @@ export function createProgressiveFormsPlugin(
       const onSubmit = (event: Event) => {
         const form = getProgressiveForm(event.target, selector);
 
-        if (!form || activeRequests.has(form)) return;
+        if (!form) return;
+
+        // An enhanced form with a pending request already owns submission.
+        // Do not let a duplicate event fall through to the native browser
+        // action, which could submit the write a second time.
+        if (activeRequests.has(form)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
 
         const submitter = (event as SubmitEvent).submitter;
         const control = submitter instanceof HTMLElement && ("form" in submitter) && submitter.form === form
