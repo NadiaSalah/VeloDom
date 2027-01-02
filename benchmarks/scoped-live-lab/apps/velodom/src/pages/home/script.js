@@ -1,5 +1,5 @@
 import {createScopedSync} from "../../../../../shared/scoped-sync.mjs";
-import {applyChange,emptyLive,scopeForHash} from "../../live-rows.js";
+import {applyChange,emptyLive,scopeForHash,modeForQuery} from "../../live-rows.js";
 
 export function init({state}) {
   state.draft ??= "";
@@ -42,13 +42,19 @@ export function mounted({state,ctx}) {
     const generationAtStart=generation;
     const scopeDrafts=drafts;
     const isCurrent=()=>!ctx.signal.aborted && generation===generationAtStart && currentScope()===scope;
+    const mode=modeForQuery(ctx.query.mode);
     active=createScopedSync({
       scope,
-      mode:ctx.query.mode==="snapshot"?"snapshot":"delta",
+      mode,
       signal:ctx.signal,
       clearOnPause:true,
       clearOnFailure:true,
       isCurrent,
+      onDecision({tier,delayMs,urgent,reason}){
+        if(mode==="adaptive" && isCurrent() && !document.hidden){
+          window.dispatchEvent(new CustomEvent("atlas-live-decision",{detail:{tier,delayMs,urgent,reason}}));
+        }
+      },
       onCommit(change){
         if(!isCurrent() || document.hidden) return false;
         const next=applyChange(state.live,change,scopeDrafts);

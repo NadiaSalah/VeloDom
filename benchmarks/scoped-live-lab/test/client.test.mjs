@@ -128,3 +128,37 @@ test('oversize individual frame rejected and no unbounded retained buffer',async
  const reading=readInvalidationStream(c.body,scope,controller.signal,()=>{throw new Error('unexpected');});
  c.send('x'.repeat(20000));c.end();await assert.rejects(reading,/Oversized/);
 });
+test('adaptive only opts into server delivery and bounded local decisions; fixed controls unchanged',async t=>{
+ const server=createLiveServer({heartbeatMs:30,leaseMs:3000});
+ await new Promise(r=>server.server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.server.address().port;
+ const calls=[],decisions=[];
+ const fetchImpl=(path,options)=>{
+  calls.push(path);
+  return fetch(base+path,{...options,headers:{...options.headers,cookie:'live_session=alice'}});
+ };
+ const a=harness(t,fetchImpl,{mode:'adaptive',onDecision:d=>decisions.push(d),adaptiveGetHints:()=>({saveData:true}),batchMs:25,idleMs:500});
+ t.after(async()=>{a.sync.stop();await server.close();});
+ a.sync.start();await wait(()=>a.statuses.at(-1)?.state==='fresh');
+ assert.equal(decisions.length,0);
+ assert(calls.every(p=>!p.includes('delivery=')));
+ server.commitMutation({kind:'update',id:1,changes:{stock:4}});
+ await wait(()=>a.statuses.at(-1)?.revision===2&&a.statuses.at(-1)?.state==='fresh');
+ assert.equal(a.commits.at(-1).upserts[0].stock,4);
+ assert(calls.some(p=>p.includes('/delta?')&&p.includes('delivery=adaptive')));
+ assert(decisions.length>0&&decisions.every(d=>d.urgent&&d.delayMs<=25));
+ const before=decisions.length;
+ a.sync.pause();await wait(()=>server.diagnostics().activeConnections===0);
+ a.sync.resume();await wait(()=>a.statuses.at(-1)?.state==='fresh');
+ assert.equal(decisions.length,before);
+ a.sync.stop();await wait(()=>server.diagnostics().activeConnections===0);
+ const b=harness(t,fetchImpl,{mode:'delta',onDecision:()=>{throw Error('fixed control diagnostics must never run');},idleMs:500});
+ t.after(()=>b.sync.stop());
+ const start=calls.length;
+ b.sync.start();await wait(()=>b.statuses.at(-1)?.state==='fresh');
+ server.commitMutation({kind:'update',id:1,changes:{stock:6}});
+ await wait(()=>b.statuses.at(-1)?.revision===3&&b.statuses.at(-1)?.state==='fresh');
+ assert.equal(b.commits.at(-1).upserts[0].stock,6);
+ assert(calls.slice(start).every(p=>!p.includes('delivery=')));
+ b.sync.stop();
+});

@@ -1,0 +1,34 @@
+✔ unknown defaults balanced and hysteresis prevents premature switch (2.826592ms)
+✔ adaptive reacts to measured improvement and changed hints without persistence (1.473286ms)
+✔ misleading or missing hints cannot override measured pressure or introduce urgency delay (3.312707ms)
+✔ invalid samples and hint access fail neutral; diagnostics only coarse fields (2.99652ms)
+✔ coarse current network hints can inhibit fast tier, but cannot dictate measured pressure (1.648512ms)
+✔ sparse Unicode update chooses actual wire byte delta, dense atomic 24-row change chooses reset; legacy stays delta (177.547263ms)
+✔ membership shift, count-only update and unchanged projection retain coherence at same revision (122.850146ms)
+✔ gap, future, expired cursors reset with authorized latest snapshot, no tenant leakage or strategy aliases (85.934575ms)
+✔ TTL expiry and transaction rollback preserve old projection; bounded batch rejects >100 mutations (106.956842ms)
+✔ compression limitation: fixture compares uncompressed entity bytes; compressed ranking separately measured, not used (177.780941ms)
+✔ seed bounded catalog projections and tenant auth, denied scopes no data/count/version leak (217.455947ms)
+✔ same-projection delta exact, catalog membership shifts across filters, hidden row and tenant revisions independent (141.370805ms)
+✔ durable scoped transaction, rollback emits nothing, restart/reconnect and bounded history reset (103.16909ms)
+✔ snapshot→subscribe race covered by latest revision; only exact scope published; revoke/limits release streams (95.340577ms)
+✔ bad cursor, unknown method/controls and future reset do not expose authority (53.529473ms)
+✔ actual server: bounded projection, delta coalescing, private disconnect re-authorizes and clears (196.232927ms)
+✔ fragmented UTF-8/CRLF frame parser, malformed bytes and scope rejected (8.406307ms)
+✔ abort during first event does not deliver following same-chunk events (3.457726ms)
+✔ old snapshot cannot commit after newer invalidation; delta retries same applied cursor (51.804836ms)
+✔ bad delta never commits, falls back to validated snapshot (34.790613ms)
+✔ hidden race false commit and ignored-abort late response cannot advance cursor (38.883099ms)
+✔ malformed snapshot and invalid scope terminate without displaying rows (14.096047ms)
+✔ network retry bounded and no hidden requests, manual refresh resumes (174.985516ms)
+✔ handshake then immediate EOF retries are bounded, new private epoch allowed (152.776119ms)
+✔ oversize individual frame rejected and no unbounded retained buffer (4.376716ms)
+✔ adaptive only opts into server delivery and bounded local decisions; fixed controls unchanged (96.40348ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1410.484737

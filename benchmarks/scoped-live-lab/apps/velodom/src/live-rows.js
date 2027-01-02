@@ -1,4 +1,9 @@
 // App-owned model: immutable membership, identity-preserved mutable row views.
+// Only an explicit, single query value opts into the adaptive arm.
+export function modeForQuery(mode) {
+  if(mode==="snapshot" || mode==="adaptive") return mode;
+  return "delta";
+}
 export const emptyLive = () => ({rows:[],total:0,revision:0});
 export function scopeForHash(hash) {
   switch(hash) {

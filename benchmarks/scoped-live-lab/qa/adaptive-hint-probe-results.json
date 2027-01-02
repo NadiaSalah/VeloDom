@@ -1,0 +1,13 @@
+{
+  "purpose": "Independent same-document CDP network hint characterization; no application performance claims.",
+  "chromium": "158.0.8127.0",
+  "method": "Network.emulateNetworkConditions on one data document, 150ms settling time per setting.",
+  "results": [
+    {"name":"fast","configured":{"latencyMs":10,"downloadBps":6250000,"uploadBps":6250000,"connectionType":"wifi"},"observed":{"available":true,"effectiveType":"4g","rttMs":0,"downlinkMbps":10,"saveData":false,"hardwareConcurrency":9,"deviceMemory":null}},
+    {"name":"medium","configured":{"latencyMs":60,"downloadBps":1000000,"uploadBps":250000,"connectionType":"cellular4g"},"observed":{"available":true,"effectiveType":"4g","rttMs":50,"downlinkMbps":7.65,"saveData":false,"hardwareConcurrency":9,"deviceMemory":null}},
+    {"name":"constrained","configured":{"latencyMs":150,"downloadBps":200000,"uploadBps":93750,"connectionType":"cellular3g"},"observed":{"available":true,"effectiveType":"4g","rttMs":150,"downlinkMbps":1.55,"saveData":false,"hardwareConcurrency":9,"deviceMemory":null}},
+    {"name":"restored","configured":{"latencyMs":60,"downloadBps":1000000,"uploadBps":250000,"connectionType":"cellular4g"},"observed":{"available":true,"effectiveType":"4g","rttMs":50,"downlinkMbps":7.65,"saveData":false,"hardwareConcurrency":9,"deviceMemory":null}}
+  ],
+  "limits": ["CDP is an emulator, not real mobile hardware.", "RTT and downlink hints are rounded/capped and not exact configured values.", "EffectiveType remained 4g for all configurations; changing CDP connectionType did not imply changing effectiveType.", "HardwareConcurrency did not reflect throttling, deviceMemory unavailable for this data URL."],
+  "conclusion":"Measured profile changes can be observed via actual network hints RTT/downlink, but should not be equated with physical device class or reliable effectiveType transitions. Injected hints are separate policy tests."
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {applyChange,emptyLive,scopeForHash} from "../src/live-rows.js";
+import {applyChange,emptyLive,scopeForHash,modeForQuery} from "../src/live-rows.js";
 const row=(id,price=100)=>({id,name:`Item ${id}`,category:"home",price,stock:2,rating:4});
 const snapshot=(revision,items)=>({type:"snapshot",revision,items,total:items.length});
 test("snapshot and delta preserve stable identity including changed record and local draft",()=>{
@@ -23,4 +23,10 @@ test("scope is an explicit allowlist",()=>{
   assert.equal(scopeForHash(""),"catalog-home");assert.equal(scopeForHash("#office"),"catalog-office");
   assert.equal(scopeForHash("#all"),"catalog");assert.equal(scopeForHash("#detail"),"detail-1");
   assert.equal(scopeForHash("#__proto__"),"inactive");assert.equal(scopeForHash("#inactive"),"inactive");
+});
+
+test("adaptive delivery is explicitly selected without changing existing controls",()=>{
+  assert.equal(modeForQuery("adaptive"),"adaptive");
+  assert.equal(modeForQuery("snapshot"),"snapshot");
+  for(const invalid of [undefined,"delta","auto","Adaptive",["adaptive","snapshot"]]) assert.equal(modeForQuery(invalid),"delta");
 });

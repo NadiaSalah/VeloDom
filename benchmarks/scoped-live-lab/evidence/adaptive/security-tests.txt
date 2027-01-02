@@ -1,0 +1,61 @@
+✔ adaptive choice uses actual bounded UTF-8 envelope, both sparse delta and dense reset exactly match authorized snapshot (170.615995ms)
+✔ adaptive selector cannot bypass auth or accept device/timing metadata (114.745985ms)
+✔ coarse policy remains bounded with unavailable, malformed, lying and extreme hints/samples (30.244646ms)
+✔ adaptive real helper has no hint/timing wire, isolates owner and clears private state on pause/revoke (270.564263ms)
+✔ cookie/session, requested projection and origin are independently authorized (451.917458ms)
+✔ reject unauthorized selectors, forged tenant, malformed cursors and public mutations (77.413074ms)
+✔ tenant-local revisions and invalidations never expose or trigger foreign projection activity (79.376537ms)
+✔ revocation, connection limits, lease expiration and retained-history reset are bounded (254.715737ms)
+✔ strict SSE parser accepts split UTF-8/CRLF and only data envelopes (13.76761ms)
+▶ SSE parser rejects malicious frames and bounded buffer violations
+  ✔ wrong scope (0.999772ms)
+  ✔ unknown event (0.348187ms)
+  ✔ bad JSON (0.815643ms)
+  ✔ id mismatch (0.268716ms)
+  ✔ unsafe revision (1.716164ms)
+  ✔ prototype key (0.27746ms)
+  ✔ arbitrary URL (0.356299ms)
+  ✔ duplicate field (1.485926ms)
+  ✔ retry override (0.32369ms)
+  ✔ oversized event (0.250319ms)
+  ✔ oversized fragmented (4.129692ms)
+  ✔ invalid UTF8 (0.298662ms)
+  ✔ truncated (0.208525ms)
+✔ SSE parser rejects malicious frames and bounded buffer violations (14.795073ms)
+✔ abort callback prevents later events from same chunk (2.898181ms)
+✔ 24 of 200 valid records; same-origin/no-store/no redirects; private pause clears (75.040969ms)
+▶ invalid snapshots rejected atomically and terminally
+  ✔ extra URL (11.985437ms)
+  ✔ scope mismatch (8.32935ms)
+  ✔ unsafe revision (2.302641ms)
+  ✔ too many records (3.178845ms)
+  ✔ inconsistent count (3.12234ms)
+  ✔ wrong category (2.730888ms)
+  ✔ unsafe stock (2.566469ms)
+  ✔ unsorted (3.91029ms)
+  ✔ duplicate ID (5.741418ms)
+  ✔ unknown row key (7.184689ms)
+  ✔ prototype field (12.681189ms)
+✔ invalid snapshots rejected atomically and terminally (80.737029ms)
+✔ malformed delta cannot half-apply; authorized snapshot recovery (50.914319ms)
+✔ foreign-scope delta clears private view and does not recover from wrong projection (26.27713ms)
+✔ authorization failure on stream clears private rows and does not retry (60.840629ms)
+✔ unexpected stream EOF clears private data before authorized snapshot (23.824372ms)
+✔ old owner/ignored abort cannot publish delayed snapshot (45.388763ms)
+▶ non-200 success, wrong MIME, redirected and invalid UTF8 snapshots terminal
+  ✔ 206 partial content (7.607819ms)
+  ✔ 201 created (9.924822ms)
+  ✔ wrong MIME (1.868314ms)
+  ✔ redirected (2.554872ms)
+  ✔ invalid UTF8 (2.614151ms)
+✔ non-200 success, wrong MIME, redirected and invalid UTF8 snapshots terminal (26.88639ms)
+✔ browser URL resolution ignores external document base, validates response destination (3.389614ms)
+✔ real scoped helper + authenticated backend isolate tenant state and clear on revocation (260.49416ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1314.321636
