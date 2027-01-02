@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-live-fixture@1.0.0 test
+> node --test
+
+✔ snapshot and delta preserve stable identity including changed record and local draft (2.906533ms)
+✔ wrong base or invalid order fails before editing retained records (1.075826ms)
+✔ scope is an explicit allowlist (0.302638ms)
+✔ adaptive delivery is explicitly selected without changing existing controls (0.492234ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.754504

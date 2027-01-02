@@ -1,0 +1,30 @@
+dynamic velodom:snapshot 1
+pass [["mid","missing",[["sparse",782.34,2247,[]],["burst",1092.342,6754,[]]]],["constrained","lying-fast",[["sparse",417.063,2253,[]],["burst",722.357,4506,[]]]],["mid","save-data",[["sparse",124.419,2253,[]],["burst",1025.679,6759,[]]]]]
+dynamic velodom:delta 1
+pass [["mid","missing",[["sparse",144.937,195,[]],["burst",1156.258,1579,[]]]],["constrained","lying-fast",[["sparse",240.256,197,[]],["burst",717.045,845,[]]]],["mid","save-data",[["sparse",140.836,197,[]],["burst",1050.485,1583,[]]]]]
+dynamic velodom:adaptive 1
+pass [["mid","missing",[["sparse",153.47,195,["balanced"]],["burst",1076.383,1579,["balanced"]]]],["constrained","lying-fast",[["sparse",257.373,197,["constrained"]],["burst",671.294,845,["constrained"]]]],["mid","save-data",[["sparse",137.878,197,["constrained"]],["burst",1031.403,1493,["constrained"]]]]]
+dynamic react:snapshot 1
+pass [["mid","missing",[["sparse",128.757,2247,[]],["burst",1079.973,6753,[]]]],["constrained","lying-fast",[["sparse",282.733,2253,[]],["burst",728.203,4506,[]]]],["mid","save-data",[["sparse",123.104,2253,[]],["burst",1043.876,6759,[]]]]]
+dynamic react:delta 1
+pass [["mid","missing",[["sparse",153.293,195,[]],["burst",618.001,932,[]]]],["constrained","lying-fast",[["sparse",302.775,197,[]],["burst",705.734,845,[]]]],["mid","save-data",[["sparse",130.035,197,[]],["burst",1017.958,1493,[]]]]]
+dynamic react:adaptive 1
+pass [["mid","missing",[["sparse",199.212,195,["balanced"]],["burst",987.565,1489,["balanced"]]]],["constrained","lying-fast",[["sparse",274.736,197,["balanced"]],["burst",684.921,845,["balanced"]]]],["mid","save-data",[["sparse",141.275,197,["balanced"]],["burst",1015.042,1493,["balanced"]]]]]
+dynamic vue:snapshot 1
+pass [["mid","missing",[["sparse",115.384,2247,[]],["burst",1119.871,6753,[]]]],["constrained","lying-fast",[["sparse",219.317,2253,[]],["burst",663.124,4506,[]]]],["mid","save-data",[["sparse",128.817,2253,[]],["burst",1062.442,6759,[]]]]]
+dynamic vue:delta 1
+pass [["mid","missing",[["sparse",122.606,195,[]],["burst",1024.688,1489,[]]]],["constrained","lying-fast",[["sparse",256.052,197,[]],["burst",722.904,935,[]]]],["mid","save-data",[["sparse",138.914,197,[]],["burst",1024.986,1493,[]]]]]
+dynamic vue:adaptive 1
+pass [["mid","missing",[["sparse",208.454,195,["balanced"]],["burst",1032.047,1489,["balanced"]]]],["constrained","lying-fast",[["sparse",307.964,197,["balanced"]],["burst",691.048,845,["balanced"]]]],["mid","save-data",[["sparse",155.323,197,["balanced"]],["burst",1002.919,1493,["balanced"]]]]]
+dynamic svelte:snapshot 1
+pass [["mid","missing",[["sparse",161.806,2247,[]],["burst",1035.633,6753,[]]]],["constrained","lying-fast",[["sparse",228.281,2253,[]],["burst",707.432,4506,[]]]],["mid","save-data",[["sparse",125.714,2253,[]],["burst",1020.691,6759,[]]]]]
+dynamic svelte:delta 1
+pass [["mid","missing",[["sparse",118.553,195,[]],["burst",1110.897,1489,[]]]],["constrained","lying-fast",[["sparse",250.525,197,[]],["burst",707.415,935,[]]]],["mid","save-data",[["sparse",149.598,197,[]],["burst",1016.814,1583,[]]]]]
+dynamic svelte:adaptive 1
+pass [["mid","missing",[["sparse",111.582,195,["balanced"]],["burst",1106.43,1489,["balanced"]]]],["constrained","lying-fast",[["sparse",265.265,197,["balanced"]],["burst",647.967,845,["balanced"]]]],["mid","save-data",[["sparse",147.55,197,["balanced"]],["burst",1067.216,1493,["balanced"]]]]]
+dynamic angular:snapshot 1
+pass [["mid","missing",[["sparse",150.462,2247,[]],["burst",1037.923,6753,[]]]],["constrained","lying-fast",[["sparse",304.239,2253,[]],["burst",742.203,4506,[]]]],["mid","save-data",[["sparse",158.811,2253,[]],["burst",1070.988,6759,[]]]]]
+dynamic angular:delta 1
+pass [["mid","missing",[["sparse",143.57,195,[]],["burst",1077.071,1489,[]]]],["constrained","lying-fast",[["sparse",286.956,197,[]],["burst",763.183,935,[]]]],["mid","save-data",[["sparse",118.885,197,[]],["burst",1009.347,1493,[]]]]]
+dynamic angular:adaptive 1
+pass [["mid","missing",[["sparse",161.463,195,["balanced"]],["burst",1064.062,1489,["balanced"]]]],["constrained","lying-fast",[["sparse",386.134,197,["balanced"]],["burst",776.458,935,["balanced"]]]],["mid","save-data",[["sparse",138.276,197,["balanced"]],["burst",1058.535,1493,["balanced"]]]]]

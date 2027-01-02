@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "name": "sparse exact smaller delta, fixed unchanged",
+      "status": "pass",
+      "evidence": {
+        "fixed": 194,
+        "adaptive": 194,
+        "reset": 2261,
+        "snapshot": 2246
+      }
+    },
+    {
+      "name": "atomic dense exact smaller reset, fixed delta unchanged",
+      "status": "pass",
+      "evidence": {
+        "fixed": 2308,
+        "adaptive": 2285,
+        "reset": 2285,
+        "snapshot": 2270,
+        "revision": 3
+      }
+    },
+    {
+      "name": "gap/future reset, invalid strategy/hint/duplicate deny",
+      "status": "pass",
+      "evidence": {
+        "invalid": 7,
+        "latest": 9
+      }
+    },
+    {
+      "name": "adaptive cannot bypass auth/scope/origin, no-store and tenant isolation",
+      "status": "pass",
+      "evidence": {
+        "alice": 200,
+        "bob": 200,
+        "aliceCache": "no-store"
+      }
+    }
+  ],
+  "diagnostics": {
+    "activeConnections": 0,
+    "totalConnections": 0,
+    "totalEvents": 0,
+    "totalEventBytes": 0,
+    "adaptiveDecisions": {
+      "delta": 2,
+      "reset": 4,
+      "gapReset": 3,
+      "deltaBytes": 2609,
+      "resetBytes": 13902,
+      "chosenBytes": 9441
+    },
+    "connections": []
+  }
+}

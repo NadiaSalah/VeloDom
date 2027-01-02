@@ -1,0 +1,7 @@
+PASS delayed snapshot old scope read cannot commit after Office switch
+PASS delayed delta old scope read cannot commit after Office switch
+PASS delayed adaptive old scope read cannot commit after Office switch
+PASS malformed delta delta rejected and authoritative snapshot refetched
+PASS malformed adaptive delta rejected and authoritative snapshot refetched
+PASS wrong-scope delta delta is terminal, clears private projection and stops requests
+PASS wrong-scope adaptive delta is terminal, clears private projection and stops requests

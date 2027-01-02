@@ -2,7 +2,9 @@ import {createScopedSync} from '../../../shared/scoped-sync.mjs';
 const terminal=()=>({rows:[],total:0,revision:0,status:'stopped',scope:'inactive',draft:'',rowDrafts:{},away:location.pathname==='/inactive'});
 export function createController(){
  let view=terminal(),listeners=new Set(),active=null,generation=0,scope='inactive',owner=null,started=false;
- const mode=new URLSearchParams(location.search).get('mode')==='snapshot'?'snapshot':'delta';
+ const requestedModes=new URLSearchParams(location.search).getAll('mode');
+ const requestedMode=requestedModes.length===1?requestedModes[0]:null;
+ const mode=requestedMode==='snapshot'||requestedMode==='adaptive'?requestedMode:'delta';
  const publish=patch=>{view={...view,...patch};for(const notify of listeners)notify(view)};
  function stop(){generation++;const old=active;active=null;old?.stop();owner?.abort();owner=null;started=false;scope='inactive';publish({rows:[],total:0,revision:0,status:'stopped',scope,rowDrafts:{}})}
  function routeScope(){if(new URLSearchParams(location.search).get('blocked')==='yes')return 'inactive';if(location.pathname==='/inactive')return 'inactive';return ({'':'catalog-home','#':'catalog-home','#catalog':'catalog-home','#office':'catalog-office','#all':'catalog','#detail':'detail-1'})[location.hash]??'inactive'}
@@ -19,7 +21,7 @@ export function createController(){
   const next=routeScope(),away=location.pathname==='/inactive';if(next===scope&&active&&!away)return;
   stop();publish({away,...(away?{draft:''}:{})});if(next==='inactive')return;scope=next;const token=++generation;owner=new AbortController();const signal=owner.signal;
   const isCurrent=()=>token===generation&&scope===next&&!signal.aborted&&routeScope()===next;publish({scope:next,status:'connecting'});
-  active=createScopedSync({scope:next,mode,signal,isCurrent,clearOnPause:true,clearOnFailure:true,onCommit(change){if(!isCurrent()||document.hidden)return false;const rows=reconcile(change);const keys=new Set(rows.map(row=>scope+':'+row.id));const rowDrafts=Object.fromEntries(Object.entries(view.rowDrafts).filter(([k])=>keys.has(k)));publish({rows,rowDrafts,total:change.total,revision:change.revision})},onStatus(message){if(!isCurrent())return;if(message.clear)publish({rows:[],total:0,revision:0,...(message.clearDrafts?{rowDrafts:{},draft:''}:{}),status:message.state});else if(message.clearDrafts)publish({rowDrafts:{},draft:'',status:message.state});else if(view.status!==message.state)publish({status:message.state})}});
+  active=createScopedSync({scope:next,mode,signal,isCurrent,clearOnPause:true,clearOnFailure:true,onDecision(decision){if(mode==='adaptive'&&isCurrent())window.dispatchEvent(new CustomEvent('atlas-live-decision',{detail:{tier:decision.tier,delayMs:decision.delayMs,urgent:decision.urgent,reason:decision.reason}}))},onCommit(change){if(!isCurrent()||document.hidden)return false;const rows=reconcile(change);const keys=new Set(rows.map(row=>scope+':'+row.id));const rowDrafts=Object.fromEntries(Object.entries(view.rowDrafts).filter(([k])=>keys.has(k)));publish({rows,rowDrafts,total:change.total,revision:change.revision})},onStatus(message){if(!isCurrent())return;if(message.clear)publish({rows:[],total:0,revision:0,...(message.clearDrafts?{rowDrafts:{},draft:''}:{}),status:message.state});else if(message.clearDrafts)publish({rowDrafts:{},draft:'',status:message.state});else if(view.status!==message.state)publish({status:message.state})}});
   if(!document.hidden){started=true;active.start()}
  }
  function visibility(){if(!active)return;if(document.hidden){if(started)active.pause()}else if(!started){started=true;active.start()}else active.resume()}

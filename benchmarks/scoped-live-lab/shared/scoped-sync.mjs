@@ -1,3 +1,4 @@
+import {createAdaptivePolicy} from './adaptive-policy.mjs';
 /** Application-owned live projection experiment. No storage, global cache,
  * framework imports, speculative requests, or retained row payloads. */
 const SCOPES = new Set(['catalog','catalog-home','catalog-office','detail-1']);
@@ -178,9 +179,9 @@ export async function readInvalidationStream(body,scope,signal,onEvent,idleMs=35
  * Only row IDs and scalar revision/status are retained here. */
 export function createScopedSync({
   scope,mode='delta',signal,isCurrent=()=>true,onCommit,onStatus=()=>{},
-  fetchImpl=globalThis.fetch.bind(globalThis),clearOnPause=true,clearOnFailure=clearOnPause,batchMs=25,retryMs=250,requestTimeoutMs=10000,idleMs=35000
+  fetchImpl=globalThis.fetch.bind(globalThis),adaptiveGetHints,onDecision,clearOnPause=true,clearOnFailure=clearOnPause,batchMs=25,retryMs=250,requestTimeoutMs=10000,idleMs=35000
 }) {
-  if(!SCOPES.has(scope)||!['snapshot','delta'].includes(mode)||typeof onCommit!=='function'||
+  if(!SCOPES.has(scope)||!['snapshot','delta','adaptive'].includes(mode)||typeof onCommit!=='function'||
     typeof onStatus!=='function'||typeof isCurrent!=='function'||
     !Number.isFinite(batchMs)||batchMs<0||batchMs>1000||
     !Number.isFinite(retryMs)||retryMs<1||retryMs>30000||!Number.isFinite(requestTimeoutMs)||requestTimeoutMs<1||requestTimeoutMs>60000||!Number.isFinite(idleMs)||idleMs<1||idleMs>120000)throw new TypeError('Invalid live synchronization options');
@@ -198,7 +199,7 @@ export function createScopedSync({
     if(key===lastStatus)return;
     lastStatus=key;onStatus({state,revision,...(clear?{clear:true}:{}),...(clearDrafts?{clearDrafts:true}:{})});
   };
-  const path=(kind,after)=>'/api/live/'+kind+'?'+new URLSearchParams({scope,...(after===undefined?{}:{after:String(after)})});
+  const path=(kind,after)=>'/api/live/'+kind+'?'+new URLSearchParams({scope,...(after===undefined?{}:{after:String(after)}),...(mode==='adaptive'&&kind==='delta'?{delivery:'adaptive'}:{})});
   function disposeSession(){
     const s=session;session=null;
     if(s){s.controller.abort();s.readController?.abort();s.streamController?.abort();clearTimeout(s.timer);clearTimeout(s.reconnect);}
@@ -209,8 +210,15 @@ export function createScopedSync({
     disposeSession();drop();
     try{emit('error',true,true);}finally{stopped=true;signal?.removeEventListener('abort',stop);}
   }
-  function schedule(s,ms=batchMs){
+  function schedule(s,ms){
     if(!owns(s)||s.reading||s.timer!==null||s.failures>=MAX_RETRIES||(clearOnFailure&&s.streamFailures>=MAX_RETRIES))return;
+    if(ms===undefined){
+      if(s.policy && !s.forceSnapshot && revision){
+        const decision=s.policy.decision({urgent:true,changes:s.pendingSignals});
+        ms=decision.delayMs;
+        try{onDecision?.(decision);}catch{/* diagnostics cannot control delivery */}
+      }else ms=batchMs;
+    }
     s.timer=setTimeout(()=>{s.timer=null;void reconcile(s);},ms);
   }
   function refreshState(s){
@@ -225,6 +233,8 @@ export function createScopedSync({
     const parentAbort=()=>controller.abort();s.controller.signal.addEventListener('abort',parentAbort,{once:true});
     const deadline=setTimeout(()=>controller.abort(),requestTimeoutMs);
     const resetGeneration=s.resetGeneration,base=revision;
+    const observedSignals=s.pendingSignals;s.pendingSignals=0;
+    const readStarted=s.policy?performance.now():0;
     const snapshot=s.forceSnapshot||mode==='snapshot'||!revision;
     s.forceSnapshot=false;
     try{
@@ -232,6 +242,8 @@ export function createScopedSync({
       if(!owns(s)||controller.signal.aborted||resetGeneration!==s.resetGeneration)return;
       const parsed=snapshot?parseSnapshot(value,scope):parseDelta(value,scope,base,ids);
       const next=parsed.change.revision;
+      const readMs=s.policy?performance.now()-readStarted:0;
+      let commitMs=0;
       // A reset from expired or future cursor requires a coherent snapshot. If
       // returned reset version regresses, clear view first and reset high water.
       if(!snapshot&&value.kind==='reset'&&next<revision){
@@ -247,10 +259,13 @@ export function createScopedSync({
         emit(revision?'stale':'connecting');return;
       }
       if(parsed.change.type==='snapshot'||next!==revision){
+        const commitStarted=s.policy?performance.now():0;
         try{if(onCommit(parsed.change)===false){pause();return;}}catch{terminate(s);return;}
+        if(s.policy)commitMs=performance.now()-commitStarted;
         if(!owns(s))return;
         ids=parsed.ids;revision=next;
       }
+      s.policy?.observe({readMs,commitMs,changes:observedSignals});
       s.failures=0;
       if(!s.streaming)void stream(s);
     }catch(error){
@@ -269,7 +284,7 @@ export function createScopedSync({
       if(owns(s)){
         if(s.failures>=MAX_RETRIES || (clearOnFailure && s.streamFailures>=MAX_RETRIES)){
           if(clearOnFailure){drop();emit('error',true);}else emit('error');
-        }else if(s.forceSnapshot||!revision||revision<s.high)schedule(s,s.failures?Math.min(30000,retryMs*2**(s.failures-1)):batchMs);
+        }else if(s.forceSnapshot||!revision||revision<s.high)schedule(s,s.failures?Math.min(30000,retryMs*2**(s.failures-1)):undefined);
         else refreshState(s);
       }
     }
@@ -292,8 +307,12 @@ export function createScopedSync({
           s.resetGeneration++;s.forceSnapshot=true;s.high=event.revision;
           s.readController?.abort();
           if(event.revision<revision){drop();emit('stale',true);}
-        }else s.high=Math.max(s.high,event.revision);
-        if(s.forceSnapshot||revision<s.high){emit(revision?'stale':'connecting');schedule(s);}
+        }else {if(event.revision>s.high)s.pendingSignals=Math.min(32,s.pendingSignals+1);s.high=Math.max(s.high,event.revision);}
+        if(s.forceSnapshot||revision<s.high){
+          emit(revision?'stale':'connecting');
+          if(s.policy&&event.kind==='reset'){clearTimeout(s.timer);s.timer=null;schedule(s,0);}
+          else schedule(s);
+        }
         else refreshState(s);
       },idleMs);
     }catch(error){
@@ -317,7 +336,7 @@ export function createScopedSync({
   function resume(){
     if(session||!current())return;
     const s={controller:new AbortController(),readController:null,reading:false,streaming:false,connected:false,
-      high:revision,forceSnapshot:!revision,resetGeneration:0,failures:0,streamFailures:0,timer:null,reconnect:null};
+      high:revision,forceSnapshot:!revision,resetGeneration:0,failures:0,streamFailures:0,timer:null,reconnect:null,pendingSignals:0,policy:mode==='adaptive'?createAdaptivePolicy({getHints:adaptiveGetHints,baseBatchMs:batchMs}):null};
     session=s;emit(revision?'stale':'connecting');
     if(revision)void stream(s);else schedule(s,0);
   }
@@ -333,6 +352,7 @@ export function createScopedSync({
   function refresh(){
     const s=session;if(!s||!owns(s))return;
     s.forceSnapshot=true;s.failures=0;s.streamFailures=0;clearTimeout(s.reconnect);s.reconnect=null;
+    if(s.policy){clearTimeout(s.timer);s.timer=null;}
     emit(revision?'stale':'connecting');schedule(s,0);
   }
   signal?.addEventListener('abort',stop,{once:true});
