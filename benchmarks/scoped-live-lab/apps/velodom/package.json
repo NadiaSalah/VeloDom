@@ -1,0 +1,16 @@
+{
+  "name": "velodom-live-fixture",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "velodom": "file:../../artifacts/velodom-1.0.1.tgz"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

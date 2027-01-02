@@ -1,0 +1,78 @@
+{
+  "startedAt": "2027-01-02T00:15:03.270Z",
+  "cases": [
+    {
+      "name": "delayed snapshot old scope read cannot commit after Office switch",
+      "status": "pass",
+      "evidence": {
+        "captured": true,
+        "fulfilled": true,
+        "canceled": false,
+        "connections": [
+          {
+            "tenant": "A",
+            "scope": "catalog-office",
+            "token": "alice"
+          }
+        ],
+        "requests": [
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/events?scope=catalog-home&after=1",
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/snapshot?scope=catalog-office",
+          "/api/live/events?scope=catalog-office&after=1"
+        ]
+      }
+    },
+    {
+      "name": "delayed delta old scope read cannot commit after Office switch",
+      "status": "pass",
+      "evidence": {
+        "captured": true,
+        "fulfilled": true,
+        "canceled": false,
+        "connections": [
+          {
+            "tenant": "A",
+            "scope": "catalog-office",
+            "token": "alice"
+          }
+        ],
+        "requests": [
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/events?scope=catalog-home&after=1",
+          "/api/live/delta?scope=catalog-home&after=1",
+          "/api/live/snapshot?scope=catalog-office",
+          "/api/live/events?scope=catalog-office&after=1"
+        ]
+      }
+    },
+    {
+      "name": "malformed delta rejected and authoritative snapshot refetched",
+      "status": "pass",
+      "evidence": {
+        "intercepted": true,
+        "snapshotResync": true,
+        "requests": [
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/events?scope=catalog-home&after=1",
+          "/api/live/delta?scope=catalog-home&after=1",
+          "/api/live/snapshot?scope=catalog-home"
+        ]
+      }
+    },
+    {
+      "name": "wrong-scope delta is terminal, clears private projection and stops requests",
+      "status": "pass",
+      "evidence": {
+        "intercepted": true,
+        "cleared": true,
+        "requests": [
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/events?scope=catalog-home&after=1",
+          "/api/live/delta?scope=catalog-home&after=1"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+✔ seed bounded catalog projections and tenant auth, denied scopes no data/count/version leak (136.059422ms)
+✔ same-projection delta exact, catalog membership shifts across filters, hidden row and tenant revisions independent (145.528825ms)
+✔ durable scoped transaction, rollback emits nothing, restart/reconnect and bounded history reset (62.567239ms)
+✔ snapshot→subscribe race covered by latest revision; only exact scope published; revoke/limits release streams (50.299802ms)
+✔ bad cursor, unknown method/controls and future reset do not expose authority (25.344168ms)
+✔ actual server: bounded projection, delta coalescing, private disconnect re-authorizes and clears (156.768321ms)
+✔ fragmented UTF-8/CRLF frame parser, malformed bytes and scope rejected (4.423851ms)
+✔ abort during first event does not deliver following same-chunk events (1.009322ms)
+✔ old snapshot cannot commit after newer invalidation; delta retries same applied cursor (39.366644ms)
+✔ bad delta never commits, falls back to validated snapshot (53.755627ms)
+✔ hidden race false commit and ignored-abort late response cannot advance cursor (48.468302ms)
+✔ malformed snapshot and invalid scope terminate without displaying rows (6.940943ms)
+✔ network retry bounded and no hidden requests, manual refresh resumes (145.209616ms)
+✔ handshake then immediate EOF retries are bounded, new private epoch allowed (120.415193ms)
+✔ oversize individual frame rejected and no unbounded retained buffer (0.799419ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 808.776229

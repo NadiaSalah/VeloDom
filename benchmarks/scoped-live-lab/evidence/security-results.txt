@@ -1,0 +1,57 @@
+✔ cookie/session, requested projection and origin are independently authorized (419.064947ms)
+✔ reject unauthorized selectors, forged tenant, malformed cursors and public mutations (50.85563ms)
+✔ tenant-local revisions and invalidations never expose or trigger foreign projection activity (83.235325ms)
+✔ revocation, connection limits, lease expiration and retained-history reset are bounded (239.910997ms)
+✔ strict SSE parser accepts split UTF-8/CRLF and only data envelopes (24.627364ms)
+▶ SSE parser rejects malicious frames and bounded buffer violations
+  ✔ wrong scope (0.594285ms)
+  ✔ unknown event (0.274503ms)
+  ✔ bad JSON (0.207443ms)
+  ✔ id mismatch (0.167192ms)
+  ✔ unsafe revision (0.222695ms)
+  ✔ prototype key (0.176867ms)
+  ✔ arbitrary URL (0.161924ms)
+  ✔ duplicate field (0.600896ms)
+  ✔ retry override (0.262936ms)
+  ✔ oversized event (0.516689ms)
+  ✔ oversized fragmented (0.563579ms)
+  ✔ invalid UTF8 (0.132249ms)
+  ✔ truncated (0.113331ms)
+✔ SSE parser rejects malicious frames and bounded buffer violations (5.841341ms)
+✔ abort callback prevents later events from same chunk (0.645012ms)
+✔ 24 of 200 valid records; same-origin/no-store/no redirects; private pause clears (94.356185ms)
+▶ invalid snapshots rejected atomically and terminally
+  ✔ extra URL (7.855225ms)
+  ✔ scope mismatch (3.699404ms)
+  ✔ unsafe revision (5.84739ms)
+  ✔ too many records (8.382008ms)
+  ✔ inconsistent count (3.446793ms)
+  ✔ wrong category (4.706231ms)
+  ✔ unsafe stock (4.912251ms)
+  ✔ unsorted (4.144394ms)
+  ✔ duplicate ID (3.487474ms)
+  ✔ unknown row key (2.119093ms)
+  ✔ prototype field (3.550189ms)
+✔ invalid snapshots rejected atomically and terminally (59.466764ms)
+✔ malformed delta cannot half-apply; authorized snapshot recovery (19.327389ms)
+✔ foreign-scope delta clears private view and does not recover from wrong projection (7.094218ms)
+✔ authorization failure on stream clears private rows and does not retry (34.092625ms)
+✔ unexpected stream EOF clears private data before authorized snapshot (18.519843ms)
+✔ old owner/ignored abort cannot publish delayed snapshot (35.887669ms)
+▶ non-200 success, wrong MIME, redirected and invalid UTF8 snapshots terminal
+  ✔ 206 partial content (10.152166ms)
+  ✔ 201 created (5.022126ms)
+  ✔ wrong MIME (9.439071ms)
+  ✔ redirected (4.897209ms)
+  ✔ invalid UTF8 (3.521125ms)
+✔ non-200 success, wrong MIME, redirected and invalid UTF8 snapshots terminal (39.328654ms)
+✔ browser URL resolution ignores external document base, validates response destination (3.422226ms)
+✔ real scoped helper + authenticated backend isolate tenant state and clear on revocation (309.688076ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1101.30253

@@ -1,0 +1,56 @@
+{
+  "startedAt": "2027-01-02T00:14:32.407Z",
+  "cases": [
+    {
+      "name": "delayed snapshot old scope read cannot commit after Office switch",
+      "status": "pass",
+      "evidence": {
+        "captured": true,
+        "fulfilled": true,
+        "canceled": false,
+        "connections": [
+          {
+            "tenant": "A",
+            "scope": "catalog-office",
+            "token": "alice"
+          }
+        ],
+        "requests": [
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/events?scope=catalog-home&after=1",
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/snapshot?scope=catalog-office",
+          "/api/live/events?scope=catalog-office&after=1"
+        ]
+      }
+    },
+    {
+      "name": "delayed delta old scope read cannot commit after Office switch",
+      "status": "pass",
+      "evidence": {
+        "captured": true,
+        "fulfilled": true,
+        "canceled": false,
+        "connections": [
+          {
+            "tenant": "A",
+            "scope": "catalog-office",
+            "token": "alice"
+          }
+        ],
+        "requests": [
+          "/api/live/snapshot?scope=catalog-home",
+          "/api/live/events?scope=catalog-home&after=1",
+          "/api/live/delta?scope=catalog-home&after=1",
+          "/api/live/snapshot?scope=catalog-office",
+          "/api/live/events?scope=catalog-office&after=1"
+        ]
+      }
+    },
+    {
+      "name": "malformed delta rejected and authoritative snapshot refetched",
+      "status": "fail",
+      "error": "page.waitForFunction: Timeout 10000ms exceeded.\n    at /workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/browser-races.mjs:26:10\n    at async test (/workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/browser-races.mjs:12:82)\n    at async file:///workspace/scratch/8fa1f2484380/velodom-live-lab/lab/qa/browser-races.mjs:23:2"
+    }
+  ]
+}
