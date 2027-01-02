@@ -98,6 +98,5 @@ export async function runCleanupCallbacks(
 
 /** Preserve a sole thrown value; aggregate multiple failures. */
 export function throwCleanupErrors(errors: unknown[], message: string): void {
-  if (errors.length === 1) throw errors[0];
-  if (errors.length > 1) throw new AggregateError(errors, message);
+  if (errors.length) throw errors.length === 1 ? errors[0] : new AggregateError(errors, message);
 }

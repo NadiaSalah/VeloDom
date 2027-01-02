@@ -796,8 +796,7 @@ export function createPageRouter(
       ? createLegacyRoute(localPath, pagePath, routeTable, pageConfigs)
       : resolveRouteLocation(localPath, routeTable);
 
-    if (!route.matched || route.beforeEnter || pageConfigs[route.page]?.beforeEnter
-      || route.page === currentRoute?.page) return;
+    if (!route.matched || route.beforeEnter || route.page === currentRoute?.page) return;
     if (prefetchedPages.has(route.page) || prefetchPromises.has(route.page)) {
       return;
     }

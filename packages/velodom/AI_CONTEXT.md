@@ -407,6 +407,9 @@ visibility are never server authorization.
   request doubles, DOM event dispatch, accessibility smoke diagnostics, and
   page/component mounts. It is not an application runtime service.
 - Use only capabilities marked implemented in `docs/FEATURE_INVENTORY.md`.
+- Intent prefetch skips guarded and external routes; legacy page overrides also
+  respect page guards. Plugin destroy fences pending mounts; late cleanups run
+  once, and remount must wait for pending plugin work.
 - Keep ordinary application plugins manifest-free unless metadata solves a
   real integration problem. Published integrations may declare a static
   manifest with `name`, exact `version`, VeloDom range, capabilities, and

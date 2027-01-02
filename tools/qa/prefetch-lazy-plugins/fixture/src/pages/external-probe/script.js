@@ -1,0 +1,1 @@
+window.qa??=[];window.qa.push('eval:external-probe');export const state={};export function init({ctx}){window.qa.push('init:external-probe');ctx.onCleanup(()=>window.qa.push('cleanup:external-probe'));}

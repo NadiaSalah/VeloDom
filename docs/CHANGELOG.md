@@ -8,6 +8,14 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Fence asynchronous plugin setup against destroy/remount, roll back completed
+  plugins on setup rejection, and run every registered cleanup despite failures.
+
+- Restrict runtime intent prefetch to unguarded app-relative routes. Skip
+  global/page guards without evaluating them, and ignore external or ambiguous
+  link targets; preserve ordinary opt-in public code warming. Legacy mapped
+  navigation retains its resolved page guard, metadata and route query.
+
 - Preserve the committed page and data on native or router-driven fragment-only
   navigation at the same path/query; keep guards for actual path/query changes.
   Prepare manifest-selected directive features before candidate insertion and

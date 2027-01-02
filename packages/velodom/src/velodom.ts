@@ -68,14 +68,8 @@ export function createApp(options: VeloDomAppOptions): VeloDomApp {
     destroy() {
       generation++;
       mounting = undefined;
-      destroying ??= (async () => {
-        try {
-          await router.destroy();
-        } finally {
-          await plugins.destroy();
-        }
-      })().finally(() => { destroying = undefined; });
-      return destroying;
+      return destroying ??= router.destroy().finally(plugins.destroy)
+        .finally(() => { destroying = undefined; });
     },
     navigate,
     invalidatePageData: router.invalidatePageData,
