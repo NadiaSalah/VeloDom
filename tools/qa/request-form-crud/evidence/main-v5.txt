@@ -1,0 +1,70 @@
+main false initial route only PASS
+main false required native validation without POST PASS
+main false actual create via declarative form, then GET PASS
+main false exact URL query encoding and empty result PASS
+main false delayed declarative read cannot overwrite newer filter PASS
+main false real update and stale conflict retains draft PASS
+main false CSRF and anonymous/readonly denial PASS
+main false real delete + authoritative absence PASS
+main false progressive 422 field error keeps draft PASS
+main false progressive double event exactly one POST FAIL {"posts":2,"accepted":2,"rows":2,"formState":null}
++ actual - expected
+
+  {
++   accepted: 2,
++   formState: null,
++   posts: 2,
++   rows: 2
+-   accepted: 1,
+-   formState: 'success',
+-   posts: 1,
+-   rows: 1
+  }
+
+main false native hash/back/forward preserve scope & draft FAIL Expected values to be strictly equal:
+
+false !== true
+
+main false real query navigation reloads data and scope PASS
+main false guard denial does not evaluate blocked script PASS
+main false real route unload then return PASS
+main false post-commit navigation abort does not undo accepted write PASS
+main false native form fallback 303 with scripting disabled PASS
+main false direct guarded document preload never evaluates denied module PASS
+main false no viewport overflow or uncaught exceptions PASS
+main false file SQLite persists expected accepted/deleted records after close PASS
+main true initial route only PASS
+main true required native validation without POST PASS
+main true actual create via declarative form, then GET PASS
+main true exact URL query encoding and empty result PASS
+main true delayed declarative read cannot overwrite newer filter PASS
+main true real update and stale conflict retains draft PASS
+main true CSRF and anonymous/readonly denial PASS
+main true real delete + authoritative absence PASS
+main true progressive 422 field error keeps draft PASS
+main true progressive double event exactly one POST FAIL {"posts":2,"accepted":2,"rows":2,"formState":null}
++ actual - expected
+
+  {
++   accepted: 2,
++   formState: null,
++   posts: 2,
++   rows: 2
+-   accepted: 1,
+-   formState: 'success',
+-   posts: 1,
+-   rows: 1
+  }
+
+main true native hash/back/forward preserve scope & draft FAIL Expected values to be strictly equal:
+
+false !== true
+
+main true real query navigation reloads data and scope PASS
+main true guard denial does not evaluate blocked script PASS
+main true real route unload then return PASS
+main true post-commit navigation abort does not undo accepted write PASS
+main true native form fallback 303 with scripting disabled PASS
+main true direct guarded document preload never evaluates denied module PASS
+main true no viewport overflow or uncaught exceptions PASS
+main true file SQLite persists expected accepted/deleted records after close PASS
