@@ -1,0 +1,4 @@
+PASS sparse exact smaller delta, fixed unchanged
+PASS atomic dense exact smaller reset, fixed delta unchanged
+PASS gap/future reset, invalid strategy/hint/duplicate deny
+PASS adaptive cannot bypass auth/scope/origin, no-store and tenant isolation

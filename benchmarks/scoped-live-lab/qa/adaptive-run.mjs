@@ -34,7 +34,7 @@ async function instrument(p){await p.addInitScript(()=>{
  try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(e.name==='first-contentful-paint')window.__qa.fcp=e.startTime;}).observe({type:'paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())window.__qa.lcp=e.startTime;}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__qa.cls+=e.value;}).observe({type:'layout-shift',buffered:true});}catch{}
  let rev='';const obs=new MutationObserver(events=>{const q=window.__qa;for(const e of events){q.mutationCount++;if(e.type==='childList'){for(const n of e.addedNodes)if(n.nodeType===1)q.addedRows+=(n.matches?.('[data-testid=product-card]')?1:0)+(n.querySelectorAll?.('[data-testid=product-card]').length||0);for(const n of e.removedNodes)if(n.nodeType===1)q.removedRows+=(n.matches?.('[data-testid=product-card]')?1:0)+(n.querySelectorAll?.('[data-testid=product-card]').length||0);}}const r=document.querySelector('[data-testid=revision]')?.textContent?.trim()??'';if(r!==rev){rev=r;q.revisionEvents.push({revision:r,ms:performance.now(),wall:Date.now()});}});obs.observe(document,{subtree:true,childList:true,characterData:true,attributes:true});
  });}
-async function newPage(browser,app,viewport,token='alice'){const ctx=await browser.newContext({viewport});await ctx.addCookies([{name:'live_session',value:token,url:app.origin}]);const p=await ctx.newPage();p.setDefaultTimeout(8000);await instrument(p);return {ctx,p,...observe(p,app)};}
+async function newPage(browser,app,viewport,token='alice',observeDOM=true){const ctx=await browser.newContext({viewport});await ctx.addCookies([{name:'live_session',value:token,url:app.origin}]);const p=await ctx.newPage();p.setDefaultTimeout(8000);if(observeDOM)await instrument(p);return {ctx,p,...observe(p,app)};}
 async function record(cases,name,fn){try{const evidence=await fn();cases.push({name,status:'pass',evidence:evidence??null});console.log('PASS',name);return true;}catch(e){cases.push({name,status:'fail',error:String(e.stack||e)});console.log('FAIL',name,String(e).split('\n')[0]);return false;}}
 async function nav(p,scope,id){await p.getByTestId(id).click();await until(async()=> (await getDOM(p)).scope===scope);}
 async function mutation(app,p,mutation,scope='catalog-home',token='alice'){const at=performance.now(),r=app.commitMutation(mutation),expected=await oracle(app,scope,token),d=await ready(p,expected);return {commit:r,dom:d,commitToObservedMs:round(performance.now()-at)};}
@@ -101,7 +101,7 @@ async function dynamic(browser,dist,arm){
  }catch(e){row.error=String(e.stack||e);row.requests=requests;row.diag=app.diagnostics();}finally{await ctx.close();await app.close();}return row;
 }
 async function stress(browser,dist,arm){
- const app=await start(dist,{historyLimit:8}),{ctx,p,requests,errors}=await newPage(browser,app,{width:390,height:844}),cases=[];let heapBefore=null,heapAfter=null;
+ const app=await start(dist,{historyLimit:8}),{ctx,p,requests,errors}=await newPage(browser,app,{width:390,height:844},'alice',false),cases=[];let heapBefore=null,heapAfter=null;
  try{await p.goto(app.origin+'/?mode='+arm,{waitUntil:'domcontentloaded'});await ready(p,await oracle(app));await active(app,1,'catalog-home');const cdp=await ctx.newCDPSession(p);
  try{await cdp.send('HeapProfiler.collectGarbage');heapBefore=await cdp.send('Runtime.getHeapUsage');}catch{}
  await record(cases,'RES01 fifty actual route leave/return cycles, zero inactive streams',async()=>{for(let i=0;i<50;i++){await p.getByTestId('nav-leave').click();await p.waitForURL('**/inactive*');await active(app,0);await p.goBack();await ready(p,await oracle(app));await active(app,1,'catalog-home');}return{cycles:50,active:app.diagnostics()};});
@@ -111,7 +111,7 @@ async function stress(browser,dist,arm){
  try{await cdp.send('HeapProfiler.collectGarbage');heapAfter=await cdp.send('Runtime.getHeapUsage');}catch{}
  await record(cases,'RES05 no uncaught runtime error',()=>assert.deepEqual(errors,[]));
  }catch(e){cases.push({name:'stress setup',status:'fail',error:String(e.stack||e)})}finally{await ctx.close();await app.close();}
- return {cases,heapBefore,heapAfter,heapDefinition:'CDP Runtime.getHeapUsage after explicit HeapProfiler.collectGarbage; single trial observations not a leak certification',requests:requests.length,finalDiagnostics:app.diagnostics()};
+ return {cases,heapBefore,heapAfter,heapDefinition:'CDP Runtime.getHeapUsage post-GC; in-page QA mutation/revision instrumentation disabled for stress; still JS context not process/device RAM, not a leak certification',requests:requests.length,finalDiagnostics:app.diagnostics()};
 }
 let browser;
 try{
@@ -119,7 +119,7 @@ try{
  for(const fw of names){const dist=distFor(fw);for(const arm of arms){const key=fw+':'+arm,v=result.variants[key]??={framework:fw,arm,dist:relative(lab,dist)};if(!existsSync(join(dist,'index.html'))){v.status='skip';v.reason='production build unavailable';continue;}
  const a=await artifact(dist);if(mode!=='functional'&&v.artifact?.sha!==a.sha){v.status='skip';v.reason='artifact changed or no functional freeze';continue;}v.artifact=a;
  if(mode==='functional'){v.functional={};const views=process.env.QA_VIEW==='mobile'?{mobile:{width:390,height:844}}:{desktop:result.environment.desktop,mobile:{width:390,height:844}};for(const [scenario,vp] of Object.entries(views)){console.log('functional',key,scenario);v.functional[scenario]=await functional(browser,fw,arm,dist,vp);await save();}}
- const cases=Object.values(v.functional||{}).flatMap(x=>x.cases||[]);v.functionalTotals=Object.fromEntries(['pass','fail','skip'].map(s=>[s,cases.filter(c=>c.status===s).length]));v.status=cases.length>=14&&v.functionalTotals.fail===0&&v.functionalTotals.skip===0?'eligible':'blocked';if(v.status==='eligible'&&mode==='performance'&&(!process.env.QA_RESUME||!v.performance))v.performance={fast:{raw:[]},constrained:{raw:[]}};if(v.status==='eligible'&&mode==='stress'){v.stress=await stress(browser,dist,arm);if(v.performance?.success===samples)v.status='complete';await save();}await save();
+ const cases=Object.values(v.functional||{}).flatMap(x=>x.cases||[]);v.functionalTotals=Object.fromEntries(['pass','fail','skip'].map(s=>[s,cases.filter(c=>c.status===s).length]));v.status=cases.length>=14&&v.functionalTotals.fail===0&&v.functionalTotals.skip===0?'eligible':'blocked';if(v.status==='eligible'&&mode==='performance'&&(!process.env.QA_RESUME||!v.performance))v.performance={fast:{raw:[]},constrained:{raw:[]}};if(v.status==='eligible'&&mode==='stress'){v.stress=await stress(browser,dist,arm);if(v.performance&&Object.values(v.performance).every(x=>x.success===samples))v.status='complete';await save();}await save();
  }}
  if(mode==='performance'){
  const keys=Object.keys(result.variants).filter(k=>result.variants[k].status==='eligible'&&names.includes(result.variants[k].framework)&&arms.includes(result.variants[k].arm));

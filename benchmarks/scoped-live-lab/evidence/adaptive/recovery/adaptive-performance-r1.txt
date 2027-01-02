@@ -1,0 +1,60 @@
+sample velodom:snapshot fast 1
+pass {"ready":258.579,"phases":[["sparse",66.279,2247,69,1],["dense",85.102,2270,69,1],["burst",538.182,2271,840,1]]}
+sample velodom:delta fast 1
+pass {"ready":531.282,"phases":[["sparse",214.736,195,69,1],["dense",160.693,2308,69,1],["burst",751.574,1616,840,5]]}
+sample velodom:adaptive fast 1
+pass {"ready":348.494,"phases":[["sparse",156.949,195,69,1],["dense",57.813,2285,69,1],["burst",481.726,2363,840,12]]}
+sample react:snapshot fast 1
+pass {"ready":283.928,"phases":[["sparse",87.053,2247,69,1],["dense",83.264,2270,69,1],["burst",506.455,9082,840,4]]}
+sample react:delta fast 1
+pass {"ready":237.728,"phases":[["sparse",79.338,195,69,1],["dense",74.576,2308,69,1],["burst",599.681,1595,840,4]]}
+sample react:adaptive fast 1
+pass {"ready":165.525,"phases":[["sparse",41.366,195,69,1],["dense",65.336,2285,69,1],["burst",790.434,1916,840,7]]}
+sample vue:snapshot fast 1
+pass {"ready":184.871,"phases":[["sparse",78.439,2247,69,1],["dense",92.276,2270,69,1],["burst",700.768,11353,840,5]]}
+sample vue:delta fast 1
+pass {"ready":172.881,"phases":[["sparse",90.974,195,69,1],["dense",77.251,2308,69,1],["burst",654.947,842,840,2]]}
+sample vue:adaptive fast 1
+pass {"ready":140.929,"phases":[["sparse",59.145,195,69,1],["dense",77.19,2285,69,1],["burst",495.838,2043,840,9]]}
+sample svelte:snapshot fast 1
+pass {"ready":148.802,"phases":[["sparse",102.078,2247,69,1],["dense",75.884,2270,69,1],["burst",696.078,9083,840,4]]}
+sample svelte:delta fast 1
+pass {"ready":151.634,"phases":[["sparse",81.296,195,69,1],["dense",91.439,2308,69,1],["burst",519.401,1527,840,5]]}
+sample svelte:adaptive fast 1
+pass {"ready":113.867,"phases":[["sparse",56.637,195,69,1],["dense",58.233,2285,69,1],["burst",780.56,1627,840,6]]}
+sample angular:snapshot fast 1
+pass {"ready":184.78,"phases":[["sparse",97.582,2247,69,1],["dense",87.766,2270,69,1],["burst",583.561,4541,840,2]]}
+sample angular:delta fast 1
+pass {"ready":230.566,"phases":[["sparse",121.599,195,69,1],["dense",112.366,2308,69,1],["burst",494.987,1521,840,5]]}
+sample angular:adaptive fast 1
+pass {"ready":161.677,"phases":[["sparse",100.475,195,69,1],["dense",72.812,2285,69,1],["burst",601.922,1038,840,3]]}
+sample velodom:snapshot constrained 1
+pass {"ready":2751.786,"phases":[["sparse",258.122,2247,69,1],["dense",282.694,2270,69,1],["burst",694.222,4541,840,2]]}
+sample velodom:delta constrained 1
+pass {"ready":2566.205,"phases":[["sparse",293.414,195,69,1],["dense",275.398,2308,69,1],["burst",702.932,932,840,2]]}
+sample velodom:adaptive constrained 1
+pass {"ready":3021.016,"phases":[["sparse",260.948,195,69,1],["dense",308.433,2285,69,1],["burst",656.798,932,840,2]]}
+sample react:snapshot constrained 1
+pass {"ready":2141.259,"phases":[["sparse",275.667,2247,69,1],["dense",284.769,2270,69,1],["burst",676.201,4541,840,2]]}
+sample react:delta constrained 1
+pass {"ready":2327.981,"phases":[["sparse",307.173,195,69,1],["dense",266.721,2308,69,1],["burst",682.757,932,840,2]]}
+sample react:adaptive constrained 1
+pass {"ready":2048.919,"phases":[["sparse",226.041,195,69,1],["dense",234.012,2285,69,1],["burst",668.923,842,840,2]]}
+sample vue:snapshot constrained 1
+pass {"ready":1338.065,"phases":[["sparse",319.153,2247,69,1],["dense",271.355,2270,69,1],["burst",682.779,4541,840,2]]}
+sample vue:delta constrained 1
+pass {"ready":1318.711,"phases":[["sparse",288.555,195,69,1],["dense",301.112,2308,69,1],["burst",665.153,842,840,2]]}
+sample vue:adaptive constrained 1
+pass {"ready":1448.328,"phases":[["sparse",398.355,195,69,1],["dense",388.519,2285,69,1],["burst",665.383,932,840,2]]}
+sample svelte:snapshot constrained 1
+pass {"ready":1170.96,"phases":[["sparse",257.25,2247,69,1],["dense",259.487,2270,69,1],["burst",748.499,4541,840,2]]}
+sample svelte:delta constrained 1
+pass {"ready":1240.197,"phases":[["sparse",251.166,195,69,1],["dense",259.597,2308,69,1],["burst",700.11,932,840,2]]}
+sample svelte:adaptive constrained 1
+pass {"ready":1432.871,"phases":[["sparse",272.589,195,69,1],["dense",390.746,2285,69,1],["burst",821.14,842,840,2]]}
+sample angular:snapshot constrained 1
+pass {"ready":1636.003,"phases":[["sparse",502.915,2247,69,1],["dense",262.757,2270,69,1],["burst",661.413,4541,840,2]]}
+sample angular:delta constrained 1
+pass {"ready":1956.745,"phases":[["sparse",260.82,195,69,1],["dense",281.332,2308,69,1],["burst",712.788,932,840,2]]}
+sample angular:adaptive constrained 1
+pass {"ready":2254.528,"phases":[["sparse",406.163,195,69,1],["dense",338.954,2285,69,1],["burst",1137.185,932,840,2]]}
