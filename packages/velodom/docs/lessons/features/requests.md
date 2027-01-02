@@ -50,7 +50,7 @@ File routes and explicit registries produce named handlers. `vd-request` accepts
 ```
 
 
-Use `vd-form` for action/FormData or `vd-request` for a named route, not both. Enhanced forms honor submitter overrides, block GET passwords, and allow only same-origin HTTP(S) actions/redirects unless developer code specifies exact `allowedActionOrigins` or `allowedRedirectOrigins`. Prefer JSON redirects; `followHttpRedirects` is an explicit trusted-backend opt-in. Native fallback and server authorization/CSRF still need application policy. Multipart files and accessible server errors are supported; abort cannot undo a server write. While the enhanced request is pending, a second submit event from that same form is canceled rather than falling through to a native browser submission. This prevents that duplicate path, not all duplicate writes. Use backend idempotency where required.
+Use `vd-form` for action/FormData or `vd-request` for a named route, not both. Enhanced forms honor submitter overrides, block GET passwords, and allow only same-origin HTTP(S) actions/redirects unless developer code specifies exact `allowedActionOrigins` or `allowedRedirectOrigins`. Prefer JSON redirects; `followHttpRedirects` is an explicit trusted-backend opt-in. Native fallback and server authorization/CSRF still need application policy. Multipart files and accessible server errors are supported; abort cannot undo a server write. A pending enhanced form cancels duplicate native submit events; backend idempotency is still required where appropriate.
 
 ### Editing shared records needs an explicit revision.
 
@@ -66,18 +66,7 @@ Use `vd-form` for action/FormData or `vd-request` for a named route, not both. E
 ```
 
 
-<!-- vd-html -->
-<p class="mt-3">
-        A failed request changes status, not <code class="inline-code">draft</code>.
-        The VeloDom Store administration example adds an explicit reload action,
-        focus restoration, server-style validation, an application-owned dirty
-        draft guard for links and Back, a Save button enabled only after the
-        application-owned <code class="inline-code">dirty</code> state changes,
-        and a confirmed bulk action
-        over the same catalog data used by the public pages.
-        <a href="https://github.com/NadiaSalah/VeloDom/tree/main/examples/velodom-store/src/pages/admin" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700">Read the complete admin source ↗</a>
-      </p>
-<!-- /vd-html -->
+Failed writes preserve drafts. The [Store admin source](https://github.com/NadiaSalah/VeloDom/tree/main/examples/velodom-store/src/pages/admin) shows reload, focus restoration, validation, dirty-draft guards and bulk confirmation.
 
 
 [Try the optional multi-step and repeatable-field lesson →](/forms)

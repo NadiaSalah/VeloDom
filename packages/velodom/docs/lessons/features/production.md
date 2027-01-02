@@ -44,45 +44,7 @@ function escapeText(value) {
 ```
 
 
-<!-- code-meta: {"title":"build-time localization","label":"public subpath"} -->
-```text
-import {
-  createLocaleFormatter,
-  createLocalization,
-  defineLocaleDictionary,
-  definePluralMessage
-} from "velodom/localization";
-
-const i18n = createLocalization({
-  defaultLocale: "en",
-  locales: {
-    en: { lang: "en", messages: defineLocaleDictionary({
-      welcome: "Welcome {name}",
-      posts: definePluralMessage({ one: "{count} post", other: "{count} posts" })
-    }) },
-    ar: { lang: "ar", messages: defineLocaleDictionary({
-      welcome: "مرحبًا {name}",
-      posts: definePluralMessage({ one: "مقال واحد", other: "{count} مقالات" })
-    }) }
-  }
-});
-
-i18n.t("ar", "welcome", { name: "Nadia" });
-i18n.plural("en", "posts", 4);
-createLocaleFormatter("ar-EG").formatCurrency(1200, "EGP");
-```
-
-<!-- code-meta: {"title":"content collection","label":"build only"} -->
-```text
-import { loadContentCollection } from "velodom/content";
-
-const posts = await loadContentCollection({
-  root: "src/content",
-  collection: "posts",
-  basePath: "/blog"
-});
-```
-
+Use [locale dictionaries and formatters](/reference#localization) for messages and locale SEO, and [content collections](/reference#content) for build-time records. The full examples live in those reference lessons.
 
 <!-- vd-html -->
 <div class="callout"><strong>Terminology matters:</strong> static SEO/prerender is not request-time SSR; client takeover is not hydration. <code>velodom/node</code> adapts Node HTTP to Fetch handlers; no automatic template rendering or sessions.</div>
