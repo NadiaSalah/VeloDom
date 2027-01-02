@@ -20,5 +20,5 @@ eyebrow: "10 · template syntax index"
 
 
 <!-- vd-html -->
-<div class="callout"><strong>Dynamic families:</strong> events use <code>vd-on:event</code> and supported attribute bindings use <code>vd-bind:name</code>. Interpolation uses <code>{{ value }}</code>; escape it with <code>\{{ value }}</code> or wrap literal examples in <code>vd-pre</code>.</div>
+<div class="callout"><strong>Dynamic families:</strong> events use <code>vd-on:event</code> and supported attribute bindings use <code>vd-bind:name</code>. Interpolation uses <code>{{ value }}</code>; escape it with <code>\{{ value }}</code> or wrap nested literal examples in <code>vd-pre</code>. Use <code>vd-model</code> on textarea, <code>vd-text</code> on title.</div>
 <!-- /vd-html -->

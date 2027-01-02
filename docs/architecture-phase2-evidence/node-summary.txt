@@ -1,0 +1,11 @@
+✔ QA artifact verification fails closed on mutable or stale archives (60.473198ms)
+✔ QA result checkpoints replace complete JSON and remove temporary files (4.692842ms)
+ℹ tests 614
+ℹ suites 0
+ℹ pass 614
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26077.636178
+Packed create-velodom wrapper and agent docs lifecycle consumer checks passed.

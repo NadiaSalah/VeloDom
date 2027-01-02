@@ -26,4 +26,4 @@ console.log(createRuntimeFeatureManifest(result.metadata));
 ```
 
 
-Compiler APIs power Vite and editor diagnostics. Literal executable link/form URLs report `VD_SECURITY_JAVASCRIPT_URL`; direct URLs in named `vd-request` report `VD_SECURITY_REQUEST_ROUTE_URL`. This is not a general sanitizer; use only developer-authored templates.
+Vite and editors share source diagnostics. HTML entities decode once before expression checks; the compiler avoids span insertion in textarea/title. Duplicate directive aliases, unsupported modifiers, malformed loops and model paths produce warnings. Literal executable link/form URLs report `VD_SECURITY_JAVASCRIPT_URL`; direct URLs in named `vd-request` report `VD_SECURITY_REQUEST_ROUTE_URL`. This is not a general sanitizer; use only developer-authored templates.

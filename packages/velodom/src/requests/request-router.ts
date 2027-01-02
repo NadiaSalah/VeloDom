@@ -289,8 +289,8 @@ function scheduleRequestDirective(
     return;
   }
 
-  const throttleMs = getRequestThrottleMs(
-    el,
+  const throttleMs = getRequestDelayMs(
+    true, el,
     requestConfig,
     state,
     context,
@@ -303,8 +303,8 @@ function scheduleRequestDirective(
     return;
   }
 
-  const debounceMs = getRequestDebounceMs(
-    el,
+  const debounceMs = getRequestDelayMs(
+    false, el,
     requestConfig,
     state,
     context,
@@ -1090,8 +1090,9 @@ function shouldRedirectAuthFailure(
   );
 }
 
-/** Returns the request throttle ms. */
-function getRequestThrottleMs(
+/** Reads the explicit directive before the configured throttle/debounce aliases. */
+function getRequestDelayMs(
+  throttle: boolean,
   el: Element,
   requestConfig: RequestConfig,
   state: RequestDirectiveState,
@@ -1100,89 +1101,31 @@ function getRequestThrottleMs(
   evaluate: RequestEvaluate,
   routeName: string
 ): number | symbol {
-  if (el.hasAttribute(VD.THROTTLE)) {
-    const expression = (el.getAttribute(VD.THROTTLE) || "").trim();
+  const directive = throttle ? VD.THROTTLE : VD.DEBOUNCE;
+  const name = throttle ? "throttle" : "debounce";
+  const example = throttle ? 1000 : 300;
+  const message = `Request ${name} must be a non-negative number`;
+  const title = `Invalid Request ${throttle ? "Throttle" : "Debounce"}`;
+  if (el.hasAttribute(directive)) {
+    const expression = (el.getAttribute(directive) || "").trim();
     const evaluated = expression
-      ? evaluate(expression, state, event, el, context.props, {
-        directive: VD.THROTTLE
-      })
+      ? evaluate(expression, state, event, el, context.props, { directive })
       : 0;
-
     return normalizeRequestDelay(evaluated, {
-      state,
-      el,
-      routeName,
-      directive: VD.THROTTLE,
-      expression,
-      message: "Request throttle must be a non-negative number",
-      title: "Invalid Request Throttle",
-      hint: "Set vd-throttle to a non-negative millisecond expression. Example: vd-throttle=\"1000\"."
+      state, el, routeName, directive, expression, message, title,
+      hint: `Set vd-${name} to a non-negative millisecond expression. Example: vd-${name}="${example}".`
     });
   }
 
-  const key = VD_REQUEST.THROTTLE_KEYS.find(name => (
-    requestConfig?.[name] !== undefined
-  ));
-
+  const keys = throttle ? VD_REQUEST.THROTTLE_KEYS : VD_REQUEST.DEBOUNCE_KEYS;
+  const key = keys.find(name => requestConfig?.[name] !== undefined);
   if (!key) return 0;
-
   return normalizeRequestDelay(requestConfig[key], {
-    state,
-    el,
-    routeName,
+    state, el, routeName,
     directive: VD.REQUEST_CONFIG,
     expression: el.getAttribute(VD.REQUEST_CONFIG) || routeName,
-    message: "Request throttle must be a non-negative number",
-    title: "Invalid Request Throttle",
-    hint: `Set ${key} to a non-negative number of milliseconds. Example: { ${key}: 1000 }.`
-  });
-}
-
-/** Returns the request debounce ms. */
-function getRequestDebounceMs(
-  el: Element,
-  requestConfig: RequestConfig,
-  state: RequestDirectiveState,
-  context: DirectiveRuntimeContext,
-  event: Event,
-  evaluate: RequestEvaluate,
-  routeName: string
-): number | symbol {
-  if (el.hasAttribute(VD.DEBOUNCE)) {
-    const expression = (el.getAttribute(VD.DEBOUNCE) || "").trim();
-    const evaluated = expression
-      ? evaluate(expression, state, event, el, context.props, {
-        directive: VD.DEBOUNCE
-      })
-      : 0;
-
-    return normalizeRequestDelay(evaluated, {
-      state,
-      el,
-      routeName,
-      directive: VD.DEBOUNCE,
-      expression,
-      message: "Request debounce must be a non-negative number",
-      title: "Invalid Request Debounce",
-      hint: "Set vd-debounce to a non-negative millisecond expression. Example: vd-debounce=\"300\"."
-    });
-  }
-
-  const key = VD_REQUEST.DEBOUNCE_KEYS.find(name => (
-    requestConfig?.[name] !== undefined
-  ));
-
-  if (!key) return 0;
-
-  return normalizeRequestDelay(requestConfig[key], {
-    state,
-    el,
-    routeName,
-    directive: VD.REQUEST_CONFIG,
-    expression: el.getAttribute(VD.REQUEST_CONFIG) || routeName,
-    message: "Request debounce must be a non-negative number",
-    title: "Invalid Request Debounce",
-    hint: `Set ${key} to a non-negative number of milliseconds. Example: { ${key}: 300 }.`
+    message, title,
+    hint: `Set ${key} to a non-negative number of milliseconds. Example: { ${key}: ${example} }.`
   });
 }
 

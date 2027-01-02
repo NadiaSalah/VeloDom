@@ -4,7 +4,7 @@
 ## Related educational lessons
 
 - [Architecture](docs/lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
-- [Directives](docs/lessons/features/directives.md) — Preferred vd-* syntax is compiled and source-checked. Text interpolation is ideal for inline text; use vd-text when an element owns the whole value. Legacy data-vd-* input remains compatible for older templates.
+- [Directives](docs/lessons/features/directives.md) — Preferred vd-* syntax is compiled and checked; legacy data-vd-* remains compatible.
 - [Routing](docs/lessons/features/routing.md) — Nested/bracket folders define routes/params. Configure paths, guards, query, metadata, focus, scroll, hashes and opt-in prefetch.
 - [API and middleware](docs/lessons/features/api.md) — VeloDom discovers a nested default export in src/api as a named route. Root API modules remain ordinary helpers, while an explicit routes.js registry is the escape hatch for policies such as middleware, roles, and custom names.
 - [Requests and forms](docs/lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
@@ -83,6 +83,9 @@ Use `vd features` before `vd remove` or `vd upgrade`. Lifecycle commands trust
 only the ownership manifest, refuse user-modified or legacy non-reversible
 mutations, and never install dependencies. `vd preset export/apply` transfers
 only validated first-party feature names/options, never application source.
+Export refuses unrelated existing files. Test mode omission retains an installed
+mode; explicit mismatch or preset mismatch refuses before changing files.
+Unknown command options and surplus arguments fail before writes.
 Run configured tests with `vd test` or a focused layer such as `vd test unit`
 or `vd test --browser`. The command delegates to real package scripts and fails
 if that layer is not configured; never describe an absent layer as tested.
@@ -259,9 +262,15 @@ Supported page/component lifecycle exports are `init`, `mounted`, and
 ```
 
 Use `\{{ title }}` for one literal interpolation or put `vd-pre` on a
-container of literal examples. Expressions are intentionally smaller than
+container of literal examples (including nested same-tag content). HTML
+entities in expressions decode once, and quoted braces are recognized. Use
+`vd-model` on `textarea` and `vd-text` on `title`; interpolation there stays
+literal. Heed duplicate-alias, modifier, loop and model-path warnings.
+Expressions are intentionally smaller than
 JavaScript; move statements, declarations, arrow functions, and complex logic
-into a script module. The evaluator is not a security sandbox: only compile
+into a script module. Optional chaining short-circuits a continuous chain;
+parentheses end it, and a nullable nested member requires its own `?.`.
+The evaluator is not a security sandbox: only compile
 developer-authored templates, never untrusted expression or template source.
 The [directives lesson](docs/lessons/features/directives.md) is the reference
 for dynamic attribute protection and the expression trust boundary.
@@ -323,7 +332,10 @@ build option: see `docs/ROUTE_PRELOAD_EXPERIMENT.md`. Do not annotate a
 shared fallback for unrelated routes, infer private data prefetch, or invent
 SSR/hydration. Build hints may fetch public emitted bytes before a guard; they
 do not evaluate a page or guarantee confidentiality. Page SEO overrides matching shell metadata/canonical/locale
-alternate keys and preserves unrelated entries. Core prepares only selected
+alternate keys and preserves unrelated entries. SEO reloads folder config
+local JS/TS dependency graphs per build and replaces nested app-shell content.
+External Node/package modules keep ordinary caching; `.vd` inline config keeps
+its existing contract. Core prepares only selected
 directive features ahead of page insertion.
 
 Progressive forms cancel repeat submit events from the same enhanced form

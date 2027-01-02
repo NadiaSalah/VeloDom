@@ -16,6 +16,7 @@ import type {
   ViteDevServer
 } from "vite";
 import { compileTemplate } from "../compiler/index.ts";
+import { getSourceLocation } from "../compiler/source-location.ts";
 import {
   generateStaticSeoPages
 } from "./seo-renderer.ts";
@@ -124,30 +125,86 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
   let shouldGenerateSeo = false;
   let buildMetadata: VeloDomBuildMetadata | undefined;
   const compilerRecords = new Map<string, DevtoolsCompilerRecord>();
+  const routeManifests = new Map<string, readonly string[]>();
+  let reportedWarnings = new WeakSet<TemplateCompileResult>();
   const compilerCache = createIncrementalCompilerCache<
     ReturnType<typeof createTemplateModule>
   >();
   const labEnabled = isLabEnabled(options.lab);
   const labMetadataPath = normalizeLabMetadataPath(options.lab);
-  const recordLabCompilerResult = (
+  const recordTemplateResult = (
     result: TemplateCompileResult,
     filename: string
   ) => {
-    const file = recordCompilerResult(
-      compilerRecords,
-      result,
-      filename,
-      resolvedConfig?.root
-    );
+    if (options.routePreload && options.emitManifest !== false) {
+      const file = normalizeCompilerRecordPath(filename, resolvedConfig?.root || "");
+      routeManifests.set(file.replace(/<template>$/, ""), result.manifest.features);
+    }
 
     if (labEnabled && mode !== "production") {
-      developmentServer?.ws?.send({
-        type: "custom",
-        event: "velodom:lab:compiler-update",
-        data: { file }
-      });
+      const file = recordCompilerResult(
+        compilerRecords,
+        result,
+        filename,
+        resolvedConfig?.root
+      );
+      notifyCompilerUpdate(file);
     }
   };
+  /** Notifies Lab subscribers about a changed or deleted compiler record. */
+  function notifyCompilerUpdate(file: string) {
+    developmentServer?.ws?.send({
+      type: "custom",
+      event: "velodom:lab:compiler-update",
+      data: { file }
+    });
+  }
+
+  /** Invalidates cached compiler output and removes retained metadata on deletion. */
+  function forgetCompilerFile(filename: string) {
+    compilerCache.invalidate(filename);
+    const path = normalizeCompilerRecordPath(filename, resolvedConfig?.root || "");
+    routeManifests.delete(path);
+    const removed = compilerRecords.delete(path);
+    const templateRemoved = compilerRecords.delete(`${path}<template>`);
+    if (removed || templateRemoved) notifyCompilerUpdate(path);
+  }
+
+  /** Reports diagnostics at original physical file offsets without duplicate warnings. */
+  function reportTemplateDiagnostics(
+    context: ViteWarningContext & {
+      error(error: { id: string; message: string; pos: number }): never;
+    },
+    result: TemplateCompileResult,
+    filename: string,
+    source: string,
+    offset = 0
+  ) {
+    // A single-file runtime module and its template query share a result.
+    // Warn once per cached compilation; fresh source/build reports anew.
+    if (!reportedWarnings.has(result)) {
+      for (const diagnostic of result.diagnostics) {
+        if (diagnostic.severity !== "warning") continue;
+        const location = getSourceLocation(source, offset + diagnostic.offset);
+        context.warn({
+          id: filename,
+          message: `[${diagnostic.code}] ${diagnostic.message}`,
+          loc: { line: location.line, column: location.column - 1 }
+        });
+      }
+      reportedWarnings.add(result);
+    }
+
+    const error = result.diagnostics.find(diagnostic => diagnostic.severity === "error");
+    if (error) {
+      context.error({
+        id: filename,
+        message: `[${error.code}] ${error.message}`,
+        pos: offset + error.offset
+      });
+    }
+  }
+
   const compileTemplateModule = (
     source: string,
     sourceFile: string,
@@ -164,6 +221,10 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
 
     configResolved(config) {
       resolvedConfig = config;
+      developmentServer = undefined;
+      compilerRecords.clear();
+      routeManifests.clear();
+      reportedWarnings = new WeakSet();
       shouldGenerateSeo = (
         config.command === "build"
         && !config.build.ssr
@@ -175,7 +236,8 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
     },
 
     configureServer(server) {
-      if (!labEnabled) return;
+      server.watcher.on("unlink", forgetCompilerFile);
+      if (!labEnabled || mode === "production") return;
 
       developmentServer = server;
 
@@ -188,6 +250,10 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
 
     handleHotUpdate(context) {
       compilerCache.invalidate(context.file);
+    },
+
+    watchChange(id, change) {
+      if (change.event === "delete") forgetCompilerFile(id);
     },
 
     buildStart() {
@@ -259,20 +325,8 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
           mode
         });
         const result = module.result;
-        recordLabCompilerResult(result, id);
-        const errors = result.diagnostics.filter(diagnostic => (
-          diagnostic.severity === "error"
-        ));
-
-        const diagnostic = errors[0];
-
-        if (diagnostic) {
-          this.error({
-            id,
-            message: `[${diagnostic.code}] ${diagnostic.message}`,
-            pos: descriptor.templateOffset + diagnostic.offset
-          });
-        }
+        recordTemplateResult(result, id);
+        reportTemplateDiagnostics(this, result, id, code, descriptor.templateOffset);
 
         return {
           code: createSingleFileRuntimeModule(descriptor, module.code),
@@ -315,10 +369,11 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
             }
           );
 
-          recordLabCompilerResult(
+          recordTemplateResult(
             module.result,
             `${filename}<template>`
           );
+          reportTemplateDiagnostics(this, module.result, filename, source, descriptor.templateOffset);
 
           return {
             code: module.code,
@@ -359,20 +414,8 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
         mode
       });
       const result = module.result;
-      recordLabCompilerResult(result, filename);
-      const errors = result.diagnostics.filter(diagnostic => (
-        diagnostic.severity === "error"
-      ));
-
-      const diagnostic = errors[0];
-
-      if (diagnostic) {
-        this.error({
-          id: filename,
-          message: `[${diagnostic.code}] ${diagnostic.message}`,
-          pos: diagnostic.offset
-        });
-      }
+      recordTemplateResult(result, filename);
+      reportTemplateDiagnostics(this, result, filename, source);
 
       return {
         code: module.code,
@@ -407,9 +450,7 @@ export function velodom(options: VeloDomVitePluginOptions = {}): Plugin {
           base: resolvedConfig.base,
           metadata: buildMetadata,
           routes: options.routePreload.routes,
-          manifests: options.emitManifest === false ? undefined : new Map(
-            [...compilerRecords].map(([file, record]) => [file, record.features])
-          )
+          manifests: options.emitManifest === false ? undefined : routeManifests
         });
         for (const route of skipped) {
           this.warn(`[VD_ROUTE_PRELOAD] Skipped ${route}: no eligible emitted document/chunks or unsupported base.`);

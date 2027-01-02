@@ -138,6 +138,9 @@
     "package:build": "npm run typecheck:strict && npm run clean:package && tsc --project tsconfig.build.json && npm run types",
     "prepack": "npm run package:build"
   },
+  "dependencies": {
+    "entities": "7.0.1"
+  },
   "devDependencies": {
     "typescript": "^6.0.3"
   },

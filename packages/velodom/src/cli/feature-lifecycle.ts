@@ -9,7 +9,7 @@
  * ----------------------------------------
  */
 
-import { assertProjectPath } from "./analyzer.ts";
+import { assertProjectPath, writeProjectFiles } from "./analyzer.ts";
 import {
   mkdir,
   readFile,
@@ -24,6 +24,7 @@ import {
 } from "node:path";
 import { VD_FEATURE_INSTALLER } from "../constants.ts";
 import {
+  assertMatchingFeatureMode,
   hashSource,
   hasValidFeatureOptions,
   installProjectFeature,
@@ -214,7 +215,24 @@ export async function exportFeaturePreset(
   };
   const file = normalizeProjectFile(output);
 
-  await writeManagedText(root, file, `${JSON.stringify(preset, null, 2)}\n`);
+  const target = await resolveManagedPath(root, file);
+  const existing = await readText(target);
+  if (existing !== null) {
+    try {
+      const value = JSON.parse(existing);
+      // Only the exact data-only preset shape is eligible for replacement.
+      if (Object.keys(value).some(key => key !== "version" && key !== "features")
+        || !Array.isArray(value.features)
+        || value.features.some((item: Record<string, unknown>) =>
+          !item || Object.keys(item).some(key => key !== "name" && key !== "options"))) {
+        throw new Error("not a preset");
+      }
+      parseFeaturePreset(existing);
+    } catch {
+      throw new Error(`Refusing to overwrite non-preset file "${file}". Choose a new --out path.`);
+    }
+  }
+  await writeProjectFiles(root, [{ file: target, source: `${JSON.stringify(preset, null, 2)}\n`, before: existing ?? undefined }]);
   return { file, preset };
 }
 
@@ -230,6 +248,11 @@ export async function applyFeaturePreset(
 
   const preset = parseFeaturePreset(source);
   const before = await readFeatureManifest(root);
+  // Fail known plan mismatches before installing any preceding preset features.
+  for (const item of preset.features) {
+    const installed = before.features[item.name];
+    if (installed) assertMatchingFeatureMode(item.name, installed, item.options.mode || "unit");
+  }
   const installedBefore = new Set(installedEntries(before).map(([feature]) => feature));
   const newlyInstalled: InstallableFeature[] = [];
   const results: FeatureInstallResult[] = [];

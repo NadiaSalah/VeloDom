@@ -1,0 +1,2 @@
+{"variant":"baseline","stats":[{"pass":0,"ms":108.7,"routes":80,"fresh":80},{"pass":1,"ms":119.2,"routes":80,"fresh":0},{"pass":2,"ms":159.3,"routes":80,"fresh":0}]}
+{"variant":"candidate","stats":[{"pass":0,"ms":654.5,"routes":80,"fresh":80},{"pass":1,"ms":188.3,"routes":80,"fresh":80},{"pass":2,"ms":279.2,"routes":80,"fresh":80}]}

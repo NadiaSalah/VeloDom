@@ -10,7 +10,6 @@
  */
 
 import {
-  access,
   mkdir,
   readFile,
   readdir,
@@ -24,7 +23,7 @@ import {
   resolve,
   sep
 } from "node:path";
-import { pathToFileURL } from "node:url";
+import type { ViteDevServer } from "vite";
 import {
   VD_RESOURCE_ADAPTER,
   VD_SEO,
@@ -87,6 +86,7 @@ interface StaticSeoSource {
 
 interface DiscoverStaticSeoOptions {
   root: string;
+  loadConfigModule: (path: string) => Promise<{ default?: PageConfig }>;
   entries?: SeoEntriesHook;
 }
 
@@ -111,80 +111,83 @@ export async function generateStaticSeoPages(
   const baseHtmlPath = join(outDir, "index.html");
   const pagesRoot = join(root, "src", "pages");
 
-  await access(baseHtmlPath);
+  const baseHtml = await readFile(baseHtmlPath, "utf8");
+  const loader = createBuildConfigLoader(root);
 
-  const [baseHtml, pages] = await Promise.all([
-    readFile(baseHtmlPath, "utf8"),
-    discoverStaticSeoPages(pagesRoot, {
+  try {
+    const pages = await discoverStaticSeoPages(pagesRoot, {
       root,
+      loadConfigModule: loader.load,
       entries: options.entries
-    })
-  ]);
-  const files: string[] = [];
-
-  const uniquePages = dedupePages(pages);
-
-  for (const page of uniquePages) {
-    const outputPath = resolveRouteOutput(outDir, page.route);
-    const staticContent = await resolveStaticContent(page, {
-      root,
-      renderPage: options.renderPage
     });
+    const files: string[] = [];
 
-    assertInsideRoot(outputPath, outDir, "SEO route output");
-    await mkdir(dirname(outputPath), {
-      recursive: true
-    });
-    await writeFile(
-      outputPath,
-      renderSeoDocument(baseHtml, page.seo, {
-        defaultTitle: readDocumentTitle(baseHtml),
-        defaultLang: readDocumentLang(baseHtml),
-        page: page.page,
-        siteUrl: options.siteUrl,
-        route: page.route,
-        staticContent,
-        staticData: page.data
-      })
+    const uniquePages = dedupePages(pages);
+
+    for (const page of uniquePages) {
+      const outputPath = resolveRouteOutput(outDir, page.route);
+      const staticContent = await resolveStaticContent(page, {
+        root,
+        renderPage: options.renderPage
+      });
+
+      assertInsideRoot(outputPath, outDir, "SEO route output");
+      await mkdir(dirname(outputPath), {
+        recursive: true
+      });
+      await writeFile(
+        outputPath,
+        renderSeoDocument(baseHtml, page.seo, {
+          defaultTitle: readDocumentTitle(baseHtml),
+          defaultLang: readDocumentLang(baseHtml),
+          page: page.page,
+          siteUrl: options.siteUrl,
+          route: page.route,
+          staticContent,
+          staticData: page.data
+        })
+      );
+      files.push(outputPath);
+    }
+
+    const routes = uniquePages.map(page => page.route);
+    const indexableRoutes = uniquePages
+      .filter(page => isIndexable(page.seo))
+      .map(page => page.route);
+    const siteUrl = normalizeSiteUrl(options.siteUrl);
+    const shouldWriteSitemap = Boolean(
+      siteUrl
+      && options.generateSitemap !== false
+      && indexableRoutes.length
     );
-    files.push(outputPath);
+
+    if (siteUrl && shouldWriteSitemap) {
+      const sitemapPath = join(outDir, "sitemap.xml");
+
+      await writeFile(
+        sitemapPath,
+        createSitemap(siteUrl, indexableRoutes)
+      );
+      files.push(sitemapPath);
+    }
+
+    if (siteUrl && options.generateRobots !== false) {
+      const robotsPath = join(outDir, "robots.txt");
+
+      await writeFile(
+        robotsPath,
+        createRobots(siteUrl, shouldWriteSitemap)
+      );
+      files.push(robotsPath);
+    }
+
+    return {
+      routes,
+      files
+    };
+  } finally {
+    await loader.close();
   }
-
-  const routes = uniquePages.map(page => page.route);
-  const indexableRoutes = uniquePages
-    .filter(page => isIndexable(page.seo))
-    .map(page => page.route);
-  const siteUrl = normalizeSiteUrl(options.siteUrl);
-  const shouldWriteSitemap = Boolean(
-    siteUrl
-    && options.generateSitemap !== false
-    && indexableRoutes.length
-  );
-
-  if (siteUrl && shouldWriteSitemap) {
-    const sitemapPath = join(outDir, "sitemap.xml");
-
-    await writeFile(
-      sitemapPath,
-      createSitemap(siteUrl, indexableRoutes)
-    );
-    files.push(sitemapPath);
-  }
-
-  if (siteUrl && options.generateRobots !== false) {
-    const robotsPath = join(outDir, "robots.txt");
-
-    await writeFile(
-      robotsPath,
-      createRobots(siteUrl, shouldWriteSitemap)
-    );
-    files.push(robotsPath);
-  }
-
-  return {
-    routes,
-    files
-  };
 }
 
 /**
@@ -215,24 +218,81 @@ export function renderSeoDocument(
   html = removeSupersededHeadMetadata(html, metadata);
   html = html.replace(
     /<\/head>/i,
-    `${metadata}\n</head>`
+    () => `${metadata}\n</head>`
   );
 
-  return html.replace(
-    /(<(?:div|main)\b[^>]*\bid=["']app["'][^>]*>)[\s\S]*?(<\/(?:div|main)>)/i,
-    [
-      "$1",
-      renderAppStaticContent(
-        options.staticContent,
-        summary.heading,
-        summary.text,
-        options.page,
-        options.route,
-        options.staticData
-      ),
-      "$2"
-    ].join("\n")
+  const interior = findAppInterior(html);
+
+  if (!interior) return html;
+
+  const content = renderAppStaticContent(
+    options.staticContent,
+    summary.heading,
+    summary.text,
+    options.page,
+    options.route,
+    options.staticData
   );
+
+  return html.slice(0, interior.start) + "\n" + content + "\n" + html.slice(interior.end);
+}
+
+/**
+ * Locates the explicitly closed app mount without rewriting the surrounding
+ * HTML. Quoted attributes, comments, raw-text/RCDATA and inert templates
+ * cannot create or close the real mount. Count only the mount's own tag:
+ * other elements do not have to be balanced (e.g. HTML void elements).
+ */
+function findAppInterior(source: string) {
+  const token = /<!--[\s\S]*?-->|<!(?:"[^"]*"|'[^']*'|[^'">])*?>|<(\/?)([a-z][a-z0-9:-]*)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+  const rawText = /^(?:script|style|textarea|title|xmp|iframe|noembed|noframes|noscript)$/;
+  let mount: { tag: string; start: number } | undefined;
+  let depth = 0;
+  let templates = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = token.exec(source))) {
+    const name = match[2]?.toLowerCase();
+    if (!name) continue;
+    const closing = match[1] === "/";
+    if (!closing && (rawText.test(name) || name === "plaintext")) {
+      if (name === "plaintext") return undefined;
+      const end = new RegExp(`</${name}\\s*>`, "gi");
+      end.lastIndex = token.lastIndex;
+      const rawEnd = end.exec(source);
+      if (!rawEnd) return undefined;
+      token.lastIndex = end.lastIndex;
+      continue;
+    }
+
+    if (name === "template") {
+      templates = Math.max(0, templates + (closing ? -1 : 1));
+      continue;
+    }
+
+    if (templates) continue;
+
+    if (mount) {
+      if (name === mount.tag) {
+        depth += closing ? -1 : 1;
+        if (depth === 0) return { start: mount.start, end: match.index };
+      }
+      continue;
+    }
+
+    if (closing || (name !== "div" && name !== "main")) continue;
+
+    for (const attribute of (match[3] || "").matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+      if (attribute[1]?.toLowerCase() !== "id") continue;
+      if ((attribute[2] ?? attribute[3] ?? attribute[4]) === "app") {
+        mount = { tag: name, start: token.lastIndex };
+        depth = 1;
+      }
+      break;
+    }
+  }
+
+  return undefined;
 }
 
 /** Discovers the static SEO pages. */
@@ -241,9 +301,10 @@ async function discoverStaticSeoPages(
   options: DiscoverStaticSeoOptions
 ): Promise<StaticSeoPage[]> {
   const templates = await findPageTemplates(pagesRoot);
-  const groups = await Promise.all(
+  // Wait for every config/hook to settle before disposal, even on failure.
+  const groups = await Promise.allSettled(
     templates.map(async template => {
-      const config = await loadPageConfig(template);
+      const config = await loadPageConfig(template, options.loadConfigModule);
 
       if (!config?.seo && !config?.prerender) return [];
 
@@ -310,7 +371,10 @@ async function discoverStaticSeoPages(
     })
   );
 
-  return groups.flat();
+  return groups.flatMap(group => {
+    if (group.status === "rejected") throw group.reason;
+    return group.value;
+  });
 }
 
 /** Resolves the prerender pages. */
@@ -524,9 +588,47 @@ async function findPageTemplateCandidates(
   return nested.flat();
 }
 
+/**
+ * One isolated source module graph per SEO pass. Native ESM caches child
+ * modules for the process lifetime, even if the entry URL has a new mtime.
+ * A fresh Vite server-side runner evaluates current local JS/TS dependencies
+ * once per build (including imports invoked later inside prerender hooks).
+ * External Node/package modules retain ordinary external module semantics.
+ */
+function createBuildConfigLoader(root: string) {
+  let server: Promise<ViteDevServer> | undefined;
+
+  return {
+    async load(path: string): Promise<{ default?: PageConfig }> {
+      server ||= import("vite").then(({ createServer }) => createServer({
+        root,
+        configFile: false,
+        envFile: false,
+        mode: "production",
+        appType: "custom",
+        logLevel: "silent",
+        server: {
+          middlewareMode: true,
+          watch: null,
+          hmr: false,
+          ws: false
+        },
+        optimizeDeps: { noDiscovery: true, include: [] }
+      }));
+
+      return (await server).ssrLoadModule(path);
+    },
+    async close() {
+      const active = await server?.catch(() => undefined);
+      await active?.close();
+    }
+  };
+}
+
 /** Loads the page config. */
 async function loadPageConfig(
-  source: StaticSeoSource
+  source: StaticSeoSource,
+  loadModule: DiscoverStaticSeoOptions["loadConfigModule"]
 ): Promise<PageConfig | undefined> {
   if (source.type === "single-file") {
     return loadSingleFilePageConfig(source.path);
@@ -538,12 +640,7 @@ async function loadPageConfig(
     const path = join(pageDirectory, filename);
 
     try {
-      const details = await stat(path);
-      const module = filename.endsWith(".ts")
-        ? await loadTypeScriptPageConfig(path)
-        : await importVersionedModule(path, details.mtimeMs);
-
-      return module.default as PageConfig | undefined;
+      await stat(path);
     } catch (error) {
       if (
         error instanceof Error
@@ -555,66 +652,12 @@ async function loadPageConfig(
 
       throw error;
     }
+
+    // Do not swallow an ENOENT from an existing config or its dependency.
+    return (await loadModule(path)).default;
   }
 
   return undefined;
-}
-
-/** Loads the type script page config. */
-async function loadTypeScriptPageConfig(path: string) {
-  const source = await readFile(path, "utf8");
-  let typescript: typeof import("typescript");
-
-  try {
-    typescript = await import("typescript");
-  } catch (error) {
-    throw new Error(
-      `[VeloDom] ${path} requires TypeScript as an application dev dependency.`,
-      {
-        cause: error
-      }
-    );
-  }
-
-  const transformed = typescript.transpileModule(source, {
-    compilerOptions: {
-      module: typescript.ModuleKind.ESNext,
-      target: typescript.ScriptTarget.ES2022,
-      verbatimModuleSyntax: false
-    },
-    fileName: path,
-    reportDiagnostics: true
-  });
-  const diagnostic = transformed.diagnostics?.find(item => (
-    item.category === typescript.DiagnosticCategory.Error
-  ));
-
-  if (diagnostic) {
-    throw new SyntaxError(
-      `[VeloDom] ${path}: ${typescript.flattenDiagnosticMessageText(diagnostic.messageText, "\n")}`
-    );
-  }
-
-  try {
-    return await import(
-      `data:text/javascript;charset=utf-8,${encodeURIComponent(transformed.outputText)}`
-    );
-  } catch (error) {
-    throw new Error(
-      `[VeloDom] Could not evaluate ${path}. Keep config.ts self-contained and use type-only imports.`,
-      {
-        cause: error
-      }
-    );
-  }
-}
-
-/** Imports the versioned module. */
-async function importVersionedModule(path: string, version: number) {
-  const url = pathToFileURL(path);
-
-  url.searchParams.set("vd-seo", String(version));
-  return import(url.href);
 }
 
 /** Loads the single file page config. */
@@ -790,11 +833,11 @@ function replaceDocumentTitle(source: string, title: string) {
   if (/<title\b[^>]*>[\s\S]*?<\/title>/i.test(source)) {
     return source.replace(
       /<title\b[^>]*>[\s\S]*?<\/title>/i,
-      value
+      () => value
     );
   }
 
-  return source.replace(/<\/head>/i, `${value}\n</head>`);
+  return source.replace(/<\/head>/i, () => `${value}\n</head>`);
 }
 
 /**

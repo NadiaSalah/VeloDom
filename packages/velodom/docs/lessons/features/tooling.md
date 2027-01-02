@@ -37,7 +37,7 @@ vd init my-site         # complete beginner starter
 vd create page guide --demo seo
 ```
 
-The CSS and asset views attribute styles to statically reachable routes, prove byte-identical files by hash, and label dynamic usage or LCP guesses as advisories for review. Release gates also build six Minimal/Blog/Empty JavaScript/TypeScript combinations, cap their bundles, and run desktop/mobile Chromium, Firefox, and desktop/mobile WebKit with unexpected browser errors treated as failures.
+CSS/assets views attribute route styles, prove duplicate bytes by hash, and mark dynamic/LCP findings advisory. CLI rejects unknown options before writing; presets never replace unrelated files. Release gates build JavaScript/TypeScript starters, enforce bundle limits and fail on unexpected Chromium/Firefox/WebKit errors, including mobile profiles.
 
 
 <!-- vd-html -->

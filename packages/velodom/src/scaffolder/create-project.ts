@@ -555,8 +555,11 @@ function printNextSteps(
   installed: boolean
 ) {
   const relativeDirectory = displayPath(request.context.cwd, plan.destination);
+  const commandPath = quotePath(relativeDirectory);
   const steps = [
-    `  cd ${quotePath(relativeDirectory)}`,
+    commandPath === null
+      ? "  Open the generated project folder in your terminal first."
+      : `  cd ${commandPath}`,
     ...(!installed ? [`  ${plan.packageManager} install`] : []),
     `  ${formatPackageScript(plan.packageManager, "dev")}`
   ];
@@ -571,12 +574,21 @@ function templateDirectory(name: string) {
 
 /** Performs the internal `displayPath()` operation. */
 function displayPath(cwd: string, destination: string) {
-  return relative(cwd, destination).replaceAll("\\", "/") || ".";
+  const path = relative(cwd, destination);
+  return (process.platform === "win32" ? path.replaceAll("\\", "/") : path) || ".";
 }
 
 /** Performs the internal `quotePath()` operation. */
 function quotePath(path: string) {
-  return /\s/.test(path) ? JSON.stringify(path) : path;
+  // An explicit POSIX relative path bypasses CDPATH as well as option parsing.
+  const localPath = process.platform !== "win32" || path.startsWith("-") ? `./${path}` : path;
+  if (/^[a-zA-Z0-9._/-]+$/.test(localPath)) return localPath;
+  if (process.platform !== "win32") {
+    return "'" + localPath.replaceAll("'", "'\\''") + "'";
+  }
+  // CMD and PowerShell interpret different characters even inside double
+  // quotes. Avoid suggesting a command where neither quoting style is portable.
+  return /^[\p{L}\p{N} ._/-]+$/u.test(localPath) ? `"${localPath}"` : null;
 }
 
 /** Performs the internal `errorMessage()` operation. */
