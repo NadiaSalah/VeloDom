@@ -1,0 +1,113 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 build
+> npm run check && npm run package:check && vite build --config examples/velodom-blog/vite.config.js && npm run build:store && npm run benchmark:check && npm run performance:check
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 check
+> npm run version:check && npm run docs:check && npm run typecheck && npm run typecheck:strict && npm run lint
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 version:check
+> node tools/scripts/package/check-versions.mjs
+
+VeloDom version consistency passed (1.0.1; 6 manifests).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 docs:check
+> node tools/scripts/quality/sync-lessons.mjs --check && node tools/scripts/quality/check-core-docs.mjs && node tools/scripts/quality/check-doc-consistency.mjs && node tools/scripts/quality/check-markdown-links.mjs
+
+Lesson documents are synchronized.
+VeloDom core documentation check passed (115 files).
+VeloDom documentation consistency check passed (14 package exports, 84 public values, 43 preferred directives, 25 CLI commands).
+Markdown link audit passed (55 files).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 typecheck:strict
+> npm run typecheck:strict --workspace velodom
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 typecheck:strict
+> tsc --project tsconfig.strict.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 lint
+> eslint .
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 package:check
+> npm run package:build && node tools/scripts/package/check-package.mjs && node tools/scripts/package/check-package-consumer.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 package:build
+> npm run package:build --workspace velodom
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 package:build
+> npm run typecheck:strict && npm run clean:package && tsc --project tsconfig.build.json && npm run types
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 typecheck:strict
+> tsc --project tsconfig.strict.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 clean:package
+> node -e "require('node:fs').rmSync('lib', { recursive: true, force: true })"
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 types
+> npm run clean:types && tsc --project tsconfig.types.json && node scripts/rewrite-declaration-imports.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 clean:types
+> node -e "require('node:fs').rmSync('types', { recursive: true, force: true })"
+
+Rewrote declaration imports in 78 of 114 files.
+VeloDom package contract check passed (1.0.1).
+Pristine Minimal JavaScript baseline v24.24.0 linux x64
+{
+  "initial": {
+    "bytes": 122885,
+    "gzipBytes": 41015,
+    "rendered": {
+      "framework": 221896,
+      "application": 210,
+      "other": 4725
+    }
+  },
+  "deferred": {
+    "bytes": 18281,
+    "gzipBytes": 8945,
+    "rendered": {
+      "framework": 33547,
+      "application": 1062,
+      "other": 0
+    }
+  },
+  "javascriptSha256": "bff606f0bbd069de149a579466af7771e13ee1f2babed1911a46fe4d58c1c8a9"
+}
+file:///workspace/scratch/8fa1f2484380/velodom-promotion/repo/tools/scripts/package/check-package-consumer.mjs:738
+    if (bytes > ceiling) throw new Error("Minimal " + label + " exceeds " + ceiling + " bytes: " + bytes);
+                               ^
+
+Error: Minimal entry graph exceeds 122880 bytes: 122885
+    at reportMinimalBaseline (file:///workspace/scratch/8fa1f2484380/velodom-promotion/repo/tools/scripts/package/check-package-consumer.mjs:738:32)
+    at async file:///workspace/scratch/8fa1f2484380/velodom-promotion/repo/tools/scripts/package/check-package-consumer.mjs:268:7
+
+Node.js v24.24.0

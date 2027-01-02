@@ -1,0 +1,15 @@
+✔ real session, list/read/search, create/update/delete persist in SQLite across restart (201.553683ms)
+✔ session, role, tenant, CSRF and origin policy reject writes without touching database (97.698008ms)
+✔ strict JSON/form fields, prototype and protected fields, malformed payload/content type and validation errors do not mutate (168.855298ms)
+✔ transactional create idempotency scoped by tenant/user, mismatch conflicts and restart replay (54.457445ms)
+✔ concurrent PATCH with same expectedRevision yields one write and one conflict; stale DELETE never mutates (23.361785ms)
+✔ native form transport: URL-encoded fields, CSRF, validation/duplicate fields, idempotent create and same-origin native fallback (20.394232ms)
+✔ stale read gate and post-commit client abort prove accepted write is not undone; idempotent retry prevents second write (22.255675ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 844.156175

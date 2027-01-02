@@ -1,0 +1,32 @@
+<main>
+<h1>CRUD QA</h1>
+<nav><a id="hash" href="#target">Hash</a> <a id="clear" href="/">Clear</a> <a id="query-nav" href="/?q=Pencil" vd-nav>Query</a> <a id="other" href="/other" vd-nav>Other</a> <a id="blocked" href="/blocked" vd-nav>Blocked</a></nav>
+<p id="mounts">{{ mounts }}</p>
+<label>Search <input id="query" vd-model="q"></label>
+<button type="button" id="read" vd-request="items.read" vd-params="{q:q}" vd-target="result" vd-auto-state>Read</button>
+<p id="read-loading">{{ resultLoading }}</p><p id="read-error">{{ resultError }}</p>
+<ul><li vd-for="row in (result?.items || [])" vd-key="row.id">{{ row.id }}:{{ row.name }}</li></ul>
+<form id="form" vd-validate vd-request="items.create" vd-target="created" vd-auto-state>
+<label>Name <input id="name" name="name" required minlength="3" vd-model="name"></label>
+<input name="quantity" value="2" type="hidden"><input name="csrf" vd-value="csrf" type="hidden">
+<button id="create" type="submit" vd-bind:disabled="createdLoading">Create</button>
+</form>
+<p id="create-error">{{ createdError }}</p><p id="created">{{ created?.item?.id }}</p>
+<label>Record ID <input id="id" vd-model="id"></label>
+<label>New name <input id="newname" vd-model="newname"></label>
+<label>Revision <input id="revision" vd-model="revision"></label>
+<label>CSRF <input id="csrf" vd-model="csrf"></label>
+<button id="update" vd-request="items.update" vd-params="{id:id,name:newname,expectedRevision:revision,quantity:2,csrf:csrf}" vd-target="updated" vd-auto-state vd-bind:disabled="updatedLoading">Update</button>
+<p id="update-error">{{ updatedError }}</p><p id="updated">{{ updated?.item?.name }}</p>
+<button id="delete" vd-request="items.delete" vd-params="{id:id,expectedRevision:revision,quantity:2,csrf:csrf}" vd-target="deleted" vd-auto-state vd-bind:disabled="deletedLoading">Delete</button>
+<p id="delete-error">{{ deletedError }}</p><p id="deleted">{{ deleted?.id }}</p>
+<form id="progressive" data-vd-form action="/forms/items" method="post">
+<label>Progressive name <input id="p-name" name="name" required></label>
+<label>Quantity <input id="p-quantity" name="quantity" type="number" value="2" required></label>
+<input name="csrf" vd-value="csrf" type="hidden">
+<button id="p-submit" type="submit">Submit progressive</button>
+<p id="p-status" data-vd-form-status aria-live="polite"></p>
+<small data-vd-form-error="name"></small>
+</form>
+<div style="height:400px"></div><h2 id="target">Target</h2>
+</main>

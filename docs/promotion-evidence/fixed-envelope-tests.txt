@@ -1,0 +1,29 @@
+✔ sparse Unicode update chooses actual wire byte delta, dense atomic 24-row change chooses reset; legacy stays delta (400.429869ms)
+✔ membership shift, count-only update and unchanged projection retain coherence at same revision (124.030967ms)
+✔ gap, future, expired cursors reset with authorized latest snapshot, no tenant leakage or strategy aliases (103.602745ms)
+✔ TTL expiry and transaction rollback preserve old projection; bounded batch rejects >100 mutations (102.736475ms)
+✔ compression limitation: fixture compares uncompressed entity bytes; compressed ranking separately measured, not used (246.59016ms)
+✔ seed bounded catalog projections and tenant auth, denied scopes no data/count/version leak (401.648909ms)
+✔ same-projection delta exact, catalog membership shifts across filters, hidden row and tenant revisions independent (142.232862ms)
+✔ durable scoped transaction, rollback emits nothing, restart/reconnect and bounded history reset (134.573124ms)
+✔ snapshot→subscribe race covered by latest revision; only exact scope published; revoke/limits release streams (85.928842ms)
+✔ bad cursor, unknown method/controls and future reset do not expose authority (47.750161ms)
+✔ actual server: bounded projection, delta coalescing, private disconnect re-authorizes and clears (617.674759ms)
+✔ fragmented UTF-8/CRLF frame parser, malformed bytes and scope rejected (19.348782ms)
+✔ abort during first event does not deliver following same-chunk events (5.204023ms)
+✔ old snapshot cannot commit after newer invalidation; delta retries same applied cursor (50.964052ms)
+✔ bad delta never commits, falls back to validated snapshot (28.82591ms)
+✔ hidden race false commit and ignored-abort late response cannot advance cursor (34.079758ms)
+✔ malformed snapshot and invalid scope terminate without displaying rows (6.649446ms)
+✔ network retry bounded and no hidden requests, manual refresh resumes (139.276586ms)
+✔ handshake then immediate EOF retries are bounded, new private epoch allowed (132.288202ms)
+✔ oversize individual frame rejected and no unbounded retained buffer (2.472736ms)
+✔ fixed envelope mode opts into server delivery with fixed batching; fixed delta unchanged (110.245215ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1487.881426
