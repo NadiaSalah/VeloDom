@@ -1,0 +1,84 @@
+previous false initial idle no implicit route/component prefetch PASS
+previous false hover explicit public prefetch fetch/evaluate but no mount/data PASS
+previous false repeat hover/focus dedup, actual activation loads data/init once PASS
+previous false keyboard focus prefetch only on explicit link PASS
+previous false touch intent prefetch only on explicit link PASS
+previous false unannotated lazy route and component load only on activation PASS
+previous false protected normal link guard before private code/data PASS
+previous false explicit guarded prefetch existing evaluation behavior (diagnostic) PASS
+previous false built-in validation and progressive form real HTTP PASS
+previous false built-in direction and devtools navigation PASS
+previous false native image lazy load only after viewport approach PASS
+previous false custom plugin order and destroy/remount cleanup PASS
+previous false direct guarded route document preload fetch-only, no evaluation/data PASS
+previous false no runtime page errors PASS
+previous true initial idle no implicit route/component prefetch PASS
+previous true hover explicit public prefetch fetch/evaluate but no mount/data PASS
+previous true repeat hover/focus dedup, actual activation loads data/init once PASS
+previous true keyboard focus prefetch only on explicit link PASS
+previous true touch intent prefetch only on explicit link PASS
+previous true unannotated lazy route and component load only on activation PASS
+previous true protected normal link guard before private code/data PASS
+previous true explicit guarded prefetch existing evaluation behavior (diagnostic) PASS
+previous true built-in validation and progressive form real HTTP PASS
+previous true built-in direction and devtools navigation PASS
+previous true native image lazy load only after viewport approach PASS
+previous true custom plugin order and destroy/remount cleanup PASS
+previous true direct guarded route document preload fetch-only, no evaluation/data PASS
+previous true no runtime page errors PASS
+current false initial idle no implicit route/component prefetch PASS
+current false hover explicit public prefetch fetch/evaluate but no mount/data PASS
+current false repeat hover/focus dedup, actual activation loads data/init once PASS
+current false keyboard focus prefetch only on explicit link PASS
+current false touch intent prefetch only on explicit link PASS
+current false unannotated lazy route and component load only on activation PASS
+current false protected normal link guard before private code/data PASS
+current false explicit guarded prefetch existing evaluation behavior (diagnostic) PASS
+current false built-in validation and progressive form real HTTP PASS
+current false built-in direction and devtools navigation PASS
+current false native image lazy load only after viewport approach PASS
+current false custom plugin order and destroy/remount cleanup PASS
+current false direct guarded route document preload fetch-only, no evaluation/data PASS
+current false no runtime page errors PASS
+current true initial idle no implicit route/component prefetch PASS
+current true hover explicit public prefetch fetch/evaluate but no mount/data PASS
+current true repeat hover/focus dedup, actual activation loads data/init once PASS
+current true keyboard focus prefetch only on explicit link PASS
+current true touch intent prefetch only on explicit link PASS
+current true unannotated lazy route and component load only on activation PASS
+current true protected normal link guard before private code/data PASS
+current true explicit guarded prefetch existing evaluation behavior (diagnostic) PASS
+current true built-in validation and progressive form real HTTP PASS
+current true built-in direction and devtools navigation PASS
+current true native image lazy load only after viewport approach PASS
+current true custom plugin order and destroy/remount cleanup PASS
+current true direct guarded route document preload fetch-only, no evaluation/data PASS
+current true no runtime page errors PASS
+preload false initial idle no implicit route/component prefetch PASS
+preload false hover explicit public prefetch fetch/evaluate but no mount/data PASS
+preload false repeat hover/focus dedup, actual activation loads data/init once PASS
+preload false keyboard focus prefetch only on explicit link PASS
+preload false touch intent prefetch only on explicit link PASS
+preload false unannotated lazy route and component load only on activation PASS
+preload false protected normal link guard before private code/data PASS
+preload false explicit guarded prefetch existing evaluation behavior (diagnostic) PASS
+preload false built-in validation and progressive form real HTTP PASS
+preload false built-in direction and devtools navigation PASS
+preload false native image lazy load only after viewport approach PASS
+preload false custom plugin order and destroy/remount cleanup PASS
+preload false direct guarded route document preload fetch-only, no evaluation/data PASS
+preload false no runtime page errors PASS
+preload true initial idle no implicit route/component prefetch PASS
+preload true hover explicit public prefetch fetch/evaluate but no mount/data PASS
+preload true repeat hover/focus dedup, actual activation loads data/init once PASS
+preload true keyboard focus prefetch only on explicit link PASS
+preload true touch intent prefetch only on explicit link PASS
+preload true unannotated lazy route and component load only on activation PASS
+preload true protected normal link guard before private code/data PASS
+preload true explicit guarded prefetch existing evaluation behavior (diagnostic) PASS
+preload true built-in validation and progressive form real HTTP PASS
+preload true built-in direction and devtools navigation PASS
+preload true native image lazy load only after viewport approach PASS
+preload true custom plugin order and destroy/remount cleanup PASS
+preload true direct guarded route document preload fetch-only, no evaluation/data PASS
+preload true no runtime page errors PASS
