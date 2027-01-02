@@ -1,0 +1,48 @@
+{
+  "measurement": "actual uncompressed JSON response body bytes; excludes SSE, headers and transport; no latency comparison",
+  "control": {
+    "initial": {
+      "requests": 1,
+      "bodyBytes": 2246
+    },
+    "sparse": {
+      "requests": 1,
+      "bodyBytes": 195
+    },
+    "dense": {
+      "requests": 1,
+      "bodyBytes": 2308
+    },
+    "burst": {
+      "requests": 1,
+      "bodyBytes": 196
+    },
+    "resume": {
+      "requests": 1,
+      "bodyBytes": 2271
+    }
+  },
+  "candidate": {
+    "initial": {
+      "requests": 1,
+      "bodyBytes": 2246
+    },
+    "sparse": {
+      "requests": 1,
+      "bodyBytes": 195
+    },
+    "dense": {
+      "requests": 1,
+      "bodyBytes": 2285
+    },
+    "burst": {
+      "requests": 1,
+      "bodyBytes": 196
+    },
+    "resume": {
+      "requests": 1,
+      "bodyBytes": 2271
+    }
+  },
+  "correct": true
+}

@@ -1,0 +1,1341 @@
+{
+  "date": "2027-01-02T01:07:38.264Z",
+  "browser": "158.0.8127.0",
+  "artifacts": {
+    "main": {
+      "version": "1.0.1",
+      "tarballSha256": "323ee3c45c8e449c5e00b26c0b16cd9ab0a697d1065e7b740f2e3208b94032c9",
+      "js": {
+        "assets/bindings-KJFxJl-G.js": "a5453d1b12acf2b687fc3356b530b8032f5e4e41a5e56fbbebb21f10e4db56cc",
+        "assets/blocked-ScTbqOJL.js": "3c53c7193f5bb70761d117e1239e4fae80f7745d1c9a5d15bee1592fc1628b36",
+        "assets/conditionals-DnDx3IUz.js": "ca181a9e6e3f39b55926c05a453df2fadb3d1e638ea7e4e77ef493291497c01f",
+        "assets/data-BSyNzr2X.js": "bce60f5799b820954dc455ef3b5dda1f9de6a4a36061d94c2059822b95be63ce",
+        "assets/events-Bfn0x5sC.js": "5815a5927b7bc689880b6f4560bd64af6fa2895798367514647312b92601ae54",
+        "assets/home-BN9j9-mv.js": "83d1a321ecdd0a7560e620e32399c6781ea5201c179630d737601e00dbc00dc4",
+        "assets/index-CMK23Gyi.js": "7bdc4df6d5028f0e0d2611c7ecfb4c9a52771cdd75d0d6187bfa88c983f8fdcf",
+        "assets/loops-Cr9W6imw.js": "0fcfcd2d8b6d5315b5fac8c1da04b1316125b4bc2ee5d300530b395d06d01179",
+        "assets/model-CUrmpglY.js": "b14688f4c6201ecf86097c3b15e983c22e439b12d444e940e1f5db24c71d66ed",
+        "assets/other-CZpeQLLn.js": "027f1d1d43c5f28800e88fd69a48ccc11de92d7bfb60963977e6c772e165f1bc",
+        "assets/path-D-nIGeEM.js": "68566a60c588b681c849bb00221cf4f6a572c24d3a3930525b61acdb8b4b4e3b",
+        "assets/request-router-37xCXxr-.js": "b014951cd73888816059bda7832bdbaa53f7c94619f36d1f5d6de4a22c66fce0",
+        "assets/requests-Xg1q9Myk.js": "c07d1bd8a5d7b7c2152603326d73e20dbcf3d1d8c36e9e1223cac475c8b378b8",
+        "assets/runtime-BILmtLve.js": "b57e8fb695eab6f4410f34025ed2d126e5a1285d3c67ee80bf6cf305a7c7dc33",
+        "assets/script-BvH5bM2H.js": "dc71131835978f11e13193a77fb4fd4dee53db597a454f60919ef94dabc3a87e",
+        "assets/script-CefI3g5w.js": "99aee4f3bf8ad8a0ef05b0fc594d2fa20a0417d00357b72a3241b94787191cce",
+        "assets/script-DOGjjewO.js": "71c2ecc6d548bd98a62f58119f0668b9bfa53c52ccabe50b2309a49cde2a444d",
+        "assets/text-DUtCBE75.js": "a6538e35a161b3433d945c6be147c4c794e4af146f62e4a9909d1e2b99ea61c7",
+        "assets/visibility-DzwGg6jb.js": "788c235acb44632be7548004d5bdb8ea3bf9890e2de921bdaf4ad5575aff2608"
+      }
+    },
+    "candidate": {
+      "version": "1.0.1",
+      "tarballSha256": "abc89516018d7a7314507f458c575cd52b544e3a0b5bbff45655a0289885a5a2",
+      "js": {
+        "assets/bindings-KJFxJl-G.js": "a5453d1b12acf2b687fc3356b530b8032f5e4e41a5e56fbbebb21f10e4db56cc",
+        "assets/blocked-ScTbqOJL.js": "3c53c7193f5bb70761d117e1239e4fae80f7745d1c9a5d15bee1592fc1628b36",
+        "assets/conditionals-DnDx3IUz.js": "ca181a9e6e3f39b55926c05a453df2fadb3d1e638ea7e4e77ef493291497c01f",
+        "assets/data-BSyNzr2X.js": "bce60f5799b820954dc455ef3b5dda1f9de6a4a36061d94c2059822b95be63ce",
+        "assets/events-Bfn0x5sC.js": "5815a5927b7bc689880b6f4560bd64af6fa2895798367514647312b92601ae54",
+        "assets/home-BN9j9-mv.js": "83d1a321ecdd0a7560e620e32399c6781ea5201c179630d737601e00dbc00dc4",
+        "assets/index-DVz0l2vL.js": "3bec0432b76189221b47ab1c6d8d08b6872af5603e0aef1528588c9990998ecb",
+        "assets/loops-Cr9W6imw.js": "0fcfcd2d8b6d5315b5fac8c1da04b1316125b4bc2ee5d300530b395d06d01179",
+        "assets/model-CUrmpglY.js": "b14688f4c6201ecf86097c3b15e983c22e439b12d444e940e1f5db24c71d66ed",
+        "assets/other-CZpeQLLn.js": "027f1d1d43c5f28800e88fd69a48ccc11de92d7bfb60963977e6c772e165f1bc",
+        "assets/path-D-nIGeEM.js": "68566a60c588b681c849bb00221cf4f6a572c24d3a3930525b61acdb8b4b4e3b",
+        "assets/request-router-37xCXxr-.js": "b014951cd73888816059bda7832bdbaa53f7c94619f36d1f5d6de4a22c66fce0",
+        "assets/requests-Xg1q9Myk.js": "c07d1bd8a5d7b7c2152603326d73e20dbcf3d1d8c36e9e1223cac475c8b378b8",
+        "assets/runtime-BILmtLve.js": "b57e8fb695eab6f4410f34025ed2d126e5a1285d3c67ee80bf6cf305a7c7dc33",
+        "assets/script-BvH5bM2H.js": "dc71131835978f11e13193a77fb4fd4dee53db597a454f60919ef94dabc3a87e",
+        "assets/script-CefI3g5w.js": "99aee4f3bf8ad8a0ef05b0fc594d2fa20a0417d00357b72a3241b94787191cce",
+        "assets/script-DOGjjewO.js": "71c2ecc6d548bd98a62f58119f0668b9bfa53c52ccabe50b2309a49cde2a444d",
+        "assets/text-DUtCBE75.js": "a6538e35a161b3433d945c6be147c4c794e4af146f62e4a9909d1e2b99ea61c7",
+        "assets/visibility-DzwGg6jb.js": "788c235acb44632be7548004d5bdb8ea3bf9890e2de921bdaf4ad5575aff2608"
+      }
+    },
+    "preload": {
+      "version": "1.0.1",
+      "tarballSha256": "abc89516018d7a7314507f458c575cd52b544e3a0b5bbff45655a0289885a5a2",
+      "js": {
+        "assets/bindings-KJFxJl-G.js": "a5453d1b12acf2b687fc3356b530b8032f5e4e41a5e56fbbebb21f10e4db56cc",
+        "assets/blocked-ScTbqOJL.js": "3c53c7193f5bb70761d117e1239e4fae80f7745d1c9a5d15bee1592fc1628b36",
+        "assets/conditionals-DnDx3IUz.js": "ca181a9e6e3f39b55926c05a453df2fadb3d1e638ea7e4e77ef493291497c01f",
+        "assets/data-BSyNzr2X.js": "bce60f5799b820954dc455ef3b5dda1f9de6a4a36061d94c2059822b95be63ce",
+        "assets/events-Bfn0x5sC.js": "5815a5927b7bc689880b6f4560bd64af6fa2895798367514647312b92601ae54",
+        "assets/home-BN9j9-mv.js": "83d1a321ecdd0a7560e620e32399c6781ea5201c179630d737601e00dbc00dc4",
+        "assets/index-DVz0l2vL.js": "3bec0432b76189221b47ab1c6d8d08b6872af5603e0aef1528588c9990998ecb",
+        "assets/loops-Cr9W6imw.js": "0fcfcd2d8b6d5315b5fac8c1da04b1316125b4bc2ee5d300530b395d06d01179",
+        "assets/model-CUrmpglY.js": "b14688f4c6201ecf86097c3b15e983c22e439b12d444e940e1f5db24c71d66ed",
+        "assets/other-CZpeQLLn.js": "027f1d1d43c5f28800e88fd69a48ccc11de92d7bfb60963977e6c772e165f1bc",
+        "assets/path-D-nIGeEM.js": "68566a60c588b681c849bb00221cf4f6a572c24d3a3930525b61acdb8b4b4e3b",
+        "assets/request-router-37xCXxr-.js": "b014951cd73888816059bda7832bdbaa53f7c94619f36d1f5d6de4a22c66fce0",
+        "assets/requests-Xg1q9Myk.js": "c07d1bd8a5d7b7c2152603326d73e20dbcf3d1d8c36e9e1223cac475c8b378b8",
+        "assets/runtime-BILmtLve.js": "b57e8fb695eab6f4410f34025ed2d126e5a1285d3c67ee80bf6cf305a7c7dc33",
+        "assets/script-BvH5bM2H.js": "dc71131835978f11e13193a77fb4fd4dee53db597a454f60919ef94dabc3a87e",
+        "assets/script-CefI3g5w.js": "99aee4f3bf8ad8a0ef05b0fc594d2fa20a0417d00357b72a3241b94787191cce",
+        "assets/script-DOGjjewO.js": "71c2ecc6d548bd98a62f58119f0668b9bfa53c52ccabe50b2309a49cde2a444d",
+        "assets/text-DUtCBE75.js": "a6538e35a161b3433d945c6be147c4c794e4af146f62e4a9909d1e2b99ea61c7",
+        "assets/visibility-DzwGg6jb.js": "788c235acb44632be7548004d5bdb8ea3bf9890e2de921bdaf4ad5575aff2608"
+      }
+    }
+  },
+  "cases": [
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "initial route only",
+      "status": "pass",
+      "evidence": [
+        {
+          "url": "http://127.0.0.1:38107/assets/index-CMK23Gyi.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/path-D-nIGeEM.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/request-router-37xCXxr-.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/home-BN9j9-mv.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/data-BSyNzr2X.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/script-BvH5bM2H.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/text-DUtCBE75.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/runtime-BILmtLve.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/bindings-KJFxJl-G.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/model-CUrmpglY.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/requests-Xg1q9Myk.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38107/assets/loops-Cr9W6imw.js",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "required native validation without POST",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "actual create via declarative form, then GET",
+      "status": "pass",
+      "evidence": {
+        "id": 4,
+        "name": "QA created item",
+        "quantity": 2,
+        "revision": 1
+      }
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "exact URL query encoding and empty result",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "delayed declarative read cannot overwrite newer filter",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "real update and stale conflict retains draft",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "CSRF and anonymous/readonly denial",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "real delete + authoritative absence",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "progressive 422 field error keeps draft",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "progressive double event exactly one POST",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: {\"posts\":2,\"accepted\":2,\"rows\":2,\"formState\":null}\n+ actual - expected\n\n  {\n+   accepted: 2,\n+   formState: null,\n+   posts: 2,\n+   rows: 2\n-   accepted: 1,\n-   formState: 'success',\n-   posts: 1,\n-   rows: 1\n  }\n\n    at file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:49:968\n    at async test (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:30:47)\n    at async tests (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:49:2)\n    at async file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:62:68"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "native hash/back/forward preserve scope & draft",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:50:915\n    at async test (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:30:47)\n    at async tests (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:50:2)\n    at async file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:62:68"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "real query navigation reloads data and scope",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "guard denial does not evaluate blocked script",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "real route unload then return",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "post-commit navigation abort does not undo accepted write",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "native form fallback 303 with scripting disabled",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "direct guarded document preload never evaluates denied module",
+      "status": "pass",
+      "evidence": [
+        "http://127.0.0.1:38107/assets/index-CMK23Gyi.js",
+        "http://127.0.0.1:38107/assets/path-D-nIGeEM.js",
+        "http://127.0.0.1:38107/assets/request-router-37xCXxr-.js",
+        "http://127.0.0.1:38107/assets/home-BN9j9-mv.js",
+        "http://127.0.0.1:38107/assets/data-BSyNzr2X.js",
+        "http://127.0.0.1:38107/assets/script-BvH5bM2H.js",
+        "http://127.0.0.1:38107/assets/text-DUtCBE75.js",
+        "http://127.0.0.1:38107/assets/runtime-BILmtLve.js",
+        "http://127.0.0.1:38107/assets/bindings-KJFxJl-G.js",
+        "http://127.0.0.1:38107/assets/model-CUrmpglY.js",
+        "http://127.0.0.1:38107/assets/requests-Xg1q9Myk.js",
+        "http://127.0.0.1:38107/assets/loops-Cr9W6imw.js"
+      ]
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "no viewport overflow or uncaught exceptions",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": false,
+      "id": "file SQLite persists expected accepted/deleted records after close",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "initial route only",
+      "status": "pass",
+      "evidence": [
+        {
+          "url": "http://127.0.0.1:45065/assets/index-CMK23Gyi.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/path-D-nIGeEM.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/request-router-37xCXxr-.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/home-BN9j9-mv.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/data-BSyNzr2X.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/script-BvH5bM2H.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/text-DUtCBE75.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/runtime-BILmtLve.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/bindings-KJFxJl-G.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/model-CUrmpglY.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/requests-Xg1q9Myk.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:45065/assets/loops-Cr9W6imw.js",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "required native validation without POST",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "actual create via declarative form, then GET",
+      "status": "pass",
+      "evidence": {
+        "id": 4,
+        "name": "QA created item",
+        "quantity": 2,
+        "revision": 1
+      }
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "exact URL query encoding and empty result",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "delayed declarative read cannot overwrite newer filter",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "real update and stale conflict retains draft",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "CSRF and anonymous/readonly denial",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "real delete + authoritative absence",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "progressive 422 field error keeps draft",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "progressive double event exactly one POST",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: {\"posts\":2,\"accepted\":2,\"rows\":2,\"formState\":null}\n+ actual - expected\n\n  {\n+   accepted: 2,\n+   formState: null,\n+   posts: 2,\n+   rows: 2\n-   accepted: 1,\n-   formState: 'success',\n-   posts: 1,\n-   rows: 1\n  }\n\n    at file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:49:968\n    at async test (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:30:47)\n    at async tests (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:49:2)\n    at async file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:62:68"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "native hash/back/forward preserve scope & draft",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:50:915\n    at async test (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:30:47)\n    at async tests (file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:50:2)\n    at async file:///workspace/scratch/8fa1f2484380/velodom-promotion/qa/run.mjs:62:68"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "real query navigation reloads data and scope",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "guard denial does not evaluate blocked script",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "real route unload then return",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "post-commit navigation abort does not undo accepted write",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "native form fallback 303 with scripting disabled",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "direct guarded document preload never evaluates denied module",
+      "status": "pass",
+      "evidence": [
+        "http://127.0.0.1:45065/assets/index-CMK23Gyi.js",
+        "http://127.0.0.1:45065/assets/path-D-nIGeEM.js",
+        "http://127.0.0.1:45065/assets/request-router-37xCXxr-.js",
+        "http://127.0.0.1:45065/assets/home-BN9j9-mv.js",
+        "http://127.0.0.1:45065/assets/data-BSyNzr2X.js",
+        "http://127.0.0.1:45065/assets/script-BvH5bM2H.js",
+        "http://127.0.0.1:45065/assets/text-DUtCBE75.js",
+        "http://127.0.0.1:45065/assets/runtime-BILmtLve.js",
+        "http://127.0.0.1:45065/assets/bindings-KJFxJl-G.js",
+        "http://127.0.0.1:45065/assets/model-CUrmpglY.js",
+        "http://127.0.0.1:45065/assets/requests-Xg1q9Myk.js",
+        "http://127.0.0.1:45065/assets/loops-Cr9W6imw.js"
+      ]
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "no viewport overflow or uncaught exceptions",
+      "status": "pass"
+    },
+    {
+      "arm": "main",
+      "mobile": true,
+      "id": "file SQLite persists expected accepted/deleted records after close",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "initial route only",
+      "status": "pass",
+      "evidence": [
+        {
+          "url": "http://127.0.0.1:38333/assets/index-DVz0l2vL.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/path-D-nIGeEM.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/request-router-37xCXxr-.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/home-BN9j9-mv.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/text-DUtCBE75.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/runtime-BILmtLve.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/bindings-KJFxJl-G.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/model-CUrmpglY.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/requests-Xg1q9Myk.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/loops-Cr9W6imw.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/data-BSyNzr2X.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38333/assets/script-BvH5bM2H.js",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "required native validation without POST",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "actual create via declarative form, then GET",
+      "status": "pass",
+      "evidence": {
+        "id": 4,
+        "name": "QA created item",
+        "quantity": 2,
+        "revision": 1
+      }
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "exact URL query encoding and empty result",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "delayed declarative read cannot overwrite newer filter",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "real update and stale conflict retains draft",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "CSRF and anonymous/readonly denial",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "real delete + authoritative absence",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "progressive 422 field error keeps draft",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "progressive double event exactly one POST",
+      "status": "pass",
+      "evidence": {
+        "posts": 1,
+        "accepted": 1,
+        "rows": 1,
+        "formState": "success"
+      }
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "native hash/back/forward preserve scope & draft",
+      "status": "pass",
+      "evidence": {
+        "same": true,
+        "mounts": 1,
+        "before": 1,
+        "value": "scope draft",
+        "focused": false,
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "real query navigation reloads data and scope",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "guard denial does not evaluate blocked script",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "real route unload then return",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "post-commit navigation abort does not undo accepted write",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "native form fallback 303 with scripting disabled",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "direct guarded document preload never evaluates denied module",
+      "status": "pass",
+      "evidence": [
+        "http://127.0.0.1:38333/assets/index-DVz0l2vL.js",
+        "http://127.0.0.1:38333/assets/path-D-nIGeEM.js",
+        "http://127.0.0.1:38333/assets/request-router-37xCXxr-.js",
+        "http://127.0.0.1:38333/assets/home-BN9j9-mv.js",
+        "http://127.0.0.1:38333/assets/text-DUtCBE75.js",
+        "http://127.0.0.1:38333/assets/runtime-BILmtLve.js",
+        "http://127.0.0.1:38333/assets/bindings-KJFxJl-G.js",
+        "http://127.0.0.1:38333/assets/model-CUrmpglY.js",
+        "http://127.0.0.1:38333/assets/requests-Xg1q9Myk.js",
+        "http://127.0.0.1:38333/assets/loops-Cr9W6imw.js",
+        "http://127.0.0.1:38333/assets/data-BSyNzr2X.js",
+        "http://127.0.0.1:38333/assets/script-BvH5bM2H.js"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "no viewport overflow or uncaught exceptions",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": false,
+      "id": "file SQLite persists expected accepted/deleted records after close",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "initial route only",
+      "status": "pass",
+      "evidence": [
+        {
+          "url": "http://127.0.0.1:40437/assets/index-DVz0l2vL.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/path-D-nIGeEM.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/request-router-37xCXxr-.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/home-BN9j9-mv.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/text-DUtCBE75.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/runtime-BILmtLve.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/bindings-KJFxJl-G.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/model-CUrmpglY.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/requests-Xg1q9Myk.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/loops-Cr9W6imw.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/data-BSyNzr2X.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:40437/assets/script-BvH5bM2H.js",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "required native validation without POST",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "actual create via declarative form, then GET",
+      "status": "pass",
+      "evidence": {
+        "id": 4,
+        "name": "QA created item",
+        "quantity": 2,
+        "revision": 1
+      }
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "exact URL query encoding and empty result",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "delayed declarative read cannot overwrite newer filter",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "real update and stale conflict retains draft",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "CSRF and anonymous/readonly denial",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "real delete + authoritative absence",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "progressive 422 field error keeps draft",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "progressive double event exactly one POST",
+      "status": "pass",
+      "evidence": {
+        "posts": 1,
+        "accepted": 1,
+        "rows": 1,
+        "formState": "success"
+      }
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "native hash/back/forward preserve scope & draft",
+      "status": "pass",
+      "evidence": {
+        "same": true,
+        "mounts": 1,
+        "before": 1,
+        "value": "scope draft",
+        "focused": false,
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "real query navigation reloads data and scope",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "guard denial does not evaluate blocked script",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "real route unload then return",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "post-commit navigation abort does not undo accepted write",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "native form fallback 303 with scripting disabled",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "direct guarded document preload never evaluates denied module",
+      "status": "pass",
+      "evidence": [
+        "http://127.0.0.1:40437/assets/index-DVz0l2vL.js",
+        "http://127.0.0.1:40437/assets/path-D-nIGeEM.js",
+        "http://127.0.0.1:40437/assets/request-router-37xCXxr-.js",
+        "http://127.0.0.1:40437/assets/home-BN9j9-mv.js",
+        "http://127.0.0.1:40437/assets/text-DUtCBE75.js",
+        "http://127.0.0.1:40437/assets/runtime-BILmtLve.js",
+        "http://127.0.0.1:40437/assets/bindings-KJFxJl-G.js",
+        "http://127.0.0.1:40437/assets/model-CUrmpglY.js",
+        "http://127.0.0.1:40437/assets/requests-Xg1q9Myk.js",
+        "http://127.0.0.1:40437/assets/loops-Cr9W6imw.js",
+        "http://127.0.0.1:40437/assets/data-BSyNzr2X.js",
+        "http://127.0.0.1:40437/assets/script-BvH5bM2H.js"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "no viewport overflow or uncaught exceptions",
+      "status": "pass"
+    },
+    {
+      "arm": "candidate",
+      "mobile": true,
+      "id": "file SQLite persists expected accepted/deleted records after close",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "initial route only",
+      "status": "pass",
+      "evidence": [
+        {
+          "url": "http://127.0.0.1:38715/assets/index-DVz0l2vL.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/path-D-nIGeEM.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/request-router-37xCXxr-.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/bindings-KJFxJl-G.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/data-BSyNzr2X.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/home-BN9j9-mv.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/loops-Cr9W6imw.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/model-CUrmpglY.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/requests-Xg1q9Myk.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/runtime-BILmtLve.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/script-BvH5bM2H.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:38715/assets/text-DUtCBE75.js",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "required native validation without POST",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "actual create via declarative form, then GET",
+      "status": "pass",
+      "evidence": {
+        "id": 4,
+        "name": "QA created item",
+        "quantity": 2,
+        "revision": 1
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "exact URL query encoding and empty result",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "delayed declarative read cannot overwrite newer filter",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "real update and stale conflict retains draft",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "CSRF and anonymous/readonly denial",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "real delete + authoritative absence",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "progressive 422 field error keeps draft",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "progressive double event exactly one POST",
+      "status": "pass",
+      "evidence": {
+        "posts": 1,
+        "accepted": 1,
+        "rows": 1,
+        "formState": "success"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "native hash/back/forward preserve scope & draft",
+      "status": "pass",
+      "evidence": {
+        "same": true,
+        "mounts": 1,
+        "before": 1,
+        "value": "scope draft",
+        "focused": false,
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "real query navigation reloads data and scope",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "guard denial does not evaluate blocked script",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "real route unload then return",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "post-commit navigation abort does not undo accepted write",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "native form fallback 303 with scripting disabled",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "direct guarded document preload never evaluates denied module",
+      "status": "pass",
+      "evidence": [
+        "http://127.0.0.1:38715/assets/index-DVz0l2vL.js",
+        "http://127.0.0.1:38715/assets/path-D-nIGeEM.js",
+        "http://127.0.0.1:38715/assets/request-router-37xCXxr-.js",
+        "http://127.0.0.1:38715/assets/blocked-ScTbqOJL.js",
+        "http://127.0.0.1:38715/assets/script-CefI3g5w.js",
+        "http://127.0.0.1:38715/assets/home-BN9j9-mv.js",
+        "http://127.0.0.1:38715/assets/text-DUtCBE75.js",
+        "http://127.0.0.1:38715/assets/runtime-BILmtLve.js",
+        "http://127.0.0.1:38715/assets/bindings-KJFxJl-G.js",
+        "http://127.0.0.1:38715/assets/model-CUrmpglY.js",
+        "http://127.0.0.1:38715/assets/requests-Xg1q9Myk.js",
+        "http://127.0.0.1:38715/assets/loops-Cr9W6imw.js",
+        "http://127.0.0.1:38715/assets/data-BSyNzr2X.js",
+        "http://127.0.0.1:38715/assets/script-BvH5bM2H.js"
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "no viewport overflow or uncaught exceptions",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": false,
+      "id": "file SQLite persists expected accepted/deleted records after close",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "initial route only",
+      "status": "pass",
+      "evidence": [
+        {
+          "url": "http://127.0.0.1:35351/assets/index-DVz0l2vL.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/path-D-nIGeEM.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/request-router-37xCXxr-.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/bindings-KJFxJl-G.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/data-BSyNzr2X.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/home-BN9j9-mv.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/loops-Cr9W6imw.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/model-CUrmpglY.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/requests-Xg1q9Myk.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/runtime-BILmtLve.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/script-BvH5bM2H.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:35351/assets/text-DUtCBE75.js",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "required native validation without POST",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "actual create via declarative form, then GET",
+      "status": "pass",
+      "evidence": {
+        "id": 4,
+        "name": "QA created item",
+        "quantity": 2,
+        "revision": 1
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "exact URL query encoding and empty result",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "delayed declarative read cannot overwrite newer filter",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "real update and stale conflict retains draft",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "CSRF and anonymous/readonly denial",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "real delete + authoritative absence",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "progressive 422 field error keeps draft",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "progressive double event exactly one POST",
+      "status": "pass",
+      "evidence": {
+        "posts": 1,
+        "accepted": 1,
+        "rows": 1,
+        "formState": "success"
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "native hash/back/forward preserve scope & draft",
+      "status": "pass",
+      "evidence": {
+        "same": true,
+        "mounts": 1,
+        "before": 1,
+        "value": "scope draft",
+        "focused": false,
+        "selection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "real query navigation reloads data and scope",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "guard denial does not evaluate blocked script",
+      "status": "pass",
+      "evidence": []
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "real route unload then return",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "post-commit navigation abort does not undo accepted write",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "native form fallback 303 with scripting disabled",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "direct guarded document preload never evaluates denied module",
+      "status": "pass",
+      "evidence": [
+        "http://127.0.0.1:35351/assets/index-DVz0l2vL.js",
+        "http://127.0.0.1:35351/assets/path-D-nIGeEM.js",
+        "http://127.0.0.1:35351/assets/request-router-37xCXxr-.js",
+        "http://127.0.0.1:35351/assets/blocked-ScTbqOJL.js",
+        "http://127.0.0.1:35351/assets/script-CefI3g5w.js",
+        "http://127.0.0.1:35351/assets/home-BN9j9-mv.js",
+        "http://127.0.0.1:35351/assets/text-DUtCBE75.js",
+        "http://127.0.0.1:35351/assets/runtime-BILmtLve.js",
+        "http://127.0.0.1:35351/assets/bindings-KJFxJl-G.js",
+        "http://127.0.0.1:35351/assets/model-CUrmpglY.js",
+        "http://127.0.0.1:35351/assets/requests-Xg1q9Myk.js",
+        "http://127.0.0.1:35351/assets/loops-Cr9W6imw.js",
+        "http://127.0.0.1:35351/assets/data-BSyNzr2X.js",
+        "http://127.0.0.1:35351/assets/script-BvH5bM2H.js"
+      ]
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "no viewport overflow or uncaught exceptions",
+      "status": "pass"
+    },
+    {
+      "arm": "preload",
+      "mobile": true,
+      "id": "file SQLite persists expected accepted/deleted records after close",
+      "status": "pass"
+    }
+  ]
+}

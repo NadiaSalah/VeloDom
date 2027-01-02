@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createPageRouter } from "../../../packages/velodom/src/page-router.ts";
 import { VD_INTERNAL } from "../../../packages/velodom/src/constants.ts";
-import { installDom } from "../../test-support/dom.js";
+import { installDom, waitFor } from "../../test-support/dom.js";
 
 const removeDom = installDom();
 test.after(removeDom);
@@ -412,6 +412,37 @@ test("repeated navigation releases each page listener and aborts its scope", asy
   assert.equal(delivered, 25);
 });
 
+test("page data precedes module load and the old page remains until preparation completes", async () => {
+  const data = deferred();
+  const started = deferred();
+  const steps = [];
+  const router = createPageRouter(adapter({
+    data: { slow: async () => ({ load() {
+      steps.push("data");
+      started.resolve();
+      return data.promise;
+    } }) },
+    modules: { slow: async () => {
+      steps.push("module");
+      return { mounted() { steps.push("mounted"); } };
+    } }
+  }));
+  try {
+    await router.init();
+    const pending = router.navigate("/slow");
+    await started.promise;
+    assert.deepEqual(steps, ["data"]);
+    assert.equal(document.querySelector("h1")?.textContent, "Home");
+    data.resolve({ title: "Ready" });
+    assert.equal(await pending, true);
+    assert.deepEqual(steps, ["data", "module", "mounted"]);
+    assert.equal(document.querySelector("h1")?.textContent, "Ready");
+  } finally {
+    data.resolve({ title: "Ready" });
+    await router.destroy();
+  }
+});
+
 function adapter(overrides = {}) {
   return { pages: {
     ...overrides,
@@ -436,3 +467,126 @@ function deferred() {
   const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
   return { promise, resolve, reject };
 }
+
+test("native fragment history retains committed data and scope, including clearing", async () => {
+  let reads = 0, mounts = 0, guards = 0;
+  let context;
+  const hashes = [];
+  const onHash = event => hashes.push(event);
+  const router = createPageRouter(adapter({
+    html: { home: async () => '<h1>Home</h1><div id="section"></div><div id="other"></div>' },
+    data: { home: async () => ({ load: () => ({ count: ++reads }) }) },
+    modules: { home: async () => ({ init({ ctx }) { context = ctx; }, mounted() { mounts++; } }) }
+  }), { beforeEach: () => { guards++; return true; } });
+  window.addEventListener("hashchange", onHash);
+  try {
+    await router.init();
+    const root = document.querySelector("h1");
+    const initialContext = context;
+    for (const hash of ["#section", "#other", "", "#section"]) {
+      history.pushState({}, "", "/" + hash);
+      window.dispatchEvent(new Event("popstate"));
+      window.dispatchEvent(new Event("hashchange"));
+      assert.equal(context.route.hash, hash.slice(1));
+      assert.equal(document.querySelector("h1"), root);
+      assert.equal(context, initialContext);
+      assert.equal(context.signal.aborted, false);
+      if (hash) assert.equal(document.activeElement.id, hash.slice(1));
+    }
+    // Exactly one event supplied by the browser per fragment, no duplicate
+    // synthetic events. Programmatic removal still emits an event.
+    assert.equal(hashes.length, 4);
+    await router.navigate("/#section");
+    assert.equal(hashes.length, 4);
+    await router.navigate("/");
+    assert.equal(hashes.length, 5);
+    assert.equal(context.route.hash, "");
+    assert.equal(reads, 1);
+    assert.equal(mounts, 1);
+    assert.equal(guards, 1);
+  } finally {
+    window.removeEventListener("hashchange", onHash);
+    await router.destroy();
+  }
+});
+
+for (const eventName of ["popstate", "hashchange"]) test(`fragment-only ${eventName} cancels a pending page read`, async () => {
+  const read = deferred();
+  const started = deferred();
+  let original;
+  let pendingSignal;
+  const router = createPageRouter(adapter({
+    modules: { home: async () => ({ init({ ctx }) { original = ctx; } }) },
+    data: { slow: async () => ({ load({ signal }) {
+      pendingSignal = signal;
+      started.resolve();
+      return read.promise;
+    } }) }
+  }));
+  try {
+    await router.init();
+    const root = document.querySelector("h1");
+    const pending = router.navigate("/slow");
+    await started.promise;
+    history.pushState({}, "", "/#section");
+    window.dispatchEvent(new Event(eventName));
+    read.resolve({ title: "Obsolete page" });
+    assert.equal(await pending, false);
+    assert.equal(pendingSignal.aborted, true);
+    assert.equal(original.signal.aborted, false);
+    assert.equal(original.route.hash, "section");
+    assert.equal(document.querySelector("h1"), root);
+  } finally { await router.destroy(); }
+});
+
+test("query changes with fragments still run guards and remount", async () => {
+  const readQueries = [];
+  const guardQueries = [];
+  const router = createPageRouter(adapter({
+    data: { home: async () => ({ load({ query }) {
+      readQueries.push(query.version);
+      return {};
+    } }) }
+  }), { beforeEach: ({ to }) => {
+    guardQueries.push(to.query.version);
+    return to.query.version !== "blocked";
+  } });
+  try {
+    await router.init();
+    await router.navigate("/?version=one#section");
+    const old = document.querySelector("h1");
+    history.pushState({}, "", "/?version=blocked#section");
+    window.dispatchEvent(new Event("popstate"));
+    await waitFor(() => assert.equal(location.search, "?version=one"));
+    assert.equal(document.querySelector("h1"), old);
+    history.pushState({}, "", "/?version=two#section");
+    window.dispatchEvent(new Event("popstate"));
+    await waitFor(() => assert.notEqual(document.querySelector("h1"), old));
+    assert.deepEqual(guardQueries, [undefined, "one", "blocked", "two"]);
+    assert.deepEqual(readQueries, [undefined, "one", "two"]);
+  } finally { await router.destroy(); }
+});
+
+test("fragment navigation cannot reuse a scope already being replaced", async () => {
+  const mounting = deferred();
+  const started = deferred();
+  let homeMounts = 0;
+  const router = createPageRouter(adapter({
+    modules: {
+      home: async () => ({ mounted() { homeMounts++; } }),
+      slow: async () => ({ mounted() { started.resolve(); return mounting.promise; } })
+    }
+  }));
+  try {
+    await router.init();
+    const pending = router.navigate("/slow");
+    await started.promise;
+    // The recorded route is home, but its DOM and scope are gone.
+    assert.equal(document.querySelector("h1").textContent, "Slow page");
+    await router.navigate("/#section");
+    mounting.resolve();
+    assert.equal(await pending, false);
+    assert.equal(document.querySelector("h1").textContent, "Home");
+    assert.equal(homeMounts, 2);
+  } finally { mounting.resolve(); await router.destroy(); }
+});

@@ -4,7 +4,7 @@
 ## Related educational lessons
 
 - [Start here](docs/lessons/features/start.md) — VeloDom builds web applications with HTML, small vd-* directives and optional JavaScript or TypeScript behavior. Start with a page and add routing, requests or shared layouts as your app grows; no backend language or AI service is required.
-- [Pages and state](docs/lessons/features/pages.md) — Folder mode is the default for a growing feature. The optional .vd format co-locates template, script, style, and config without replacing folders. Both use the same compiler and runtime contracts.
+- [Pages and state](docs/lessons/features/pages.md) — Folder mode is the default. Optional .vd co-locates template, script, style and config; both modes share compiler/runtime contracts.
 - [Components](docs/lessons/features/components.md) — Components are discovered from src/components. Use props for input, slots for markup composition, refs for deliberate parent-to-child commands, and expose for the child API. Layouts share navigation and footer shells. Ref dictionaries…
 - [Requests and forms](docs/lessons/features/requests.md) — File routes and explicit registries produce named handlers. vd-request accepts route names, never URLs or transport overrides in HTML. The handler chooses its HTTP(S) API; use a configured HTTP client and validated/encoded inputs. JSON…
 <!-- lessons:generated:end -->
@@ -198,6 +198,33 @@ already accepted backend write; recover through status/idempotency and refetch.
 The longer repository handbook and release notes remain in the
 [VeloDom repository](https://github.com/NadiaSalah/VeloDom/tree/main/docs) and
 are intentionally not included in the npm tarball.
+
+## Application-owned delivery and production loading
+
+Native and router-driven fragment-only navigation at the same committed
+path/query retains its matched page and data. Real path/query changes still run
+guards. Page SEO replaces conflicting shell metadata, canonical and matching
+locale alternates, preserving unrelated metadata. The runtime prepares only
+selected directive features before new page markup is inserted.
+
+The Vite plugin's [experimental route-document preload option](docs/ROUTE_PRELOAD_EXPERIMENT.md)
+is explicit and off by default; it does not prefetch protected data, evaluate
+page modules or provide SSR/hydration. Reserve loading geometry in application
+CSS and use an explicit coherent initial data projection where useful.
+
+The repository's [scoped live delivery example](https://github.com/NadiaSalah/VeloDom/tree/main/examples/scoped-live-delivery)
+is optional application/backend code. It illustrates authorized revision
+invalidation, typed delta/reset, private no-store lifecycle, and optional
+smallest-envelope selection at the server with fixed invalidation scheduling.
+It is not a Core export, automatic live data feature or default adaptive
+scheduler. Evaluate actual latency, request count and total traffic for your
+deployment; no blanket speed, network or memory improvement is implied.
+
+Progressive forms cancel a duplicate submit from the same enhanced form while
+its request is pending, preventing native fallback from sending a second write.
+This does not replace backend idempotency. A confirmed write and any subsequent
+refresh failure are different outcomes; retry the read rather than blindly
+repeating the write.
 
 ## Public Package Entry Points
 

@@ -37,19 +37,20 @@ export async function applyDirectives(
   state: DirectiveState,
   options: DirectiveRuntimeOptions = {}
 ): Promise<DirectiveCleanup> {
-  assertRequestActive(options.signal);
-  const featureNames = selectDirectiveFeatures(options.features);
-  const features = await awaitWithAbort(Promise.all(
-    featureNames.map(loadDirectiveFeature)
-  ), options.signal);
-  assertRequestActive(options.signal);
-
+  // Preparation and the loaded applicator each fence their own boundary.
+  const features = await prepareDirectiveFeatures(options.features, options.signal);
   return applyLoadedDirectives(
     root,
     state,
     options,
     features
   );
+}
+
+/** Preloads only the manifest-selected runtime features, without touching DOM. */
+export function prepareDirectiveFeatures(features?: string[], signal?: AbortSignal) {
+  assertRequestActive(signal);
+  return awaitWithAbort(Promise.all(selectDirectiveFeatures(features).map(loadDirectiveFeature)), signal);
 }
 
 /** Applies the loaded directives. */

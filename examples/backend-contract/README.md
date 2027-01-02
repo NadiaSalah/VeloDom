@@ -50,3 +50,12 @@ root. It is not a substitute for testing the chosen backend's real sessions,
 CSRF, CORS, authorization or persistence. An aborted write may have been
 accepted: check server status or use a server-defined idempotency contract
 before retrying.
+
+## Local authenticated CRUD contract fixture (Node 24)
+
+For a real, persisted localhost test backend with named request routes and a
+separate native/progressive form contract, see [crud-node/README.md](crud-node/README.md).
+It is optional, not packaged, and uses synthetic test sessions plus SQLite;
+it is not a production authentication service. Its dedicated Node 24 HTTP
+integration test covers CRUD, validation, role/tenant/CSRF policy, optimistic
+revision conflict, idempotent creation and post-commit abort semantics.

@@ -8,6 +8,24 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Preserve the committed page and data on native or router-driven fragment-only
+  navigation at the same path/query; keep guards for actual path/query changes.
+  Prepare manifest-selected directive features before candidate insertion and
+  abort failed candidate work without changing request authorization.
+- Deduplicate conflicting page SEO metadata/canonical/locale keys, preserve
+  unrelated metadata, and add an explicit, off-by-default experimental
+  route-document modulepreload option with conservative eligibility checks.
+- Cancel duplicate submits from the same enhanced progressive form while a
+  request is pending, including the native default action. Server idempotency
+  and ambiguous-outcome recovery remain application concerns.
+- Add a runnable opt-in scoped-live application/backend example: authorized
+  revision invalidation, typed delta/reset, fixed 25 ms batching and optional
+  server-side smaller-envelope selection. No default adaptive scheduler,
+  Core live API or universal performance claim.
+- Apply learning-site deployment only after both the strict release browser
+  matrix and the separate Request/Form/CRUD CI job succeed on main; manual
+  reruns go through the release workflow. This does not publish npm.
+
 - Synchronized security examples in the educational API/auth/compiler/runtime
   lessons and generated AI lesson links; added precise Firefox form-input
   assertions for the intermittent step-2 regression.

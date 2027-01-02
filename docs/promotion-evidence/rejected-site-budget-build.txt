@@ -1,0 +1,335 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 build
+> npm run check && npm run package:check && vite build --config examples/velodom-blog/vite.config.js && npm run build:store && npm run benchmark:check && npm run performance:check
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 check
+> npm run version:check && npm run docs:check && npm run typecheck && npm run typecheck:strict && npm run lint
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 version:check
+> node tools/scripts/package/check-versions.mjs
+
+VeloDom version consistency passed (1.0.1; 6 manifests).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 docs:check
+> node tools/scripts/quality/sync-lessons.mjs --check && node tools/scripts/quality/check-core-docs.mjs && node tools/scripts/quality/check-doc-consistency.mjs && node tools/scripts/quality/check-markdown-links.mjs
+
+Lesson documents are synchronized.
+VeloDom core documentation check passed (115 files).
+VeloDom documentation consistency check passed (14 package exports, 84 public values, 43 preferred directives, 25 CLI commands).
+Markdown link audit passed (57 files).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 typecheck:strict
+> npm run typecheck:strict --workspace velodom
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 typecheck:strict
+> tsc --project tsconfig.strict.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 lint
+> eslint .
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 package:check
+> npm run package:build && node tools/scripts/package/check-package.mjs && node tools/scripts/package/check-package-consumer.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 package:build
+> npm run package:build --workspace velodom
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 package:build
+> npm run typecheck:strict && npm run clean:package && tsc --project tsconfig.build.json && npm run types
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 typecheck:strict
+> tsc --project tsconfig.strict.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 clean:package
+> node -e "require('node:fs').rmSync('lib', { recursive: true, force: true })"
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 types
+> npm run clean:types && tsc --project tsconfig.types.json && node scripts/rewrite-declaration-imports.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 clean:types
+> node -e "require('node:fs').rmSync('types', { recursive: true, force: true })"
+
+Rewrote declaration imports in 78 of 114 files.
+VeloDom package contract check passed (1.0.1).
+Pristine Minimal JavaScript baseline v24.24.0 linux x64
+{
+  "initial": {
+    "bytes": 122749,
+    "gzipBytes": 40997,
+    "rendered": {
+      "framework": 221760,
+      "application": 210,
+      "other": 4725
+    }
+  },
+  "deferred": {
+    "bytes": 18281,
+    "gzipBytes": 8945,
+    "rendered": {
+      "framework": 33547,
+      "application": 1062,
+      "other": 0
+    }
+  },
+  "javascriptSha256": "eb05c494bb0fb2e5a9a9db84fbe7002655cd805e66b8d99fbd42ff933e6088b4"
+}
+Generated starter compatibility matrix
+- minimal-javascript: 138.3 KiB total JS, 61.0 KiB largest chunk
+- minimal-typescript-css: 138.3 KiB total JS, 61.0 KiB largest chunk
+- minimal-typescript-tailwind: 137.7 KiB total JS, 60.6 KiB largest chunk
+- blog-javascript: 139.5 KiB total JS, 61.2 KiB largest chunk
+- empty-javascript: 136.7 KiB total JS, 60.4 KiB largest chunk
+- empty-typescript: 136.7 KiB total JS, 60.4 KiB largest chunk
+- blog-typescript-full: 147.7 KiB total JS, 61.7 KiB largest chunk
+- installed velodom-blog: 8 routes; inspect/doctor/build passed (0 advisory findings)
+- installed velodom-store: 9 routes; inspect/doctor/build passed (8 advisory findings)
+Installed package, generated starters, and reference consumers passed.
+vite v8.4.6 building client environment for production...
+transforming...
+/*! 🌼 daisyUI 5.5.19 */
+✓ 92 modules transformed.
+rendering chunks...
+computing gzip size...
+examples/velodom-blog/dist/index.html                          0.79 kB │ gzip:  0.41 kB
+examples/velodom-blog/dist/assets/favicon-6UF41uKM.png         7.61 kB
+examples/velodom-blog/dist/velodom-build-meta.json            23.03 kB │ gzip:  2.30 kB
+examples/velodom-blog/dist/assets/index-CYswBTEV.css          94.74 kB │ gzip: 14.82 kB
+examples/velodom-blog/dist/assets/favicon-DwW3wvSR.js          0.05 kB │ gzip:  0.07 kB
+examples/velodom-blog/dist/assets/script-BZZuWuuC.js           0.07 kB │ gzip:  0.09 kB
+examples/velodom-blog/dist/assets/script-BT-N3raK.js           0.08 kB │ gzip:  0.10 kB
+examples/velodom-blog/dist/assets/script-b4f0vrlm.js           0.08 kB │ gzip:  0.10 kB
+examples/velodom-blog/dist/assets/script-BcGrfg9L.js           0.19 kB │ gzip:  0.15 kB
+examples/velodom-blog/dist/assets/style-C_DPKZmy.js            0.23 kB │ gzip:  0.18 kB
+examples/velodom-blog/dist/assets/requests-BZDNvZPt.js         0.29 kB │ gzip:  0.24 kB
+examples/velodom-blog/dist/assets/loader-BJDU_zzn.js           0.36 kB │ gzip:  0.25 kB
+examples/velodom-blog/dist/assets/error-message-BcNEUy4_.js    0.36 kB │ gzip:  0.24 kB
+examples/velodom-blog/dist/assets/text-CPMPGLnS.js             0.38 kB │ gzip:  0.29 kB
+examples/velodom-blog/dist/assets/visibility-D902uLGx.js       0.40 kB │ gzip:  0.30 kB
+examples/velodom-blog/dist/assets/default-BJrmPhT3.js          0.44 kB │ gzip:  0.26 kB
+examples/velodom-blog/dist/assets/script-DMsSoAXy.js           0.54 kB │ gzip:  0.35 kB
+examples/velodom-blog/dist/assets/script-BOiXVlip.js           0.59 kB │ gzip:  0.30 kB
+examples/velodom-blog/dist/assets/style-DxWw0iAz.js            0.61 kB │ gzip:  0.35 kB
+examples/velodom-blog/dist/assets/counter-panel-DIOSeCBa.js    0.68 kB │ gzip:  0.35 kB
+examples/velodom-blog/dist/assets/model-n_Cv6bRK.js            0.75 kB │ gzip:  0.48 kB
+examples/velodom-blog/dist/assets/script-KXUCQptI.js           0.83 kB │ gzip:  0.44 kB
+examples/velodom-blog/dist/assets/404-BL2GRc13.js              0.93 kB │ gzip:  0.54 kB
+examples/velodom-blog/dist/assets/footer-enm7-kVU.js           1.57 kB │ gzip:  0.72 kB
+examples/velodom-blog/dist/assets/events-BatNYdgF.js           1.69 kB │ gzip:  0.87 kB
+examples/velodom-blog/dist/assets/docs-sidebar-DJV16KR_.js     1.86 kB │ gzip:  0.86 kB
+examples/velodom-blog/dist/assets/conditionals-C1ZszKDj.js     1.94 kB │ gzip:  0.96 kB
+examples/velodom-blog/dist/assets/script-BeOYK0qn.js           2.35 kB │ gzip:  0.99 kB
+examples/velodom-blog/dist/assets/runtime-C9cfi1Nw.js          2.63 kB │ gzip:  1.24 kB
+examples/velodom-blog/dist/assets/nav-BivIUvCR.js              2.67 kB │ gzip:  0.86 kB
+examples/velodom-blog/dist/assets/_id_-mVQYhgk2.js             3.38 kB │ gzip:  1.30 kB
+examples/velodom-blog/dist/assets/script-AuRRBGr_.js           3.67 kB │ gzip:  1.46 kB
+examples/velodom-blog/dist/assets/bindings-DojelcgA.js         4.02 kB │ gzip:  1.59 kB
+examples/velodom-blog/dist/assets/single-file-Q23BOWZa.js      4.21 kB │ gzip:  1.73 kB
+examples/velodom-blog/dist/assets/posts-D64P20Ov.js            4.21 kB │ gzip:  1.98 kB
+examples/velodom-blog/dist/assets/loops-pgvFNPat.js            5.23 kB │ gzip:  2.29 kB
+examples/velodom-blog/dist/assets/forms-Cmf3C_9a.js            5.77 kB │ gzip:  2.13 kB
+examples/velodom-blog/dist/assets/playground-B7CSNh5J.js       7.92 kB │ gzip:  2.37 kB
+examples/velodom-blog/dist/assets/home-CuIKDvDF.js            10.76 kB │ gzip:  3.56 kB
+examples/velodom-blog/dist/assets/reference-BI_aDdQQ.js       23.32 kB │ gzip:  7.44 kB
+examples/velodom-blog/dist/assets/request-router-ZeN5n2JN.js  29.29 kB │ gzip:  9.26 kB
+examples/velodom-blog/dist/assets/path-CaqLq3Ix.js            31.35 kB │ gzip: 11.39 kB
+examples/velodom-blog/dist/assets/features-hw3VVsS_.js        48.05 kB │ gzip: 15.73 kB
+examples/velodom-blog/dist/assets/index-5l4zc-gO.js           70.63 kB │ gzip: 23.28 kB
+
+✓ built in 3.55s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.3s of the 3.5s build (94%).
+
+  total  %build  calls   avg   max  callback
+   1.6s     44%      1  1.6s  1.6s  plugin vite:asset · load
+   1.1s     30%      1  1.1s  1.1s  plugin velodom · writeBundle
+      -       -     89     -     -  plugin velodom · load
+      -       -     91     -     -  plugin velodom-educational-lessons · load
+      -       -      3     -     -  plugin vite:css · transform
+  … and 1 more callback without a time
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 build:store
+> vite build --config examples/velodom-store/vite.config.js
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 115 modules transformed.
+rendering chunks...
+computing gzip size...
+examples/velodom-store/dist/index.html                             1.28 kB │ gzip:  0.52 kB
+examples/velodom-store/dist/velodom-build-meta.json               28.85 kB │ gzip:  2.67 kB
+examples/velodom-store/dist/assets/index-BkPeA3GR.css             13.35 kB │ gzip:  3.46 kB
+examples/velodom-store/dist/assets/catalog-freshness-D9bERp1L.js   0.09 kB │ gzip:  0.09 kB
+examples/velodom-store/dist/assets/data-BFibARBT.js                0.12 kB │ gzip:  0.12 kB
+examples/velodom-store/dist/assets/data-BYplALAB.js                0.13 kB │ gzip:  0.13 kB
+examples/velodom-store/dist/assets/data-CndMwUhH.js                0.13 kB │ gzip:  0.13 kB
+examples/velodom-store/dist/assets/object-CvROpWFj.js              0.16 kB │ gzip:  0.14 kB
+examples/velodom-store/dist/assets/data-4-Ciyc6Y.js                0.21 kB │ gzip:  0.17 kB
+examples/velodom-store/dist/assets/script-X2r7f4v0.js              0.25 kB │ gzip:  0.20 kB
+examples/velodom-store/dist/assets/data-CW6iw8ue.js                0.25 kB │ gzip:  0.22 kB
+examples/velodom-store/dist/assets/requests-YGEUYqSY.js            0.30 kB │ gzip:  0.23 kB
+examples/velodom-store/dist/assets/text-EaZtYVHJ.js                0.38 kB │ gzip:  0.28 kB
+examples/velodom-store/dist/assets/visibility-bFEq-oBS.js          0.40 kB │ gzip:  0.30 kB
+examples/velodom-store/dist/assets/404-DznhK-lS.js                 0.46 kB │ gzip:  0.30 kB
+examples/velodom-store/dist/assets/unsaved-edit-BjRjfC8C.js        0.54 kB │ gzip:  0.30 kB
+examples/velodom-store/dist/assets/default-Dc7isiMi.js             0.58 kB │ gzip:  0.35 kB
+examples/velodom-store/dist/assets/script-DeaLcWW5.js              0.60 kB │ gzip:  0.39 kB
+examples/velodom-store/dist/assets/model-BOPHdlMK.js               0.79 kB │ gzip:  0.50 kB
+examples/velodom-store/dist/assets/product-card-DPIB2c31.js        0.89 kB │ gzip:  0.38 kB
+examples/velodom-store/dist/assets/script-CEZtKxGV.js              0.93 kB │ gzip:  0.51 kB
+examples/velodom-store/dist/assets/script-CRgiz-w1.js              0.93 kB │ gzip:  0.53 kB
+examples/velodom-store/dist/assets/script-BYVXaIXg.js              0.95 kB │ gzip:  0.48 kB
+examples/velodom-store/dist/assets/mock-boundary-B2xl9S_q.js       0.95 kB │ gzip:  0.53 kB
+examples/velodom-store/dist/assets/style-BGdpgrtA.js               1.10 kB │ gzip:  0.53 kB
+examples/velodom-store/dist/assets/script-BsA5TPWH.js              1.13 kB │ gzip:  0.61 kB
+examples/velodom-store/dist/assets/admin-Dwh5COxq.js               1.19 kB │ gzip:  0.56 kB
+examples/velodom-store/dist/assets/script-D1JzH0eX.js              1.19 kB │ gzip:  0.57 kB
+examples/velodom-store/dist/assets/store-nav-l7-10j6f.js           1.23 kB │ gzip:  0.53 kB
+examples/velodom-store/dist/assets/script-CK6R9h0y.js              1.53 kB │ gzip:  0.79 kB
+examples/velodom-store/dist/assets/_id_-CtfwDRfQ.js                1.54 kB │ gzip:  0.57 kB
+examples/velodom-store/dist/assets/script-Do7T6tkL.js              1.55 kB │ gzip:  0.84 kB
+examples/velodom-store/dist/assets/style-C9OayXDp.js               1.61 kB │ gzip:  0.68 kB
+examples/velodom-store/dist/assets/events-C3WaukvM.js              1.73 kB │ gzip:  0.89 kB
+examples/velodom-store/dist/assets/path-Q5dw8hvS.js                1.74 kB │ gzip:  0.87 kB
+examples/velodom-store/dist/assets/conditionals-Be-uPzGp.js        1.98 kB │ gzip:  0.98 kB
+examples/velodom-store/dist/assets/script-CvYfQmNj.js              2.03 kB │ gzip:  0.93 kB
+examples/velodom-store/dist/assets/runtime-BRQWQeXz.js             2.72 kB │ gzip:  1.27 kB
+examples/velodom-store/dist/assets/_id_-CNt82U6A.js                2.92 kB │ gzip:  0.97 kB
+examples/velodom-store/dist/assets/checkout-Cj17d4qg.js            3.22 kB │ gzip:  1.11 kB
+examples/velodom-store/dist/assets/cart-B6rw1mrP.js                3.36 kB │ gzip:  1.13 kB
+examples/velodom-store/dist/assets/store-api-client-Bbp6f4kr.js    3.59 kB │ gzip:  1.41 kB
+examples/velodom-store/dist/assets/edit-CvLOzIil.js                4.02 kB │ gzip:  1.42 kB
+examples/velodom-store/dist/assets/bindings-B5lrhi8N.js            4.03 kB │ gzip:  1.59 kB
+examples/velodom-store/dist/assets/cart-store-C8QFVCTW.js          4.36 kB │ gzip:  1.79 kB
+examples/velodom-store/dist/assets/sign-in-CSYQAuTf.js             4.61 kB │ gzip:  1.35 kB
+examples/velodom-store/dist/assets/home-NOIQbLcM.js                5.07 kB │ gzip:  1.52 kB
+examples/velodom-store/dist/assets/loops-BoBWVdba.js               5.28 kB │ gzip:  2.32 kB
+examples/velodom-store/dist/assets/catalog-service-DewG2Jg1.js     5.50 kB │ gzip:  2.24 kB
+examples/velodom-store/dist/assets/products-CghzArks.js            6.94 kB │ gzip:  2.13 kB
+examples/velodom-store/dist/assets/constants-DcVluorR.js          12.32 kB │ gzip:  4.51 kB
+examples/velodom-store/dist/assets/evaluator-B8nsEEbe.js          17.40 kB │ gzip:  6.45 kB
+examples/velodom-store/dist/assets/request-router-sPERrMMU.js     29.26 kB │ gzip:  9.24 kB
+examples/velodom-store/dist/assets/index-DJgg2aBl.js              72.75 kB │ gzip: 23.68 kB
+
+✓ built in 588ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 benchmark:check
+> npm run benchmark:compiler && npm run benchmark:rendering && npm run benchmark:large
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 benchmark:compiler
+> node tools/scripts/performance/benchmark-compiler-cache.mjs
+
+VeloDom compiler cache benchmark
+================================
+Environment: local Node process, build-time compiler only
+Template directives: 900
+Cold compile: 108.325ms
+Warm cache median (250 hits): 0.143ms
+Warm cache p95: 1.277ms
+Invalidated rebuild: 60.561ms
+Cache stats: 250 hits, 2 misses, 1 invalidation
+
+Deterministic larger-project compiler graph
+Resources: 80 pages, 32 components
+Generated module source: 31.7 KiB (not browser bundle size)
+Cold graph compile: 28.895ms
+Warm graph compile: 2.911ms
+One-component invalidated rebuild: 0.211ms
+Cache stats: 112 hits, 113 misses, 1 invalidation, 112 retained
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 benchmark:rendering
+> node tools/scripts/performance/benchmark-rendering.mjs
+
+VeloDom rendering benchmark
+==========================
+Environment: happy-dom, local Node process
+Values: milliseconds per full mount/update/cleanup sample
+
+page bindings: 100 text/class/style/value updates
+  samples: 80
+  median:  37.270ms
+  min:     16.475ms
+  max:     488.130ms
+  p95:     106.621ms
+
+loop rendering: 120 items updated to 180 items
+  samples: 60
+  median:  164.426ms
+  min:     54.358ms
+  max:     1979.957ms
+  p95:     338.443ms
+
+stable loop update: 160 items with unchanged structure
+  samples: 80
+  median:  68.603ms
+  min:     24.889ms
+  max:     365.543ms
+  p95:     256.614ms
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 benchmark:large
+> node tools/scripts/performance/benchmark-large-project.mjs
+
+VeloDom larger-project production build
+=======================================
+Fixture: 80 nested pages, 32 shared components, one consumer entry
+Environment: local Vite production builds; no backend traffic or concurrent users
+First build: 715.0ms
+Repeated build: 1036.5ms
+Base-path build: 612.0ms
+JavaScript chunks: 124 (stable across all builds)
+Base-path assets: /preview/ references verified
+Fixture catalog/admin work: 8.4ms / 100 local reads
+These small fixture reads do not model database latency or shopping concurrency.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 performance:check
+> node tools/scripts/performance/check-performance-budgets.mjs
+
+VeloDom performance budget check failed.
+
+  ok dist initial JavaScript: 132.3 kB / 133.0 kB
+  over dist total JavaScript: 268.1 kB / 267.0 kB
+  ok dist largest JavaScript chunk: 69.0 kB / 120.0 kB
+  ok dist largest gzipped JavaScript chunk: 22.5 kB / 45.0 kB
+  ok package runtime JavaScript: 388.6 kB / 389.0 kB
+  ok package largest runtime JavaScript module: 39.7 kB / 40.0 kB

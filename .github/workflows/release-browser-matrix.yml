@@ -49,3 +49,53 @@ jobs:
           # while tracking form input delivery and intermittent admin drift.
           VELODOM_BROWSER_TARGETS: chromium,mobile-chromium,firefox,firefox,firefox,webkit,webkit,webkit,mobile-webkit
         run: npm run browser:check
+
+  request-form-crud:
+    name: Request, Form and CRUD integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify authenticated SQLite CRUD and scoped live delivery
+        run: |
+          node --test examples/backend-contract/crud-node/backend.test.mjs
+          node --test examples/scoped-live-delivery/test/*.test.mjs
+          node examples/scoped-live-delivery/demo.mjs
+      - name: Build exact consumer package
+        run: |
+          mkdir -p "$RUNNER_TEMP/velodom-crud-package"
+          npm pack --workspace velodom --pack-destination "$RUNNER_TEMP/velodom-crud-package"
+          tarballs=("$RUNNER_TEMP"/velodom-crud-package/*.tgz)
+          test "${#tarballs[@]}" -eq 1
+          test -f "${tarballs[0]}"
+          echo "VELODOM_TEST_TARBALL=${tarballs[0]}" >> "$GITHUB_ENV"
+      - name: Install Chromium for independent consumer verification
+        run: npx playwright install --with-deps chromium
+      - name: Build and exercise packed Request, Form and CRUD consumer
+        env:
+          QA_BACKEND_MODULE: ${{ github.workspace }}/examples/backend-contract/crud-node/server.mjs
+        run: |
+          bash tools/qa/request-form-crud/build.sh
+          node tools/qa/request-form-crud/run.mjs
+      - name: Upload independent CRUD evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: request-form-crud-results
+          path: tools/qa/request-form-crud/results.json
+          if-no-files-found: warn
+
+  # The learning site is built and published only after every release gate succeeds.
+  deploy-learning-site:
+    needs: [browser-matrix, request-form-crud]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml

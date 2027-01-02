@@ -5,7 +5,7 @@
 
 - [Architecture](lessons/features/architecture.md) — VeloDom is an HTML-first application framework with a compiler-first frontend. Use it for a small site or a larger app such as a storefront or admin dashboard. The browser can call an independent HTTP backend written in any language;…
 - [Tooling and testing](lessons/features/tooling.md) — The vd CLI reads the visible project structure and compiler metadata. It can diagnose, describe, graph, and measure an application without adding a telemetry service or a runtime panel to every page.
-- [SEO and production](lessons/features/production.md) — Page config owns SEO metadata. Static route HTML, prerender entries, JSON-LD, sitemap and robots records are build output. Content, localization, and image helpers live in explicit Node/build subpaths so ordinary browser pages do not…
+- [SEO and production](lessons/features/production.md) — Page config owns SEO: static route HTML, prerender entries, JSON-LD, sitemap and robots are build output. Content, localization and image helpers use explicit build/Node subpaths without browser cost.
 - [Optional PWA](lessons/features/pwa.md) — The normal VeloDom runtime never installs a service worker. Projects that need installability can add a static manifest, application-owned offline page, and bounded cache policy through the separate velodom/pwa entry point.
 <!-- lessons:generated:end -->
 
@@ -42,9 +42,10 @@ before use.
 | Scoped styles | Styling | Stable | resource `style.css` / `<style>` | global imported CSS | Vite adapter | Yes |
 | Client routing | Routing | Stable | `vd-nav` | `app.navigate()` | `createApp` | Yes |
 | Params/query/meta | Routing | Stable | `ctx.params/query/meta` | route object | public contexts | Yes |
-| Same-route hash navigation | Routing | Stable | `/path#section` + `vd-nav` | native external link | router | Yes |
+| Same-route hash navigation | Routing | Stable | native or `vd-nav` fragment change; committed same-path/query scope retained | path/query change still guarded | router | Yes |
 | Scroll/focus restoration | Routing | Stable | automatic | `data-vd-focus` | router | Yes |
 | Route prefetch | Routing | Supported | `vd-prefetch` | none | router | Yes |
+| Explicit route-document preload | Build | Experimental | `velodom({ routePreload: { routes } })` | off by default; distinct documents only; no automatic route/data prefetch | Vite plugin | Yes |
 | Global/page guards | Routing | Stable | `beforeEach`, `beforeEnter` | async arrays | public guard types | Yes |
 | Page data loader | Data | Stable | page `data.js|ts`, optional client `signal`; cancelled navigation results fenced | build/server may omit signal | public loader types | Yes |
 | Page data cache policy | Data | Supported | public-only `maxAgeMs`, SWR; bounded LRU/coalescing and background-failure age preserved | none | cache policy type | Yes |
@@ -58,13 +59,14 @@ before use.
 | Native form requests | Forms | Stable | `vd-form` | ordinary submit handler | request runtime | Yes |
 | Validation plugin | Forms | Supported | `vd-validate` | browser constraints | `createValidationPlugin` | Yes |
 | Progressive forms | Forms | Supported | plugin opt-in; native GET/POST/multipart FormData, accessible server-field errors, detached-request abort | declarative `vd-request` path; no upload progress/resume | public plugin | Yes |
+| Scoped live delivery / smaller authorized envelope | Application recipe | Not provided by Core | repository example: authenticated revision invalidation, delta/reset, fixed scheduling | private no-store; no default adaptive scheduler | application/backend code | See example |
 | Shared state | State | Supported | `createSharedState` | page-local state | public helper | Yes |
 | Computed/effect/watch | State | Supported | functions from `velodom` | direct state | public helpers | Yes |
 | Plugin system | Extension | Stable | `definePlugin` / `createPluginManager` | simple function plugin or optional static compatibility/capability/conflict manifest | public APIs | Yes |
 | Plugin conformance | Extension | Supported | `inspectPluginConformance` / `assertPluginConformance` | shape-only diagnostics; no marketplace or third-party execution | public APIs | Yes |
 | Structured error diagnosis | Resilience | Stable | app error handler, optional `velodom/devtools` overlay | stable IDs, grouped bounded source stacks, hierarchical ownership | public types + devtools helper | Yes |
 | Error boundary hook | Resilience | Stable | app error handler | application-owned fallback/retry UI | public types | Yes |
-| SEO metadata | Build | Stable | page `seo` config | dynamic entries | Vite plugin | Yes |
+| SEO metadata | Build | Stable | page `seo` config; page-specific values replace conflicting shell metadata | dynamic entries | Vite plugin | Yes |
 | Static SEO route output | Build | Stable | SEO entries/prerender | summary shell | Vite plugin | Yes |
 | Sitemap/robots output | Build | Stable | SEO build config | custom hosting files | Vite plugin | Yes |
 | Content collections | Build | Supported | `velodom/content` | external loader | content APIs | Yes |
