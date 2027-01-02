@@ -1,0 +1,225 @@
+functional velodom:snapshot mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional velodom:delta mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional velodom:adaptive mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional react:snapshot mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional react:delta mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional react:adaptive mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional vue:snapshot mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional vue:delta mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional vue:adaptive mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional svelte:snapshot mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional svelte:delta mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional svelte:adaptive mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional angular:snapshot mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional angular:delta mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
+functional angular:adaptive mobile
+PASS F01 authorized coherent 24 rows total200, single active stream, responsive
+PASS F02 stable same-ID update preserves focus/selection/drafts/scroll/row identity
+PASS F03 non-visible and tenant B updates no active traffic or DOM change
+PASS F04 membership update removes first, refills, unchanged keys preserved
+PASS F05 delete+insert exact membership and total
+PASS F06 scope switch Office/Home and obsolete scope quiet
+PASS F07 authorized detail and all 1200-row projection, return home
+PASS F08 simulated hidden clears private rows and stream, resume authorized snapshot
+PASS F09 disconnect/missed updates, private clear and full authorized reconnection
+PASS F10 inactive/actual guarded route/leave and return lifecycle
+PASS F11 ten active/inactive cycles bounded streams
+PASS F12 revoked auth clears rows/drafts, no retry storm, fresh Bob isolated
+PASS F13 no page runtime errors
+PASS F14 strict policy decision and API wire allowlist
