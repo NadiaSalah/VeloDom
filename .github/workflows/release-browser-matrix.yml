@@ -56,6 +56,16 @@ jobs:
           VELODOM_BROWSER_TARGETS: chromium,mobile-chromium,firefox,firefox,firefox,webkit,webkit,webkit,mobile-webkit
         run: npm run browser:check
 
+      - name: Verify prefixed learning site before deployment
+        env:
+          VELODOM_PAGES: "1"
+        run: |
+          npm run build --workspace @velodom/velodom-blog
+          cp examples/velodom-blog/dist/404/index.html examples/velodom-blog/dist/404.html
+          touch examples/velodom-blog/dist/.nojekyll
+          node tools/scripts/quality/check-pages-build.mjs
+          node tools/scripts/browser/check-learning-pages.mjs
+
   request-form-crud:
     name: Request, Form and CRUD integration
     runs-on: ubuntu-24.04

@@ -1,0 +1,16 @@
+✔ performance budgets keep CSS unconstrained until an app opts in (2633.282343ms)
+✔ QA artifact verification fails closed on mutable or stale archives (651.107931ms)
+✔ QA result checkpoints replace complete JSON and remove temporary files (91.643987ms)
+ℹ tests 549
+ℹ suites 0
+ℹ pass 549
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49048.654854
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

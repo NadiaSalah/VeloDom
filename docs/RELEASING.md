@@ -216,7 +216,9 @@ workflow on `main`; there is no direct deployment dispatch that bypasses
 the gates. Superseded release attempts for the same ref are canceled, and the
 deploy job checks that the tested SHA still matches main. The Pages artifact
 check verifies every generated HTML route, local asset, canonical, sitemap and
-404 fallback. The candidate must still pass these CI checks; local evidence does
+404 fallback. Release CI also builds the prefixed Pages site and runs the
+real-browser learning-site smoke via `node tools/scripts/browser/check-learning-pages.mjs`.
+The candidate must still pass these CI checks; local evidence does
 not assert a successful hosted deployment or npm publication.
 
 Desktop and mobile Chromium are the default required local targets. Firefox,

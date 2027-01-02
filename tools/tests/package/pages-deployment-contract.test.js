@@ -13,6 +13,7 @@ test("Pages deploy waits for both release gates and refuses superseded main", as
   assert.match(release, /deploy-learning-site:\s+needs: \[browser-matrix, request-form-crud\]/);
   assert.match(release, /CURRENT_TARBALL="\$VELODOM_TEST_TARBALL" bash tools\/qa\/prefetch-lazy-plugins\/build\.sh/);
   assert.match(release, /node tools\/qa\/prefetch-lazy-plugins\/run\.mjs/);
+  assert.match(release, /node tools\/scripts\/browser\/check-learning-pages\.mjs/);
   assert.match(release, /github\.ref == 'refs\/heads\/main'/);
   assert.match(pages, /on:\s+workflow_call:/);
   assert.match(pages, /needs: build/);
