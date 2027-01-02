@@ -21,6 +21,8 @@ For automation:
 npm create velodom@latest my-app -- --template minimal --typescript --recommended
 ```
 
+Both interactive setup modes offer Vanilla JavaScript or TypeScript and an optional offline AI documentation snapshot. Pass `--agent-docs` to copy the package AI context and canonical lessons into `.velodom/agent-docs/` with a VERSION marker, or `--no-agent-docs` (default) to avoid an extra copy. The short `AGENTS.md` points to the selected references. After dependency upgrades, prefer installed package docs if the version differs. Neither option adds a runtime dependency or browser code.
+
 Pass `--lab` to add `npm run lab`, or `--no-lab` to keep the generated project
 at the minimum development surface. Neither choice changes production output.
 

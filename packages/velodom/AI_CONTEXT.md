@@ -50,7 +50,8 @@ installation before release requires a local `npm pack` tarball and
 `npm install ../velodom-1.0.1.tgz` inside the generated project; a bare
 `npm install` would resolve the generated registry dependency. Use the actual
 tarball filename if the local version changes. Project creation offers
-Minimal, Blog, and Empty with optional JS/TS, Tailwind, quality
+Minimal, Blog, and Empty with JS/TS and optional `--agent-docs` (versioned
+copy of package context and lessons in `.velodom/agent-docs/`), Tailwind, quality
 tools, routing examples, localization, an optional PWA build, tests, local Lab, Git, install, and
 server start.
 See `docs/QUICK_START.md` for the full pre-release command sequence.

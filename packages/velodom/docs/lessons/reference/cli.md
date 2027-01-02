@@ -41,7 +41,7 @@ vd preset export       # reviewed data-only feature choices
 vd test unit           # run the project's real test:unit script
 vd test --browser      # run test:browser or test:e2e
 vd i18n check          # missing/unused keys and locale direction
-vd init my-site
+vd init my-site --javascript --agent-docs
 vd create page account --ts
 vd version
 ```

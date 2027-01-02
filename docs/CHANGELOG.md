@@ -8,6 +8,10 @@ authoritative local package version is defined in
 
 ## Unreleased
 
+- Offer Vanilla JavaScript or TypeScript and opt-in offline AI documentation in
+  both interactive setup modes. `--agent-docs` copies versioned package context
+  and lessons; `--no-agent-docs` avoids an extra copy. No browser runtime change.
+
 - Observe synchronous late lifecycle cleanup failures without escaping the
   disposed owner; fence synchronous plugin reinstallation during teardown.
 - Deduplicate reentrant prefetch intent before invoking loaders; observe

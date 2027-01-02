@@ -235,6 +235,7 @@ Project options:
   --template minimal|blog|empty
   --recommended | --custom | --yes
   --javascript | --typescript
+  --agent-docs | --no-agent-docs  (optional offline AI reference copy)
   --css | --tailwind
   --eslint | --no-eslint
   --prettier | --no-prettier

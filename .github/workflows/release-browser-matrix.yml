@@ -47,6 +47,9 @@ jobs:
       - name: Audit npm artifact contents and size
         run: npm run pack:report
 
+      - name: Verify packed npm-create choices
+        run: node tools/scripts/package/check-create-package.mjs
+
       - name: Run strict browser verification
         env:
           VELODOM_BROWSER_STRICT: "1"

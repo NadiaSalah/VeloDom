@@ -20,6 +20,7 @@ import type {
 
 /** Interactive values collected before a scaffold plan is resolved. */
 export interface InteractiveScaffoldAnswers {
+  agentDocs?: boolean;
   eslint?: boolean;
   git?: boolean;
   i18n?: boolean;
@@ -79,14 +80,21 @@ export async function promptForScaffold(
       controller.signal
     ) as "recommended" | "custom";
 
+    answers.language ||= await askSelect(
+      prompt,
+      "Language",
+      [["javascript", "Vanilla JavaScript"], ["typescript", "TypeScript"]],
+      "typescript",
+      controller.signal
+    ) as ScaffoldLanguage;
+    answers.agentDocs ??= await askConfirm(
+      prompt,
+      "Copy offline AI agent documentation into this project",
+      false,
+      controller.signal
+    );
+
     if (answers.mode === "custom") {
-      answers.language ||= await askSelect(
-        prompt,
-        "Language",
-        [["javascript", "JavaScript"], ["typescript", "TypeScript"]],
-        "typescript",
-        controller.signal
-      ) as ScaffoldLanguage;
       if (answers.tailwind === undefined) {
         answers.tailwind = await askSelect(
           prompt,

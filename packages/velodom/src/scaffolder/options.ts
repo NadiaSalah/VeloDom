@@ -65,6 +65,7 @@ export async function resolveScaffoldPlan(request: ScaffoldRequest): Promise<Sca
   }
 
   const plan: ScaffoldPlan = {
+    agentDocs: answers.agentDocs ?? enabled(request.flags, "agent-docs", false),
     destination: resolveProjectDestination(request.context.cwd, rawProjectName),
     eslint: answers.eslint ?? enabled(request.flags, "eslint", true),
     git: answers.git ?? enabled(request.flags, "git", true),
@@ -94,6 +95,7 @@ function initialAnswers(request: ScaffoldRequest): InteractiveScaffoldAnswers {
   const testing = parseTesting(flags);
 
   return {
+    agentDocs: explicitBoolean(flags, "agent-docs"),
     projectName: request.projectName,
     starter: request.options.template
       ? parseStarter(request.options.template)

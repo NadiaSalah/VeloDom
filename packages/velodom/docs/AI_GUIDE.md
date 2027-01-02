@@ -324,8 +324,10 @@ editable. Safe workflow:
 5. Keep public assets in `public` and application styles in `src`.
 6. Run `npm run build` after changes.
 
-The starter's `AGENTS.md` routes assistants to these installed references; it
+The starter's `AGENTS.md` routes assistants to the selected references; it
 is not a second syntax manual.
+
+Both interactive setup modes offer Vanilla JavaScript or TypeScript and an optional offline AI documentation snapshot. Pass `--agent-docs` to copy the package AI context and canonical lessons into `.velodom/agent-docs/` with a VERSION marker, or `--no-agent-docs` (default) to avoid an extra copy. The short `AGENTS.md` points to the selected references. After dependency upgrades, prefer installed package docs if the version differs. Neither option adds a runtime dependency or browser code.
 
 ## Common AI Mistakes
 

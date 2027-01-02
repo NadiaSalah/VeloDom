@@ -56,6 +56,7 @@ export async function createVeloDomProject(
     const version = await readPackageVersion();
     await installApplicationFeatures(plan);
     await writeProjectConfiguration(plan, version);
+    if (plan.agentDocs) await copyAgentDocumentation(plan, version);
     await writeProjectReadme(plan);
 
     if (plan.git) {
@@ -180,11 +181,29 @@ async function initializeGit(cwd: string) {
   });
 }
 
+/** Copies installed package references, never app source or credentials. */
+async function copyAgentDocumentation(plan: ScaffoldPlan, version: string) {
+  const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
+  const destination = join(plan.destination, ".velodom", "agent-docs");
+  await mkdir(destination, { recursive: true });
+  await cp(join(packageRoot, "AI_CONTEXT.md"), join(destination, "AI_CONTEXT.md"));
+  await cp(join(packageRoot, "docs"), join(destination, "docs"), { recursive: true });
+  await writeText(join(destination, "VERSION"), `${version}\n`);
+
+  const agentsFile = join(plan.destination, "AGENTS.md");
+  const agents = await readFile(agentsFile, "utf8");
+  await writeText(agentsFile, agents.replaceAll("node_modules/velodom/", ".velodom/agent-docs/")
+    + "\nThe offline reference is a snapshot. Compare `.velodom/agent-docs/VERSION` with the installed\n"
+    + "VeloDom version; if different, prefer the current package-local documentation\n"
+    + "in `node_modules/velodom`.\n");
+}
+
 /** Writes the project readme. */
 async function writeProjectReadme(plan: ScaffoldPlan) {
   const extension = plan.language === "typescript" ? "ts" : "js";
   const enabled = [
     plan.tailwind ? "Tailwind CSS" : "Plain CSS",
+    plan.agentDocs ? "offline AI agent references" : null,
     plan.eslint ? "ESLint" : null,
     plan.prettier ? "Prettier" : null,
     plan.router ? "route examples" : null,
@@ -237,6 +256,7 @@ and import framework capabilities only from public \`velodom/*\` entry points.
 
 Package-local AI guidance is available after installation at
 \`node_modules/velodom/AI_CONTEXT.md\`.
+${plan.agentDocs ? "You also selected a local snapshot in `.velodom/agent-docs/`, indexed by\n`AGENTS.md`. Check its VERSION before relying on it after a dependency upgrade." : "No extra documentation was copied into the project; the short `AGENTS.md`\npoints to the installed package references."}
 
 Add an optional first-party capability later with \`npx vd add i18n\`,
 \`npx vd add pwa\`, \`npx vd add tests --unit\`, or \`npx vd add lab\`. The installer refuses
@@ -306,6 +326,7 @@ function printEnabledFeatures(
   gitInitialized: boolean
 ) {
   const features = [
+    plan.agentDocs ? "Offline AI agent documentation copied" : null,
     plan.eslint ? "ESLint configured" : null,
     plan.prettier ? "Prettier configured" : null,
     plan.tailwind ? "Tailwind CSS configured" : null,

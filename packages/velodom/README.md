@@ -73,6 +73,8 @@ For a first project, use the first command and follow the generated README: edit
 the home page, create one folder component, adjust ordinary CSS, then run the
 production build and preview. Optional alternatives follow that verified path.
 
+Both interactive setup modes offer Vanilla JavaScript or TypeScript and an optional offline AI documentation snapshot. Pass `--agent-docs` to copy the package AI context and canonical lessons into `.velodom/agent-docs/` with a VERSION marker, or `--no-agent-docs` (default) to avoid an extra copy. The short `AGENTS.md` points to the selected references. After dependency upgrades, prefer installed package docs if the version differs. Neither option adds a runtime dependency or browser code.
+
 Optional layers include ESLint, Prettier, official route examples, localization,
 an explicit installable PWA build, unit/E2E testing, the local VeloDom Lab
 command, Git, dependency installation, and dev-server startup. The generator refuses non-empty destinations and never
