@@ -1,0 +1,40 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 check
+> npm run version:check && npm run docs:check && npm run typecheck && npm run typecheck:strict && npm run lint
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 version:check
+> node tools/scripts/package/check-versions.mjs
+
+VeloDom version consistency passed (1.0.1; 6 manifests).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 docs:check
+> node tools/scripts/quality/sync-lessons.mjs --check && node tools/scripts/quality/check-core-docs.mjs && node tools/scripts/quality/check-doc-consistency.mjs && node tools/scripts/quality/check-markdown-links.mjs
+
+Lesson documents are synchronized.
+VeloDom core documentation check passed (115 files).
+VeloDom documentation consistency check passed (14 package exports, 84 public values, 43 preferred directives, 25 CLI commands).
+Markdown link audit passed (80 files).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 typecheck:strict
+> npm run typecheck:strict --workspace velodom
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom@1.0.1 typecheck:strict
+> tsc --project tsconfig.strict.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> velodom-workspace@1.0.1 lint
+> eslint .
+

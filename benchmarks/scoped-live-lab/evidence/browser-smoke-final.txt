@@ -1,0 +1,6 @@
+PASS live upsert same row and shell, focus, selection, drafts {"same":true,"shell":true,"focus":true,"selection":[1,4],"draft":"Row draft","global":"Global draft"}
+PASS scope switch, inactive zero streams, bounded row drafts
+PASS actual route guard, unmount, reentry mode preserved
+PASS simulated pagehide pause, pageshow authorized resume
+PASS revoked session clears remote rows, local draft and closes stream
+requests ["/api/live/snapshot?scope=catalog-home","/api/live/events?scope=catalog-home&after=1","/api/live/delta?scope=catalog-home&after=1","/api/live/snapshot?scope=catalog-office","/api/live/events?scope=catalog-office&after=1","/api/live/snapshot?scope=catalog-home","/api/live/events?scope=catalog-home&after=2","/api/live/snapshot?scope=catalog-home","/api/live/events?scope=catalog-home&after=2","/api/live/snapshot?scope=catalog-home","/api/live/events?scope=catalog-home&after=2","/api/live/snapshot?scope=catalog-home"]

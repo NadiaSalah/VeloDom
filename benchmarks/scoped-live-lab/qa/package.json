@@ -1,0 +1,1 @@
+{"name":"scoped-live-independent-qa","version":"1.0.0","private":true,"type":"module","scripts":{"functional":"QA_MODE=functional node run.mjs","performance":"QA_MODE=performance node run.mjs","stress":"QA_MODE=stress node run.mjs velodom","backend":"node backend-independent.mjs"},"devDependencies":{"playwright":"1.61.1","@sparticuz/chromium":"158.0.0"}}

@@ -1,0 +1,69 @@
+{
+  "startedAt": "2027-01-02T00:11:51.710Z",
+  "environment": {
+    "node": "v24.24.0",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "cpu": 4,
+      "latencyMs": 150,
+      "downloadBps": 200000,
+      "uploadBps": 93750
+    },
+    "samples": 3,
+    "chromium": "158.0.8127.0"
+  },
+  "runOrder": [
+    {
+      "key": "velodom:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "velodom:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "react:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "react:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "vue:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "vue:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "angular:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    }
+  ],
+  "completedAt": "2027-01-02T00:14:24.221Z",
+  "checkpointNote": "Cloud interrupted after 9/30 timing trials saved; all 260 functional and 4 corrected browser races passed. Timing partial, not final."
+}

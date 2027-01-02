@@ -1,0 +1,174 @@
+{
+  "startedAt": "2027-01-02T00:11:51.710Z",
+  "environment": {
+    "node": "v24.24.0",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "cpu": 4,
+      "latencyMs": 150,
+      "downloadBps": 200000,
+      "uploadBps": 93750
+    },
+    "samples": 3,
+    "chromium": "158.0.8127.0"
+  },
+  "runOrder": [
+    {
+      "key": "velodom:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "velodom:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "react:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "react:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "vue:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "vue:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "angular:snapshot",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "angular:delta",
+      "iteration": 1,
+      "status": "pass"
+    },
+    {
+      "key": "velodom:delta",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "react:snapshot",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "react:delta",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "vue:snapshot",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "vue:delta",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:snapshot",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:delta",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "angular:snapshot",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "angular:delta",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "velodom:snapshot",
+      "iteration": 2,
+      "status": "pass"
+    },
+    {
+      "key": "react:snapshot",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "react:delta",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "vue:snapshot",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "vue:delta",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:snapshot",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "svelte:delta",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "angular:snapshot",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "angular:delta",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "velodom:snapshot",
+      "iteration": 3,
+      "status": "pass"
+    },
+    {
+      "key": "velodom:delta",
+      "iteration": 3,
+      "status": "pass"
+    }
+  ],
+  "completedAt": "2027-01-02T00:20:50.887Z",
+  "stressCompletedAt": "2027-01-02T00:22:50.339Z"
+}

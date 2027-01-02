@@ -1,0 +1,33 @@
+<header data-testid="persistent">
+  <h1>Live inventory</h1>
+  <nav aria-label="Views">
+    <a href="#catalog" data-testid="nav-catalog">Catalog</a>
+    <a href="#office" data-testid="nav-office">Office</a>
+    <a href="#all" data-testid="nav-all">All items</a>
+    <a href="#detail" data-testid="nav-detail">Detail</a>
+    <a href="#inactive" data-testid="nav-inactive">Inactive</a>
+    <a vd-bind:href="leavePath" vd-nav data-testid="nav-leave">Leave page</a>
+    <a href="/?blocked=yes" vd-nav data-testid="nav-blocked">Blocked</a>
+  </nav>
+  <label>Draft <input data-testid="draft" vd-model="draft"></label>
+</header>
+<main>
+  <div class="summary">
+    <span>Scope: <strong data-testid="scope">{{ scope }}</strong></span>
+    <span>State: <strong data-testid="sync-status">{{ syncStatus }}</strong></span>
+    <span>Revision: <strong data-testid="revision">{{ live.revision }}</strong></span>
+    <span>Total: <strong data-testid="total">{{ live.total }}</strong></span>
+  </div>
+  <p class="muted" vd-if="scope === 'inactive'">Live updates paused.</p>
+  <div class="rows" data-testid="rows">
+    <article class="row" data-testid="product-card" vd-for="row in live.rows" vd-key="row.id" vd-attr="{'data-id':row.id}">
+      <h2 data-testid="row-name">{{ row.name }}</h2>
+      <p data-testid="row-category">{{ row.category }}</p>
+      <p>Price: <span data-testid="row-price">{{ row.price }}</span></p>
+      <p>Stock: <span data-testid="row-stock">{{ row.stock }}</span></p>
+      <p>Rating: <span data-testid="row-rating">{{ row.rating }}</span></p>
+      <p data-testid="row-description" vd-if="row.description !== ''">{{ row.description }}</p>
+      <label>Row draft <input data-testid="row-draft" vd-bind:value="row.draft" vd-on:input="editRow(row,$event.target.value)"></label>
+    </article>
+  </div>
+</main>

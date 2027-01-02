@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "name": "SEC01 no session denies snapshot, delta and stream without body data",
+      "status": "pass",
+      "evidence": 3
+    },
+    {
+      "name": "SEC02 invalid/forged tenant scope and limited principal denied uniformly",
+      "status": "pass",
+      "evidence": {
+        "denials": 5,
+        "body": {
+          "error": "Resource not found"
+        }
+      }
+    },
+    {
+      "name": "SEC03 foreign origin denied; immutable private no-store no cross-tenant data",
+      "status": "pass",
+      "evidence": {
+        "aliceNames": [
+          "Amber Lamp 0001",
+          "Birch Lamp 0007"
+        ],
+        "bobNames": [
+          "B-private Amber Lamp 0001",
+          "B-private Birch Lamp 0007"
+        ],
+        "counts": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "name": "REV01 coherent seed projection and initial event scope/version",
+      "status": "pass",
+      "evidence": "id: 1\nevent: invalidate\ndata: {\"scope\":\"catalog-home\",\"revision\":1}\n\n"
+    },
+    {
+      "name": "DATA01 visible update produces one typed upsert, no full payload",
+      "status": "pass",
+      "evidence": {
+        "deltaBytes": 194,
+        "snapshotBytes": 2246
+      }
+    },
+    {
+      "name": "DATA02 membership removal/refill exact, invisible same-scope update no projection revision",
+      "status": "pass",
+      "evidence": {
+        "removed": [
+          1
+        ],
+        "refill": 145,
+        "total": 199
+      }
+    },
+    {
+      "name": "DATA03 deletion and insertion typed membership and total",
+      "status": "pass",
+      "evidence": {
+        "upserts": [
+          7
+        ],
+        "removed": [
+          151
+        ],
+        "total": 199
+      }
+    },
+    {
+      "name": "REV02 stale history/future cursor resets; equal cursor empty delta",
+      "status": "pass",
+      "evidence": {
+        "latest": 11
+      }
+    },
+    {
+      "name": "REV03 rollback/no-op and cross-tenant revision isolation",
+      "status": "pass",
+      "evidence": {
+        "aliceRevision": 11,
+        "bobRevision": 2
+      }
+    },
+    {
+      "name": "SEC04 unauthorized session revoked during active stream drops subscribers",
+      "status": "pass",
+      "evidence": {
+        "activeConnections": 0,
+        "totalConnections": 2,
+        "totalEvents": 2,
+        "totalEventBytes": 140,
+        "connections": []
+      }
+    }
+  ],
+  "totals": {
+    "pass": 10,
+    "fail": 0,
+    "skip": 0
+  }
+}
